@@ -1,0 +1,496 @@
+-- imf:keep-core
+import Mathlib
+import Pilot.CayleyOrthogonal
+
+open Matrix
+
+namespace IMF.SymplecticClutch
+
+/-!
+# Symplectic Block Clutch Invariant (Closes K-489)
+
+Proves that coupling two dimensional layers `h₁ : Fin m → ℝ` and `h₂ : Fin n → ℝ`
+via skew-symmetric generators `Ω₁`, `Ω₂` and an arbitrary coupling matrix `C : Matrix (Fin n) (Fin m) ℝ`
+forms a skew-symmetric block generator:
+
+  Ω_clutch = [[Ω₁, -Cᵀ], [C, Ω₂]]
+
+and that its rational Cayley transform `U = (1 + Ω_clutch)⁻¹ * (1 - Ω_clutch)`
+is orthogonal and conserves total coupled energy `(U *ᵥ z) ⬝ᵥ (U *ᵥ z) = z ⬝ᵥ z`.
+-/
+
+/-- The coupled block generator `[[Ω₁, -Cᵀ], [C, Ω₂]]` is skew-symmetric whenever `Ω₁` and `Ω₂` are. -/
+theorem symplectic_clutch_skew {m n : ℕ}
+    (Ω₁ : Matrix (Fin m) (Fin m) ℝ) (hΩ₁ : Ω₁ᵀ = -Ω₁)
+    (Ω₂ : Matrix (Fin n) (Fin n) ℝ) (hΩ₂ : Ω₂ᵀ = -Ω₂)
+    (C : Matrix (Fin n) (Fin m) ℝ) :
+    (Matrix.fromBlocks Ω₁ (-Cᵀ) C Ω₂)ᵀ = -Matrix.fromBlocks Ω₁ (-Cᵀ) C Ω₂ := by
+  rw [Matrix.fromBlocks_transpose, Matrix.fromBlocks_neg]
+  rw [hΩ₁, hΩ₂, Matrix.transpose_neg, Matrix.transpose_transpose, neg_neg]
+
+/-- The Cayley transform of the symplectic block clutch is orthogonal (`Uᵀ * U = 1`). -/
+theorem symplectic_clutch_cayley_orthogonal {m n : ℕ}
+    (Ω₁ : Matrix (Fin m) (Fin m) ℝ) (hΩ₁ : Ω₁ᵀ = -Ω₁)
+    (Ω₂ : Matrix (Fin n) (Fin n) ℝ) (hΩ₂ : Ω₂ᵀ = -Ω₂)
+    (C : Matrix (Fin n) (Fin m) ℝ) :
+    let Ω : Matrix (Fin (m + n)) (Fin (m + n)) ℝ :=
+      (Matrix.fromBlocks Ω₁ (-Cᵀ) C Ω₂).reindex finSumFinEquiv finSumFinEquiv
+    let U := (1 + Ω)⁻¹ * (1 - Ω)
+    Uᵀ * U = 1 := by
+  intro Ω U
+  have hskew_sum : (Matrix.fromBlocks Ω₁ (-Cᵀ) C Ω₂)ᵀ = -Matrix.fromBlocks Ω₁ (-Cᵀ) C Ω₂ :=
+    symplectic_clutch_skew Ω₁ hΩ₁ Ω₂ hΩ₂ C
+  have hskew : Ωᵀ = -Ω := by
+    ext i j
+    have hij := congr_fun (congr_fun hskew_sum (finSumFinEquiv.symm i)) (finSumFinEquiv.symm j)
+    simpa [Ω, Matrix.reindex_apply, Matrix.transpose_apply] using hij
+  exact cayley_orthogonal Ω hskew
+
+/-- The symplectic block clutch conserves total coupled energy `‖h₁‖² + ‖h₂‖²` identically. -/
+theorem symplectic_clutch_energy_conservation {m n : ℕ}
+    (Ω₁ : Matrix (Fin m) (Fin m) ℝ) (hΩ₁ : Ω₁ᵀ = -Ω₁)
+    (Ω₂ : Matrix (Fin n) (Fin n) ℝ) (hΩ₂ : Ω₂ᵀ = -Ω₂)
+    (C : Matrix (Fin n) (Fin m) ℝ)
+    (z : Fin (m + n) → ℝ) :
+    let Ω : Matrix (Fin (m + n)) (Fin (m + n)) ℝ :=
+      (Matrix.fromBlocks Ω₁ (-Cᵀ) C Ω₂).reindex finSumFinEquiv finSumFinEquiv
+    let U := (1 + Ω)⁻¹ * (1 - Ω)
+    (U *ᵥ z) ⬝ᵥ (U *ᵥ z) = z ⬝ᵥ z := by
+  intro Ω U
+  have hU : Uᵀ * U = 1 := symplectic_clutch_cayley_orthogonal Ω₁ hΩ₁ Ω₂ hΩ₂ C
+  have h1 : (U *ᵥ z) ⬝ᵥ (U *ᵥ z) = (vecMul (U *ᵥ z) U) ⬝ᵥ z := by
+    rw [dotProduct_mulVec]
+  have h2 : vecMul (U *ᵥ z) U = (Uᵀ * U) *ᵥ z := by
+    rw [← mulVec_transpose, mulVec_mulVec]
+  rw [h1, h2, hU, one_mulVec]
+
+/-- Impedance-matched amplifier encoder/decoder round-trip:
+    for any orthonormal lift `Q` (`Qᵀ * Q = 1`) and non-zero gain `α ≠ 0`,
+    decoding `(α⁻¹ • Qᵀ)` after encoding `(α • Q)` recovers `x` identically. -/
+theorem amplifier_codec_roundtrip {d_low d_high : ℕ}
+    (Q : Matrix (Fin d_high) (Fin d_low) ℝ) (hQ : Qᵀ * Q = 1)
+    (α : ℝ) (hα : α ≠ 0) (x : Fin d_low → ℝ) :
+    (α⁻¹ • Qᵀ) *ᵥ ((α • Q) *ᵥ x) = x := by
+  rw [Matrix.mulVec_mulVec, Matrix.mul_smul, Matrix.smul_mul, smul_smul, mul_inv_cancel₀ hα,
+    one_smul, hQ, Matrix.one_mulVec]
+
+/-- Strict contraction of a dissipative step `(1 - ε) • z` vs. symplectic energy conservation:
+    for `0 < ε < 1` and `z ≠ 0`, dissipative energy is strictly less than `z ⬝ᵥ z`. -/
+theorem dissipative_strict_contraction {n : ℕ}
+    (ε : ℝ) (hε0 : 0 < ε) (hε1 : ε < 1)
+    (z : Fin n → ℝ) (hz : z ⬝ᵥ z > 0) :
+    ((1 - ε) • z) ⬝ᵥ ((1 - ε) • z) < z ⬝ᵥ z := by
+  have hdot : ((1 - ε) • z) ⬝ᵥ ((1 - ε) • z) = (1 - ε) ^ 2 * (z ⬝ᵥ z) := by
+    simp [dotProduct_smul, smul_dotProduct, sq, mul_assoc]
+  rw [hdot]
+  have hsq : (1 - ε) ^ 2 < 1 := by nlinarith
+  nlinarith
+
+/-- Skew-symmetric Padé-(2,2) / Neumann-3 algebraic error identity:
+    If `Aᵀ = -A`, then `P = 1 + 2 * (A + A^2 + A^3)` satisfies
+    `Pᵀ * P = 1 - 4 * A^4 - 4 * A^6` (unitary up to `O(A^4)`). -/
+theorem pade2_skew_unitarity_error {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℝ) (hA : Aᵀ = -A) :
+    let P := 1 + 2 * (A + A ^ 2 + A ^ 3)
+    Pᵀ * P = 1 - 4 * A ^ 4 - 4 * A ^ 6 := by
+  intro P
+  have hA2 : (A ^ 2)ᵀ = A ^ 2 := by
+    rw [sq, Matrix.transpose_mul, hA, neg_mul_neg, ← sq]
+  have hA3 : (A ^ 3)ᵀ = -A ^ 3 := by
+    have h3 : A ^ 3 = A ^ 2 * A := by noncomm_ring
+    rw [h3, Matrix.transpose_mul, hA, hA2, neg_mul]
+    noncomm_ring
+  have hPT : Pᵀ = 1 + 2 * (-A + A ^ 2 - A ^ 3) := by
+    dsimp [P]
+    simp only [Matrix.transpose_add, Matrix.transpose_one, Matrix.transpose_mul,
+      Matrix.transpose_ofNat, hA, hA2, hA3]
+    noncomm_ring
+  dsimp [P]
+  rw [hPT]
+  noncomm_ring
+
+/-- Gated clutch convex norm bound: for any `0 ≤ β ≤ 1` and norm-preserving
+    `x_c` (`‖x_c‖ = ‖x‖`), the ReZero / convex blend `(1 - β) • x + β • x_c`
+    satisfies `‖(1 - β) • x + β • x_c‖ ≤ ‖x‖`. -/
+theorem gated_clutch_convex_norm_bound {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (β : ℝ) (hβ0 : 0 ≤ β) (hβ1 : β ≤ 1)
+    (x x_c : E) (hnorm : ‖x_c‖ = ‖x‖) :
+    ‖(1 - β) • x + β • x_c‖ ≤ ‖x‖ := by
+  calc
+    ‖(1 - β) • x + β • x_c‖
+        ≤ ‖(1 - β) • x‖ + ‖β • x_c‖ := norm_add_le _ _
+    _ = |1 - β| * ‖x‖ + |β| * ‖x_c‖ := by rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs]
+    _ = (1 - β) * ‖x‖ + β * ‖x‖ := by
+          rw [abs_of_nonneg (sub_nonneg.mpr hβ1), abs_of_nonneg hβ0, hnorm]
+    _ = ‖x‖ := by ring
+
+/-- Composing any two orthogonal operators (e.g., a block-diagonal Cayley rotor `U`
+    and an orthogonal cross-block butterfly permutation `P`) preserves total energy identically. -/
+theorem composed_isometry_norm_preservation {n : ℕ}
+    (U P : Matrix (Fin n) (Fin n) ℝ)
+    (hU : Uᵀ * U = 1) (hP : Pᵀ * P = 1)
+    (z : Fin n → ℝ) :
+    ((P * U) *ᵥ z) ⬝ᵥ ((P * U) *ᵥ z) = z ⬝ᵥ z := by
+  have hPU : (P * U)ᵀ * (P * U) = 1 := by
+    rw [Matrix.transpose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc Pᵀ P U, hP, Matrix.one_mul, hU]
+  have h1 : ((P * U) *ᵥ z) ⬝ᵥ ((P * U) *ᵥ z) = (vecMul ((P * U) *ᵥ z) (P * U)) ⬝ᵥ z := by
+    rw [dotProduct_mulVec]
+  have h2 : vecMul ((P * U) *ᵥ z) (P * U) = ((P * U)ᵀ * (P * U)) *ᵥ z := by
+    rw [← mulVec_transpose, mulVec_mulVec]
+  rw [h1, h2, hPU, one_mulVec]
+
+/-- Heterogeneous multi-block clutch generator (`Matrix.blockDiagonal`):
+    if each block `Ω b` (`b : Fin k`) is skew-symmetric, their direct sum
+    `Matrix.blockDiagonal Ω` is skew-symmetric. -/
+theorem block_diagonal_clutch_skew {k m : ℕ}
+    (Ω : Fin k → Matrix (Fin m) (Fin m) ℝ)
+    (hΩ : ∀ b, (Ω b)ᵀ = -(Ω b)) :
+    (Matrix.blockDiagonal Ω)ᵀ = -Matrix.blockDiagonal Ω := by
+  rw [Matrix.blockDiagonal_transpose]
+  ext ⟨i, b₁⟩ ⟨j, b₂⟩
+  by_cases h : b₁ = b₂
+  · subst h
+    have hb := congr_fun (congr_fun (hΩ b₁) i) j
+    simpa [Matrix.blockDiagonal_apply_eq] using hb
+  · simp [Matrix.blockDiagonal_apply_ne _ _ _ h]
+
+/-- End-to-end energy conservation for the heterogeneous `k`-block clutch:
+    reindexing `Matrix.blockDiagonal Ω` onto `Fin (m * k)` preserves skew-symmetry,
+    so its Cayley transform `U = (1 + M)⁻¹ * (1 - M)` conserves `(U *ᵥ z) ⬝ᵥ (U *ᵥ z) = z ⬝ᵥ z`. -/
+theorem block_diagonal_clutch_energy_conservation {k m : ℕ}
+    (Ω : Fin k → Matrix (Fin m) (Fin m) ℝ)
+    (hΩ : ∀ b, (Ω b)ᵀ = -(Ω b))
+    (z : Fin (m * k) → ℝ) :
+    let M : Matrix (Fin (m * k)) (Fin (m * k)) ℝ :=
+      (Matrix.blockDiagonal Ω).reindex finProdFinEquiv finProdFinEquiv
+    let U := (1 + M)⁻¹ * (1 - M)
+    (U *ᵥ z) ⬝ᵥ (U *ᵥ z) = z ⬝ᵥ z := by
+  intro M U
+  have hskew_bd : (Matrix.blockDiagonal Ω)ᵀ = -Matrix.blockDiagonal Ω :=
+    block_diagonal_clutch_skew Ω hΩ
+  have hM : Mᵀ = -M := by
+    ext i j
+    have hij := congr_fun (congr_fun hskew_bd (finProdFinEquiv.symm i)) (finProdFinEquiv.symm j)
+    simpa [M, Matrix.reindex_apply, Matrix.transpose_apply] using hij
+  have hU : Uᵀ * U = 1 := cayley_orthogonal M hM
+  have h1 : (U *ᵥ z) ⬝ᵥ (U *ᵥ z) = (vecMul (U *ᵥ z) U) ⬝ᵥ z := by
+    rw [dotProduct_mulVec]
+  have h2 : vecMul (U *ᵥ z) U = (Uᵀ * U) *ᵥ z := by
+    rw [← mulVec_transpose, mulVec_mulVec]
+  rw [h1, h2, hU, one_mulVec]
+
+/-- Exact time-reversibility of the symplectic Cayley clutch:
+    negating the skew-symmetric generator (`-A`, so `1 + (-A) = 1 - A` and `1 - (-A) = 1 + A`)
+    yields the exact left inverse `U_rev = (1 - A)⁻¹ * (1 + A)` of `U_fwd = (1 + A)⁻¹ * (1 - A)`,
+    recovering any coupled state `z` with zero drift (`U_rev *ᵥ (U_fwd *ᵥ z) = z`). -/
+theorem symplectic_clutch_time_reversal {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℝ) (hA : Aᵀ = -A)
+    (z : Fin n → ℝ) :
+    let U_fwd := (1 + A)⁻¹ * (1 - A)
+    let U_rev := (1 - A)⁻¹ * (1 + A)
+    U_rev * U_fwd = 1 ∧ U_rev *ᵥ (U_fwd *ᵥ z) = z := by
+  intro U_fwd U_rev
+  have hu : IsUnit (1 + A) := one_add_skew_isUnit A hA
+  have hA' : (-A)ᵀ = -(-A) := by simp [hA]
+  have hv : IsUnit (1 - A) := by
+    simpa [sub_eq_add_neg] using one_add_skew_isUnit (-A) hA'
+  have hdu : IsUnit (1 + A).det := (isUnit_iff_isUnit_det _).mp hu
+  have hdv : IsUnit (1 - A).det := (isUnit_iff_isUnit_det _).mp hv
+  have e_pos : (1 + A) * (1 + A)⁻¹ = 1 := mul_nonsing_inv _ hdu
+  have e_neg : (1 - A)⁻¹ * (1 - A) = 1 := nonsing_inv_mul _ hdv
+  have h_inv : U_rev * U_fwd = 1 := by
+    dsimp [U_fwd, U_rev]
+    calc
+      ((1 - A)⁻¹ * (1 + A)) * ((1 + A)⁻¹ * (1 - A))
+          = (1 - A)⁻¹ * ((1 + A) * (1 + A)⁻¹) * (1 - A) := by simp only [Matrix.mul_assoc]
+      _ = (1 - A)⁻¹ * (1 - A) := by rw [e_pos, Matrix.mul_one]
+      _ = 1 := e_neg
+  refine ⟨h_inv, ?_⟩
+  rw [Matrix.mulVec_mulVec, h_inv, Matrix.one_mulVec]
+
+/-- Lossless speculative rejection-sampling decomposition (Leviathan–Kalmanovich–Matias):
+    for any target distribution `p` and draft distribution `q` over `Fin V`,
+    accepted mass `min (p i) (q i)` plus residual bonus mass `max 0 (p i - q i)`
+    recovers `p i` point-wise and preserves total probability mass over `Fin V`. -/
+theorem speculative_rejection_mass_preservation {V : ℕ}
+    (p q : Fin V → ℝ) :
+    (∀ i : Fin V, min (p i) (q i) + max 0 (p i - q i) = p i) ∧
+    (∑ i : Fin V, (min (p i) (q i) + max 0 (p i - q i)) = ∑ i : Fin V, p i) := by
+  have hpt : ∀ i : Fin V, min (p i) (q i) + max 0 (p i - q i) = p i := by
+    intro i
+    by_cases h : p i ≤ q i
+    · have hsub : p i - q i ≤ 0 := sub_nonpos.mpr h
+      rw [min_eq_left h, max_eq_left hsub, add_zero]
+    · have hq : q i ≤ p i := le_of_not_ge h
+      have hsub : 0 ≤ p i - q i := sub_nonneg.mpr hq
+      rw [min_eq_right hq, max_eq_right hsub]
+      ring
+  refine ⟨hpt, ?_⟩
+  exact Finset.sum_congr rfl (fun i _ => hpt i)
+
+/-- Dual-SVID Hadamard-Gram normal equations (`imf_to_weft_converter.py`):
+    for any target vector `R : Fin D → ℝ` and binary factor basis `B : Fin r → Fin D → ℝ`,
+    if `l : Fin r → ℝ` solves `(fun j k => B j ⬝ᵥ B k) *ᵥ l = (fun j => B j ⬝ᵥ R)`,
+    then the approximation residual `R - ∑ k, l k • B k` is orthogonal to every basis element `B j`. -/
+theorem dual_svid_normal_equations_orthogonality {r D : ℕ}
+    (B : Fin r → Fin D → ℝ)
+    (R : Fin D → ℝ)
+    (l : Fin r → ℝ)
+    (h_gram : (Matrix.of (fun j k => (B j) ⬝ᵥ (B k))) *ᵥ l = fun j => (B j) ⬝ᵥ R) :
+    ∀ j : Fin r, (B j) ⬝ᵥ (R - ∑ k : Fin r, l k • B k) = 0 := by
+  intro j
+  have hj := congr_fun h_gram j
+  simp only [Matrix.mulVec, Matrix.of_apply, dotProduct] at hj
+  rw [dotProduct_sub, dotProduct_sum]
+  have hsum : (∑ k : Fin r, (B j) ⬝ᵥ (l k • B k)) = (B j) ⬝ᵥ R := by
+    calc
+      (∑ k : Fin r, (B j) ⬝ᵥ (l k • B k))
+          = ∑ k : Fin r, ((B j) ⬝ᵥ (B k)) * l k := by
+              refine Finset.sum_congr rfl (fun k _ => ?_)
+              rw [dotProduct_smul, smul_eq_mul, mul_comm]
+      _ = (B j) ⬝ᵥ R := hj
+  rw [hsum, sub_self]
+
+/-- Lossless 2-bit Gosset E8 code byte-packing bijection (`triton_e8_linear.py`):
+    packing four 2-bit codes `c₀, c₁, c₂, c₃ : Fin 4` into one byte `< 256` via
+    `c₀ ||| (c₁ <<< 2) ||| (c₂ <<< 4) ||| (c₃ <<< 6)` recovers every lane identically
+    under `(packed >>> (2 * k)) &&& 3`. -/
+theorem e8_u8_pack_unpack_roundtrip
+    (c₀ c₁ c₂ c₃ : Fin 4) :
+    let b₀ : UInt8 := UInt8.ofNat c₀.val
+    let b₁ : UInt8 := UInt8.ofNat c₁.val
+    let b₂ : UInt8 := UInt8.ofNat c₂.val
+    let b₃ : UInt8 := UInt8.ofNat c₃.val
+    let packed : UInt8 := b₀ ||| (b₁ <<< 2) ||| (b₂ <<< 4) ||| (b₃ <<< 6)
+    (packed &&& 3 = b₀) ∧
+    ((packed >>> 2) &&& 3 = b₁) ∧
+    ((packed >>> 4) &&& 3 = b₂) ∧
+    ((packed >>> 6) &&& 3 = b₃) := by
+  fin_cases c₀ <;> fin_cases c₁ <;> fin_cases c₂ <;> fin_cases c₃ <;> decide
+
+/-- Coupled `(2 * m)`-dimensional Gosset `E₈` (`m = 4`) half-integer spinor coset parity repair (`triton_e8_linear.py`):
+    each code `c i : Fin 4` represents doubled coordinate `2 * q_i = 2 * c_i - 3 ∈ {-3, -1, 1, 3}`.
+    Over `Fin (2 * m)` (`8` for `m = 4`), `∑ (2 * c_i - 3) = 2 * (∑ c_i - 3 * m)` is divisible by `4`
+    whenever `(∑ c_i) % 2 = 0` and `m % 2 = 0` (`3 * 4 = 12`, even); when `(∑ c_i) % 2 = 1`, toggling
+    coordinate `j` via `stepParityCode` (`3 -> 2`, `c -> c + 1` otherwise) flips parity and restores
+    exact Gosset even-sum parity (`2 * ∑ q'_i ≡ 0 [ZMOD 4]`). -/
+def stepParityCode (x : Fin 4) : Fin 4 :=
+  if h : x.val < 3 then ⟨x.val + 1, Nat.succ_lt_succ h⟩ else ⟨2, by decide⟩
+
+theorem e8_8d_spinor_coset_parity_repair {n : ℕ}
+    (hn : n % 4 = 0)
+    (c : Fin n → Fin 4) (j : Fin n) :
+    let repaired : Fin n → Fin 4 :=
+      if (∑ i : Fin n, (c i).val) % 2 = 0 then c
+      else Function.update c j (stepParityCode (c j))
+    ((∑ i : Fin n, (repaired i).val) % 2 = 0) ∧
+    ((2 * ((∑ i : Fin n, (repaired i).val : ℕ) : ℤ) - 3 * (n : ℤ)) % 4 = 0) := by
+  dsimp only
+  have hstep : ∀ x : Fin 4, ((stepParityCode x).val + x.val) % 2 = 1 := by
+    intro x
+    fin_cases x <;> decide
+  have hpar :
+      (∑ i : Fin n,
+          ((if (∑ k : Fin n, (c k).val) % 2 = 0 then c
+            else Function.update c j (stepParityCode (c j))) i).val) % 2 = 0 := by
+    by_cases heven : (∑ k : Fin n, (c k).val) % 2 = 0
+    · rw [if_pos heven]
+      exact heven
+    · rw [if_neg heven]
+      have hodd : (∑ k : Fin n, (c k).val) % 2 = 1 := Nat.mod_two_ne_zero.mp heven
+      have h1 := Finset.add_sum_erase Finset.univ (fun i => (Function.update c j (stepParityCode (c j)) i).val) (Finset.mem_univ j)
+      rw [Function.update_self] at h1
+      have h2 := Finset.add_sum_erase Finset.univ (fun i => (c i).val) (Finset.mem_univ j)
+      have herase :
+          ∑ i ∈ Finset.univ.erase j, (Function.update c j (stepParityCode (c j)) i).val =
+          ∑ i ∈ Finset.univ.erase j, (c i).val := by
+        refine Finset.sum_congr rfl (fun i hi => ?_)
+        rw [Function.update_of_ne (Finset.ne_of_mem_erase hi)]
+      rw [herase] at h1
+      have hsj := hstep (c j)
+      omega
+  refine ⟨hpar, ?_⟩
+  omega
+
+/-- Lossless 4-bit Gosset byte-packing bijection (`triton_e8_linear.py`):
+    packing two 4-bit codes `c₀, c₁ : Fin 16` into one `UInt8` via `c₀ ||| (c₁ <<< 4)`
+    recovers both nibbles identically under `packed &&& 15` and `(packed >>> 4) &&& 15`. -/
+theorem e8_u8_4bit_pack_unpack_roundtrip
+    (c₀ c₁ : Fin 16) :
+    let b₀ : UInt8 := UInt8.ofNat c₀.val
+    let b₁ : UInt8 := UInt8.ofNat c₁.val
+    let packed : UInt8 := b₀ ||| (b₁ <<< 4)
+    (packed &&& 15 = b₀) ∧
+    ((packed >>> 4) &&& 15 = b₁) := by
+  fin_cases c₀ <;> fin_cases c₁ <;> decide
+
+/-- Exact WY lower-triangular Delta-rule inverse (`Sym2AssociativeMemory::solve_triangular`):
+    for any strictly lower-triangular / nilpotent chunk matrix `L : Matrix (Fin d) (Fin d) ℝ`
+    satisfying `L ^ C = 0`, the finite alternating Neumann sum `∑ m ∈ range C, (-L) ^ m` is the
+    exact two-sided inverse of `1 + L` (showing why truncating at `C = 2` diverged for `C = 16`,
+    whereas exact triangular solve recovers `(1 + L)⁻¹` identically). -/
+theorem nilpotent_wy_exact_inverse {d : ℕ}
+    (L : Matrix (Fin d) (Fin d) ℝ)
+    (C : ℕ)
+    (h_nil : L ^ C = 0) :
+    (1 + L) * (∑ m ∈ Finset.range C, (-L) ^ m) = 1 - (-L) ^ C ∧
+    (C > 0 → (1 + L) * (∑ m ∈ Finset.range C, (-L) ^ m) = 1) := by
+  have h_tele : ∀ k : ℕ, (1 + L) * (∑ m ∈ Finset.range k, (-L) ^ m) = 1 - (-L) ^ k := by
+    intro k
+    induction k with
+    | zero =>
+      simp
+    | succ k ih =>
+      rw [Finset.sum_range_succ, mul_add, ih, add_mul, one_mul, pow_succ']
+      have hneg : L * (-L) ^ k = -((-L) * (-L) ^ k) := by
+        rw [neg_mul, neg_neg]
+      rw [hneg]
+      abel
+  refine ⟨h_tele C, fun _ => ?_⟩
+  rw [h_tele C]
+  have h_neg_nil : (-L) ^ C = 0 := by
+    rw [neg_pow, h_nil, mul_zero]
+  rw [h_neg_nil, sub_zero]
+
+/-- Spectral Participation Ratio & Isotropy Bound (`imf/nextgen_polytope_lm.py::isotropic_spectral_covariance_loss`,
+    `imf/spectral_diagnostics.py::participation_ratio`):
+    for any `d` covariance eigenvalues `lam : Fin d → ℝ`, `(∑ i, lam i)^2 ≤ d * ∑ i, (lam i)^2`
+    (equivalently `PR(lam) = (∑ lam_i)^2 / ∑ lam_i^2 ≤ d` and the Gram anisotropy penalty
+    `(d / PR) - 1 ≥ 0`), with `d * ∑ i, (lam i)^2 - (∑ i, lam i)^2 = (1/2) * ∑ i, ∑ j, (lam i - lam j)^2`
+    vanishing identically when the spectrum is isotropic (`∀ i j, lam i = lam j`). -/
+theorem spectral_participation_ratio_isotropy_bound {d : ℕ}
+    (lam : Fin d → ℝ) :
+    (d : ℝ) * (∑ i : Fin d, (lam i) ^ 2) - (∑ i : Fin d, lam i) ^ 2 =
+      (1 / 2 : ℝ) * ∑ i : Fin d, ∑ j : Fin d, (lam i - lam j) ^ 2 ∧
+    (∑ i : Fin d, lam i) ^ 2 ≤ (d : ℝ) * (∑ i : Fin d, (lam i) ^ 2) ∧
+    ((∀ i j : Fin d, lam i = lam j) →
+      (∑ i : Fin d, lam i) ^ 2 = (d : ℝ) * (∑ i : Fin d, (lam i) ^ 2)) := by
+  have h_lagrange :
+      ∑ i : Fin d, ∑ j : Fin d, (lam i - lam j) ^ 2 =
+        2 * ((d : ℝ) * (∑ i : Fin d, (lam i) ^ 2) - (∑ i : Fin d, lam i) ^ 2) := by
+    have hexp : ∀ i j : Fin d, (lam i - lam j) ^ 2 = (lam i) ^ 2 - 2 * (lam i * lam j) + (lam j) ^ 2 := by
+      intro i j
+      ring
+    simp_rw [hexp, Finset.sum_add_distrib, Finset.sum_sub_distrib]
+    have h1 : ∑ i : Fin d, ∑ _j : Fin d, (lam i) ^ 2 = (d : ℝ) * ∑ i : Fin d, (lam i) ^ 2 := by
+      simp [Finset.sum_const, ← Finset.mul_sum]
+    have h2 : ∑ _i : Fin d, ∑ j : Fin d, (lam j) ^ 2 = (d : ℝ) * ∑ j : Fin d, (lam j) ^ 2 := by
+      simp [Finset.sum_const]
+    have h3 : ∑ i : Fin d, ∑ j : Fin d, 2 * (lam i * lam j) = 2 * (∑ i : Fin d, lam i) ^ 2 := by
+      simp_rw [← Finset.mul_sum]
+      congr 1
+      rw [sq, Finset.sum_mul]
+    rw [h1, h2, h3]
+    ring
+  have h_id :
+      (d : ℝ) * (∑ i : Fin d, (lam i) ^ 2) - (∑ i : Fin d, lam i) ^ 2 =
+        (1 / 2 : ℝ) * ∑ i : Fin d, ∑ j : Fin d, (lam i - lam j) ^ 2 := by
+    linarith
+  refine ⟨h_id, ?_, ?_⟩
+  · have h_nonneg : (0 : ℝ) ≤ ∑ i : Fin d, ∑ j : Fin d, (lam i - lam j) ^ 2 :=
+      Finset.sum_nonneg (fun i _ => Finset.sum_nonneg (fun j _ => sq_nonneg (lam i - lam j)))
+    linarith
+  · intro hiso
+    have h_zero : ∑ i : Fin d, ∑ j : Fin d, (lam i - lam j) ^ 2 = 0 := by
+      refine Finset.sum_eq_zero (fun i _ => Finset.sum_eq_zero (fun j _ => ?_))
+      rw [hiso i j, sub_self, sq, mul_zero]
+    linarith
+
+/-- Leech Lattice (`Λ₂₄`) Octad Even-Sign Minimal-Vector Norm & Modulo-8 Invariant
+    (`imf/leech_roots.py::leech_minimal_vectors_int`, `imf/nextgen_blackwell_ops.py::DebiasedLeech24VoronoiRouter`):
+    given an octad `octad : Finset (Fin 24)` (`octad.card = 8`) and sign exponents `s : Fin 24 → ℕ`
+    such that the number of negative signs on `octad` is even (`Even (∑ i ∈ octad, s i)`), the
+    integer vector `v i = if i ∈ octad then 2 * (-1 : ℤ) ^ (s i) else 0` has exact squared norm `32`
+    (`∑ i, (v i)^2 = 32` — minimal norm `4` under `1 / √8` scaling) and satisfies the Leech
+    even-coset congruence `(8 : ℤ) ∣ ∑ i, v i`. -/
+theorem leech24_octad_even_sign_norm_and_mod8
+    (octad : Finset (Fin 24)) (hoct : octad.card = 8)
+    (s : Fin 24 → ℕ) (heven : Even (∑ i ∈ octad, s i)) :
+    let v : Fin 24 → ℤ := fun i => if i ∈ octad then 2 * (-1 : ℤ) ^ (s i) else 0
+    (∑ i : Fin 24, (v i) ^ 2 = 32) ∧ ((8 : ℤ) ∣ ∑ i : Fin 24, v i) := by
+  intro v
+  have hv_sq_mem : ∀ i ∈ octad, (v i) ^ 2 = 4 := by
+    intro i hi
+    simp only [v, hi, ↓reduceIte]
+    have h1 : ((-1 : ℤ) ^ (s i)) ^ 2 = 1 := by
+      rw [← pow_mul, mul_comm]
+      simp [pow_mul]
+    calc
+      (2 * (-1 : ℤ) ^ (s i)) ^ 2 = 4 * ((-1 : ℤ) ^ (s i)) ^ 2 := by ring
+      _ = 4 := by rw [h1]; ring
+  have hv_sq : ∑ i : Fin 24, (v i) ^ 2 = 32 := by
+    have hsplit : ∑ i : Fin 24, (v i) ^ 2 = ∑ i ∈ octad, (v i) ^ 2 := by
+      rw [← Finset.sum_subset (Finset.subset_univ octad)]
+      intro i _ hi
+      simp [v, hi]
+    rw [hsplit, Finset.sum_congr rfl hv_sq_mem, Finset.sum_const, hoct]
+    rfl
+  have hv_mod : (8 : ℤ) ∣ ∑ i : Fin 24, v i := by
+    have hsplit : ∑ i : Fin 24, v i = ∑ i ∈ octad, 2 * (-1 : ℤ) ^ (s i) := by
+      rw [← Finset.sum_subset (Finset.subset_univ octad)]
+      · refine Finset.sum_congr rfl (fun i hi => ?_)
+        simp [v, hi]
+      · intro i _ hi
+        simp [v, hi]
+    rw [hsplit, ← Finset.mul_sum]
+    have hpar_term : ∀ i : Fin 24, (4 : ℤ) ∣ ((-1 : ℤ) ^ (s i) - (1 - 2 * ((s i % 2 : ℕ) : ℤ))) := by
+      intro i
+      rcases Nat.mod_two_eq_zero_or_one (s i) with h0 | h1
+      · have hev : Even (s i) := Nat.even_iff.mpr h0
+        rw [hev.neg_one_pow, h0]
+        norm_num
+      · have hod : Odd (s i) := Nat.odd_iff.mpr h1
+        rw [hod.neg_one_pow, h1]
+        norm_num
+    have hsum_dvd : (4 : ℤ) ∣ ∑ i ∈ octad, ((-1 : ℤ) ^ (s i) - (1 - 2 * ((s i % 2 : ℕ) : ℤ))) :=
+      Finset.dvd_sum (fun i _ => hpar_term i)
+    have hrhs : ∑ i ∈ octad, (1 - 2 * ((s i % 2 : ℕ) : ℤ)) = 8 - 2 * ∑ i ∈ octad, ((s i % 2 : ℕ) : ℤ) := by
+      rw [Finset.sum_sub_distrib, Finset.sum_const, hoct, ← Finset.mul_sum]
+      norm_num
+    have hmod_sum_even : Even (∑ i ∈ octad, (s i % 2)) := by
+      rw [Nat.even_iff]
+      have h_tot_mod : (∑ i ∈ octad, s i) % 2 = 0 := Nat.even_iff.mp heven
+      rw [Finset.sum_nat_mod] at h_tot_mod
+      exact h_tot_mod
+    rcases hmod_sum_even with ⟨k, hk⟩
+    have h_int_sum : ∑ i ∈ octad, ((s i % 2 : ℕ) : ℤ) = 2 * (k : ℤ) := by
+      have hcast : (∑ i ∈ octad, ((s i % 2 : ℕ) : ℤ)) = ((∑ i ∈ octad, (s i % 2) : ℕ) : ℤ) := by
+        push_cast
+        rfl
+      rw [hcast, hk]
+      push_cast
+      ring
+    have hrhs_dvd : (4 : ℤ) ∣ ∑ i ∈ octad, (1 - 2 * ((s i % 2 : ℕ) : ℤ)) := by
+      rw [hrhs, h_int_sum]
+      refine ⟨2 - (k : ℤ), ?_⟩
+      ring
+    have h4 : (4 : ℤ) ∣ ∑ i ∈ octad, (-1 : ℤ) ^ (s i) := by
+      have hadd := dvd_add hsum_dvd hrhs_dvd
+      rwa [Finset.sum_sub_distrib, sub_add_cancel] at hadd
+    rcases h4 with ⟨m, hm⟩
+    rw [hm]
+    refine ⟨m, ?_⟩
+    ring
+  exact ⟨hv_sq, hv_mod⟩
+
+#print axioms symplectic_clutch_skew
+#print axioms symplectic_clutch_cayley_orthogonal
+#print axioms symplectic_clutch_energy_conservation
+#print axioms amplifier_codec_roundtrip
+#print axioms dissipative_strict_contraction
+#print axioms pade2_skew_unitarity_error
+#print axioms gated_clutch_convex_norm_bound
+#print axioms composed_isometry_norm_preservation
+#print axioms block_diagonal_clutch_skew
+#print axioms block_diagonal_clutch_energy_conservation
+#print axioms symplectic_clutch_time_reversal
+#print axioms speculative_rejection_mass_preservation
+#print axioms dual_svid_normal_equations_orthogonality
+#print axioms e8_u8_pack_unpack_roundtrip
+#print axioms e8_8d_spinor_coset_parity_repair
+#print axioms e8_u8_4bit_pack_unpack_roundtrip
+#print axioms nilpotent_wy_exact_inverse
+#print axioms spectral_participation_ratio_isotropy_bound
+#print axioms leech24_octad_even_sign_norm_and_mod8
+
+end IMF.SymplecticClutch

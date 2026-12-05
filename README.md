@@ -11,6 +11,9 @@
 
 ## Verified Items (Mathlib-Proofed on Local Compute)
 
+### 0. [`SRG/`](SRG/) (42 Original Discovery & Specification Modules — Stratum Research Group)
+Original Lean 4 (`v4.33.1`) + Mathlib formalizations by **Nicholas Charles Mynhardt** (**Stratum Research Group**), covering Lie-algebraic memory splitting, $E_8$/$\Lambda_{24}$/$\beta_8$ polytope lattice quantization, gyrovector & $\mathrm{Spin}(8)$ triality geometry, cognitive flow state machines, and epistemic soundness (`0` `sorry`, `0` custom axioms; see [`SRG/README.md`](SRG/README.md)).
+
 ### 1. `formal-math/` (5 / 5 Projects — Full `lake build` + `PrintAxioms.lean` Passed)
 All headline theorems depend solely on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`), with `0` `sorry` outside trusted `Challenge/` files:
 
