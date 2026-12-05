@@ -4,6 +4,7 @@
 
 * **Local Build, Verification & Compute:** **Nicholas Charles Mynhardt** (**Stratum Research Group**)
 * **Original Sources:**
+  * [`SRG/`](SRG/) — Original Lean 4 + Mathlib discoveries & specifications by **Stratum Research Group**.
   * [`formal-math/`](formal-math/) — Machine-checked Lean 4 formalizations from `anthropics/formal-math` (Apache-2.0; original copyright & `NOTICE` preserved in each project).
   * [`openai-math/`](openai-math/) — Machine-checked Lean 4 formalizations from `openai/math` (Apache-2.0; original copyright & `LICENSE` preserved).
 
@@ -27,7 +28,7 @@ All headline theorems depend solely on Lean's standard axioms (`propext`, `Class
 
 ---
 
-### 2. `openai-math/` (184 Modules Built Across 127 Family Folders, `leanprover/lean4:v4.34.1`)
+### 2. `openai-math/` (196 Modules Built Across 133 Family Folders, `leanprover/lean4:v4.34.1`)
 
 | Family Folder | Challenge | Solution Module |
 |---|---|---|
@@ -77,9 +78,12 @@ All headline theorems depend solely on Lean's standard axioms (`propext`, `Class
 | `155_A_counterexample_to_periodic_tiling_in_dimension_t` | `PeriodicTilingThree` | `OAI.Geometry.PeriodicTiling.Main` |
 | `156_Borsuk_s_conjecture_fails_in_dimension_nine` | `BorsukNine` | `OAI.Geometry.Borsuk.Main` |
 | `158_The_Euclidean_plane_cannot_be_colored_with_five_co` | `EuclideanFiveColor`, `PlaneColoring` | `OAI.Geometry.PlaneColoring.Five`, `OAI.Geometry.PlaneColoring.Main` |
+| `159_Erd_s_s_reciprocal_sum_conjecture_and_quasipolynom` | `ErdosReciprocal` | `OAI.Combinatorics.Progressions.Main` |
 | `162_Counterexamples_to_Ryser_s_covering_conjecture` | `BalancedRyser` | `OAI.Combinatorics.BalancedRyser.Main` |
 | `165_The_Harary_Hill_and_Zarankiewicz_crossing_number_f` | `BipartiteCrossing`, `CompleteCrossing` | `OAI.Combinatorics.Crossing.Main`, `OAI.Combinatorics.CompleteCrossing.Main` |
 | `167_Planar_distinct_distances_and_unit_distance_bounds` | `PinnedDistances`, `PlanarUnitDistances` | `OAI.Geometry.PinnedDistances.Main`, `OAI.Geometry.UnitDistances.Main` |
+| `169_Shareshian_Wachs_elementary_positivity` | `ElementaryPositivity` | `OAI.Combinatorics.Chromatic.Main` |
+| `172_Classification_of_finite_Euclidean_Ramsey_configur` | `EuclideanRamsey`, `EuclideanRamseyCircle`, `EuclideanRamseyNine`, `EuclideanRamseyQuadratic`, `EuclideanRamseySpherical`, `EuclideanRamseyTransitive` | `OAI.Combinatorics.EuclideanRamsey.Main`, `OAI.Combinatorics.EuclideanRamsey.Circle`, `OAI.Combinatorics.EuclideanRamsey.NineStatement`, `OAI.Combinatorics.EuclideanRamsey.Quadratic`, `OAI.Combinatorics.EuclideanRamsey.Spherical`, `OAI.Combinatorics.EuclideanRamsey.Transitive` |
 | `174_Deterministic_construction_of_strong_thin_spanning` | `AlgorithmicThinTrees`, `StrongThinTree` | `OAI.Combinatorics.ThinTrees.AlgorithmicMain`, `OAI.Combinatorics.ThinTrees.Main` |
 | `177_Bounded_degree_coboundary_expanders` | `CoboundaryExpanders` | `OAI.Combinatorics.Coboundary.Main` |
 | `179_The_circulant_Hadamard_and_Barker_sequence_conject` | `CirculantHadamard`, `EvenBarker` | `OAI.LinearAlgebra.CirculantHadamard.Main`, `OAI.LinearAlgebra.Barker.Main` |
@@ -95,6 +99,7 @@ All headline theorems depend solely on Lean's standard axioms (`propext`, `Class
 | `199_Counterexamples_to_Auslander_Reiten_Tachikawa_and_` | `AuslanderReiten` | `OAI.Algebra.AuslanderReiten.All` |
 | `206_Finite_lattice_representation_and_undecidability` | `FiniteCongruenceGraph` | `OAI.Algebra.Universal.GraphCriterion` |
 | `207_The_Bass_conjecture_for_all_discrete_groups` | `BassTorsionFree`, `BassTrace` | `OAI.RingTheory.BassTrace.TorsionFree`, `OAI.RingTheory.BassTrace.Main` |
+| `211_The_geometric_phase_diagram_diffusion_and_spectra_` | `FKCRT` | `OAI.Probability.FKMaps.Convergence` |
 | `213_Critical_percolation_on_every_quasi_transitive_gra` | `CriticalPercolation`, `CriticalZ3` | `OAI.Probability.CriticalPercolation.Main`, `OAI.Probability.CriticalZ3.Main` |
 | `214_The_Benjamini_Schramm_nonuniqueness_conjecture` | `BenjaminiSchramm`, `CayleyPercolation` | `OAI.Probability.BenjaminiSchramm.Main`, `OAI.Probability.UnimodularPercolation.CayleyMain` |
 | `215_Canonical_O_3_continuum_limit_and_exact_O_4_mass_a` | `ClassicalON` | `OAI.Probability.ClassicalON.Main` |
@@ -127,6 +132,7 @@ All headline theorems depend solely on Lean's standard axioms (`propext`, `Class
 | `290_Relative_bicentralizers_and_modular_spectral_recov` | `BoundedRecovery` | `OAI.Analysis.ModularRecovery.Main` |
 | `293_Invariant_projections_hyperinvariant_subspaces_and` | `BackwardIntertwiners`, `ContinuousCircleWeight` | `OAI.Analysis.BackwardIntertwiners.AlgebraCorollary`, `OAI.Analysis.RotationWeights.Main` |
 | `299_The_Kirchberg_R_rdam_character_criterion_and_infin` | `CharacterCriterion` | `OAI.Analysis.CharacterCriterion.Main` |
+| `303_Weak_pure_infiniteness_and_Cuntz_algebra_absorptio` | `ExactInfiniteness`, `IndividualStrongInfiniteness` | `OAI.Analysis.WeakInfiniteness.Main`, `OAI.Analysis.CStarAlgebra.PureInfiniteness.Main` |
 | `307_Failure_of_rational_injectivity_for_maximal_coarse` | `CoarseAssembly` | `OAI.Topology.CoarseAssembly` |
 | `324_Lipschitz_equivalent_Banach_spaces_need_not_be_lin` | `C0Absorption` | `OAI.Analysis.C0Absorption.Main` |
 | `325_The_complete_Crouzeix_conjecture` | `CompleteCrouzeix`, `CrouzeixHilbert`, `DirectCrouzeix` | `OAI.Analysis.NumericalRange.Main`, `OAI.Analysis.Crouzeix.Main`, `OAI.Analysis.DirectCrouzeix.Main` |
@@ -157,4 +163,5 @@ All headline theorems depend solely on Lean's standard axioms (`propext`, `Class
 | `378_The_Exponential_Time_Hypothesis_is_False` | `SubexponentialSAT` | `OAI.Algorithms.SubexponentialSAT.Main` |
 | `379_Euclidean_tensor_geometry_and_its_applications_to_` | `MatrixExponent`, `UniformFourier` | `OAI.LinearAlgebra.SpectralBooks.ExactExponent`, `OAI.Computability.FourierTransform.Main` |
 | `380_Strongly_polynomial_time_linear_programming` | `Hirsch`, `LinearProgramming` | `OAI.Geometry.Hirsch.Main`, `OAI.Optimization.LinearProgramming.Optimization` |
+| `381_Exotic_four_spheres_and_the_smooth_Poincar_conject` | `SmoothPoincare` | `OAI.Geometry.SmoothPoincare` |
 | `misc` | `MatrixFields` | `OAI.LinearAlgebra.MatrixFields.Main` |
