@@ -28,36 +28,46 @@ All headline theorems depend solely on Lean's standard axioms (`propext`, `Class
 
 ---
 
-### 2. `openai-math/` (262 Modules Built Across 170 Family Folders, `leanprover/lean4:v4.34.1`)
+### 2. `openai-math/` (361 Modules Built Across 217 Family Folders, `leanprover/lean4:v4.34.1`)
 
 | Family Folder | Challenge | Solution Module |
 |---|---|---|
+| `007_Ordinary_two_point_correlations_and_the_corrected_` | `OrdinaryElliott` | `OAI.NumberTheory.OrdinaryCorrelations.Elliott.Main` |
 | `008_The_Deligne_Drinfeld_conjecture` | `DeligneDrinfeld` | `OAI.Algebra.Drinfeld.Completion` |
 | `009_Function_field_reconstruction_from_Milnor_K_theory` | `BogomolovPopInjectivity` | `OAI.Algebra.BogomolovPop.Injectivity` |
+| `013_Ostmann_s_inverse_Goldbach_conjecture` | `OstmannComplete` | `OAI.NumberTheory.Ostmann.Complete` |
 | `015_Torus_packet_equidistribution_in_prime_quartic_and` | `DukePrimeDegree` | `OAI.NumberTheory.DukePrimeDegree.MainUnconditional` |
-| `025_Short_Egyptian_fractions` | `EgyptianFractions` | `OAI.NumberTheory.EgyptianFractions.Main` |
+| `017_The_irrationality_exponent_of_i_i_is_2` | `PiExponent` | `OAI.NumberTheory.PiExponent.Main` |
+| `020_Squarefree_quartics_and_power_free_polynomial_valu` | `PowerFreeValues` | `OAI.NumberTheory.PowerFree.Main` |
+| `025_Short_Egyptian_fractions` | `EgyptianFractions`, `ShortEgyptianFractions` | `OAI.NumberTheory.EgyptianFractions.Main`, `OAI.NumberTheory.ShortEgyptian.Main` |
+| `026_Positive_lower_density_of_large_prime_gaps` | `PrimeGaps` | `OAI.NumberTheory.PrimeGaps.RatioCorollary` |
 | `027_Potential_integral_density_on_curve_character_vari` | `CharacterVarietiesAllSeamsSupport` | `OAI.AlgebraicGeometry.CharacterVarieties.Seams.ProducedSolution` |
 | `028_Uniformly_bounded_components_of_Gaussian_prime_gra` | `GaussianMoat` | `OAI.NumberTheory.GaussianMoat.Main` |
+| `033_Iitaka_subadditivity_variation_and_logarithmic_add` | `LogKodairaFiberNegative` | `OAI.AlgebraicGeometry.LogKodaira.FiberNegative` |
+| `039_Nagata_s_conjecture_and_maximal_Seshadri_constants` | `MaximalSeshadriConstants`, `Nagata` | `OAI.AlgebraicGeometry.Seshadri.Main`, `OAI.AlgebraicGeometry.PlaneCurves.Nagata` |
 | `047_Zariski_cancellation_and_affine_fibrations_over_th` | `ComplexCancellation` | `OAI.Algebra.AffineCancellation.Main` |
-| `049_A_stable_coordinate_counterexample_in_four_variabl` | `AbhyankarSathaye`, `CommutingDerivations` | `OAI.AlgebraicGeometry.AbhyankarSathaye.Counterexample`, `OAI.AlgebraicGeometry.CommutingDerivations.OrdinaryExtraMain` |
+| `049_A_stable_coordinate_counterexample_in_four_variabl` | `AbhyankarSathaye`, `CommutingDerivations`, `StableCoordinateFour` | `OAI.AlgebraicGeometry.AbhyankarSathaye.Counterexample`, `OAI.AlgebraicGeometry.CommutingDerivations.OrdinaryExtraMain`, `OAI.AlgebraicGeometry.StableCoordinate.Principal` |
 | `050_A_counterexample_to_Griffiths_positivity_conjectur` | `QuadricBundles` | `OAI.Geometry.QuadricBundles.Main` |
 | `052_Tangent_splittings_and_product_decompositions` | `KahlerSplitting`, `SplitTangentIntegrability` | `OAI.Geometry.KahlerSplitting.Main`, `OAI.Geometry.SplitTangent.RationalVariation` |
 | `066_Bounded_klt_complements_for_Fano_contractions` | `CartierChartCompactnessSupport` | `OAI.AlgebraicGeometry.CartierSections.ChartCompactness` |
-| `072_Brennan_s_conjecture_and_the_integral_means_spectr` | `Brennan`, `BrennanSharp` | `OAI.Analysis.IntegralMeans.Main`, `OAI.Analysis.IntegralMeans.SharpEndpoints` |
-| `073_The_Falconer_distance_conjecture` | `FalconerAllDimensions` | `OAI.MeasureTheory.Falconer.Campaign123PlanarFurstenbergProof` |
+| `072_Brennan_s_conjecture_and_the_integral_means_spectr` | `Brennan`, `BrennanSharp`, `StrictMeans` | `OAI.Analysis.IntegralMeans.Main`, `OAI.Analysis.IntegralMeans.SharpEndpoints`, `OAI.Analysis.StrictMeans.Main` |
+| `073_The_Falconer_distance_conjecture` | `FalconerAllDimensions`, `PlanarFalconer` | `OAI.MeasureTheory.Falconer.Campaign123PlanarFurstenbergProof`, `OAI.MeasureTheory.Falconer.Main` |
 | `075_The_L_log_L_Fourier_convergence_conjecture` | `FourierLLogL` | `OAI.Analysis.FourierLLogL.PaperMain` |
-| `076_Real_ultraflat_Littlewood_polynomials_and_unbounde` | `AsymptoticallyMinimalLittlewood` | `OAI.Analysis.Littlewood.Main` |
+| `076_Real_ultraflat_Littlewood_polynomials_and_unbounde` | `AsymptoticallyMinimalLittlewood`, `LittlewoodFiniteFlatness` | `OAI.Analysis.Littlewood.Main`, `OAI.Analysis.Littlewood.FiniteFlatness` |
+| `079_Local_smoothing_for_the_Euclidean_wave_equation` | `LocalSmoothing` | `OAI.Analysis.Fourier.LocalSmoothing.Comparator` |
 | `083_Hilbert_transforms_along_Lipschitz_directions` | `LipschitzHilbert` | `OAI.Analysis.LipschitzHilbert.Main` |
 | `084_The_geometric_case_of_the_Erd_s_similarity_conject` | `DyadicAvoidance` | `OAI.MeasureTheory.DyadicAvoidance.Main` |
-| `085_Endpoint_Sobolev_regularity_of_centered_disk_avera` | `DiskMaximal` | `OAI.Analysis.DiskMaximal.Main` |
+| `085_Endpoint_Sobolev_regularity_of_centered_disk_avera` | `DiskMaximal`, `SignedFiniteBand` | `OAI.Analysis.DiskMaximal.Main`, `OAI.Analysis.SignedDisk.Main` |
 | `087_The_Mahler_conjectures_functional_inequalities_and` | `GeneralMahler`, `MahlerConjecture`, `SymmetricMahlerEquality`, `SymmetricPolar` | `OAI.Geometry.Convex.GeneralMahler.Theorem`, `OAI.Analysis.Mahler.MainTheorem`, `OAI.Analysis.Mahler.Classification`, `OAI.Geometry.PolarProducts.Main` |
 | `088_Sharp_projection_body_inequalities_and_a_counterex` | `PettyProjectionVolume`, `ProjectionCounterexample`, `ProjectionVolume` | `OAI.Geometry.ProjectionBodies.Main`, `OAI.Geometry.ProjectionBody.Counterexample`, `OAI.Geometry.ProjectionVolume.ProductCounterexample` |
-| `089_Bounded_distortion_i_L_i_sub_1_sub_embeddings_of_p` | `BoundedTreewidthL1` | `OAI.Combinatorics.TreewidthL1.Main` |
+| `089_Bounded_distortion_i_L_i_sub_1_sub_embeddings_of_p` | `BoundedTreewidthL1`, `PlanarL1` | `OAI.Combinatorics.TreewidthL1.Main`, `OAI.Combinatorics.PlanarL1.Embedding` |
 | `090_Triangular_lattice_optimality_long_range_Riesz_and` | `AtomicGaussian` | `OAI.Analysis.Triangular.Main` |
 | `091_Logarithmic_and_i_L_i_sub_i_p_i_sub_Brunn_Minkowsk` | `LogBrunnMinkowski` | `OAI.Geometry.LogVolume.BrunnMinkowski` |
 | `092_The_optimal_order_of_convex_body_covering_density` | `CoveringDensity`, `SingleLatticeCovering` | `OAI.Geometry.CoveringDensity.Main`, `OAI.Geometry.LatticeCovering.Main` |
+| `094_Subpolynomial_dimension_reduction_in_i_L_i_sub_i_p` | `SubpolynomialLp` | `OAI.Analysis.LpDimension.Main` |
 | `095_Hyperbolicity_cones_without_semidefinite_lifts` | `HyperbolicCones` | `OAI.Analysis.HyperbolicCones.Main` |
 | `096_The_Gaussian_propeller_conjecture_in_every_dimensi` | `GaussianPropeller` | `OAI.Probability.GaussianPropeller.Main` |
+| `097_The_Euclidean_Steinitz_Bergstr_m_bound` | `SteinitzBergstrom` | `OAI.Analysis.Steinitz.Main` |
 | `098_Compact_counterexamples_to_bi_Lipschitz_dimension_` | `CompactBanach`, `DoublingHilbert` | `OAI.Geometry.DoublingHilbert.CompactBanach`, `OAI.Geometry.DoublingHilbert.Main` |
 | `099_The_sharp_exponential_scale_of_edit_distance_disto` | `BinaryEditLower`, `EditDistance`, `FiniteCircle` | `OAI.Combinatorics.BinaryEdit.BinaryLowerBound`, `OAI.Combinatorics.EditDistance.Main`, `OAI.Combinatorics.FiniteCircle.Main` |
 | `100_Cylinder_coverings_below_the_half_area_bound` | `CylinderCovering`, `RuledCovering`, `TriangularCovering` | `OAI.Geometry.CylinderCovering.Main`, `OAI.Geometry.RuledCovering.Main`, `OAI.Geometry.TriangularCovering.Main` |
@@ -68,8 +78,9 @@ All headline theorems depend solely on Lean's standard axioms (`propext`, `Class
 | `106_Hardness_of_coloring_three_colorable_graphs` | `IndependentSets` | `OAI.Combinatorics.IndependentSets.Main` |
 | `108_A_cubic_permanent_determinant_lower_bound` | `PermanentCubic`, `SmoothInitialForm` | `OAI.Algebra.Determinantal.Main`, `OAI.Algebra.Determinantal.InitialForm` |
 | `110_Optimal_order_randomized_i_k_i_server_on_arbitrary` | `KServer` | `OAI.Combinatorics.KServer.Main` |
+| `111_One_sample_matroid_prophet_inequalities_against_an` | `MatroidProphet`, `MatroidSecretary` | `OAI.Probability.MatroidProphet.Main`, `OAI.Probability.MatroidSecretary.Main` |
 | `112_Beyond_the_square_root_exponent_for_depth_three_ci` | `DepthThree` | `OAI.Computability.DepthThree.Main` |
-| `113_Approximate_counting_and_entropy_of_perfect_matchi` | `BinaryMatching`, `MatchingEntropy`, `SingletonLoopMatching` | `OAI.Computability.MatchingCount.BinarySolve`, `OAI.Combinatorics.PerfectMatching.Main`, `OAI.Computability.LoopMatching.Endpoint` |
+| `113_Approximate_counting_and_entropy_of_perfect_matchi` | `BinaryMatching`, `MatchingEntropy`, `MatchingEntropyBounds`, `MatchingFPRAS`, `SingletonLoopMatching` | `OAI.Computability.MatchingCount.BinarySolve`, `OAI.Combinatorics.PerfectMatching.Main`, `OAI.Combinatorics.MatchingEntropy.Main`, `OAI.Combinatorics.MatchingCount.Main`, `OAI.Computability.LoopMatching.Endpoint` |
 | `114_Approximate_counting_of_common_integer_polymatroid` | `CommonBasesFPRAS` | `OAI.Combinatorics.MatroidCounting.CommonBases` |
 | `115_Sampling_and_counting_contingency_tables_with_arbi` | `ContingencyTables` | `OAI.Combinatorics.ContingencyTables.UnconditionalMain` |
 | `116_Uniform_black_box_noncommutative_identity_testing_` | `FormulaHitting`, `RationalHitting` | `OAI.Algebra.FormulaHitting.Hitting`, `OAI.Computability.RationalHitting.Main` |
@@ -78,76 +89,106 @@ All headline theorems depend solely on Lean's standard axioms (`propext`, `Class
 | `121_Almost_linear_approximation_of_edit_distance` | `EditApproximation` | `OAI.Combinatorics.EditApproximation.Specification.RawBandMain` |
 | `124_Polynomial_time_scheduling_on_three_identical_mach` | `ThreeMachine` | `OAI.Computability.Scheduling.Main` |
 | `125_The_metric_i_k_i_median_approximation_threshold_an` | `KMedianRecovery`, `KMedianRefinedRecovery`, `KMedianThreshold`, `MetricKMedian` | `OAI.Combinatorics.KMedianRecovery.Main`, `OAI.Combinatorics.KMedianRecovery.Refined.Recovery`, `OAI.Combinatorics.KMedian.Threshold`, `OAI.Combinatorics.KMedian.Main` |
+| `126_Exponential_semidefinite_complexity_of_perfect_mat` | `MatchingAffineLift`, `MatchingPSD` | `OAI.Combinatorics.MatchingPSD.AffineLift`, `OAI.Combinatorics.MatchingPSD.Main` |
 | `127_Average_sensitivity_of_polynomial_threshold_functi` | `GotsmanLinial` | `OAI.Combinatorics.GotsmanLinial.Main` |
 | `128_A_factor_two_approximation_for_shortest_common_sup` | `Superstring` | `OAI.Computability.Superstring.Main` |
-| `133_The_computational_complexity_of_Weisfeiler_Leman_r` | `WLIdentification`, `WeisfeilerLeman` | `OAI.Computability.WLIdentification.Main`, `OAI.Computability.WeisfeilerLeman.Main` |
+| `129_Exponential_state_costs_for_two_way_automata` | `OneWayLiveness` | `OAI.Combinatorics.Automata.Main` |
+| `131_Rapid_mixing_of_graph_switches_for_every_degree_se` | `SwitchChain` | `OAI.Probability.SwitchChain.Main` |
+| `132_A_superquadratic_separation_of_sensitivity_and_blo` | `SensitivitySeparation` | `OAI.Combinatorics.Sensitivity.Separation` |
+| `133_The_computational_complexity_of_Weisfeiler_Leman_r` | `ParityLifts`, `WLIdentification`, `WeisfeilerLeman` | `OAI.Combinatorics.ParityLifts.Main`, `OAI.Computability.WLIdentification.Main`, `OAI.Computability.WeisfeilerLeman.Main` |
 | `134_Generalized_star_height_at_most_three` | `GeneralizedStarHeight` | `OAI.Computability.StarHeight.Main` |
 | `135_Homogeneous_depth_five_lower_bounds_for_iterated_m` | `DepthFive` | `OAI.Algebra.DepthFive.Bounds` |
 | `137_One_tape_time_simulation_in_two_fifths_power_space` | `OneTapeSpace` | `OAI.Computability.SpaceSimulation.Main` |
-| `140_Memory_sample_lower_bounds_for_noiseless_Gaussian_` | `GaussianFiniteEntropy`, `GaussianInformation`, `GaussianReplacement` | `OAI.Probability.Localization.Main`, `OAI.Probability.GaussianInformation.Main`, `OAI.Probability.GaussianReplacement.FiberEquality` |
+| `139_Subpolynomial_query_complexity_for_log_concave_sam` | `LogConcaveQuery` | `OAI.Probability.LogConcave.Main` |
+| `140_Memory_sample_lower_bounds_for_noiseless_Gaussian_` | `GaussianFiniteEntropy`, `GaussianInformation`, `GaussianReplacement`, `MemoryPrecision`, `NoiselessRegression`, `PosteriorReplicas`, `ProjectionMoments`, `SubsphereCurrent` | `OAI.Probability.Localization.Main`, `OAI.Probability.GaussianInformation.Main`, `OAI.Probability.GaussianReplacement.FiberEquality`, `OAI.Probability.MemoryPrecision.Main`, `OAI.Probability.GaussianRegression.Main`, `OAI.Probability.PosteriorReplicas.Main`, `OAI.Probability.ProjectionMoments.Main`, `OAI.Probability.Subsphere.Main` |
+| `143_Hilbert_s_sixteenth_problem_uniform_bounds_for_lim` | `QuinticLienard` | `OAI.Analysis.LienardCycles.Main` |
+| `145_Rokhlin_s_multiple_mixing_problem` | `Rokhlin` | `OAI.Dynamics.MultipleMixing.Main` |
+| `148_The_entropy_rate_dimension_formula_for_self_simila` | `SelfSimilar`, `SelfSimilarCorollaries` | `OAI.MeasureTheory.SelfSimilar.Main`, `OAI.MeasureTheory.SelfSimilar.DimensionCorollaries` |
+| `149_Classwise_permanence_for_weakly_reversible_mass_ac` | `MassAction` | `OAI.Analysis.MassAction.Main` |
 | `150_Weak_mixing_of_triangular_billiards_with_an_irrati` | `IrrationalTriangleBilliard` | `OAI.Dynamics.TriangleBilliards.Main` |
 | `151_A_i_C_i_sup_1_sup_counterexample_to_the_entropy_co` | `C1EntropyCounterexample` | `OAI.Dynamics.EntropyCounterexample.Counterexample` |
+| `152_Zero_entropy_does_not_guarantee_a_smooth_positive_` | `SmoothObstruction` | `OAI.Dynamics.SmoothObstruction.Main` |
 | `155_A_counterexample_to_periodic_tiling_in_dimension_t` | `PeriodicTilingThree` | `OAI.Geometry.PeriodicTiling.Main` |
 | `156_Borsuk_s_conjecture_fails_in_dimension_nine` | `BorsukNine` | `OAI.Geometry.Borsuk.Main` |
 | `157_Graph_coloring_clique_minors_and_Colin_de_Verdi_re` | `HadwigerCounterexample`, `ListHadwiger` | `OAI.Combinatorics.HadwigerCounterexample.Main`, `OAI.Combinatorics.ListHadwiger.Main` |
 | `158_The_Euclidean_plane_cannot_be_colored_with_five_co` | `EuclideanFiveColor`, `PlaneColoring` | `OAI.Geometry.PlaneColoring.Five`, `OAI.Geometry.PlaneColoring.Main` |
 | `159_Erd_s_s_reciprocal_sum_conjecture_and_quasipolynom` | `ErdosReciprocal` | `OAI.Combinatorics.Progressions.Main` |
-| `162_Counterexamples_to_Ryser_s_covering_conjecture` | `BalancedRyser` | `OAI.Combinatorics.BalancedRyser.Main` |
+| `160_Superexponential_van_der_Waerden_numbers` | `QuantitativeVanDerWaerden` | `OAI.Combinatorics.ProgressionColoring.Main` |
+| `161_Counterexamples_to_Sidorenko_s_conjecture_and_the_` | `SidorenkoCounterexample` | `OAI.Combinatorics.Sidorenko.RandomHost` |
+| `162_Counterexamples_to_Ryser_s_covering_conjecture` | `BalancedRyser`, `RyserCovering`, `RyserOddExtensions` | `OAI.Combinatorics.BalancedRyser.Main`, `OAI.Combinatorics.Ryser.Construction.Main`, `OAI.Combinatorics.Ryser.OddExtensions` |
 | `165_The_Harary_Hill_and_Zarankiewicz_crossing_number_f` | `BipartiteCrossing`, `CompleteCrossing` | `OAI.Combinatorics.Crossing.Main`, `OAI.Combinatorics.CompleteCrossing.Main` |
 | `167_Planar_distinct_distances_and_unit_distance_bounds` | `PinnedDistances`, `PlanarUnitDistances` | `OAI.Geometry.PinnedDistances.Main`, `OAI.Geometry.UnitDistances.Main` |
 | `168_Combinatorial_invariance_of_Kazhdan_Lusztig_polyno` | `KLInvariance` | `OAI.RepresentationTheory.KazhdanLusztig.Invariance` |
 | `169_Shareshian_Wachs_elementary_positivity` | `ElementaryPositivity` | `OAI.Combinatorics.Chromatic.Main` |
+| `170_Sharp_logarithmic_exponents_for_off_diagonal_Ramse` | `RamseyFive`, `SharpLogRamsey` | `OAI.Combinatorics.RamseyFive.Main`, `OAI.Combinatorics.SharpRamsey.Main` |
 | `172_Classification_of_finite_Euclidean_Ramsey_configur` | `EuclideanRamsey`, `EuclideanRamseyCircle`, `EuclideanRamseyNine`, `EuclideanRamseyQuadratic`, `EuclideanRamseySpherical`, `EuclideanRamseyTransitive`, `GrahamSpherical` | `OAI.Combinatorics.EuclideanRamsey.Main`, `OAI.Combinatorics.EuclideanRamsey.Circle`, `OAI.Combinatorics.EuclideanRamsey.NineStatement`, `OAI.Combinatorics.EuclideanRamsey.Quadratic`, `OAI.Combinatorics.EuclideanRamsey.Spherical`, `OAI.Combinatorics.EuclideanRamsey.Transitive`, `OAI.Combinatorics.SphericalRamsey.Main` |
+| `173_Seymour_s_second_neighborhood_conjecture` | `SeymourSecondNeighborhood` | `OAI.Combinatorics.SecondNeighborhood.Main` |
 | `174_Deterministic_construction_of_strong_thin_spanning` | `AlgorithmicThinTrees`, `StrongThinTree` | `OAI.Combinatorics.ThinTrees.AlgorithmicMain`, `OAI.Combinatorics.ThinTrees.Main` |
+| `175_Talagrand_s_expectation_thresholds_discrete_convex` | `TalagrandDiscreteConvexity`, `TalagrandExpectationThreshold` | `OAI.Combinatorics.DiscreteConvexity.Main`, `OAI.Combinatorics.ExpectationThreshold.Main` |
+| `176_The_second_Kahn_Kalai_conjecture_with_an_edge_coun` | `SecondKahnKalai` | `OAI.Combinatorics.GraphThreshold.Main` |
 | `177_Bounded_degree_coboundary_expanders` | `CoboundaryExpanders` | `OAI.Combinatorics.Coboundary.Main` |
 | `179_The_circulant_Hadamard_and_Barker_sequence_conject` | `CirculantHadamard`, `EvenBarker` | `OAI.LinearAlgebra.CirculantHadamard.Main`, `OAI.LinearAlgebra.Barker.Main` |
 | `180_Barnette_s_Hamiltonian_cycle_conjecture` | `BarnetteHamiltonian` | `OAI.Combinatorics.Hamiltonian.Main` |
 | `181_The_Erd_s_Gallai_cycle_decomposition_conjecture` | `CycleDecomposition` | `OAI.Combinatorics.CycleDecomposition.Main` |
+| `182_Power_savings_for_intersective_polynomial_differen` | `SquareDifference` | `OAI.Combinatorics.SquareDifference.Main` |
 | `183_Power_savings_for_planar_halving_lines_and_i_k_i_s` | `HalvingLines` | `OAI.Combinatorics.HalvingLines.Main` |
 | `184_Correspondence_coloring_with_a_fixed_forbidden_sub` | `CliqueFreeLog` | `OAI.Combinatorics.CliqueFree.Main` |
 | `185_Counterexamples_to_infinite_matroid_intersection_a` | `InfiniteMatroid`, `InfiniteMatroidCorollaries` | `OAI.Combinatorics.InfiniteMatroid.Main`, `OAI.Combinatorics.InfiniteMatroid.Corollaries` |
+| `186_Uniform_influence_and_sharp_thresholds_for_graph_a` | `SharpThreshold` | `OAI.Combinatorics.SharpThreshold.Main` |
+| `187_Snaky_in_21_Maker_moves` | `SnakyCertificate`, `SnakyConditional`, `SnakyTwentyOne` | `OAI.Combinatorics.SnakyCertificate.Main`, `OAI.GameTheory.SnakyConditional.Main`, `OAI.GameTheory.SnakyTwentyOne.Main` |
 | `189_Cycle_clique_Ramsey_numbers` | `CycleCliqueRamsey` | `OAI.Combinatorics.Ramsey.CycleClique.Main` |
+| `190_Polynomial_removal_fails_for_ordered_binary_matric` | `MatrixRemoval` | `OAI.Combinatorics.MatrixRemoval.Main` |
 | `191_A_power_improvement_in_the_Heilbronn_triangle_lowe` | `HeilbronnTriangle` | `OAI.Geometry.HeilbronnTriangle.Main` |
+| `192_Boolean_functions_violate_the_square_root_degree_b` | `SquareRootDegree` | `OAI.Combinatorics.BooleanFunctions.Main` |
 | `194_Lech_s_multiplicity_conjecture` | `DuttaDomain` | `OAI.RingTheory.Multiplicity.Main` |
+| `195_A_counterexample_to_the_small_Cohen_Macaulay_modul` | `SurfaceConeCandidateSupport` | `OAI.AlgebraicGeometry.SurfaceCones.CandidateRing` |
 | `196_A_counterexample_to_Kaplansky_s_zero_divisor_conje` | `TorsionFreeZeroDivisors` | `OAI.Algebra.GroupRing.Main` |
 | `197_A_torsion_free_group_algebra_that_is_not_directly_` | `GroupRingDeterminant`, `KaplanskyDirectFiniteness`, `KaplanskyFinitelyPresented`, `OddKaplansky` | `OAI.Analysis.GroupDeterminants.Main`, `OAI.RingTheory.DirectFiniteness.Main`, `OAI.RingTheory.DirectFiniteness.FinitelyPresented`, `OAI.Algebra.OddKaplansky.Main` |
 | `198_A_counterexample_to_finitistic_dimension_finitenes` | `FinitisticAsymmetry`, `LittleFinitistic` | `OAI.Algebra.FinitisticAsymmetry.Main`, `OAI.Algebra.Finitistic.Main` |
 | `199_Counterexamples_to_Auslander_Reiten_Tachikawa_and_` | `AuslanderReiten` | `OAI.Algebra.AuslanderReiten.All` |
+| `205_Saxl_s_conjecture_and_universal_tensor_squares` | `Saxl` | `OAI.RepresentationTheory.Saxl.Main` |
 | `206_Finite_lattice_representation_and_undecidability` | `FiniteCongruenceGraph` | `OAI.Algebra.Universal.GraphCriterion` |
 | `207_The_Bass_conjecture_for_all_discrete_groups` | `BassTorsionFree`, `BassTrace` | `OAI.RingTheory.BassTrace.TorsionFree`, `OAI.RingTheory.BassTrace.Main` |
 | `210_Foulkes_conjecture_for_sixth_powers_and_quadratic_` | `FoulkesHowe` | `OAI.RepresentationTheory.FoulkesHowe.Stabilization` |
 | `211_The_geometric_phase_diagram_diffusion_and_spectra_` | `FKCRT` | `OAI.Probability.FKMaps.Convergence` |
-| `212_Planar_first_passage_geometry_and_the_absence_of_b` | `GammaPassage` | `OAI.Probability.GammaPassage.Differentiability` |
+| `212_Planar_first_passage_geometry_and_the_absence_of_b` | `GammaPassage`, `PlanarFirstPassage` | `OAI.Probability.GammaPassage.Differentiability`, `OAI.Probability.FirstPassage.BoundaryCurve` |
 | `213_Critical_percolation_on_every_quasi_transitive_gra` | `CriticalPercolation`, `CriticalZ3` | `OAI.Probability.CriticalPercolation.Main`, `OAI.Probability.CriticalZ3.Main` |
 | `214_The_Benjamini_Schramm_nonuniqueness_conjecture` | `BenjaminiSchramm`, `CayleyPercolation` | `OAI.Probability.BenjaminiSchramm.Main`, `OAI.Probability.UnimodularPercolation.CayleyMain` |
 | `215_Canonical_O_3_continuum_limit_and_exact_O_4_mass_a` | `ClassicalON` | `OAI.Probability.ClassicalON.Main` |
 | `218_Conformal_universality_for_weakly_interacting_and_` | `BufferedIsing` | `OAI.Probability.Ising.Main` |
 | `220_Directional_zero_one_laws_beyond_iid_environments_` | `DirectionalBallisticity`, `DirectionalWalk` | `OAI.Probability.Ballisticity.Main`, `OAI.Probability.DirectionalWalk.Main` |
 | `221_The_M_zard_Parisi_formula_for_diluted_spin_glasses` | `DilutedSpin` | `OAI.Probability.DilutedSpin.Main` |
-| `222_Perceptron_free_energies_and_microscopic_jamming_e` | `IsingFiniteness` | `OAI.Probability.IsingPerceptron.VariationalFiniteness` |
-| `227_Critical_SK_autocorrelation_processes_and_dynamics` | `CriticalSK`, `CriticalSKMixing`, `SKHighTemperature` | `OAI.MathematicalPhysics.CriticalSK.Main`, `OAI.MathematicalPhysics.CriticalMixing.Main`, `OAI.Probability.SKGap.Main` |
-| `228_Continuum_phase_transitions_for_radial_pair_potent` | `ContinuumTransition` | `OAI.Probability.ContinuumTransition.Main` |
-| `231_The_free_uniform_spanning_forest_is_a_factor_of_II` | `FreeUniformSpanningForest` | `OAI.Probability.SpanningForest.Factor` |
+| `222_Perceptron_free_energies_and_microscopic_jamming_e` | `IsingFiniteness`, `PerceptronFreeEnergy`, `SphericalField` | `OAI.Probability.IsingPerceptron.VariationalFiniteness`, `OAI.Probability.Perceptron.Main`, `OAI.Probability.SphericalField.Main` |
+| `227_Critical_SK_autocorrelation_processes_and_dynamics` | `CriticalSK`, `CriticalSKMixing`, `SKBarriers`, `SKHighTemperature`, `SKRatio` | `OAI.MathematicalPhysics.CriticalSK.Main`, `OAI.MathematicalPhysics.CriticalMixing.Main`, `OAI.Probability.SKBarriers.Main`, `OAI.Probability.SKGap.Main`, `OAI.Probability.SKRatio.Main` |
+| `228_Continuum_phase_transitions_for_radial_pair_potent` | `ContinuumTransition`, `RadialDensityInterval`, `RadialTransition` | `OAI.Probability.ContinuumTransition.Main`, `OAI.Probability.RadialTransition.DensityInterval`, `OAI.Probability.RadialTransition.Main` |
+| `230_Exact_Hausdorff_gauges_for_SLE` | `SLELowerPositivity` | `OAI.Probability.SLE.LowerPositivity` |
+| `231_The_free_uniform_spanning_forest_is_a_factor_of_II` | `FreeUniformSpanningForest`, `StronglyRayleighDPP` | `OAI.Probability.SpanningForest.Factor`, `OAI.Probability.StrongRayleigh.Main` |
 | `234_All_temperature_pressure_of_orthogonally_invariant` | `InvariantIsing` | `OAI.Probability.InvariantIsing.Unconditional` |
-| `235_Limiting_random_SAT_thresholds_sharp_variance_and_` | `FixedClauseThreshold` | `OAI.Probability.RandomSAT.Main` |
+| `235_Limiting_random_SAT_thresholds_sharp_variance_and_` | `FixedClauseThreshold`, `SATSharpness`, `SATVariance` | `OAI.Probability.RandomSAT.Main`, `OAI.Probability.SATVariance.Sharpness`, `OAI.Probability.SATVariance.Main` |
 | `236_The_exact_factor_of_IID_threshold_for_free_Ising_s` | `FreeIsing` | `OAI.Probability.FreeIsing.Main` |
 | `237_The_three_quarter_exponent_for_honeycomb_self_avoi` | `CriticalStripMass`, `HoneycombBridgeFiniteness`, `HoneycombBridgeMassSupport`, `HoneycombFreeEnergy` | `OAI.Combinatorics.StripMass.Main`, `OAI.Combinatorics.HoneycombCorridor.BridgeFiniteness`, `OAI.Combinatorics.HoneycombChords.BridgeMass`, `OAI.Probability.Honeycomb.FreeEnergy` |
-| `238_Optimal_logarithmic_mixing_of_the_Thorp_shuffle` | `BinarySweep`, `CoordinateSweeps`, `CoordinateTrace`, `FourRowPermanent` | `OAI.Probability.BinarySweep.Main`, `OAI.Probability.CoordinateSweeps.Main`, `OAI.Probability.ThorpRouting.RegularTrace`, `OAI.Combinatorics.Permanent.Main` |
+| `238_Optimal_logarithmic_mixing_of_the_Thorp_shuffle` | `BinarySweep`, `CoordinateSweeps`, `CoordinateTrace`, `FourRowPermanent`, `OccupiedOverlap`, `PartialPermutation`, `SignedSweepMoment`, `SpinAngle` | `OAI.Probability.BinarySweep.Main`, `OAI.Probability.CoordinateSweeps.Main`, `OAI.Probability.ThorpRouting.RegularTrace`, `OAI.Combinatorics.Permanent.Main`, `OAI.RepresentationTheory.RowColumn.Occupied`, `OAI.RepresentationTheory.PartialPermutation.Main`, `OAI.Probability.SignedSweeps.Main`, `OAI.RepresentationTheory.SpinAngle.TypeAngle` |
 | `240_Shelah_s_eventual_categoricity_and_the_prescribed_` | `CHObstruction` | `OAI.ModelTheory.Categoricity.Main` |
 | `241_Rigidity_of_the_Turing_degrees` | `DegreeRigidity` | `OAI.Computability.DegreeRigidity.Main` |
+| `242_Single_fold_Diophantine_representations_and_undeci` | `SingleFold` | `OAI.NumberTheory.SingleFold.Main` |
 | `243_Separating_choiceless_counting_from_polynomial_tim` | `ChoicelessPolynomialTime`, `WitnessedChoice` | `OAI.ModelTheory.Choiceless.Separation`, `OAI.Computability.WitnessedChoice.Main` |
+| `244_The_Partition_Principle_does_not_imply_Choice` | `PartitionConsistency`, `PartitionPrinciple` | `OAI.SetTheory.PartitionConsistency.Main`, `OAI.SetTheory.PartitionPrinciple.Main` |
 | `245_Weak_normalization_implies_strong_normalization_in` | `TypeSystemNormalization` | `OAI.Computability.TypeSystem.Normalization` |
 | `246_Cannon_s_conjecture` | `CannonGeometricAction` | `OAI.Geometry.Cannon.Main` |
+| `247_An_infinite_finitely_presented_residually_finite_2` | `PeriodicGroup` | `OAI.GroupTheory.PeriodicGroups.Main` |
+| `248_Thompson_s_group_i_F_i_is_nonamenable` | `ThompsonNonamenability` | `OAI.GroupTheory.Thompson.Main` |
 | `249_A_finitely_generated_Eilenberg_Ganea_counterexampl` | `EilenbergGanea` | `OAI.Topology.EilenbergGanea.Main` |
-| `250_Boone_Higman_embeddings_with_higher_finiteness` | `BooneHigman` | `OAI.GroupTheory.BooneHigman.Main` |
+| `250_Boone_Higman_embeddings_with_higher_finiteness` | `BooneHigman`, `SimpleOvergroups` | `OAI.GroupTheory.BooneHigman.Main`, `OAI.GroupTheory.SimpleOvergroups.Main` |
 | `251_Amenability_unitarizability_and_strong_Ulam_stabil` | `Dixmier`, `DixmierAllDiscrete` | `OAI.Analysis.Unitarizability.UniverseTransport`, `OAI.Analysis.Unitarizability.AllDiscrete` |
+| `253_An_infinite_finitely_presented_simple_amenable_gro` | `SimpleAmenable` | `OAI.GroupTheory.SimpleAmenable.Main` |
 | `254_Classifying_spaces_and_geometric_obstructions_for_` | `ArtinCAT0`, `ArtinParabolicIntersections`, `HarmonicArtin` | `OAI.GroupTheory.ArtinCAT0.Main`, `OAI.Topology.ArtinGroups.ParabolicIntersections.Main`, `OAI.Topology.ArtinGroups.Main` |
 | `256_Nonsingular_systems_of_equations_over_arbitrary_gr` | `Kervaire` | `OAI.GroupTheory.Kervaire.Main` |
 | `257_A_hyperbolic_group_without_a_geometric_CAT_0_actio` | `HyperbolicObstruction` | `OAI.Geometry.HyperbolicGroups.Main` |
 | `260_Spacetime_Penrose_inequalities_enclosing_area_char` | `CKSBondiPenrose` | `OAI.Geometry.Relativity.CKS.ComparatorMain` |
+| `261_Localization_and_delocalization_in_the_Anderson_mo` | `PlanarAndersonSpectrum` | `OAI.MathematicalPhysics.PlanarAnderson.Spectrum` |
 | `262_Sharp_finite_matrix_Lieb_Thirring_inequalities_and` | `LiebThirring` | `OAI.Analysis.LiebThirring.Main` |
 | `263_The_ionization_and_generalized_ionization_conjectu` | `CoulombIonization`, `CoulombRadii` | `OAI.Analysis.CoulombIonization.Main`, `OAI.Analysis.CoulombRadii.Main` |
-| `266_Exactly_three_mutually_unbiased_bases_in_dimension` | `HadamardCubeFiber` | `OAI.LinearAlgebra.Hadamard.Main` |
+| `266_Exactly_three_mutually_unbiased_bases_in_dimension` | `HadamardCubeFiber`, `MUBSix` | `OAI.LinearAlgebra.Hadamard.Main`, `OAI.Analysis.MutuallyUnbiased.Main` |
 | `267_Positive_temperature_Bose_Einstein_condensation_an` | `HardSphere` | `OAI.Analysis.HardSphere.Main` |
 | `269_Uniform_Laughlin_gap_and_stability_under_bounded_s` | `Laughlin`, `LaughlinFock`, `LaughlinGap`, `LaughlinPlanar` | `OAI.Analysis.Laughlin.Main`, `OAI.Analysis.LaughlinFock.Main`, `OAI.Analysis.LaughlinGap.Main`, `OAI.Analysis.Laughlin.UniformGap` |
 | `271_Bloch_s_law_its_lattice_correction_and_the_spheric` | `Heisenberg` | `OAI.MathematicalPhysics.Heisenberg.Main` |
@@ -157,31 +198,37 @@ All headline theorems depend solely on Lean's standard axioms (`propext`, `Class
 | `276_Classical_capacity_of_generalized_amplitude_dampin` | `AmplitudeDamping` | `OAI.InformationTheory.AmplitudeDamping.Main` |
 | `277_Threshold_repetition_for_entangled_games` | `EntangledGames` | `OAI.Probability.EntangledGames.Main` |
 | `279_Exact_quantum_factoring_over_a_fixed_finite_gate_s` | `ExactQuantumFactoring` | `OAI.Computability.QuantumFactoring.Main` |
+| `281_QAOA_attains_the_SK_optimum_in_the_thermodynamic_f` | `SKFullSupport`, `SKValue` | `OAI.Probability.SKSupport.Main`, `OAI.Probability.SKValue.Main` |
 | `287_Isomorphism_of_the_free_group_factors` | `InterpolatedFactors` | `OAI.Analysis.InterpolatedFactors.Interpolation` |
 | `288_Kadison_s_similarity_conjecture` | `KadisonSimilarity` | `OAI.Analysis.KadisonSimilarity.UnconditionalSimilarity` |
 | `290_Relative_bicentralizers_and_modular_spectral_recov` | `BoundedRecovery` | `OAI.Analysis.ModularRecovery.Main` |
-| `293_Invariant_projections_hyperinvariant_subspaces_and` | `BackwardIntertwiners`, `ContinuousCircleWeight`, `FiniteFactor`, `HyperinvariantSubspaces`, `IrrationalRotation` | `OAI.Analysis.BackwardIntertwiners.AlgebraCorollary`, `OAI.Analysis.RotationWeights.Main`, `OAI.Analysis.FiniteFactor.Main`, `OAI.Analysis.Hyperinvariant.Main`, `OAI.Analysis.IrrationalRotation.Main` |
+| `292_Kirchberg_s_mathcal_O_2_norm_ultrapower_embedding_` | `NuclearUltrapower` | `OAI.Analysis.NuclearUltrapower.Main` |
+| `293_Invariant_projections_hyperinvariant_subspaces_and` | `BackwardIntertwiners`, `ContinuousCircleWeight`, `FiniteFactor`, `HyperinvariantSubspaces`, `IrrationalRotation`, `ProductBrown` | `OAI.Analysis.BackwardIntertwiners.AlgebraCorollary`, `OAI.Analysis.RotationWeights.Main`, `OAI.Analysis.FiniteFactor.Main`, `OAI.Analysis.Hyperinvariant.Main`, `OAI.Analysis.IrrationalRotation.Main`, `OAI.Analysis.BrownMeasure.Main` |
 | `294_Kaplansky_s_quasitrace_conjecture_and_failure_of_t` | `KaplanskyQuasitrace`, `KaplanskyStableFiniteness` | `OAI.Analysis.Kaplansky.Main`, `OAI.Analysis.Kaplansky.StableFiniteness` |
 | `295_The_Kadison_Ringrose_cohomology_conjecture` | `KadisonRingrose` | `OAI.Analysis.BoundedHochschild.MainResult` |
 | `296_The_generator_problem_for_finite_factors` | `FactorGeneration` | `OAI.Analysis.FactorGeneration.Main` |
+| `297_A_ZFC_counterexample_to_Naimark_s_problem` | `Naimark` | `OAI.Analysis.Naimark.Tracial` |
 | `298_Two_notions_of_free_entropy_differ_even_when_both_` | `FiniteEntropySeparation` | `OAI.Analysis.FreeEntropy.Main` |
 | `299_The_Kirchberg_R_rdam_character_criterion_and_infin` | `CharacterCriterion` | `OAI.Analysis.CharacterCriterion.Main` |
 | `303_Weak_pure_infiniteness_and_Cuntz_algebra_absorptio` | `ExactInfiniteness`, `IndividualStrongInfiniteness` | `OAI.Analysis.WeakInfiniteness.Main`, `OAI.Analysis.CStarAlgebra.PureInfiniteness.Main` |
 | `307_Failure_of_rational_injectivity_for_maximal_coarse` | `CoarseAssembly` | `OAI.Topology.CoarseAssembly` |
 | `312_The_Grothendieck_homotopy_hypothesis` | `GrothendieckElementaryExpansion` | `OAI.CategoryTheory.Globular.Main` |
+| `323_Independence_of_the_separable_quotient_problem` | `SeparableQuotientNegative` | `OAI.Analysis.SeparableQuotients.Main` |
 | `324_Lipschitz_equivalent_Banach_spaces_need_not_be_lin` | `C0Absorption`, `LipschitzEquivalence` | `OAI.Analysis.C0Absorption.Main`, `OAI.Analysis.LipschitzEquivalence.Main` |
-| `325_The_complete_Crouzeix_conjecture` | `CompleteCrouzeix`, `CrouzeixHilbert`, `DirectCrouzeix`, `HilbertCrouzeix` | `OAI.Analysis.NumericalRange.Main`, `OAI.Analysis.Crouzeix.Main`, `OAI.Analysis.DirectCrouzeix.Main`, `OAI.Analysis.HilbertCrouzeix.Main` |
+| `325_The_complete_Crouzeix_conjecture` | `CompleteCrouzeix`, `CrouzeixHilbert`, `DirectCrouzeix`, `HilbertCrouzeix`, `StructuralCrouzeix` | `OAI.Analysis.NumericalRange.Main`, `OAI.Analysis.Crouzeix.Main`, `OAI.Analysis.DirectCrouzeix.Main`, `OAI.Analysis.HilbertCrouzeix.Main`, `OAI.Analysis.StructuralCrouzeix.Endpoint` |
 | `326_The_cotype_cotype_conjecture_under_the_approximati` | `Cotype` | `OAI.Analysis.Cotype.Main` |
+| `327_Markov_type_characterizes_superreflexivity` | `MarkovType` | `OAI.Analysis.MarkovType.Main` |
+| `328_Nonexpansive_fixed_points_in_reflexive_Banach_spac` | `ReflexiveFixedPoints` | `OAI.Analysis.Nonexpansive.Main` |
 | `329_A_counterexample_to_metric_entropy_duality` | `MetricEntropyDuality` | `OAI.Analysis.MetricEntropy.Main` |
-| `330_A_uniformly_discrete_counterexample_to_bounded_app` | `DiscreteLipschitzFree` | `OAI.Analysis.LipschitzFree.Main` |
-| `331_Reflexive_midpoint_convexity_and_diamond_distortio` | `BoundedTreePotentials`, `DaugavetModuli`, `DiamondDistortion`, `ForestSpace`, `IndependentProducts` | `OAI.Analysis.TreePotential.Main`, `OAI.Analysis.Daugavet.Main`, `OAI.Analysis.DiamondDistortion.Descent`, `OAI.Analysis.ForestSpace.Main`, `OAI.Analysis.ProductSpaces.Main` |
+| `330_A_uniformly_discrete_counterexample_to_bounded_app` | `DiscreteLipschitzFree`, `RealL1Renorming` | `OAI.Analysis.LipschitzFree.Main`, `OAI.Analysis.LipschitzFree.Renorming` |
+| `331_Reflexive_midpoint_convexity_and_diamond_distortio` | `BoundedTreePotentials`, `DaugavetModuli`, `DiamondDistortion`, `ForestSpace`, `IndependentProducts`, `MidpointLenses`, `RecursivePotentials` | `OAI.Analysis.TreePotential.Main`, `OAI.Analysis.Daugavet.Main`, `OAI.Analysis.DiamondDistortion.Descent`, `OAI.Analysis.ForestSpace.Main`, `OAI.Analysis.ProductSpaces.Main`, `OAI.Analysis.SegmentLenses.Main`, `OAI.Analysis.RecursivePotentials.Challenge` |
 | `333_Smooth_isometric_immersions_of_surfaces_into_sup_4` | `SurfaceImmersion` | `OAI.Geometry.SurfaceImmersion.Main` |
 | `334_A_smooth_surface_metric_with_no_local_isometric_im` | `IsometricImmersion` | `OAI.Geometry.IsometricImmersion.Main` |
 | `337_Sharp_Cartan_Hadamard_isoperimetry_and_rigidity` | `FillingCoefficient`, `SharpCAT0Filling` | `OAI.Geometry.IntegralFillings.Main`, `OAI.Geometry.CAT0Fillings.Main` |
 | `342_Donaldson_s_tamed_to_compatible_conjecture` | `TamingCompatibility` | `OAI.Geometry.TamingCompatibility.Main` |
 | `343_Symplectic_ball_packing_in_higher_dimensions` | `BallPacking`, `BallPackingNecessity` | `OAI.Geometry.BallPacking.Main`, `OAI.Geometry.BallPacking.Necessity.Main` |
 | `347_Counterexamples_to_stable_Morse_and_strong_Arnold_` | `ArnoldCounterexample` | `OAI.Geometry.Arnold.Main` |
-| `350_Yau_s_nodal_bounds_surfaces_and_higher_dimensions` | `SmoothYau`, `YauCounterexample` | `OAI.Geometry.SmoothYau.Main`, `OAI.Geometry.NodalSets.Main` |
+| `350_Yau_s_nodal_bounds_surfaces_and_higher_dimensions` | `NodalLength`, `SmoothYau`, `YauCounterexample` | `OAI.Analysis.NodalLength.Main`, `OAI.Geometry.SmoothYau.Main`, `OAI.Geometry.NodalSets.Main` |
 | `353_Affine_Bernstein_rigidity_through_dimension_nine_a` | `AffineBernstein` | `OAI.Analysis.AffineBernstein.Main` |
 | `354_The_isoperimetric_profile_of_the_cubic_three_torus` | `CubicTorus` | `OAI.Geometry.CubicTorus.Main` |
 | `356_Gigli_s_characterization_of_Alexandrov_curvature` | `WeakHessian` | `OAI.Geometry.WeakHessian.Main` |
@@ -197,7 +244,7 @@ All headline theorems depend solely on Lean's standard axioms (`propext`, `Class
 | `372_Global_uniqueness_in_smooth_isotropic_elasticity` | `ElasticityUniqueness` | `OAI.MathematicalPhysics.Elasticity.Uniqueness` |
 | `373_Nonattainment_of_the_three_marginal_Coulomb_Monge_` | `CoulombCounterexample` | `OAI.Analysis.CoulombTransport.Main` |
 | `374_Sharp_one_third_stability_of_Brenier_maps` | `Brenier` | `OAI.Analysis.Brenier.Stability` |
-| `376_Universal_computation_in_forced_Navier_Stokes_flow` | `BalancedBoxRouting`, `BalancedThreeStack`, `ForcedNavierStokesComputation` | `OAI.Analysis.BoxTransport.Routing`, `OAI.MathematicalPhysics.NavierStokes.BalancedTransport.MainResult`, `OAI.MathematicalPhysics.NavierStokes.BalancedTransport.MainResult` |
+| `376_Universal_computation_in_forced_Navier_Stokes_flow` | `BalancedBoxRouting`, `BalancedThreeStack`, `ForcedNavierStokesComputation`, `NavierStokesAlternating`, `NavierStokesVelocity`, `SolenoidalSheetPrograms` | `OAI.Analysis.BoxTransport.Routing`, `OAI.MathematicalPhysics.NavierStokes.BalancedTransport.MainResult`, `OAI.MathematicalPhysics.NavierStokes.BalancedTransport.MainResult`, `OAI.MathematicalPhysics.AlternatingFlow.Development`, `OAI.MathematicalPhysics.NavierStokes.VelocityDetection.Main`, `OAI.MathematicalPhysics.SheetFlows.SheetProgram` |
 | `378_The_Exponential_Time_Hypothesis_is_False` | `SubexponentialSAT` | `OAI.Algorithms.SubexponentialSAT.Main` |
 | `379_Euclidean_tensor_geometry_and_its_applications_to_` | `MatrixExponent`, `UniformFourier` | `OAI.LinearAlgebra.SpectralBooks.ExactExponent`, `OAI.Computability.FourierTransform.Main` |
 | `380_Strongly_polynomial_time_linear_programming` | `Hirsch`, `LinearProgramming` | `OAI.Geometry.Hirsch.Main`, `OAI.Optimization.LinearProgramming.Optimization` |
