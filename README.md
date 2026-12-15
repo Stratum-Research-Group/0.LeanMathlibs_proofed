@@ -29,7 +29,7 @@ All headline theorems depend solely on Lean's standard axioms (`propext`, `Class
 
 ---
 
-### 2. `openai-math/` (403 Modules Built Across 235 Family Folders, `leanprover/lean4:v4.34.1`)
+### 2. `openai-math/` (413 Modules Built Across 237 Family Folders, `leanprover/lean4:v4.34.1`)
 
 | Family Folder | Challenge | Solution Module |
 |---|---|---|
@@ -267,5 +267,7 @@ All headline theorems depend solely on Lean's standard axioms (`propext`, `Class
 | `380_Strongly_polynomial_time_linear_programming` | `Hirsch`, `LinearProgramming` | `OAI.Geometry.Hirsch.Main`, `OAI.Optimization.LinearProgramming.Optimization` |
 | `381_Exotic_four_spheres_and_the_smooth_Poincar_conject` | `SmoothPoincare` | `OAI.Geometry.SmoothPoincare` |
 | `382_Arithmetic_tensor_geometry_periods_and_transcenden` | `AlgebraicIndependenceEPi`, `AlgebraicIndependenceExpPi` | `OAI.NumberTheory.Transcendence.Exponential.EulerPi`, `OAI.NumberTheory.Transcendence.Exponential.EulerPi` |
-| `383_Diophantine_problems` | `ClassicalABC` | `OAI.NumberTheory.ABC.Main` |
+| `383_Diophantine_problems` | `ClassicalABC`, `EffectiveABC`, `EffectiveVojta`, `MinimalFourTermException`, `SharpHigherABC`, `TruncatedVojta`, `UnboundedVojta` | `OAI.NumberTheory.ABC.Main`, `OAI.NumberTheory.ABC.Effective.Main`, `OAI.NumberTheory.EffectiveVojta.SolverTheorems`, `OAI.NumberTheory.Vojta.Unbounded.Four.MinimalException`, `OAI.NumberTheory.Vojta.Unbounded.SharpHigherAbc`, `OAI.NumberTheory.Vojta.Main`, `OAI.NumberTheory.Vojta.Unbounded.RelativeTruncatedHeight` |
+| `384_The_extended_Riemann_hypothesis_for_Dedekind_zeta_` | `ExtendedRiemannHypothesis`, `HeckeArtin` | `OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures`, `OAI.NumberTheory.ExtendedRiemannHypothesis.Main` |
+| `385_Beal_s_conjecture_and_powerful_progressions` | `Beal`, `FermatLastTheorem` | `OAI.NumberTheory.Beal.GCD`, `OAI.NumberTheory.Beal.FermatLastTheorem` |
 | `misc` | `MatrixFields` | `OAI.LinearAlgebra.MatrixFields.Main` |
