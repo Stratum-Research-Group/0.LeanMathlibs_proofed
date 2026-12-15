@@ -29,7 +29,7 @@ All headline theorems depend solely on Lean's standard axioms (`propext`, `Class
 
 ---
 
-### 2. `openai-math/` (400 Modules Built Across 233 Family Folders, `leanprover/lean4:v4.34.1`)
+### 2. `openai-math/` (403 Modules Built Across 235 Family Folders, `leanprover/lean4:v4.34.1`)
 
 | Family Folder | Challenge | Solution Module |
 |---|---|---|
@@ -266,4 +266,6 @@ All headline theorems depend solely on Lean's standard axioms (`propext`, `Class
 | `379_Euclidean_tensor_geometry_and_its_applications_to_` | `MatrixExponent`, `UniformFourier` | `OAI.LinearAlgebra.SpectralBooks.ExactExponent`, `OAI.Computability.FourierTransform.Main` |
 | `380_Strongly_polynomial_time_linear_programming` | `Hirsch`, `LinearProgramming` | `OAI.Geometry.Hirsch.Main`, `OAI.Optimization.LinearProgramming.Optimization` |
 | `381_Exotic_four_spheres_and_the_smooth_Poincar_conject` | `SmoothPoincare` | `OAI.Geometry.SmoothPoincare` |
+| `382_Arithmetic_tensor_geometry_periods_and_transcenden` | `AlgebraicIndependenceEPi`, `AlgebraicIndependenceExpPi` | `OAI.NumberTheory.Transcendence.Exponential.EulerPi`, `OAI.NumberTheory.Transcendence.Exponential.EulerPi` |
+| `383_Diophantine_problems` | `ClassicalABC` | `OAI.NumberTheory.ABC.Main` |
 | `misc` | `MatrixFields` | `OAI.LinearAlgebra.MatrixFields.Main` |
