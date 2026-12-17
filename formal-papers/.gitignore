@@ -1,0 +1,15 @@
+# Lake build directory and packages
+/.lake/
+*.olean
+*.olean.server
+*.olean.private
+*.ilean
+*.trace
+*.hash
+*.tmp
+
+# Python-specific
+__pycache__/
+*.pyc
+/.source/
+.gemini/

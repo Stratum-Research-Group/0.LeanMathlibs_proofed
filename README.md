@@ -9,6 +9,7 @@
   * [`ExoticFourSphere/`](ExoticFourSphere/) — Levent Alpöge / Claude disproof of the smooth 4D Poincaré conjecture (`leanprover/lean4:v4.33.1`, `15,127` jobs).
   * [`openai-math/`](openai-math/) — Machine-checked Lean 4 formalizations from `openai/math` (Apache-2.0; original copyright & `LICENSE` preserved).
   * [`resolutionOfSingularities/`](resolutionOfSingularities/) — Resolution of singularities and semistable reduction in positive, mixed, and zero characteristic (`riccardobrasca/resolutionOfSingularities`, `leanprover/lean4:v4.37.0-rc1`, `73,597` jobs + `FormalConjecturesResolution.lean`).
+  * [`formal-papers/`](formal-papers/) — Machine-checked `PaperLib` reusable mathematical library from `google-deepmind/formal-papers` (Apache-2.0; `leanprover/lean4:v4.36.0`, **43,521 / 43,521** modules verified + full `@[megatheorem]` audit in [`formal-papers/MEGATHEOREMS.md`](formal-papers/MEGATHEOREMS.md)).
 
 ---
 
@@ -282,5 +283,18 @@ Machine-checked Lean 4 counterexample to the smooth four-dimensional Poincaré c
 
 ### 4. [`resolutionOfSingularities/`](resolutionOfSingularities/) (All 10 Targets + Axiom Verification Passed — `73,597` Jobs, `leanprover/lean4:v4.37.0-rc1`)
 Machine-checked Lean 4 proofs of resolution of singularities and semistable reduction in positive, mixed ($\mathrm{Spec}\,\mathbb{Z}$), and zero characteristic (`riccardobrasca/resolutionOfSingularities` @ `31c5631b`, **38,417** `.lean` modules). All 9 default Lake targets (`Desingularization`, `LargeCharacteristic`, `Together`, `WeakFactorizationAndEmbedded`, `WeakFactorisation`, `FunctorialOverPerfectFields`, `FunctorialOverIntegers`, `Foliation`, `ResolutionCharZero`) plus `ResolutionComparator` and `lake env lean Verification/FormalConjecturesResolution.lean` passed locally with exit code `0`, confirming `'FormalConjecturesResolution.resolution_of_singularities' depends on axioms: [propext, Classical.choice, Quot.sound]`.
+
+---
+
+### 5. [`formal-papers/`](formal-papers/) (All `43,521 / 43,521` `PaperLib` Modules Verified + `@[megatheorem]` Inventory, `leanprover/lean4:v4.36.0`)
+Machine-checked Lean 4 reusable mathematical library (`PaperLib`) from `google-deepmind/formal-papers` @ `6fbdced1b` (Apache-2.0; original copyright & `LICENSE` preserved; built atop `Mathlib`, `TauCeti`, `cslib`, and `cslib-frontier` at `v4.36.0` with `warn.sorry = true` and `warningAsError = true`):
+
+* **Verified Modules:** **43,521 / 43,521** `PaperLib` `.lean` modules (`100%` `.olean` verification: `43,500` prebuilt cache modules unpacked & checked + `21` newly merged modules in `PaperLib.Combinatorics.PlanarDistance.*`, `PaperLib.SetTheory.Cardinal.ClubGuessing`, and `PaperLib.SetTheory.Pcf.*` compiled locally with exit code `0`).
+* **Standard-Axiom-Only Modules:** **43,291** `PaperLib` modules (`99.47%`) contain zero `megatheorem` or `@[megatheorem_corollary]` declarations (`0` `sorry`, standard Lean axioms `propext`, `Classical.choice`, `Quot.sound` only).
+* **Recorded `@[megatheorem]` Dependencies (full per-declaration ledger in [`formal-papers/MEGATHEOREMS.md`](formal-papers/MEGATHEOREMS.md)):**
+  * **`189` `megatheorem` declarations** (backed by monomorphic `private axiom <thm>.megatheoremAx` constants) across **`156` modules**, plus **`1,665` `@[megatheorem_corollary]` declarations** across **`230` modules**.
+  * **Breakdown by `PaperLib` domain:** `NumberTheory` (46), `Analysis` (28), `GroupTheory` (24), `Combinatorics` (18), `Geometry` (14), `Probability` (11), `Topology` (9), `AlgebraicGeometry` (6), `Dynamics` (6), `Computability` (5), `RingTheory` (4), `Algebra` (3), `AlgebraicTopology` (3), `KnotTheory` (3), `RepresentationTheory` (3), `FieldTheory` (2), `MeasureTheory` (2), `LowDimTopology` (1), `Optimization` (1).
+  * *Note on monolithic all-import audit:* Importing all 43,521 modules into one environment hits one upstream typeclass instance diamond (`Matrix.instNonUnitalCFCMatrix` defined in both `PaperLib.Analysis.Matrix.SpectralPseudoinverse` and `PaperLib.Probability.CentralLimitTheorem.MatrixSlutsky`); each module compiles and verifies cleanly in its own dependency cone.
+
 
 
