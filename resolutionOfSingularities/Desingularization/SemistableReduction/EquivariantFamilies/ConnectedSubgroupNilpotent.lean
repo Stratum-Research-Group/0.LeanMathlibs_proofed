@@ -1,0 +1,11 @@
+import Desingularization.SemistableReduction.EquivariantFamilies.FixingPairSubgroup
+import Desingularization.HahnEmbedding.ConnectedSubgroup
+import Desingularization.HahnEmbedding.ConnectedSubgroupCommutator
+import Desingularization.HahnEmbedding.SolvablePrimePowerExponent
+
+namespace Desingularization.SemistableReduction.EquivariantActions
+universe u v w x
+
+theorem connected_subgroup_nilpotent_exponent : Desingularization.AbsorbingWords.ConnectedSubgroupNilpotentExponent.{u, v, w, x} := connectedSubgroupNilpotentExponent_of_commutatorPow Desingularization.AbsorbingWords.connectedSubgroupDimStrictMono Desingularization.AbsorbingWords.connectedSubgroupCommutatorPow Desingularization.AbsorbingWords.nilpotent_of_solvable_primePow_exponent
+
+end Desingularization.SemistableReduction.EquivariantActions

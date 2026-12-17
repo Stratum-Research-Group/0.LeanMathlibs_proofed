@@ -1,0 +1,14 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.HomogeneousClosedSubspaceQuasiProjective
+import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.ClosedSubspaceImageCharts
+import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.ClosedSubspaceAffineCharts
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.TiltCorrespondence.SpecializationSectionsDefs
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.TiltCorrespondence.OpenModelQuasiProjectiveSections
+namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence
+open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
+universe u
+
+theorem specializationHasQuasiProjectiveSections_of_chartAxioms (k : Type u) [CommRing k] (hB : ChartAxioms k) (hG : GradingProperties k) (hV : VarietyProperties k) (hId : IdealSheafProperties k)
+    (hNF : NormalizationFinite k) (hNI : NormalizationInvariant k) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.SpecializationHasQuasiProjectiveSections k :=
+  Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.passesToHomogeneousClosedSubspace_of_normalizationInvariant k hB hG hV hId hNF hNI
+
+end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence

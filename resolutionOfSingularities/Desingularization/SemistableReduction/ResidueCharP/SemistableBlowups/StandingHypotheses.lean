@@ -1,0 +1,116 @@
+import Desingularization.SemistableReduction.ResidueCharP.SemistableBlowups.FormDescent
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.ChartAxioms.LogChartStructure
+universe u
+namespace Desingularization.SemistableReduction.LevelIdeals
+
+variable {kk : Type u} [Field kk] (g : RankOneBase kk)
+
+theorem StandingAxioms.specLocalization_of_algebraFamilyMonoidHypotheses (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.SpecLocalizationProperties g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.satisfies_specLocalization g.vE hE
+
+theorem StandingAxioms.varietyProperties (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.VarietyProperties g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.varietyProperties g.vE hE
+
+theorem StandingAxioms.idealSheafProperties (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.IdealSheafProperties g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.idealSheafProperties g.vE hE
+
+theorem StandingAxioms.normalizedBlowupProperties (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.NormalizedBlowupProperties g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.normalizedBlowupProperties g.vE hE
+
+theorem StandingAxioms.normalizedBlowupUniversalProperty (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.NormalizedBlowupUniversalProperty g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.normalizedBlowupUniversalProperty g.vE hE
+
+theorem StandingAxioms.modelProperties (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.ModelProperties g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.modelProperties g.vE hE
+
+theorem StandingAxioms.valuationPointProperties (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.ValuationPointProperties g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.valuationPointProperties g.vE hE
+
+theorem StandingAxioms.tubeTopology (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.TubeTopology g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.tubeTopology g.vE hE
+
+theorem StandingAxioms.integralClosureOfIdealProperties (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.IntegralClosureOfIdealProperties g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.integralClosureOfIdealProperties g.vE hE
+
+theorem StandingAxioms.pointsOfLogChartGood (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.LogCharts.PointsOfLogChartGood (vk := g.vE) :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.pointsOfLogChartGood g.vE hE
+
+theorem StandingAxioms.chainProperties (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.ChainProperties g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.chainProperties g.vE hE
+
+theorem StandingAxioms.coeffPreservationProperties (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.CoeffPreservationProperties g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.coeffPreservationProperties g.vE hE
+
+theorem StandingAxioms.torusPresentationProperties (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.TorusPresentationProperties g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.torusActionProperties g.vE hE
+
+theorem StandingAxioms.stableUnderIdealOperations (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.ValuationSpaceFamilies.StableBlowupConditions.StableUnderIdealOperations g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.stable_under_idealOperations g.vE hE
+
+theorem StandingAxioms.standingHypotheses (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.ValuationSpaceFamilies.StableBlowupConditions.StandingHypotheses g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.standingHypotheses g.vE hE
+
+theorem StandingAxioms.existsLocalization (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.ExistsLocalization g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.exists_localization g.vE hE
+
+theorem StandingAxioms.localizationProperties (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.LocalizationProperties g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.localizationProperties g.vE hE
+
+theorem StandingAxioms.standardLemmas_of_algebraFamilyMonoidHypotheses (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraicLemmas g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.standardProperties g.vE hE
+
+theorem StandingAxioms.logTaylorCalculus (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.LogTaylorCalculus g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.logTaylorCalculus g.vE hE
+
+theorem StandingAxioms.principalizationRelationProperties (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.SemistableBlowups.PrincipalizationRelationProperties g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.principalizationRelationProperties g.vE hE
+
+theorem StandingAxioms.existsMonomialBlowupOnGoodLocus (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.SemistableBlowups.ExistsMonomialBlowupOnGoodLocus g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.exists_monomialBlowup_on_goodLocus g.vE hE
+
+theorem StandingAxioms.goodAndSemistableLociOpen (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.SemistableBlowups.GoodAndSemistableLociOpen g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.goodLocus_and_semistableLocus_isOpen g.vE hE
+
+theorem StandingAxioms.strictlyStablePropertiesCoherentRadicalClosure (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.SemistableBlowups.StrictlyStablePropertiesCoherentRadicalClosure g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.strictlyStableProperties_coherentRadicalClosure g.vE hE
+
+theorem StandingAxioms.localizationPreservesStructure (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.SemistableBlowups.LocalizationPreservesStructure g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.localization_preserves_structure g.vE hE
+
+theorem StandingAxioms.stableIdealOnModelDescends (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.SemistableBlowups.StableIdealOnModelDescends g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.stableIdeal_on_model_descends g.vE hE
+
+theorem StandingAxioms.extendStableIdealFromOpen (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.SemistableBlowups.ExtendStableIdealFromOpen g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.extend_stableIdeal_from_open g.vE hE
+
+theorem StandingAxioms.existsSingularLocusIdeal (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) (hL : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.SemistableCoordinateHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.SemistableBlowups.ExistsSingularLocusIdeal g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.exists_singularLocusIdeal g.vE hE hL
+
+theorem StandingAxioms.existsGaussPointInClass (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.SemistableBlowups.ExistsGaussPointInClass g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.exists_gaussPoint_in_class g.vE hE
+
+theorem StandingAxioms.existsRestrictedFrameWithBoundaryImage (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) (hL : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.SemistableCoordinateHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.SemistableBlowups.ExistsRestrictedFrameWithBoundaryImage g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.exists_restrictedFrame_with_boundaryImage g.vE hE hL
+
+theorem StandingAxioms.restrictedFrameTypeDropsOfCoherent (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) (hL : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.SemistableCoordinateHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.SemistableBlowups.RestrictedFrameTypeDropsOfCoherent g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.restrictedFrameType_drops_of_coherent g.vE hE hL
+
+theorem StandingAxioms.minorsIdealStable (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) (hL : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.SemistableCoordinateHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.SemistableBlowups.MinorsIdealStable g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.minorsIdeal_stable g.vE hE hL
+
+theorem StandingAxioms.cutConsequencesOfHorizontal (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.SemistableBlowups.CutConsequencesOfHorizontal g.vE :=
+  cutConsequencesOfHorizontal_of_specLocalization g (Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.satisfies_specLocalization g.vE hE)
+
+theorem StandingAxioms.jacobianCriterionOffBoundary (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.SemistableBlowups.JacobianCriterionOffBoundary g.vE :=
+  jacobianCriterionOffBoundary_of_specLocalization g (Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.satisfies_specLocalization g.vE hE)
+
+theorem StandingAxioms.coeffSpanProperties (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.CoeffSpanProperties g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.seriesExpansionExists g.vE hE
+
+theorem StandingAxioms.logSubmersiveTaylorSubstitution (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.LogSubmersiveTaylorSubstitution g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.submonoidTaylorExpansion g.vE hE
+
+theorem StandingAxioms.taylorMapExistsUnique (hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE) : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.LogCharts.TaylorMapExistsUnique g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.taylorMapExistsUnique g.vE hE
+
+end Desingularization.SemistableReduction.LevelIdeals

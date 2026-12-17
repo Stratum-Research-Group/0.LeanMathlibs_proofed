@@ -1,0 +1,19 @@
+import Desingularization.LogResolution.ExistenceOfResolution.NormalizationAndResolution.BlowupFlatBase.BlowupFlatBase
+import Desingularization.LogResolution.ResolutionOverIntegers.BlowupFlatBaseChange.BlowupFlatBaseChange
+import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionAtPrimes.QuasiProjectiveModification
+import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionAtPrimes.QuasiProjectiveModificationSupplement
+namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BlowupRestrictOpens
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+
+universe u
+
+section
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.isBlowup_restrict_opens : _root_.Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.IsBlowupRestrict.{u} := by
+  intro X X' b J V hb
+  exact _root_.Desingularization.LogResolution.ExistenceOfResolution.NormalizationAndResolution.BlowupFlatBase.isBlowup_iso_comp
+    (_root_.Desingularization.LogResolution.ExistenceOfResolution.BlowupFlatBaseChange.isBlowupAlongIdealSheaf_pullback_snd_comap_of_flat hb V.ι) (pullbackRestrictIsoRestrict b V).symm
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BlowupRestrictOpens

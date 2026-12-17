@@ -1,0 +1,10 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.ToricAdicCharts.PrimeMonomialsChartProperties
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.ToricAdicCharts.ChartMonomials
+namespace Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts
+
+universe u
+
+theorem primeMonomialsAtUnitLocus (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] : PrimeMonomialsAtUnitLocus Λ :=
+  FaceIdeals.primeMonomialsAtUnitLocus_of_chartMonomialProperties Λ (chartMonomialProperties Λ)
+
+end Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts

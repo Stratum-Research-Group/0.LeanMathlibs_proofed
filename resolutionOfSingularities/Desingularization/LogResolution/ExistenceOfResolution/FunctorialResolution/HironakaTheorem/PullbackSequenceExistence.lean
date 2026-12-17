@@ -1,0 +1,23 @@
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.HironakaTheorem.SequenceConditions
+import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IteratedBlowups.RemoveIsoBlowups
+import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.ResolutionDescent.BlowupSequenceFlatBaseChange
+import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.ResolutionDescent.IsoBlowupRemovalBaseChange
+namespace Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.HironakaTheorem.PullbackSequenceExistence
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+
+universe u
+
+section
+
+section
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.HironakaTheorem.exists_pullback_sequence : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.HironakaTheorem.ExistsPullbackSeqAlongFlat.{u} := by
+  intro X X' φ _ s
+  exact ⟨(s.baseChange φ).withoutIsoBlowups,
+    (_root_.Desingularization.LogResolution.CharZeroEmbeddedResolution.isStrictPullbackSequenceOfBlowups_baseChange s φ).isPullbackSequenceOfBlowups_withoutIsoBlowups⟩
+
+end
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.HironakaTheorem.PullbackSequenceExistence

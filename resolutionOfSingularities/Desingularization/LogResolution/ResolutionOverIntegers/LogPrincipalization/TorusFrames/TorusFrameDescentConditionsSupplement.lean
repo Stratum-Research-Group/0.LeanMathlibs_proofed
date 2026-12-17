@@ -1,0 +1,36 @@
+import Desingularization.CubePatching.CollarCutoff
+import Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.FrobeniusSurjectiveModP
+import Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.BlowupTowerGerm
+import Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.CubeTower
+import Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.DefiningForms
+import Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.LevelSpace
+import Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.LevelWindowDefs
+import Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.RadiusTorsor
+import Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.TorusFrames.TorusFrameDescentConditions
+import Desingularization.LogResolution.ResolutionOverIntegers.TorusQuotients.StableIdealEquivariance
+import Desingularization.LogResolution.ResolutionOverIntegers.TorusQuotients.TorusQuotientDescent
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.BallTransportProperties
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.LogChart
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.LogChartHom
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.SeminormPointProperties
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.UntiltBasic
+import Desingularization.SemistableReduction.Patching.SeeingModelInputs
+namespace Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.TorusFrames.TorusFrameDescentConditionsSupplement
+section
+universe u
+
+section
+
+section
+variable (p : ℕ) [Fact p.Prime]
+
+def _root_.Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.TorusFrameDescent.ExistsUncountablePerfectValuation : Prop :=
+  ∃ (O : Type u) (_ : CommRing O) (_ : CharP O p) (_ : PerfectRing O p) (Vp : _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PerfectCompleteValuation p O),
+    _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.MonicPolynomialsHaveRoots Vp ∧ _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.SeminormEqEvalZMod Vp ∧ Cardinal.aleph0 < Cardinal.mk (_root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ResClasses Vp)
+
+end
+
+end
+end
+
+end Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.TorusFrames.TorusFrameDescentConditionsSupplement

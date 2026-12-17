@@ -1,0 +1,10 @@
+import Foliation.Compat.Regularity.StalkRegularIntegrallyClosed
+import Foliation.Compat.Regularity.EqOfDominatedByValuationRing
+import Foliation.Compat.Algebra.SubalgebraSpectrumAxioms
+import Desingularization.SemistableReduction.FunctionFieldModels.ChartSubalgebra
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

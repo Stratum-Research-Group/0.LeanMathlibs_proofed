@@ -1,0 +1,75 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.PolydiscEvaluation.PolydiscDataOfTube
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.ToricChartOverBase
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.NearLiftExistence
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.LogLiftBalls.ChartDistanceIndependence
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.LogLiftBalls.KunzRegularityChartChange
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularLocusOpenness.KunzRegularity
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.ChartExtension
+import Desingularization.LogResolution.ResolutionOverIntegers.TorusQuotients.LaurentPolydiscs.ChartLift
+import Desingularization.LogResolution.ResolutionOverIntegers.TorusQuotients.LaurentPolydiscs.ClosedPolydisc
+import Desingularization.LogResolution.ResolutionOverIntegers.TorusQuotients.ToricChartMembership
+import Desingularization.LogResolution.ResolutionOverIntegers.TorusQuotients.SeparatedBall
+import Desingularization.LogResolution.ResolutionOverIntegers.TorusQuotients.ToricChart
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.NormalVarieties
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.MonomialPointIdealNorm
+import Desingularization.LogResolution.ResolutionOverIntegers.TorusQuotients.IdealNormPullToExtension
+import Desingularization.LogResolution.ResolutionOverIntegers.TorusQuotients.FramePointsOverBase
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.UntiltChartTheorems
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.BallPointTheorems
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ChartAxiomsOfNoetherian
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.GradingProperties
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.VarietyProperties
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.IdealSheafProperties
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.IntegralClosureProperties
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ValuativePoint
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.SeminormPoint
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.RadiusTorsorUnitValue
+import Desingularization.LogResolution.ResolutionOverIntegers.TorusQuotients.UnitBallSubalgebra
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.GaussQuotientTeichmuller
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.UntiltPropositions
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.GaussNormProperties
+import Mathlib
+import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionOverPerfectFields.Basic
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.WittVector.Basic
+import Mathlib.Algebra.MonoidAlgebra.Defs
+import Mathlib.RingTheory.Localization.AtPrime.Basic
+import Mathlib.RingTheory.Ideal.Cotangent
+import Mathlib.Algebra.MvPolynomial.PDeriv
+import Mathlib.Algebra.MvPolynomial.Expand
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Desingularization.LogResolution.ResolutionOverIntegers.BlowupFlatBaseChange.JacobianCotangentIndependence
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.DerivationCriterionCharP
+import Desingularization.LogResolution.ResolutionOverIntegers.BlowupFlatBaseChange.RegularQuotientOfLinearIndependent
+import Desingularization.RegularLocalRing.RegularLocalRingIsDomain
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.ChartResidueMap
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.CoordinateMonomialFactorization
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.EtaleBaseChange
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.MonomialPullback
+import Desingularization.LogResolution.ResolutionOverIntegers.TorusQuotients.BoundaryChartBalls
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.LogChartHom
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.IdentityPrincipleProperties
+import Mathlib.RingTheory.GradedAlgebra.Basic
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.SpecOfAwayChart
+namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.PolydiscDataExistence
+open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent
+open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation (TubePointsHaveSetup)
+universe u
+
+theorem exists_lift_near_of_mem_ball_of_separated (k : Type u) [CommRing k] : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SeparatedLiftNearBall.ExistsLiftNearOfMemBallOfSeparated k :=
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ChartLiftSeminorm.existsLiftNearOfMemBallOfSeparated_of_chartDistanceIndependent k
+    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.chartDistanceIndependent k
+      (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.nearAndDistLeOfChartChangeAnyBase_of_kunzRegularity (fun p _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatnessAndRegularity.kunzRegularity p) k))
+    Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.chartExtension
+
+theorem tubePointsHaveSetup_of_existsLocalizedToricChart {k : Type u} [CommRing k] [IsLocalRing k] (hTC : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ExistsLocalizedToricChartOfBlowupOverBase k) :
+    TubePointsHaveSetup k := by
+  intro K K' _ _ _ _ _ _ _ _ p _ O _ _ _ V κ _ _ red e mt s t φ hFrobeniusLiftBase hac hCy F₀ N l X' hb P hP
+  refine nonempty_polydiscData_of_mem_untiltTube hFrobeniusLiftBase (exists_lift_near_of_mem_ball_of_separated k) V hac hCy F₀.toEquivariantBoundaryVariety N l X' hb ?_ P hP
+  intro R' hR' h1
+  obtain ⟨I, c, E, f, hOpen, hVarY, hE, hAch, hInv, hR'A, hAY, -, -, hfT, hfhom, hfR', -, -, -,
+    hawayX, -⟩ := hTC K K' p κ red e mt s t φ hFrobeniusLiftBase F₀ l X' hb.2 R' hR' h1
+  exact ⟨c, E, f, _, hOpen.1, hVarY, hE, hAch, hInv, hR'A, hAY, hfT, hfhom, hfR',
+    fun R hR hu => hawayX (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.mem_spec_away_of_isUnitIn hfT hfR'.2.1 hR hu)⟩
+
+end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.PolydiscDataExistence

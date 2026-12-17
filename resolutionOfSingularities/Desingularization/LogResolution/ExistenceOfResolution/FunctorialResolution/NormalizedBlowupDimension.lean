@@ -1,0 +1,14 @@
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.KrullDimensionUnderBirationalMaps
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupFacts.DimensionBound
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WindowBlowupRegularity.Definitions
+namespace Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupDimension
+universe u
+
+section
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.normalized_blowup_krull_dim_le (p : ℕ) [Fact p.Prime] : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WindowBlowupRegularity.NormalizedBlowupDimensionLe.{u} p :=
+  _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupFacts.normalized_blowup_dimension_le _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.krull_dim_le_of_birational.{u} p
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupDimension

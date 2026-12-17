@@ -1,0 +1,53 @@
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.AlgHomExt
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.DominationComap
+open scoped BigOperators
+open MvPowerSeries
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.ChainPreservesChartAdjoin
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending
+universe u
+
+theorem equivMapDomain_finCongr_refl {n : ℕ} (h : n = n) (d : Fin n →₀ ℕ) : Finsupp.equivMapDomain (finCongr h) d = d := by
+  ext x; simp
+
+theorem hasCoeffsIn_and_isUnitMultiple_map_of_adjoin_eq_top {k K₀ Kc K₁ : Type u} [Field k] [Field K₀] [Algebra k K₀] [Field Kc] [Algebra k Kc] [Field K₁]
+    [Algebra k K₁] {ι : Type} (ic : K₀ →ₐ[k] Kc) (μ : ι → Kc) (i₁ : K₀ →ₐ[k] K₁) (κ : Kc →ₐ[k] K₁)
+    (hgen : IntermediateField.adjoin k (Set.range ic ∪ Set.range μ) = ⊤) (hκ : ∀ f, κ (ic f) = i₁ f)
+    {n₀ n₁ n₂ : ℕ} (h₁ : n₁ = n₀) (h₂ : n₂ = n₀) (τ₀ : K₀ → MvPowerSeries (Fin n₀) K₀)
+    (τ₁ : K₁ →ₐ[(⊥ : Subfield k)] MvPowerSeries (Fin n₁) K₁) (τc : Kc →ₐ[(⊥ : Subfield k)] MvPowerSeries (Fin n₂) Kc)
+    (hi₁ : ∀ f d, coeff d (τ₁ (i₁ f)) = i₁ (coeff (Finsupp.equivMapDomain (finCongr h₁) d) (τ₀ f)))
+    (hic : ∀ f d, coeff d (τc (ic f)) = ic (coeff (Finsupp.equivMapDomain (finCongr h₂) d) (τ₀ f)))
+    (hμ₁ : ∀ b, τ₁ (κ (μ b)) = C (κ (μ b))) (hμc : ∀ b, τc (μ b) = C (μ b)) :
+    ∀ (Sc : Set Kc) (B : Set K₁), (∀ g ∈ Sc, κ g ∈ B) →
+      (∀ g, HasCoeffsIn Sc (τc g) → HasCoeffsIn B (τ₁ (κ g))) ∧ (∀ x, IsUnitMultiple Sc τc x → IsUnitMultiple B τ₁ (κ x)) := by
+  subst h₁; subst h₂
+  simp only [equivMapDomain_finCongr_refl] at hi₁ hic
+  have key : ∀ g, τ₁ (κ g) = MvPowerSeries.map (κ : Kc →+* K₁) (τc g) := by
+    intro g
+    have := AlgHom.congr_fun (BallFamilies.PowerSeriesHomExtension.algHom_ext_of_range_algebraMap_subset (k := k) (Set.range ic ∪ Set.range μ) (τ₁.comp (κ.restrictScalars (⊥ : Subfield k))) ((MvPowerSeries.mapAlgHom (κ.restrictScalars (⊥ : Subfield k))).comp τc) hgen
+      (by
+        rintro f (⟨f, rfl⟩ | ⟨b, rfl⟩)
+        · ext d
+          simp only [AlgHom.comp_apply, AlgHom.restrictScalars_apply, MvPowerSeries.mapAlgHom_apply, MvPowerSeries.coeff_map, hκ, hi₁, hic]
+          exact (hκ _).symm
+        · simp only [AlgHom.comp_apply, AlgHom.restrictScalars_apply, MvPowerSeries.mapAlgHom_apply, hμ₁, hμc, MvPowerSeries.map_C]
+          rfl)) g
+    simpa [MvPowerSeries.mapAlgHom_apply] using this
+  intro Sc B hB
+  refine ⟨fun g hg d => ?_, fun x hx => ?_⟩
+  · rw [key, MvPowerSeries.coeff_map]; exact hB _ (hg d)
+  · obtain ⟨u, hu, hu0, hxu⟩ := hx
+    refine ⟨MvPowerSeries.map (κ : Kc →+* K₁) u, fun d => ?_, ?_, ?_⟩
+    · rw [MvPowerSeries.coeff_map]; exact hB _ (hu d)
+    · rw [MvPowerSeries.constantCoeff_map, hu0, map_one]
+    · rw [key, hxu, map_mul, MvPowerSeries.map_C]; rfl
+
+theorem exists_mem_of_forall₂_of_forall₂_of_forall₂ {α β γ δ : Type*} {P : α → β → Prop} {Q : α → γ → Prop} {T : β → δ → Prop} :
+    ∀ {as : List α} {bs : List β} {cs : List γ} {ds : List δ}, List.Forall₂ P as bs → List.Forall₂ Q as cs →
+      List.Forall₂ T bs ds → ∀ x ∈ ds, ∃ a b c, b ∈ bs ∧ c ∈ cs ∧ P a b ∧ Q a c ∧ T b x
+  | _, _, _, _, List.Forall₂.nil, _, h, x, hx => by cases h; simp at hx
+  | _, _, _, _, List.Forall₂.cons hab hP, List.Forall₂.cons hac hQ, List.Forall₂.cons hbd hT, x, hx => by
+      rcases List.mem_cons.1 hx with rfl | hx
+      · exact ⟨_, _, _, List.mem_cons_self, List.mem_cons_self, hab, hac, hbd⟩
+      · obtain ⟨a, b, c, hb, hc, h1, h2, h3⟩ := exists_mem_of_forall₂_of_forall₂_of_forall₂ hP hQ hT x hx
+        exact ⟨a, b, c, List.mem_cons_of_mem _ hb, List.mem_cons_of_mem _ hc, h1, h2, h3⟩
+end Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.ChainPreservesChartAdjoin

@@ -1,0 +1,16 @@
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.JacobianIdealNorms.ImagePoints
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.JacobianIdealNorms.PointNorms
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.JetNormsAsGeneratorNorms
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WittJacobianRows.JetGenerationBound
+namespace Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WittJacobianRows.JetGeneration
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+
+universe u
+
+section
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WittJacobianRows.jet_generation {p : ℕ} [Fact p.Prime] : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.JacobianIdealNorms.JetNormsEqGeneratorNorms.{u} p := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.jetNorms_eq_generatorNorms _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WittJacobianRows.jet_generation_bound
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WittJacobianRows.JetGeneration

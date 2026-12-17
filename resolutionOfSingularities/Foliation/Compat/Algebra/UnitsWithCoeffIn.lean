@@ -1,0 +1,11 @@
+import Foliation.Compat.Algebra.LogChartLocalStructure
+import Foliation.Compat.Algebra.MonomialAssociates
+import Foliation.Compat.Algebra.TaylorMonomialDivisor
+import Foliation.Compat.Families.CarrierDefs
+import Desingularization.SemistableReduction.LogChartAlgebra.UnitsWithCoeffIn
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

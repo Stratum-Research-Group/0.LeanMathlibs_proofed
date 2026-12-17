@@ -1,0 +1,33 @@
+name: Import published source release
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/import-source.yml
+      - imports/Resolution_part*.tar.gz
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-source-release
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and unpack the published archives
+        run: python3 tools/import-source.py
+      - name: Commit original source files
+        run: |
+          if git diff --cached --quiet; then
+            echo 'No source changes to commit.'
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m 'Import checksum-verified anonymous resolution sources published 2026-12-06'
+          git push origin HEAD:main

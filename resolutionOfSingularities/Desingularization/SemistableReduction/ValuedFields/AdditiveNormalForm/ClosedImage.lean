@@ -1,0 +1,31 @@
+import Desingularization.SemistableReduction.ValuedFields.AdditiveNormalForm.SplitCharacteristicPolynomial
+import Desingularization.SemistableReduction.ValuedFields.AdditiveNormalForm.AdditiveNormalForm
+import Desingularization.SemistableReduction.ValuedFields.AdditiveNormalForm.LowDegreeCohomology
+import Desingularization.SemistableReduction.ValuedFields.AdditiveNormalForm.AnisotropicPolynomial
+import Desingularization.SemistableReduction.ValuedFields.AdditiveNormalForm.UpperTriangularBasis
+import Desingularization.SemistableReduction.ValuedFields.AdditiveNormalForm.CharacteristicExpansion
+import Desingularization.SemistableReduction.ValuedFields.AdditiveNormalForm.WoundCriterion
+import Desingularization.SemistableReduction.ValuedFields.AdditiveNormalForm.WoundSeparable
+import Desingularization.SemistableReduction.ValuedFields.AdditiveNormalForm.AnisotropicNorm
+import Desingularization.SemistableReduction.ValuedFields.AdditiveNormalForm.WindowOfFrame
+import Desingularization.SemistableReduction.ValuedFields.AdditiveNormalForm.ConeBound
+import Desingularization.SemistableReduction.ValuedFields.AdditiveNormalForm.TaylorPullback
+open Desingularization.SemistableReduction.RegularModels.AdditiveCurves
+
+universe u
+namespace Desingularization.SemistableReduction.RegularModels.AdditiveNormalForm
+variable {p : ℕ} [Fact p.Prime]
+
+theorem isClosed_of_splits : splitCharacter.{u} p :=
+  charpoly_splits isAnisotropic_polynomial exists_additiveNormalForm cocycle_vanishing_low_degree exists_upperTriangular_basis
+
+theorem isClosed_preimage : DimensionThree.ExistsFrame.{u} p :=
+  isWound_criterion exists_upperTriangular_basis characteristicExpansion_exists isClosed_of_splits
+
+theorem isClosed_of_isWound_of_separable : DimensionThree.IsSeparablyWound.{u} p :=
+  isSeparable exists_upperTriangular_basis characteristicExpansion_exists isClosed_of_splits isAnisotropic_polynomial
+
+theorem isClosed_range : DimensionThree.ExistsWindow.{u} p :=
+  existsWindow_of_existsFrame exists_cone_bound isClosed_preimage
+
+end Desingularization.SemistableReduction.RegularModels.AdditiveNormalForm

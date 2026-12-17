@@ -1,0 +1,77 @@
+import Desingularization.LogResolution.FunctionFieldModels.StalkImages
+import Desingularization.LogResolution.FunctionFieldModels.FunctionFieldModelProperties
+import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxioms
+open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
+namespace Desingularization.LogResolution.SchemeModels
+open Desingularization.LogResolution.BallPresentations Desingularization.LogRegularModels
+universe u
+namespace VarietyCharts
+
+variable {k K : Type u} [Field k] [Field K] [Algebra k K] {S : Scheme.{u}} [IsIntegral S] (M : FunctionFieldModel S k K)
+
+theorem genericPoint_mem_of_mem {U : S.Opens} {x : S} (hx : x ∈ U) : genericPoint S ∈ U :=
+  ((genericPoint_spec S).mem_open_set_iff U.isOpen).mpr ⟨x, trivial, hx⟩
+
+noncomputable def sectionsToField (U : S.Opens) (h : genericPoint S ∈ U) : Γ(S, U) →+* K :=
+  M.φ.comp (S.presheaf.germ U (genericPoint S) h).hom
+
+theorem stalkToField_germ (U : S.Opens) (x : S) (hx : x ∈ U) (a : Γ(S, U)) :
+    stalkToField M x ((S.presheaf.germ U x hx).hom a) = sectionsToField M U (genericPoint_mem_of_mem hx) a := by
+  simp only [stalkToField, sectionsToField, RingHom.comp_apply]
+  exact congrArg M.φ (stalkToFunctionField_germ x U hx a)
+
+theorem sectionsToField_injective (U : S.Opens) (h : genericPoint S ∈ U) : Function.Injective (sectionsToField M U h) :=
+  M.bij.1.comp (germ_injective_of_isIntegral S _ h)
+
+theorem algebraMap_mem_range_sectionsToField (U : S.Opens) (h : genericPoint S ∈ U) (c : k) : algebraMap k K c ∈ (sectionsToField M U h).range := by
+  rw [← M.kcomp c]
+  refine ⟨(S.presheaf.map (homOfLE le_top : U ⟶ ⊤).op).hom
+    (M.s.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom c)), ?_⟩
+  simp only [sectionsToField, RingHom.comp_apply]
+  rw [TopCat.Presheaf.germ_res_apply]
+
+noncomputable def chart (U : S.Opens) (h : genericPoint S ∈ U) : Subalgebra k K :=
+  { (sectionsToField M U h).range with algebraMap_mem' := algebraMap_mem_range_sectionsToField M U h }
+
+theorem mem_chart {U : S.Opens} {h : genericPoint S ∈ U} {z : K} : z ∈ chart M U h ↔ ∃ a, sectionsToField M U h a = z := Iff.rfl
+
+theorem mem_stalkImage {x : S} {z : K} : z ∈ M.stalkImage x ↔ ∃ t, stalkToField M x t = z := by
+  rw [stalkImage_eq_stalkRange]; exact Iff.rfl
+
+theorem isUnitIn_stalkToField_iff (hB : Desingularization.LogResolution.BirationalAlgebra.LocalizationAxioms k) (x : S) (t : S.presheaf.stalk x) :
+    Desingularization.LogRegularModels.IsUnitIn (M.stalkImage x) (stalkToField M x t) ↔ IsUnit t := by
+  have h1 := hB.isU_iff (R := M.stalkImage x) (stalkEquivStalkImage M x t)
+  have h2 : ((stalkEquivStalkImage M x t : M.stalkImage x) : K) = stalkToField M x t := rfl
+  rw [h2] at h1
+  rw [h1]
+  exact isUnit_map_iff (stalkEquivStalkImage M x) t
+
+instance instIsLocalRingStalkImage (x : S) : IsLocalRing (M.stalkImage x) :=
+  (stalkEquivStalkImage M x).isLocalRing
+
+theorem chart_le_stalkImage (U : S.Opens) (x : S) (hx : x ∈ U) : chart M U (genericPoint_mem_of_mem hx) ≤ M.stalkImage x := by
+  intro z hz
+  obtain ⟨a, rfl⟩ := (mem_chart M).1 hz
+  exact (mem_stalkImage M).2 ⟨_, stalkToField_germ M U x hx a⟩
+
+theorem stalkImage_mem_spec_and_isUnitIn_iff_not_mem (hB : Desingularization.LogResolution.BirationalAlgebra.LocalizationAxioms k) (U : S.Opens) (x : S) (hx : x ∈ U) (P : Ideal Γ(S, U)) [P.IsPrime]
+    (hL : @IsLocalization.AtPrime _ _ (S.presheaf.stalk x) _
+      (S.presheaf.algebra_section_stalk (U := U) ⟨x, hx⟩) P _) :
+    M.stalkImage x ∈ Desingularization.LogRegularModels.spec (chart M U (genericPoint_mem_of_mem hx)) ∧ ∀ a, Desingularization.LogRegularModels.IsUnitIn (M.stalkImage x) (sectionsToField M U (genericPoint_mem_of_mem hx) a) ↔ a ∉ P := by
+  let _ := S.presheaf.algebra_section_stalk (U := U) ⟨x, hx⟩
+  have hU : ∀ a, Desingularization.LogRegularModels.IsUnitIn (M.stalkImage x) (sectionsToField M U (genericPoint_mem_of_mem hx) a) ↔ a ∉ P := by
+    intro a
+    rw [← stalkToField_germ M U x hx a, isUnitIn_stalkToField_iff M hB]
+    exact (IsLocalization.AtPrime.isUnit_to_map_iff (S := S.presheaf.stalk x) P a)
+  refine ⟨hB.spec_iff.2 ⟨hB.loc_iff.2 inferInstance, chart_le_stalkImage M U x hx, ?_⟩, hU⟩
+  intro z hz
+  obtain ⟨t, rfl⟩ := (mem_stalkImage M).1 hz
+  obtain ⟨⟨a, s⟩, hs⟩ := IsLocalization.mk'_surjective P.primeCompl t
+  have hsU := (hU s).2 s.2
+  refine ⟨sectionsToField M U (genericPoint_mem_of_mem hx) a, (mem_chart M).2 ⟨a, rfl⟩, sectionsToField M U (genericPoint_mem_of_mem hx) s, (mem_chart M).2 ⟨s, rfl⟩, hsU, ?_⟩
+  have hne : sectionsToField M U (genericPoint_mem_of_mem hx) s ≠ 0 := hsU.2.1
+  rw [eq_div_iff hne, ← hs, ← stalkToField_germ, ← stalkToField_germ, ← map_mul]
+  congr 1
+  exact IsLocalization.mk'_spec _ a s
+end VarietyCharts
+end Desingularization.LogResolution.SchemeModels

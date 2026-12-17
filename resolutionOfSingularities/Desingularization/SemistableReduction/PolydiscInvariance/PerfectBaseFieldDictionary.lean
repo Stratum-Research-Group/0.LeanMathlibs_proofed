@@ -1,0 +1,11 @@
+import Desingularization.LocalUniformization.PerfectBaseField
+import Desingularization.SemistableReduction.PolydiscInvariance.DirectionHomogeneousWeights
+import Desingularization.SemistableReduction.PolydiscInvariance.ScaledDirectionDictionary
+namespace Desingularization.SemistableReduction.CubeTranslations
+open Desingularization.SemistableReduction.BallFamilies
+universe u
+
+theorem directionHomogeneousWeights_of_perfectBaseField (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (hB : DeformationExtensionProperties k) (hR : RegularChartLogCoordCorrespondence k) : DirectionHomogeneousWeights k :=
+  ScaledDirectionDictionary.directionHomogeneousWeights_of_regularChartLogCoordCorrespondence hB hR
+
+end Desingularization.SemistableReduction.CubeTranslations

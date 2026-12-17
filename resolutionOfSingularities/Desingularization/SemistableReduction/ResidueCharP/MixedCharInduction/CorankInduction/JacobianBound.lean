@@ -1,0 +1,49 @@
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.JacobianBound
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.TeichmullerCoefficients
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.HahnEmbeddings.UniversalHahnDomain
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.CorankInduction.JacobianDerivativesHahn
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.CorankInduction.BackwardStabilityDefs
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.CorankInduction.PushedEmbeddingDefs
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.CorankInduction.TowerOverFieldDefs
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.UniformizationReduction.ChartDescent
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.HenselizationInvariance.AdmissibleBaseHenselization
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.HenselizationInvariance.HenselizationImmediate
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.HenselizationInvariance.ConjugateInvariantSeparable
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.HenselizationInvariance.ConjugateInvariantHenselization
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.GradedEmbeddings.PointClass
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.GradedEmbeddings.MoveSystem
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.GradedEmbeddings.EntireAdditiveLetter
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.GradedEmbeddings.GradedClass
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.GradedEmbeddings.Move
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.GradedEmbeddings.ConstantCoefficient
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.GradedEmbeddings.Twist
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.GradedEmbeddings.LeastMissingCoefficient
+open Desingularization.SemistableReduction.LevelIdeals.TeichmullerExpansion
+open IntermediateField
+open scoped NNReal
+
+universe u
+
+namespace Desingularization.SemistableReduction.MixedCharacteristicReduction.PushedValuation
+
+open Desingularization.SemistableReduction.TerminalPresentations hiding AbsorbingWords.RealHahnSeriesField
+open Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases
+open Desingularization.SemistableReduction.TerminalPresentations.ValuationChartsAndHenselization
+
+namespace JacobianBound
+
+open Desingularization.SemistableReduction.TerminalPresentations hiding AbsorbingWords.RealHahnSeriesField
+open Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases
+open Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.JacobianBound
+
+theorem jacobianBound_of_jacobianDerivativesHahn (hDv : Desingularization.SemistableReduction.MixedCharHahnFields.ForallHahnEmbeddingOfInfiniteTranscendence.{u} fun _ _ gr κ _ _ _ _ _ => Desingularization.SemistableReduction.TerminalPresentations.ValuationCharts.DivisorOfMonomialIsMonomial gr.Eb (OfResidueField κ) (normValuation _))
+    (hD : JacobianDerivativesHahn.{u}) : JacobianBound.{u} := by
+  intro kk _ _ gr _ κ _ _ _ _ _ p _ _ hrk hH K hvff hE N a ha n FF nA ℓA
+  have hg : Desingularization.SemistableReduction.TerminalPresentations.ValuationCharts.GroundFields.IsGround gr.Eb (OfResidueField κ) (normValuation _) := hvff.2.1
+  haveI : IsAlgClosed gr.Eb := hg.1
+  have : IsAlgClosed (OfResidueField κ) := Desingularization.SemistableReduction.MixedCharacteristicReduction.LetterWord.ofResidueFieldIsAlgClosed κ
+  exact jacobianBoundFor_of_existsJacobianDerivationsOver hg (hDv kk gr κ p hrk hH) hE (hD kk gr κ p hrk hH K hvff hE N a ha n FF nA ℓA)
+
+end JacobianBound
+
+end Desingularization.SemistableReduction.MixedCharacteristicReduction.PushedValuation

@@ -1,0 +1,9 @@
+import Desingularization.SemistableReduction.ResidueCharP.AmbientFields.MixedCharInductionStep
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.HahnEmbeddings.CorankInductionAtHahnField
+universe u
+namespace Desingularization.SemistableReduction.LevelIdeals
+
+theorem mixedCharResolutionImpliesGroundChart_of_formDescent (hLv : HasFormDescentProperties.{u}) : MixedCharResolutionImpliesGroundChartTheorem.{u} :=
+  MixedCharHahnEmbedding.mixedCharResolutionImpliesGroundChart_of_inductionStep Desingularization.SemistableReduction.MixedCharHahnFields.corankInductionStep_atMixedCharGrounds hLv
+
+end Desingularization.SemistableReduction.LevelIdeals

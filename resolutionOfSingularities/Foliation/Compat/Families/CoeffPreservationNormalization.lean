@@ -1,0 +1,8 @@
+import Foliation.Compat.Families.CoeffsOfNormalDomain
+import Desingularization.SemistableReduction.SeriesFamilies.CoeffPreservationNormalization
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

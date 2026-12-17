@@ -1,0 +1,16 @@
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LocalCenterChoice
+import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.FunctorialResolutionOverInt
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.OpennessRegularLocus
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.OpennessRegularLocusSupplementOverIntegers
+namespace Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.RegularLocusOpen
+universe u
+
+section
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.isOpen_regularLocus : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntVarietyRegularLocusOpen.{u} := by
+  intro V
+  exact _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.regularLocusOpen_of_finiteType_int.{u} V.X V.s V.lft
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.RegularLocusOpen

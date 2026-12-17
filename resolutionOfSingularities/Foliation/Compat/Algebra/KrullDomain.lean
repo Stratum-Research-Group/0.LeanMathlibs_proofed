@@ -1,0 +1,10 @@
+import Foliation.Compat.Algebra.HeightOneLocalization
+import Foliation.Compat.Algebra.NormalIntersectionHeightOne
+import Foliation.Compat.Algebra.TubeTopologyProperties
+import Desingularization.SemistableReduction.LogChartAlgebra.KrullDomain
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

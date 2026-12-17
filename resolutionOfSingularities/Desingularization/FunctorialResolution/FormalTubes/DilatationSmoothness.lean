@@ -1,0 +1,17 @@
+import Desingularization.FunctorialResolution.FormalTubes.DilatationSmoothQuotient
+import Desingularization.FunctorialResolution.FormalTubes.AdaptedCoordinates
+import Desingularization.FunctorialResolution.FormalTubes.EtaleCoordinates
+import Desingularization.FunctorialResolution.FormalTubes.DilatationOnEtaleCoordinates
+universe u
+
+namespace Desingularization.FunctorialResolution.FormalTubes
+
+theorem smooth_dilatation_of_smooth_quotient : DilatationSmoothOfSmoothQuotient.{u} := by
+  exact smooth_dilatation_of_smooth_quotient_of_local_charts adaptedCoordinates
+    etale_of_differential_basis dilatationSmoothOnEtaleCoordinates
+
+theorem dilatationMap_smooth : DilatationSmooth.{u} := by
+  exact dilatationMap_smooth_of_local_charts adaptedCoordinates
+    etale_of_differential_basis dilatationSmoothOnEtaleCoordinates
+
+end Desingularization.FunctorialResolution.FormalTubes

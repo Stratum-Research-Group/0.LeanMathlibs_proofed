@@ -1,0 +1,13 @@
+import Desingularization.LocalUniformization.PerfectBaseField
+import Desingularization.SemistableReduction.SeriesFamilies.CoeffSpan
+import Desingularization.SemistableReduction.SeriesFamilies.DeformationExtension
+import Desingularization.SemistableReduction.SeriesFamilies.GaussNormProperties
+import Desingularization.SemistableReduction.SeriesFamilies.TranslationBallCommutes
+import Desingularization.SemistableReduction.SeriesFamilies.DenominatorsAlongUnitSection
+namespace Desingularization.SemistableReduction.BallFamilies.FamilyAxioms
+universe u
+variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
+theorem coeffSpanProperties : CoeffSpanProperties k := Desingularization.SemistableReduction.BallFamilies.coeffSpanProperties k
+theorem deformationExtensionProperties : DeformationExtensionProperties k := deformationExtensionProperties_of_coeffSpanProperties k (coeffSpanProperties k)
+theorem gaussNormProperties : GaussNormProperties k := Desingularization.SemistableReduction.BallFamilies.gaussNormProperties k
+end Desingularization.SemistableReduction.BallFamilies.FamilyAxioms

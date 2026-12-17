@@ -1,0 +1,14 @@
+import Foliation.Compat.Resolution.PerfectBaseField
+import Foliation.Compat.Patching.LogBlowupHypotheses
+import Desingularization.SemistableReduction.LogChartAlgebra.SubalgebraSpectrumAxioms
+import Batteries.Tactic.Alias
+import Desingularization.SemistableReduction.LogChartAlgebra.GradingProperties
+import Desingularization.SemistableReduction.LogChartAlgebra.HomogeneousSpan
+import Desingularization.SemistableReduction.LogChartAlgebra.OpenSubsetsNoetherian
+import Desingularization.SemistableReduction.LogChartAlgebra.VarietyCharts
+import Desingularization.SemistableReduction.LogChartAlgebra.VarietyFiniteCovers
+
+set_option autoImplicit false
+noncomputable section
+
+end

@@ -1,0 +1,28 @@
+import Desingularization.WeakFactorization.Principalization.IntrinsicExponents.ActiveCounts
+import Desingularization.WeakFactorization.Principalization.IntrinsicExponents.ResidualSpan
+import Desingularization.Statements
+import Desingularization.SemistableReduction.FunctionFieldModels.BirationalModelPropertiesSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.FunctionFieldModelSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.RealValuationCenterSupplement
+import Desingularization.SemistableReduction.LocalMonomialization.MonomializationReductionsSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.CloseUpSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.DvrNonunitRadicalSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.GoodLocusPropertiesSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.IdealSheafBasicsSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.LocallyGeneratedIdealsSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.LogChartLocalPropertiesSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.SncOfEtaleLogChartSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.StratumOrdersSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.ValuativeBlowupPropertiesSupplement
+import Desingularization.StatementDefinitionsSupplement
+namespace Desingularization.WeakFactorization.MonomialTowers.InvariantRounds
+open Desingularization.SemistableReduction.BallPresentations Desingularization.WeakFactorization.MonomialTowers Desingularization.WeakFactorization.Principalization.IntrinsicExponents
+universe u
+
+theorem residual_exponents_intrinsic {k : Type u} [Field k] [Desingularization.PerfectBaseField k] : ResidualExponentsIntrinsic k := by
+  intro K _ _ X π II R P P' hX hR hP hne
+  refine ⟨card_active_eq hX hR P P' hP hne, ?_⟩
+  exact Set.Subset.antisymm (spanIn_residualExponents_subset hX hR P P' hP hne)
+    (spanIn_residualExponents_subset hX hR P' P hP hne)
+
+end Desingularization.WeakFactorization.MonomialTowers.InvariantRounds

@@ -1,0 +1,12 @@
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.StableIdeals.ConstantsAndJacobianCut.StableIdealNormBound
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.StableIdeals.ConstantsAndJacobianCut.MatchedLevelForm
+namespace Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings
+universe u
+
+theorem existsMatchedRefinement_of_stableIdealNormFormula (p : ℕ) [Fact p.Prime] (kk : Type u) [Field kk] [IsAlgClosed kk] [CharP kk p] (g : Desingularization.SemistableReduction.LevelSubrings.ValuedGround kk)
+    (hEx : Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.ExistsLevelModel g) (hStableIdealNormFormula : Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.StableIdealNormFormula g) (hTS : Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.TorusPresentationProperties g.vE) (hNS : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.NormalizedBlowupProperties g.vE) (hB : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.SpecLocalizationProperties g.vE)
+    (hV : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.VarietyProperties g.vE) (hI : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.IdealSheafProperties g.vE) : Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.ExistsMatchedSemistableRefinementOfPremises g :=
+  Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.existsMatchedRefinement_of_principalHorizontal g (Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.exists_matchedLevelForm g) (Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.exists_unitIdeal_bound_of_stableIdealNormFormula p kk g hEx hStableIdealNormFormula hTS hNS) (Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.principalOverBase_of_idealSheafProperties g hB hV hI)
+    (Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.principalHorizontal_of_idealSheafProperties g hB hV hI) (Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.cosupportedInUniformizer g)
+
+end Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings

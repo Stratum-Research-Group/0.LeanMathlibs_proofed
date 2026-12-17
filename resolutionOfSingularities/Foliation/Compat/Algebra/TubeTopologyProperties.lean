@@ -1,0 +1,11 @@
+import Foliation.Compat.Algebra.IdealSheafAndBlowupProperties
+import Desingularization.SemistableReduction.LogChartAlgebra.DvrPointsAndTubeTopology
+import Batteries.Tactic.Alias
+import Desingularization.SemistableReduction.LogChartAlgebra.NormFamilyTopology
+import Desingularization.SemistableReduction.LogChartAlgebra.TubeCompactRange
+import Desingularization.SemistableReduction.LogChartAlgebra.ValuationSpaceCompactness
+
+set_option autoImplicit false
+noncomputable section
+
+end

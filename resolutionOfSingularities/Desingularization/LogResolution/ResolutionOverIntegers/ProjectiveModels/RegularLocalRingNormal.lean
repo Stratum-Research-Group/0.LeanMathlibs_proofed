@@ -1,0 +1,11 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.ProjectiveModels.NormalizationAndLocalizationAtPrimes
+import Desingularization.LogResolution.FunctionFieldModels.RegularIsNormal
+universe u
+
+namespace Desingularization.LogResolution.ExistenceOfResolution.NormalizationAndResolution
+
+theorem regularLocalRingIsNormalDomain : RegularLocalRingIsNormalDomain.{u} := by
+  intro R _ _ _
+  exact ⟨Desingularization.RegularLocalRings.Normality.IsRegularLocalRing.isDomain R, Desingularization.LogResolution.SchemeModels.IsIntegrallyClosedOfIsRegular.isIntegrallyClosed_of_isRegularLocalRing R⟩
+
+end Desingularization.LogResolution.ExistenceOfResolution.NormalizationAndResolution

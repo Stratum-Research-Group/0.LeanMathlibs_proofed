@@ -1,0 +1,14 @@
+import Foliation.Compat.Resolution.PerfectBaseField
+import Foliation.Compat.Algebra.GradedDirectSumCharacterTwist
+import Foliation.Compat.Patching.NormalizedBlowupIntegrallyClosed
+import Foliation.Compat.Families.CarrierDefs
+import Foliation.Compat.Families.HomogeneousSpan
+import Foliation.Compat.Families.LinearExtension
+import Desingularization.SemistableReduction.LogChartAlgebra.NormalizationInvariant
+import Desingularization.SemistableReduction.LogChartAlgebra.SubalgebraSpectrumAxioms
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

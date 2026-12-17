@@ -1,0 +1,10 @@
+import Foliation.Compat.Patching.SncChartsAndGluing
+import Foliation.Compat.Resolution.ProjectiveResolutionPrimeChar
+import Desingularization.SemistableReduction.FunctionFieldModels.FunctionFieldModel
+import Desingularization.Statements
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

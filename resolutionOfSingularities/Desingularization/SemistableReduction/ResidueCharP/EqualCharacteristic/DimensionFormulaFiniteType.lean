@@ -1,0 +1,18 @@
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.DimensionFormula.FiniteTypeDimensionFormula
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharacteristic.TrivialPropositions
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharacteristic.GlobalBlowupProperties
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharacteristic.AdmissibleIdealProperties
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharacteristic.NormalizationFiniteness
+noncomputable section
+
+namespace Desingularization.SemistableReduction.FiniteNormalization.BlowupAlgebra.LogChart
+
+open Desingularization.SemistableReduction.TerminalPresentations Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.LogCharts
+
+universe u
+
+theorem dimensionFormulaFiniteType (k : Type u) [Field k] {vk : Valuation k NNReal} [Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield vk] :
+    DimensionFormulaFiniteType (k := k) :=
+  Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.LogCharts.dimensionFormulaFiniteType k
+
+end Desingularization.SemistableReduction.FiniteNormalization.BlowupAlgebra.LogChart

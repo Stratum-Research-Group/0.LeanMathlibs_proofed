@@ -1,0 +1,36 @@
+import Desingularization.LocalUniformization.PerfectBaseField
+import Desingularization.SemistableReduction.LevelSubgroups.ReductionProperties
+import Desingularization.SemistableReduction.LevelSubgroups.TriangularAutomorphismOfStates
+import Desingularization.SemistableReduction.LevelSubgroups.FiberPointHomogeneity
+import Desingularization.SemistableReduction.LevelSubgroups.FiberHomogeneity
+import Desingularization.SemistableReduction.LevelSubgroups.AnalyticFramesAfterBaseChange
+import Desingularization.SemistableReduction.LevelSubgroups.BoundedHasseDerivatives
+import Desingularization.SemistableReduction.LevelSubgroups.FullLevelProperties
+import Desingularization.SemistableReduction.LevelSubgroups.DeckExtensionOfTaylorMap
+import Desingularization.SemistableReduction.LevelSubgroups.ResidueClassesAreDecks
+import Desingularization.SemistableReduction.LevelSubgroups.AdditiveUnwinding
+import Desingularization.SemistableReduction.LevelSubgroups.FlowInvariantsStable
+import Desingularization.SemistableReduction.LevelSubgroups.ApproxSubringFromFlowInvariants
+import Desingularization.SemistableReduction.LevelSubgroups.ApproxSubringFromDeckGroup
+import Desingularization.SemistableReduction.PthRootSeries.PthRootCharts
+import Desingularization.SemistableReduction.ImmediateRadicialExtensions.VirtualCoordinates
+universe u
+namespace Desingularization.SemistableReduction.AnalyticFrames.PolynomialActionCriteria
+open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
+
+variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p]
+
+theorem statesDifferByTriangularAut : StatesDifferByTriangularAut k p :=
+  Desingularization.SemistableReduction.AnalyticFrames.statesDifferByTriangularAut (UniversalPolydiscs.FlatLevelCriteria.tangentSystemIsFiberSystem k p) (UniversalPolydiscs.FlatLevelCriteria.fiberSystemBaseChangeVolume k p) (UniversalPolydiscs.FlatLevelCriteria.fiberSystemHomogeneous k p)
+
+theorem fiberPointHomogeneity : FibersPermutedByIsometries k p :=
+  fiberPointHomogeneity_of_statesDifferByTriangularAut (statesDifferByTriangularAut k p) (existsVirtualCoordinates_of_existsTaylorMap (AlgClosedValuedFields.AlgClosedValuedFields.existsAlmostOrthogonalPBasis p) (AlgClosedValuedFields.AlgClosedValuedFields.existsTaylorMapWithHasseBound p))
+    (ArtinSchreierDiscs.thickOfRadicialSubfield_of_existsAlmostOrthogonalPBasis (AlgClosedValuedFields.AlgClosedValuedFields.existsAlmostOrthogonalPBasis p))
+
+theorem fiberHomogeneity : FiberNormHomogeneity k p :=
+  fiberHomogeneity_of_fiberPointHomogeneity (UniversalPolydiscs.FlatLevelCriteria.tangentSystemIsFiberSystem k p) (UniversalPolydiscs.FlatLevelCriteria.fiberSystemHomogeneous k p) (statesDifferByTriangularAut k p) (fiberPointHomogeneity k p)
+
+theorem fullLevelProperties : FullLevelProperties k p :=
+  fullLevelProperties_of_towerProperties UniversalPolydiscs.towerProperties
+
+end Desingularization.SemistableReduction.AnalyticFrames.PolynomialActionCriteria

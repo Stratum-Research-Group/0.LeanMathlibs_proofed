@@ -1,0 +1,16 @@
+import Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.EquivarianceOfStableIdeals
+import Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.HypothesesOverIntLocalizations.ChartAndModelHypotheses
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricBoundary.ToricChartPropertiesSupplement
+import Desingularization.LogResolution.ResolutionOverIntegers.TorusQuotients.StableIdealEquivarianceSupplement
+namespace Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.HypothesesOverIntLocalizations.EquivariantStableIdeal
+section
+universe u
+variable (k : Type u) [CommRing k] [IsDomain k] [IsDiscreteValuationRing k] [CharZero k] (p : ℕ) [Fact p.Prime]
+include p
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.HypothesesOverIntLocalizations.equivariantOfStableIdealOverEquivariant_of_intLocalization (hloc : ∃ M : Submonoid ℤ, IsLocalization M k) (hP : _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.ToroidalChartNeighborhood.UnramifiedPerfectResidueAtPrimes k) :
+    _root_.Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.EquivariantOfStableIdealOverEquivariant k := @_root_.Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.equivariantOfStableIdealOverEquivariant_of_openMoveFixesCenterAndMonomials _ _ (_root_.Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.HypothesesOverIntLocalizations.openMoveFixesCenterAndMonomials_of_intLocalization k p hloc hP)
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.HypothesesOverIntLocalizations.EquivariantStableIdeal

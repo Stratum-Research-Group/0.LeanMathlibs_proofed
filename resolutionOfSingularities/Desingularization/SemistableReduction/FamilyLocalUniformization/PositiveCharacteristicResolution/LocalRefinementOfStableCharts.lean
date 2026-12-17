@@ -1,0 +1,13 @@
+import Desingularization.LocalUniformization.PerfectBaseField
+import Desingularization.SemistableReduction.FamilyLocalUniformization.SncBlowups.ProjectiveResolutionValuedFields
+import Desingularization.SemistableReduction.FamilyLocalUniformization.PositiveCharacteristicResolution.LocalRefinementOfDominatingModels
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LogChartAlgebra.ToricResolution
+namespace Desingularization.SemistableReduction.FamilyLocalUniformization.LocalRefinement
+
+universe u
+
+theorem localRefinementUpToDim_of_existsStableChart (hExistsStableChartAdapted : Desingularization.SemistableReduction.CubeTranslations.ExistsStableChartAdaptedToAxesInAllAmbients.{u}) (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p]
+    (n : ℕ) (hE : Desingularization.SemistableReduction.HasMonomialChartUniformizationOfTrdegLE k n) : Desingularization.SemistableReduction.Cubes.LocalRefinementUpToDim k n :=
+  Desingularization.SemistableReduction.FamilyLocalUniformization.LocalRefinement.localRefinementUpToDim_of_hasLocalDominatingModels k p n hE (Desingularization.SemistableReduction.FamilyLocalUniformization.SingularLocusIdeals.ProjectiveResolution.hasLocalDominatingModelsUpToDim k p n hE hExistsStableChartAdapted) (Desingularization.SemistableReduction.FamilyLocalUniformization.CubeTranslations.LocalInduction.allLocalCases k p n hE hExistsStableChartAdapted)
+
+end Desingularization.SemistableReduction.FamilyLocalUniformization.LocalRefinement

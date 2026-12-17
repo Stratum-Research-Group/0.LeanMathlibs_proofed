@@ -1,0 +1,18 @@
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GluingIdealSheaves.Gluing
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.UntiltQuotientNorm.ChartIndependence
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WindowIdealExistence.Definitions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WindowIdealExistence.ExistenceOfWindowIdeals
+import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.RootedSetups.EtaleLogChartSupplement
+import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.RootedSetups.WindowDataSupplement
+namespace Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GluingAndIndependence
+universe u
+
+section
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.window_ideal_exists_of_glue_and_independence (p : ℕ) [Fact p.Prime] (hG : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.GlueIntegrallyClosedIdealsOnCharts.{u} p) (hI : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.UntiltIdealNormChartIndependent.{u} p)
+    (hC : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WindowIdealExistence.CenterNormChartIndependent.{u} p) (hR : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WindowIdealExistence.UntiltPointsRelocate.{u} p) : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.WindowIdealExists.{u} p :=
+  _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WindowIdealExistence.window_ideal_exists_of hG hI hC hR
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GluingAndIndependence

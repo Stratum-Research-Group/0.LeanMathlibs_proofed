@@ -1,0 +1,12 @@
+import Foliation.Compat.Resolution.ResolutionStatements
+import Desingularization.SemistableReduction.LocalMonomialization.MonomialCharts
+import Desingularization.Statements
+import Batteries.Tactic.Alias
+import Desingularization.SemistableReduction.ChartsOfValuations.ChartPredicates
+import Desingularization.SemistableReduction.ChartsOfValuations.MonomialDomination
+import Desingularization.SemistableReduction.GoodOpenLoci.MonomialDivMem
+
+set_option autoImplicit false
+noncomputable section
+
+end

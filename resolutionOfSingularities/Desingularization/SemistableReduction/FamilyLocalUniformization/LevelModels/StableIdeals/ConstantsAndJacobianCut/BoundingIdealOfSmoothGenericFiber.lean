@@ -1,0 +1,11 @@
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.StableIdeals.ConstantsAndJacobianCut.SmoothGenericFiberHypotheses
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.StableIdeals.ConstantsAndJacobianCut.SemistableDilatation
+import Desingularization.SemistableReduction.LevelModels.SpreadingOut.NormalizedBlowupSpreading
+namespace Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings
+universe u
+theorem existsBoundingIdealNear_of_smoothGenericFiberHypotheses (T : ∀ (kk : Type u) [Field kk], Desingularization.SemistableReduction.LevelSubrings.ValuedGround kk → Prop) (hSmoothGenericFiber : Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.SmoothGenericFiberHypothesesOverAllGrounds.{u}) (hLevelTowerProperties : Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.LevelTowerPropertiesOfAlgClosed.{u}) (hsp : Desingularization.SemistableReduction.LevelSubrings.EventuallySpreadingOutExists.{u})
+    (hdn : _root_.Desingularization.SemistableReduction.LevelSubrings.EventuallyExistsIdealForm.{u}) (hV : Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.GaussValuationChartsOfHypotheses.{u} T) :
+    ∀ (p : ℕ) [Fact p.Prime] (kk : Type u) [Field kk] [IsAlgClosed kk] [CharP kk p] (g : Desingularization.SemistableReduction.LevelSubrings.ValuedGround kk),
+      Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.NormalizationIsFG g.vE → Desingularization.SemistableReduction.LevelSubrings.ExistsSemistableRefinement g → T kk g → Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.ExistsNearbyBoundingIdealForAllFrames g.vE → ∀ n, Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.ExistsBoundingIdealNearClassOfDimLe g.vE n :=
+  Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.existsBoundingIdealNear_of_smoothGenericFiber_of_dilation T hSmoothGenericFiber hLevelTowerProperties hsp hdn (fun p _ kk _ _ _ => Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.semistableDilatationRankZero_of_isAlgClosed p kk) hV
+end Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings

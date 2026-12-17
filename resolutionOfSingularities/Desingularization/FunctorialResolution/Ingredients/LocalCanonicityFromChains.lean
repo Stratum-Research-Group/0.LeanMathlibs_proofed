@@ -1,0 +1,11 @@
+import Desingularization.FunctorialResolution.Ingredients.NormalizedTowerCenters
+import Desingularization.FunctorialResolution.LocalCanonicalChains
+import Desingularization.LogResolution.PresentationChains.PresentationFamiliesSupplement
+import Desingularization.StatementDefinitionsSupplement
+universe u
+
+namespace Desingularization.FunctorialResolution.Ingredients
+
+def LocallyCanonicalOfCanonicalChain : Prop := Desingularization.FunctorialResolution.LocalCanonicalChainsExist.{u} → AllRulesHaveInvariantLocalCenters.{u}
+
+end Desingularization.FunctorialResolution.Ingredients

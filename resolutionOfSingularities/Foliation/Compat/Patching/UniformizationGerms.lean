@@ -1,0 +1,14 @@
+import Mathlib
+import Desingularization.CubePatching.UniformizationGerms
+import Batteries.Tactic.Alias
+import Desingularization.CubePatching.BumpFunctions
+import Desingularization.CubePatching.ClosedUnderOperations
+import Desingularization.CubePatching.CubeExtension
+import Desingularization.CubePatching.CubeJoin
+import Desingularization.CubePatching.SeeingModelExistence
+import Desingularization.SemistableReduction.Patching.SeeingModelInputs
+
+set_option autoImplicit false
+noncomputable section
+
+end

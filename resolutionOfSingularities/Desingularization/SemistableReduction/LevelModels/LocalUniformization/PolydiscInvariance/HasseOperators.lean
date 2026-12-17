@@ -1,0 +1,15 @@
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PolydiscInvariance.DiagonalScaling
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.GoodOpenLocus.LaurentMonomialFraction
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.FieldOfDefinition
+noncomputable section
+open scoped BigOperators
+open MvPowerSeries
+namespace Desingularization.SemistableReduction.TerminalPresentations.CoordinateShiftsOnBalls.HomogeneousShiftDictionary
+open Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra Desingularization.SemistableReduction.TerminalPresentations.BallFamilies
+universe u
+
+variable {k : Type u} [Field k] {vk : Valuation k NNReal} [Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield vk]
+
+theorem hasseOperatorsLowerWeights_of_powerSeriesExtension (hB : PowerSeriesExtensionProperties vk) (hR : SemistableChartLogCoordinates vk) : HasseOperatorsLowerWeights vk :=
+  hasseOperatorsLowerWeights hB hR
+end Desingularization.SemistableReduction.TerminalPresentations.CoordinateShiftsOnBalls.HomogeneousShiftDictionary

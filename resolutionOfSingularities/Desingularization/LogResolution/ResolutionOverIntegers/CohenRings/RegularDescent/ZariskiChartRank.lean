@@ -1,0 +1,10 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularDescent.ChartRankOfKunzRegularity
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularLocusOpenness.KunzRegularity
+universe u
+
+namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DefiningEquationQuotient
+
+theorem zariskiChartRankAtCenterPoints (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartDimAddPDegreeEqOnCenter Λ :=
+  zariskiChartRankAtCenterPoints_of_kunzRegularity (fun p _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatnessAndRegularity.kunzRegularity p) Λ
+
+end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DefiningEquationQuotient

@@ -1,0 +1,92 @@
+import Desingularization.SemistableReduction.ResidueCharP.Dilatations.CarrierLevelForms.GroundConstantIdeal
+import Desingularization.SemistableReduction.FormDescent.Dilatations.LevelModelStability.LargeResidueFieldForms
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.DimensionFormula.Basic
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.EventuallyFormModel
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.IdealFormExistence
+import Desingularization.SemistableReduction.FormDescent.FunctionFieldForms.LevelBlowupCharts.RadicalPiSpan
+import Mathlib
+import Desingularization.SemistableReduction.FormDescent.ConcaveFunctionIdeals.SemistableRefinement
+import Desingularization.SemistableReduction.FormDescent.Dilatations.LevelModelStability.NonemptyResidueFieldForm
+import Desingularization.SemistableReduction.FormDescent.Dilatations.BlowupIdealForms
+import Desingularization.SemistableReduction.FormDescent.DiscreteSubfields.DiscreteSubfieldLevels
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.KrullAndRankOneHypotheses
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.KrullPropertiesAtPoints
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.ComplementOfOpenZeroLocus
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.CoherenceAtChartsAndPoints
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.CoefficientSpanFiniteness
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.EtaleFlatnessRelation
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.VerticalDimensionFormula
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.SpecialFiberDimensionFormula
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharacteristic.ValuedFieldFoundations
+import Desingularization.SemistableReduction.LevelModels.SpreadingOut.RankOneValuationsAndDescent.ChartMinimalPrimes
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.FiniteLevelMoves
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.DiscreteSubfieldLevels
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.DiscreteBaseNoetherian
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.FiniteNormalizationOfForm
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharacteristic.RankOneValuationDomination
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.PropertiesAtAllLevels
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.VerticalStableIdeals
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.HorizontalStableIdeals
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.UnitMonomialExpansionExistence
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.LogHasseCombinations
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.InverseYRescaling
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.MaximalIdealMonomialSpan
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.ApproxConstantLifts
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharacteristic.NormalizationAtForms.TaylorSeparation
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.TaylorStableIdeals
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.LogChartAxioms
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.FieldOfDefinitionExistence
+import Desingularization.SemistableReduction.LevelModels.SpreadingOut.RankOneValuationsAndDescent.TranslationPreservesFieldOfDefinition
+import Desingularization.SemistableReduction.ResidueCharP.IntegralClosureFiniteness.NoetherNormalization.AdjoinFractionField
+import Desingularization.SemistableReduction.ResidueCharP.IntegralClosureFiniteness.FiniteNormalization.IntegralClosureFG
+import Desingularization.SemistableReduction.ResidueCharP.IntegralClosureFiniteness.NoetherNormalization.NoetherNormalizationLift
+import Desingularization.SemistableReduction.ResidueCharP.IntegralClosureFiniteness.NoetherNormalization.IntegralityAfterScaling
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.LogCoordTaylorData
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.UnitMonomialExpansion
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.DimensionFormula.ChartMonomialTerms
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.GroundResidueMap
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.FunctionFieldForms
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.DimensionFormula.JacobianParametersOverIntegers
+import Desingularization.SemistableReduction.FormDescent.FunctionFieldForms.FormModelBlowup
+import Desingularization.SemistableReduction.FormDescent.FunctionFieldForms.LevelBlowupCharts.FormModelNormalizedBlowup
+import Desingularization.SemistableReduction.FormDescent.FunctionFieldForms.LevelBlowupCharts.BaseChangeBlowupChart
+import Desingularization.SemistableReduction.FormDescent.FunctionFieldForms.LevelBlowupCharts.NormalizedBlowupFormCover
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.VertexValuations
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.FieldFormProperties
+import Desingularization.SemistableReduction.LevelModels.SpreadingOut.NormalizationFiniteness
+import Desingularization.SemistableReduction.LocalUniformizationMixedChar.LocalUniformizationMonomialDenominators
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.FormModels
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.IdealFormsOnCharts
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.EquivariantBlowups.PresentationFamilies
+import Desingularization.SemistableReduction.FormDescent.Toroidalization.RelativeResolutionInduction
+import Desingularization.SemistableReduction.FormDescent.Toroidalization.SemistableReductionPropositions
+open scoped BigOperators NNReal
+
+namespace Desingularization.SemistableReduction.LevelIdeals.ResidueCharP
+
+universe u
+
+theorem eventuallyExistsFormOfBlowupIdeal_of_normalizationIsFG {kk : Type u} [Field kk] [IsAlgClosed kk] (g : RankOneBase kk) [Desingularization.SemistableReduction.TerminalPresentations.PerfectBaseField g.Eb] (hRF : Desingularization.SemistableReduction.LevelSubrings.NormalizationIsFG g.vE) (hd : FieldFormsDirected.{u}) (hX : FieldFormExists.{u}) :
+    EventuallyExistsFormOfBlowupIdeal g := by
+  intro A ξ c D a₁ hin
+  have hn : Nonempty (FunctionFieldForm g A.K) := nonempty_functionFieldForm hX (isFunctionField_of_equivariantVariety A.F)
+  have hnT : Nonempty (FunctionFieldForm g D.K') := nonempty_functionFieldForm hX D.ff
+  have dirT := (hd kk g D.K').1
+  have hidl : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IsCoherentIdealSheaf D.F'.X a₁ := hin.st.1.1
+  have hcos : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IsCosupportedIn D.F'.X a₁ (groundConstantIdealOnBase g D.K') := isCosupportedIn_groundConstantIdealOnBase_of_isAdmissibleIdeal D.F' hin.st.1
+  have hT := EventuallyLarge.and dirT (eventuallyLarge_nonempty_formModel D.F'.X D.F'.var hnT) (EventuallyLarge.and dirT (eventuallyLarge_nonempty_formModel _ hin.var hnT)
+    (eventuallyExistsIdealForm kk g D.K' D.F'.X a₁ D.F'.var hidl hcos hnT))
+  refine eventuallyLarge_mono (eventuallyLarge_forall_residueFieldForm hd D hn hT) fun L hL Rd Fm => ?_
+  obtain ⟨⟨s⟩, ⟨s1⟩, h3⟩ := hL Rd Fm
+  obtain ⟨𝔍, i1, i2, i3⟩ := h3 s
+  obtain ⟨s', hs'⟩ := existsFormModelBlowupOfIsCoveredByFormCharts kk g hRF D.K' Fm.toFunctionFieldForm D.F'.X s a₁ 𝔍 D.F'.var hidl i1 i3 s1.cov
+  have e := spread_space_eq_formSpace s
+  have e' := spread_space_eq_formSpace s'
+  refine ⟨𝔍, e ▸ i1, ?_, fun R hR => ?_, ?_⟩
+  · rw [← e]
+    exact exists_pow_mem_ideal_of_forall_pow_mem_span s.var i1 Fm.toFunctionFieldForm.uniformizerForm fun R hR => i2 R hR (Submodule.subset_span rfl)
+  · rw [(i3.1 R hR).2]
+    exact (i3.1 R hR).1
+  · rw [← e, ← hs', e']
+
+end Desingularization.SemistableReduction.LevelIdeals.ResidueCharP

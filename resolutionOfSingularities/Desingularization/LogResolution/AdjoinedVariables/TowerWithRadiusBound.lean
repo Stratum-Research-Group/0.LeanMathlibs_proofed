@@ -1,0 +1,9 @@
+import Desingularization.LogResolution.AdjoinedVariables.ChartPointTowerHahnSeries
+import Desingularization.LogResolution.AdjoinedVariables.InverseAdditiveLetterPair
+universe u
+
+namespace Desingularization.LogResolution.PushedBall
+
+theorem existsTowerWithRadiusBound : ExistsTowerWithRadiusBound.{u} := existsTowerWithRadiusBound_of_existsInverseLetterPair Desingularization.LogResolution.AdditiveActions.existsInverseAdditiveLetterPair
+
+end Desingularization.LogResolution.PushedBall

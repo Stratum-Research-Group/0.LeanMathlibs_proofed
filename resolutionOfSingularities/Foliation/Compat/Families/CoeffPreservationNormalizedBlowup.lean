@@ -1,0 +1,10 @@
+import Foliation.Compat.Resolution.PerfectBaseField
+import Foliation.Compat.Families.BlowupChartCoeffs
+import Foliation.Compat.Families.CoeffPreservationIntegralClosure
+import Desingularization.SemistableReduction.SeriesFamilies.CoeffPreservationNormalizedBlowup
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

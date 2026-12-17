@@ -1,0 +1,99 @@
+import Desingularization.SemistableReduction.EquivariantFamilies.GaussTupleEssFiniteType
+import Desingularization.SemistableReduction.EquivariantFamilies.LastVariablesPolynomial
+import Desingularization.SemistableReduction.EquivariantFamilies.MonomialSubstitution
+open Set MvPolynomial IntermediateField
+open scoped NNReal
+
+namespace Desingularization.SemistableReduction.EquivariantActions.MonomialRefinement
+open Desingularization.SemistableReduction.FormalFlows Desingularization.HenselianFunctions Desingularization.SemistableReduction.LocalMonomialization
+
+universe u
+
+variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
+variable {L : IntermediateField k Ω} (C : MonomialChart (normValuation Ω) L)
+
+theorem exists_isMonomial_mul_laurentMonomial_mem_of_mul_eq (A₀ : Subalgebra k Ω) {ι : Type} [Fintype ι] (u g h : ι → Ω)
+    (hg : ∀ o, g o ∈ A₀) (hh : ∀ o, h o ∈ A₀) (hgM : ∀ o, C.IsMonomial (g o)) (hhM : ∀ o, C.IsMonomial (h o))
+    (hug : ∀ o, u o * h o = g o) (hu : ∀ o, u o ≠ 0) (c : ι → ℤ) :
+    ∃ b ∈ A₀, C.IsMonomial b ∧ laurentMonomial u c * b ∈ A₀ := by
+  classical
+  let F : ι → Ω := fun o => if 0 ≤ c o then h o ^ (c o).toNat else g o ^ (-c o).toNat
+  let G : ι → Ω := fun o => if 0 ≤ c o then g o ^ (c o).toNat else h o ^ (-c o).toNat
+  have hFG : ∀ o, u o ^ c o * F o = G o := fun o => by
+    simp only [F, G]
+    split_ifs with hc
+    · obtain ⟨n, hn⟩ := Int.eq_ofNat_of_zero_le hc
+      rw [hn, Int.toNat_natCast, zpow_natCast, ← mul_pow, hug]
+    · push_neg at hc
+      obtain ⟨n, hn⟩ := Int.exists_eq_neg_ofNat hc.le
+      rw [hn, neg_neg, Int.toNat_natCast, zpow_neg, zpow_natCast, ← hug, mul_pow, ← mul_assoc,
+        inv_mul_cancel₀ (pow_ne_zero _ (hu o)), one_mul]
+  refine ⟨∏ o, F o, prod_mem fun o _ => ?_, MonomialChart.IsMonomial.prod _ fun o _ => ?_, ?_⟩
+  · simp only [F]; split_ifs
+    · exact pow_mem (hh o) _
+    · exact pow_mem (hg o) _
+  · simp only [F]; split_ifs
+    · exact (hhM o).pow _
+    · exact (hgM o).pow _
+  · rw [laurentMonomial, ← Finset.prod_mul_distrib]
+    simp only [hFG]
+    refine prod_mem fun o _ => ?_
+    simp only [G]; split_ifs
+    · exact pow_mem (hg o) _
+    · exact pow_mem (hh o) _
+
+theorem exists_isMonomial_mul_mem_of_mem_adjoin (A₀ : Subalgebra k Ω) (s : Set Ω) (hs : ∀ z ∈ s, ∃ b ∈ A₀, C.IsMonomial b ∧ z * b ∈ A₀) :
+    ∀ f ∈ Algebra.adjoin k s, ∃ b ∈ A₀, C.IsMonomial b ∧ f * b ∈ A₀ := by
+  intro f hf
+  induction hf using Algebra.adjoin_induction with
+  | mem z hz => exact hs z hz
+  | algebraMap r => exact ⟨1, one_mem _, C.isMonomial_one, by rw [mul_one]; exact A₀.algebraMap_mem r⟩
+  | add f f' _ _ ih ih' =>
+    obtain ⟨b, hb, hbM, hfb⟩ := ih
+    obtain ⟨b', hb', hbM', hfb'⟩ := ih'
+    refine ⟨b * b', mul_mem hb hb', hbM.mul hbM', ?_⟩
+    have : (f + f') * (b * b') = (f * b) * b' + (f' * b') * b := by ring
+    rw [this]; exact add_mem (mul_mem hfb hb') (mul_mem hfb' hb)
+  | mul f f' _ _ ih ih' =>
+    obtain ⟨b, hb, hbM, hfb⟩ := ih
+    obtain ⟨b', hb', hbM', hfb'⟩ := ih'
+    refine ⟨b * b', mul_mem hb hb', hbM.mul hbM', ?_⟩
+    have : (f * f') * (b * b') = (f * b) * (f' * b') := by ring
+    rw [this]; exact mul_mem hfb hfb'
+
+theorem hasMonomialDenominatorsOver_of_eq_localizationAtCenter (A₀ A' : Subalgebra k Ω) (hR : (C.R : Set Ω) = localizationSetAtCenter (normValuation Ω) A') (hA₀ : A₀ ≤ C.R)
+    (hden : ∀ f ∈ A', ∃ b ∈ A₀, C.IsMonomial b ∧ f * b ∈ A₀) : C.HasMonomialDenominatorsOver A₀ := by
+  refine ⟨hA₀, fun f hf => ?_⟩
+  have hf' : f ∈ localizationSetAtCenter (normValuation Ω) A' := by rw [← hR]; exact hf
+  obtain ⟨g, hg, h, hh, h1, rfl⟩ := hf'
+  obtain ⟨bg, hbg, hbgM, hgb⟩ := hden g hg
+  obtain ⟨bh, hbh, hbhM, hhb⟩ := hden h hh
+  have hhR : h ∈ C.R := by
+    have : h ∈ localizationSetAtCenter (normValuation Ω) A' := ⟨h, hh, 1, one_mem _, by simp, by simp⟩
+    rw [← hR] at this; exact this
+  have h0 : h ≠ 0 := by rintro rfl; simp at h1
+  refine ⟨(h * bh) * bg, mul_mem hhb hbg, ((C.isMonomial_of_valuation_eq_one hhR h1).mul hbhM).mul hbgM, ?_⟩
+  have : g / h * (h * bh * bg) = (g * bg) * bh := by field_simp
+  rw [this]; exact mul_mem hgb hbh
+
+theorem isAffineModel_of_fg_of_eq_localizationAtCenter (A' : Subalgebra k Ω) (hFG : A'.FG) (hR : (C.R : Set Ω) = localizationSetAtCenter (normValuation Ω) A') :
+    IsAffineModel (normValuation Ω) L A' := by
+  have hle : ∀ f ∈ A', f ∈ C.R := fun f hf => by
+    have : f ∈ localizationSetAtCenter (normValuation Ω) A' := ⟨f, hf, 1, one_mem _, by simp, by simp⟩
+    rw [← hR] at this; exact this
+  refine ⟨hFG, fun f hf => TranslatedPoint.normValuation_le_one_iff.2 (TranslatedPoint.norm_le_one_of_mem_localRing C (hle f hf)), fun f => ⟨fun hf => ?_, ?_⟩⟩
+  · obtain ⟨B, hB, hBR⟩ := C.aff
+    obtain ⟨g, hg, h, hh, rfl⟩ := (hB.2.2 f).1 hf
+    have hc : ∀ z ∈ B, z ∈ localizationSetAtCenter (normValuation Ω) A' := fun z hz => by
+      rw [← hR, hBR]; exact ⟨z, hz, 1, one_mem _, by simp, by simp⟩
+    obtain ⟨g1, hg1, g2, hg2, hg21, rfl⟩ := hc g hg
+    obtain ⟨h1, hh1, h2, hh2, hh21, rfl⟩ := hc h hh
+    have hg20 : g2 ≠ 0 := by rintro rfl; simp at hg21
+    have hh20 : h2 ≠ 0 := by rintro rfl; simp at hh21
+    by_cases hh10 : h1 = 0
+    · exact ⟨0, zero_mem _, 1, one_mem _, by simp [hh10]⟩
+    · exact ⟨g1 * h2, mul_mem hg1 hh2, g2 * h1, mul_mem hg2 hh1, by field_simp⟩
+  · rintro ⟨g, hg, h, hh, rfl⟩
+    exact div_mem (C.mem_field_of_mem_localRing (hle g hg)) (C.mem_field_of_mem_localRing (hle h hh))
+
+end Desingularization.SemistableReduction.EquivariantActions.MonomialRefinement

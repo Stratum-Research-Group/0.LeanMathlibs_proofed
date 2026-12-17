@@ -1,0 +1,95 @@
+import Desingularization.SemistableReduction.SeriesFamilies.TorificationData
+import Desingularization.SemistableReduction.SeriesFamilies.TorusChartUnramified
+import Desingularization.SemistableReduction.SeriesFamilies.LogCoordinatesResidueParameter
+import Desingularization.SemistableReduction.SeriesFamilies.HomogeneousLogCoordinates
+import Desingularization.SemistableReduction.LogChartAlgebra.LogChartNearPoint
+import Desingularization.SemistableReduction.LogChartAlgebra.EtaleOverMonomialSubalgebra
+import Desingularization.SemistableReduction.LogChartAlgebra.SeparatingTranscendenceBasis
+import Desingularization.SemistableReduction.LogChartAlgebra.SaturatedMonoidAlgebraNormal
+import Desingularization.SemistableReduction.LogChartAlgebra.DimensionFormula
+import Desingularization.SemistableReduction.LogChartAlgebra.EtaleOfFormallyUnramified
+import Desingularization.SemistableReduction.LogChartAlgebra.MonoidMonomials
+import Desingularization.SemistableReduction.LogChartAlgebra.KrullDomain
+import Desingularization.SemistableReduction.LogChartAlgebra.IntegralClosure
+import Desingularization.SemistableReduction.LogChartAlgebra.NormalizationFinite
+import Desingularization.SemistableReduction.LogChartAlgebra.NormalVariety
+import Desingularization.SemistableReduction.LogChartAlgebra.CoherentIdeals
+import Desingularization.SemistableReduction.LogChartAlgebra.GradingProperties
+import Desingularization.SemistableReduction.LogChartAlgebra.SubalgebraSpectrum
+import Desingularization.SemistableReduction.SeriesFamilies.TorusPresentations
+import Desingularization.SemistableReduction.SeriesFamilies.CoeffPreservation
+import Desingularization.SemistableReduction.SeriesFamilies.CoeffSpan
+import Desingularization.SemistableReduction.SeriesFamilies.DeformationExtension
+import Desingularization.SemistableReduction.SeriesFamilies.SeparatingResidueBasisPerfect
+import Desingularization.WeakFactorization.Wall.GradedExtensionsAndWalls
+import Desingularization.Statements
+import Desingularization.SemistableReduction.FunctionFieldModels.BirationalModelPropertiesSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.FunctionFieldModelSupplement
+import Desingularization.SemistableReduction.LocalMonomialization.MonomializationReductionsSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.LocallyGeneratedIdealsSupplement
+import Desingularization.StatementDefinitionsSupplement
+namespace Desingularization.WeakFactorization.WallCharts
+
+universe u
+
+variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
+
+theorem base_field_axioms : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k := by
+  exact Desingularization.SemistableReduction.BirationalAlgebra.subalgebraSpectrumProperties k
+
+theorem base_field_grading : Desingularization.SemistableReduction.BirationalAlgebra.GradingProperties k := by
+  exact Desingularization.SemistableReduction.BirationalAlgebra.gradingProperties_of_subalgebraSpectrumProperties k (base_field_axioms k)
+
+theorem base_field_varieties : Desingularization.SemistableReduction.BirationalAlgebra.NormalVarietyProperties k := by
+  exact Desingularization.SemistableReduction.BirationalAlgebra.normalVarietyProperties_of_gradingProperties k (base_field_axioms k) (base_field_grading k)
+
+theorem base_field_ideals : Desingularization.SemistableReduction.BirationalAlgebra.CoherentIdealProperties k := by
+  exact Desingularization.SemistableReduction.BirationalAlgebra.coherentIdealProperties_of_normalVarietyProperties (base_field_axioms k) (base_field_grading k)
+    (base_field_varieties k)
+
+theorem base_field_series_first : Desingularization.SemistableReduction.BallFamilies.CoeffSpanProperties k := by
+  exact Desingularization.SemistableReduction.BallFamilies.coeffSpanProperties k
+
+theorem base_field_series_second : Desingularization.SemistableReduction.BallFamilies.DeformationExtensionProperties k := by
+  exact Desingularization.SemistableReduction.BallFamilies.deformationExtensionProperties_of_coeffSpanProperties k (base_field_series_first k)
+
+theorem base_field_torus_families : Desingularization.SemistableReduction.BallFamilies.HasTorusPresentations k := by
+  exact Desingularization.SemistableReduction.BallFamilies.hasTorusPresentations k (base_field_axioms k) (base_field_grading k)
+    (base_field_ideals k) (base_field_series_first k)
+
+theorem base_field_krull : Desingularization.SemistableReduction.BirationalAlgebra.KrullProperty k := by
+  exact Desingularization.SemistableReduction.BirationalAlgebra.krullProperty_of_subalgebraSpectrumProperties k (base_field_axioms k)
+
+theorem base_field_integral_closure : Desingularization.SemistableReduction.BirationalAlgebra.IntegralClosureProperties k := by
+  exact Desingularization.SemistableReduction.BirationalAlgebra.integralClosureProperties_of_subalgebraSpectrumProperties k (base_field_axioms k)
+
+theorem base_field_family_preservation : Desingularization.SemistableReduction.BallFamilies.CoeffPreservationProperties k := by
+  exact Desingularization.SemistableReduction.BallFamilies.coeffPreservationProperties k (base_field_axioms k) (base_field_krull k)
+    (base_field_integral_closure k) (Desingularization.SemistableReduction.BirationalAlgebra.normalizationFinite k) (base_field_series_first k)
+    (base_field_series_second k)
+
+theorem base_field_monomial_quotients : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.MonoidMonomialsAreMonomial k := by
+  exact Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.monoidMonomialsAreMonomial_of_subalgebraSpectrumProperties k (base_field_axioms k)
+
+theorem base_field_homogeneous_coordinates : Desingularization.SemistableReduction.BallFamilies.ExistsHomogeneousLogCoord k := by
+  exact Desingularization.SemistableReduction.BallFamilies.existsHomogeneousLogCoord_of_torusPresentations k (base_field_axioms k)
+    (base_field_grading k) (base_field_torus_families k) (base_field_family_preservation k)
+    (base_field_monomial_quotients k)
+
+theorem base_field_good_charts : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.ExistsLogChartNearPoint k := by
+  exact Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.existsLogChartNearPoint_of_dimensionFormula k (base_field_axioms k)
+    (base_field_varieties k) (Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.dimensionFormula k)
+    Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.etaleOfFormallyUnramifiedOverNormalDomain (Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.saturatedMonoidAlgebraIsNormal k)
+
+theorem base_field_separating_basis : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.LogCoordSeparatingTranscendenceBasis k := by
+  exact Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.logCoordSeparatingTranscendenceBasis_of_logChart k (base_field_axioms k)
+    (base_field_good_charts k)
+
+theorem base_field_residue_star : Desingularization.SemistableReduction.BallFamilies.ExistsLogCoordinatesWithResidueParameter k := by
+  exact Desingularization.SemistableReduction.BallFamilies.existsLogCoordinatesWithResidueParameter k
+
+theorem base_field_good_descent_resolution : Desingularization.SemistableReduction.BallFamilies.GoodDescendsFromGenericTranslate.ExistsLiftedSeparatingResidueBasis k := by
+  exact Desingularization.SemistableReduction.BallFamilies.GoodDescendsFromGenericTranslate.existsLiftedSeparatingResidueBasis_of_perfectBaseField k
+    (base_field_axioms k)
+
+end Desingularization.WeakFactorization.WallCharts

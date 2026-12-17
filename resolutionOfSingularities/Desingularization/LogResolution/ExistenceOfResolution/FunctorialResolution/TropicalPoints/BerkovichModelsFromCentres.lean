@@ -1,0 +1,29 @@
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BerkovichExponentModels
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BerkovichModel.Definitions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DeterminationConditions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.RealizedDeterminedModel
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TropicalPoints.HomDetermination
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TropicalPoints.PrimeIdealSets
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TropicalPoints.SamePointDetermination
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TropicalPoints.TruncatedFamilies
+namespace Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TropicalPoints.BerkovichModelsFromCentres
+universe u
+
+section
+
+section
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TropicalPoints.points_determined_of_point_and_same_point {p : ℕ} [Fact p.Prime] (h1 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TropicalPointExists.{u} p) (h3 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TropicalPointDetermines.{u} p) : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.CompatibleCoordinatesDetermined.{u} p :=
+  _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TropicalPoints.points_determined_of_hom_determined (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TropicalPoints.hom_determined_of_point_and_same_point h1 h3)
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TropicalPoints.points_determined_of_centre_determined {p : ℕ} [Fact p.Prime] (h : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TropicalCentreDetermines.{u} p) : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.CompatibleCoordinatesDetermined.{u} p :=
+  _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TropicalPoints.points_determined_of_point_and_same_point (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TropicalPoints.tropical_point_exists p) (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TropicalPoints.same_point_determined_of_centre_determined h)
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TropicalPoints.berkovichModel_of_centre_determined {p : ℕ} [Fact p.Prime] (hr : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.AxiomaticCoordinatesRealized.{u} p) (h : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TropicalCentreDetermines.{u} p) : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BerkovichExponentModel.{u} p :=
+  _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.berkovich_model_of_realized_determined hr (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TropicalPoints.points_determined_of_centre_determined h)
+
+end
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TropicalPoints.BerkovichModelsFromCentres

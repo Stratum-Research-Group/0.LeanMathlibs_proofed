@@ -1,0 +1,8 @@
+import Foliation.Compat.SlicingLemmas.SeriesMatrix
+import Desingularization.SemistableReduction.SncBlowups.ConormalGeneratorOfDeltaPrincipal
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

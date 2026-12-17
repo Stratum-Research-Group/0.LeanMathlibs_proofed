@@ -1,0 +1,12 @@
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.StableIdeals.PolytopeMonoid
+import Desingularization.SemistableReduction.LevelModels.PolytopeMonoid.GordanLemma
+namespace Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings
+universe u
+
+theorem simplexChartAlgebraIsLogChart {kk : Type u} [Field kk] [IsAlgClosed kk] (g : Desingularization.SemistableReduction.LevelSubrings.ValuedGround kk) : Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.SimplexChartAlgebraIsLogChart g :=
+  Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.simplexChartAlgebraIsLogChart_of_polytopeMonoidFG g Desingularization.SemistableReduction.TerminalPresentations.PolytopeMonoids.polytopeMonoidFinitelyGenerated
+
+theorem existsLogChartOfMultOne {kk : Type u} [Field kk] [IsAlgClosed kk] (g : Desingularization.SemistableReduction.LevelSubrings.ValuedGround kk) : Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.ExistsLogChartOfMultOne g :=
+  Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.existsLogChartOfMultOne_of_polytopeMonoidFinitelyGenerated g Desingularization.SemistableReduction.TerminalPresentations.PolytopeMonoids.polytopeMonoidFinitelyGenerated
+
+end Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings

@@ -1,0 +1,16 @@
+import Foliation.AllRanks.Global.Assembly.ChartAssemblyOfSmoothAndZeroLocus
+import Foliation.AllRanks.Global.Assembly.ZeroLocusGlueProof
+import Foliation.AllRanks.Global.Assembly.IntegralClosureSmoothOffDivisorProof
+
+universe u
+
+namespace Foliation.AllRanks.Global.Assembly
+
+theorem dominatesVanishingLocusIffEquationMemPrime_holds : DominatesVanishingLocusIffEquationMemPrime.{u} := dominatesVanishingLocusIffEquationMemPrime
+
+theorem integralClosureSmoothOffDivisor_holds : IntegralClosureSmoothOffDivisor.{u} := integralClosureSmoothOffDivisor
+
+theorem chartSubstepsImplyAbelianOrbifoldCharts : ChartSubstepsImplyAbelianOrbifoldCharts.{u} :=
+  chartSubstepsImplyAbelianOrbifoldCharts_of_smoothOffDivisor_dominatesZeroLocus integralClosureSmoothOffDivisor_holds dominatesVanishingLocusIffEquationMemPrime_holds
+
+end Foliation.AllRanks.Global.Assembly

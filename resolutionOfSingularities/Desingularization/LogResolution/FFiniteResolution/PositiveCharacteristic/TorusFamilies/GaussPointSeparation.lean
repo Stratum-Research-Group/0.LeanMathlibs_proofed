@@ -1,0 +1,126 @@
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.CenterDescentAtGaussPoints
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.IdealNormsAtCenters
+open MvPowerSeries
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.GaussPointCenters
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras
+universe u
+
+section
+variable {k K : Type u} [Field k] [Field K] [Algebra k K] {j : ℕ} {F : TorusVarietyWithBoundary k K j} {V : BirationalSpace k K}
+
+theorem idealNorm_eq_of_isStableIdeal_of_isGaussPoint (hV : VarietyProperties k) (hA : PowerSeriesMapProperties k) (hG : GaussNormProperties k) (hC : ChainProperties k) (hP : ValuativePointProperties k) (hId : IdealSheafProperties k)
+    (hIc : IntegralClosureProperties k) (hS : StabilityProperties k) (c : PresentationChain F V) (hVv : IsNormalSeparatedVariety V) (hI : F.G.IsCoveredByGradedCharts V) {J : IdealSheaf k K}
+    (hst : c.IsStableIdeal V J) {w η : SeminormPoint k K} (hg : c.IsGaussPoint w η) : idealNorm V J w = idealNorm V J η := by
+  have hinv : IsStable c V J := ⟨hst.1.1, hst.1.2.1, hst.2⟩
+  have hE := (hC.isEquivariant_and_blowup_of_isStable c hVv hI hinv).1
+  have hsi := (hS.icl_rad c hVv hI hE hinv).1
+  obtain ⟨R, hRV, hwR, l, hl, hK, ξ, hξV, hηξ, hRξ, hf⟩ := exists_center_of_isGaussPoint hA hG hC hP hV c hVv hI hg
+  obtain ⟨⟨g0, hg0, ht1⟩, hle1⟩ := exists_idealNorm_eq_of_le_center hV hId hP hVv hst.1.1 hRV hξV hRξ hηξ
+  obtain ⟨⟨g1, hg1, ht2⟩, hle2⟩ := exists_idealNorm_eq_of_hasCenter hV hId hP hVv hst.1.1 hRV hwR
+  obtain ⟨-, -, -, -, -, hJR, -⟩ := exists_finite_generators_of_isCoherentIdeal hV hId hVv hst.1.1 hRV
+  obtain ⟨hIdealSubsetRing, hIspan, -⟩ := hId.at_pt (isOpenIn_self hV hVv) hsi.1 hRV
+  have hν := hG.isNonarchimedeanMulSeminorm_of_hasCenter hwR
+  have hKI : Preserves (wordExpansion l).τ (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.integralClosureIdeal J R) := hA.word_keeps l (by rw [← hIspan]; exact Submodule.zero_mem _)
+    (fun p hp => hsi.2 R hRV p (isMember_of_isPresentationWordAt hl p hp))
+  have hJI : J R ⊆ Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.integralClosureIdeal J R := fun x hx => (hIc.span (R := R) (I := J R)).2.2.1 (subset_spanIn _ _ hx)
+  have h2 : 0 ≤ idealNorm V J w := by rw [ht2]; exact w.nonneg _
+  apply le_antisymm
+  · rw [ht2]
+    calc w.v g1 ≤ gaussNorm w.v ((wordExpansion l).τ g1) := le_gaussNorm_wordExpansion hA hG hν hK (hJR hg1)
+      _ = η.v g1 := (hf g1 (hJR hg1)).symm
+      _ ≤ idealNorm V J η := hle1 g1 hg1
+  · rw [ht1, hf g0 (hJR hg0)]
+    refine (hG.gaussNorm_le_iff_coeffSpan_le (wordExpansion l).τ hν hK hJR h2).mpr (fun g hg => ?_) g0 hg0
+    have hgI : g ∈ Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.integralClosureIdeal J R := by
+      have hc : coeffSet (wordExpansion l).τ (J R) ⊆ Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.integralClosureIdeal J R := by
+        rintro x ⟨f, hf', d, rfl⟩
+        exact hKI f (hJI hf') d
+      have := spanIn_mono (R := R) hc (show g ∈ spanIn R (coeffSet (wordExpansion l).τ (J R)) from hg)
+      rwa [hIspan] at this
+    exact hIc.norm hwR (fun x hx => hwR.1 (hJR hx)) (hwR.1 (hIdealSubsetRing hgI)) hgI h2 hle2
+end
+
+variable (k : Type u) [Field k]
+
+theorem stableIdealClosureProperties (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hA : PowerSeriesMapProperties k) (hG : GaussNormProperties k) (hC : ChainProperties k) (hP : ValuativePointProperties k)
+    (hM : ModelProperties k) (hId : IdealSheafProperties k) (hIc : IntegralClosureProperties k) (hS : StabilityProperties k) (hGaussPointExistsUnique : GlobalPresentations.GaussPointExistsUnique k) (hIntegralClosureEqOfNormEq : GlobalPresentations.IntegralClosureEqOfNormEq k) :
+    GlobalPresentations.StableIdealClosureProperties k := by
+  intro K _ _ j F W V c hW ho hI
+  have hMv := hM.var hW
+  by_cases hne : V.Nonempty
+  · obtain ⟨R0, hR0⟩ := hne
+    have hVv : IsNormalSeparatedVariety V := isNormalSeparatedVariety_of_isOpenIn hV hMv.1 ho hR0
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · intro J hst
+      have hinv : IsStable c V J := ⟨hst.1.1, hst.1.2.1, hst.2⟩
+      have hE := (hC.isEquivariant_and_blowup_of_isStable c hVv hI hinv).1
+      have hsi := (hS.icl_rad c hVv hI hE hinv).1
+      have h2 := (hS.sinv c hVv hI).mp hsi
+      exact ⟨⟨(hM.qops hW ho hst.1 hst.1).2.2.2.1, h2.1.2.2⟩, h2.2⟩
+    · intro V' J hoV' hne' hI' hQ hstr
+      obtain ⟨R1, hR1⟩ := hne'
+      have hV'v : IsNormalSeparatedVariety V' := hV.openVar K V' V hVv hoV' ⟨R1, hR1⟩
+      have hsi' : IsStrictlyStable c V' J := (hS.sinv c hV'v hI').mpr ⟨⟨hQ.1, hQ.2.1, fun m hm R hR p hp f hf d =>
+        (hIc.span (R := R) (I := J R)).2.2.1 (subset_spanIn _ _ (hstr m hm R hR p hp f hf d))⟩, hstr⟩
+      exact ((hS.sinv c hVv hI).mp (hS.close c hVv hI hV'v hsi')).2
+    · intro J hJ hcos
+      obtain ⟨Jst, -, h⟩ := exists_isStrictlyStable_idealNorm_eq_of_isCosupportedIn hV hA hG hC hP hId hS c hVv hI hJ hcos
+      exact ⟨Jst, h⟩
+    · intro J hQ
+      constructor
+      · intro hst w _ η hg
+        exact idealNorm_eq_of_isStableIdeal_of_isGaussPoint hV hA hG hC hP hId hIc hS c hVv hI hst hg
+      · intro H
+        obtain ⟨Jst, hsi, -, hsub, hn⟩ := exists_isStrictlyStable_idealNorm_eq_of_isCosupportedIn hV hA hG hC hP hId hS c hVv hI hQ.1 hQ.2.2
+        have hnorm : ∀ w ∈ F.tube V, idealNorm V Jst w = idealNorm V J w := fun w hw => by
+          obtain ⟨η, hη, -⟩ := (hGaussPointExistsUnique K j F W V c hW ho hI w hw).1
+          rw [hn w hw η hη, H w hw η hη]
+        have hicl := (hIntegralClosureEqOfNormEq K j F W V Jst J hW ho hsi.1 hQ.1 hnorm).1
+        refine ⟨hQ, fun m hm R hR p hp f hf d => ?_⟩
+        have hmem : IsMember c R p := Or.inr ⟨m, hm, hp⟩
+        have h1 := hsi.2 R hR p hmem f (hsub R hR hf) d
+        rw [← hicl R hR]
+        exact (hIc.span (R := R) (I := Jst R)).2.2.1 (subset_spanIn _ _ h1)
+  · have hV0 : ∀ R, R ∉ V := fun R hR => hne ⟨R, hR⟩
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · intro J hst
+      exact ⟨⟨(hM.qops hW ho hst.1 hst.1).2.2.2.1, fun m _ R hR => absurd hR (hV0 R)⟩,
+        fun m _ R hR => absurd hR (hV0 R)⟩
+    · intro V' J hoV' hne'
+      obtain ⟨R1, hR1⟩ := hne'
+      exact absurd (hoV'.1 hR1) (hV0 R1)
+    · intro J hJ hcos
+      refine ⟨J, ⟨⟨hJ, fun A hA _ hsp => absurd (hsp (hB.top hA.2.1)) (hV0 _), hcos⟩,
+        fun m _ R hR => absurd hR (hV0 R)⟩, fun R hR => absurd hR (hV0 R), ?_⟩
+      rintro w ⟨-, -, R, hR, -⟩
+      exact absurd hR (hV0 R)
+    · intro J hQ
+      refine ⟨fun _ w hw => ?_, fun _ => ⟨hQ, fun m _ R hR => absurd hR (hV0 R)⟩⟩
+      obtain ⟨-, -, R, hR, -⟩ := hw
+      exact absurd hR (hV0 R)
+
+theorem gaussPointSeparation (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hA : PowerSeriesMapProperties k) (hG : GaussNormProperties k) (hC : ChainProperties k) (hP : ValuativePointProperties k)
+    (hM : ModelProperties k) (hId : IdealSheafProperties k) (hIc : IntegralClosureProperties k) (hKp : PreservationProperties k) (hKr : KrullProperty k) (hS : StabilityProperties k)
+    (hGD : GoodnessDescendsFromGenericTranslate k) (hGaussPointExistsUnique : GlobalPresentations.GaussPointExistsUnique k) (hIntegralClosureEqOfNormEq : GlobalPresentations.IntegralClosureEqOfNormEq k) (hSep : IdealNormsSeparateTube k) : GlobalPresentations.GaussPointSeparation k := by
+  intro K _ _ j F W V c hW ho hI w hw η hg
+  have hStableIdealClosure := stableIdealClosureProperties k hB hV hA hG hC hP hM hId hIc hS hGaussPointExistsUnique hIntegralClosureEqOfNormEq K j F W V c hW ho hI
+  refine ⟨fun w' hw' => ⟨fun hg' J hJ => ?_, fun H => ?_⟩, fun z hz ξ hξ hwz hηξ => ?_⟩
+  · rw [(hStableIdealClosure.2.2.2 J hJ.1).mp hJ w' hw'.2 η hg', (hStableIdealClosure.2.2.2 J hJ.1).mp hJ w hw.2 η hg]
+  · obtain ⟨⟨η', hη', -⟩, -⟩ := hGaussPointExistsUnique K j F W V c hW ho hI w' hw'.2
+    have hηt := (hGaussPointExistsUnique K j F W V c hW ho hI w hw.2).2 η hg
+    have hη't := (hGaussPointExistsUnique K j F W V c hW ho hI w' hw'.2).2 η' hη'
+    have hlt : idealNorm F.X F.π η < 1 := by
+      rw [hηt.2.1, hw.1.2]; have h := Real.exp_lt_exp.mpr (show (-1 : ℝ) < 0 by norm_num)
+      simpa using h
+    have e : η = η' := hSep hW ho hηt.1 hη't.1 hlt (fun J hJ hcos => by
+      obtain ⟨Jst, hst, -, hn⟩ := hStableIdealClosure.2.2.1 J hJ hcos
+      calc idealNorm V J η = idealNorm V Jst w := (hn w hw.2 η hg).symm
+        _ = idealNorm V Jst w' := (H Jst hst).symm
+        _ = idealNorm V J η' := hn w' hw'.2 η' hη')
+    rw [e]
+    exact hη'
+  · have hVv : IsNormalSeparatedVariety V := isNormalSeparatedVariety_of_isOpenIn hV (hM.var hW).1 ho hz
+    obtain ⟨h1, h2, h3, -⟩ := center_properties_descend_of_isGaussPoint hB hV hA hG hC hP hM hId hIc hKp hKr hS hGD c hW ho hI hg hz hξ hwz hηξ
+    exact ⟨((hV.gen hVv hz).1 h1).2, h2, h3⟩
+
+end Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.GaussPointCenters

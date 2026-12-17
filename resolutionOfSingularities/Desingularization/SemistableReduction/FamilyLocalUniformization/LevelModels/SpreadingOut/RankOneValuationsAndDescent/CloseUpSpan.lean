@@ -1,0 +1,10 @@
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.SpreadingOut.RankOneValuationsAndDescent.ValuationVarietyAxioms
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.LocalUniformization.DimensionFormula.ChartGeneratorsExtension
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.DimensionFormula.FiniteGenerationOfCloseUpSpan
+universe u
+namespace Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings
+
+theorem closeUpSpanFG_valuation {kk : Type u} [Field kk] (g : Desingularization.SemistableReduction.LevelSubrings.ValuedGround kk) : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.CloseUpSpanFG g.vE :=
+  fun hV hJ _ hA => _root_.Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.ExtendByClosureProperties.exists_finite_span_eq_span_extendFrom (Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.NormalizedBlowupCharts.valuation_specLocalization g) (Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.NormalizedBlowupCharts.varietyProperties_valuation g) hV hJ hA
+
+end Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings

@@ -1,0 +1,3 @@
+import Foliation.AllRanks.Local.GradedData.KummerStatements
+import Foliation.AllRanks.Local.GradedData.ChartExpansionStatements
+import Foliation.AllRanks.Local.GradedData.RationalChartStatements

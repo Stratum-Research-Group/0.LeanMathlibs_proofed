@@ -1,0 +1,194 @@
+import Desingularization.SemistableReduction.ValuedFields.AdaptedFrames.CompositionalInverse
+import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.InfiniteResidueField
+open MvPowerSeries
+open Desingularization.SemistableReduction.RegularModels.AdditiveCurves Desingularization.SemistableReduction.RegularModels.AdditiveCurves.SeriesComposition
+
+universe u
+namespace Desingularization.SemistableReduction.RegularModels.AnalyticFrame.BoundedSeriesAlgebra
+
+section
+variable {R : Type u} [CommRing R] {σ : Type} [Fintype σ] [DecidableEq σ]
+
+lemma subst_comp_subst {a b : σ → MvPowerSeries σ R} (ha : ∀ i, constantCoeff (a i) = 0)
+    (hb : ∀ i, constantCoeff (b i) = 0) (f : MvPowerSeries σ R) :
+    subst b (subst a f) = subst (fun s => subst b (a s)) f :=
+  subst_comp_subst_apply (hasSubst_of_constantCoeff ha) (hasSubst_of_constantCoeff hb) f
+
+lemma subst_X_eq_self (f : MvPowerSeries σ R) : subst (fun s => (X s : MvPowerSeries σ R)) f = f := by
+  have := subst_self (R := R) (σ := σ)
+  exact congrFun this f
+
+theorem compositionalInverse_involutive (E : σ → MvPowerSeries σ R) (A B : Matrix σ σ R)
+    (hE0 : ∀ m, constantCoeff (E m) = 0) (hE1 : ∀ m l, coeff (Finsupp.single l 1) (E m) = A m l)
+    (hAB : A * B = 1) :
+    ∃ G : σ → MvPowerSeries σ R, (∀ m, constantCoeff (G m) = 0) ∧
+      (∀ f, subst G (subst E f) = f) ∧ ∀ f, subst E (subst G f) = f := by
+  obtain ⟨G, hG0, hG1, hGE⟩ := exists_compositionalInverse E A B hE0 hE1 hAB
+  have hBA : B * A = 1 := mul_eq_one_comm.1 hAB
+  obtain ⟨G2, hG20, -, hG2G⟩ := exists_compositionalInverse G B A hG0 hG1 hBA
+  have h1 : ∀ f, subst G (subst E f) = f := fun f => by
+    rw [subst_comp_subst hE0 hG0]
+    simp only [hGE]
+    exact subst_X_eq_self f
+  have h2 : ∀ f, subst G2 (subst G f) = f := fun f => by
+    rw [subst_comp_subst hG0 hG20]
+    simp only [hG2G]
+    exact subst_X_eq_self f
+  have hE : ∀ m, E m = G2 m := fun m => by
+    have := h2 (E m)
+    rw [hGE m, subst_X (hasSubst_of_constantCoeff hG20)] at this
+    exact this.symm
+  refine ⟨G, hG0, h1, fun f => ?_⟩
+  have : E = G2 := funext hE
+  rw [this]
+  exact h2 f
+
+end
+
+section
+variable {P : Type u} [NormedField P] [IsUltrametricDist P] {σ : Type} [Fintype σ] [DecidableEq σ]
+
+def IntegralSubring (τ : σ → MvPowerSeries σ P) : Prop :=
+  (∀ i I, ‖coeff I (τ i)‖ ≤ 1) ∧ ∀ i, constantCoeff (τ i) = 0
+
+lemma norm_coeff_prod_le {τ : σ → MvPowerSeries σ P} (hτ : ∀ i I, ‖coeff I (τ i)‖ ≤ 1)
+    (d : σ →₀ ℕ) (e : σ →₀ ℕ) : ‖coeff e (d.prod fun s k => τ s ^ k)‖ ≤ 1 := by
+  rw [prod_eq_prod]
+  revert e
+  induction (Finset.univ : Finset σ) using Finset.induction_on with
+  | empty => intro e; rw [Finset.prod_empty, coeff_one]; split_ifs <;> simp
+  | insert a s ha ih =>
+    intro e
+    rw [Finset.prod_insert ha]
+    have hp : ∀ k : ℕ, ∀ e, ‖coeff e (τ a ^ k)‖ ≤ 1 := by
+      intro k
+      induction k with
+      | zero => intro e; rw [pow_zero, coeff_one]; split_ifs <;> simp
+      | succ k ihk =>
+        intro e
+        rw [pow_succ]
+        simpa using norm_coeff_mul_le zero_le_one zero_le_one ihk (hτ a) e
+    simpa using norm_coeff_mul_le zero_le_one zero_le_one (hp (d a)) ih e
+
+lemma norm_coeff_subst_le {τ : σ → MvPowerSeries σ P} (hτ : IntegralSubring τ) {f : MvPowerSeries σ P}
+    {C : ℝ} (hC : 0 ≤ C) (hf : ∀ I, ‖coeff I f‖ ≤ C) (e : σ →₀ ℕ) :
+    ‖coeff e (subst τ f)‖ ≤ C := by
+  have hs := hasSubst_of_constantCoeff hτ.2
+  rw [coeff_subst hs]
+  have hfin := coeff_subst_finite hs f e
+  rw [finsum_eq_sum _ hfin]
+  refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hC fun d _ => ?_
+  rw [smul_eq_mul, norm_mul]
+  simpa using mul_le_mul (hf d) (norm_coeff_prod_le hτ.1 d e) (norm_nonneg _) hC
+
+lemma hasBoundedCoeffs_subst {τ : σ → MvPowerSeries σ P} (hτ : IntegralSubring τ) {f : MvPowerSeries σ P}
+    (hf : IsBounded f) : IsBounded (subst τ f) :=
+  ⟨supNorm f, norm_coeff_subst_le hτ (supNorm_nonneg f) (norm_coeff_le_supNorm hf)⟩
+
+lemma supNorm_subst_le {τ : σ → MvPowerSeries σ P} (hτ : IntegralSubring τ) {f : MvPowerSeries σ P}
+    (hf : IsBounded f) : supNorm (subst τ f) ≤ supNorm f :=
+  supNorm_le (supNorm_nonneg f) (norm_coeff_subst_le hτ (supNorm_nonneg f) (norm_coeff_le_supNorm hf))
+
+end
+end Desingularization.SemistableReduction.RegularModels.AnalyticFrame.BoundedSeriesAlgebra
+
+namespace Desingularization.SemistableReduction.RegularModels.AnalyticFrame.BoundedSeriesAlgebra
+section
+variable {P : Type u} [NormedField P] [IsUltrametricDist P] {σ : Type} [Fintype σ] [DecidableEq σ]
+
+def liftToValuationRing (f : MvPowerSeries σ P) (hf : ∀ I, ‖coeff I f‖ ≤ 1) : MvPowerSeries σ (stalk P) :=
+  fun I => ⟨coeff I f, mem_integers.2 (hf I)⟩
+
+lemma coeff_liftToIntegers (f : MvPowerSeries σ P) (hf : ∀ I, ‖coeff I f‖ ≤ 1) (I : σ →₀ ℕ) :
+    ((coeff I (liftToValuationRing f hf) : stalk P) : P) = coeff I f := rfl
+
+lemma map_liftToIntegers (f : MvPowerSeries σ P) (hf : ∀ I, ‖coeff I f‖ ≤ 1) :
+    map (stalk P).subtype (liftToValuationRing f hf) = f := by
+  ext I
+  rw [coeff_map]
+  rfl
+
+noncomputable def linearPart (τ : σ → MvPowerSeries σ P) : Matrix σ σ P :=
+  Matrix.of fun l m => coeff (Finsupp.single m 1) (τ l)
+
+theorem inverse_mem_integers (τ : σ → MvPowerSeries σ P) (hτ : IntegralSubring τ) (hdet : ‖(linearPart τ).det‖ = 1) :
+    ∃ G : σ → MvPowerSeries σ P, IntegralSubring G ∧ (∀ f, subst G (subst τ f) = f) ∧ ∀ f, subst τ (subst G f) = f := by
+  classical
+  set ι : stalk P →+* P := (stalk P).subtype
+  let τ0 : σ → MvPowerSeries σ (stalk P) := fun i => liftToValuationRing (τ i) (hτ.1 i)
+  have hτ0 : ∀ i, map ι (τ0 i) = τ i := fun i => map_liftToIntegers _ _
+  let linearMatrix : Matrix σ σ (stalk P) := Matrix.of fun m l => coeff (Finsupp.single l 1) (τ0 m)
+  have hmap : ι.mapMatrix linearMatrix = linearPart τ := by ext a b; rfl
+  have hunit : IsUnit linearMatrix.det := by
+    rw [isUnit_integers_iff]
+    have : ι linearMatrix.det = (linearPart τ).det := by rw [RingHom.map_det, hmap]
+    rw [show ((linearMatrix.det : stalk P) : P) = ι linearMatrix.det from rfl, this, hdet]
+  have hE0 : ∀ m, constantCoeff (τ0 m) = 0 := fun m => by
+    apply Subtype.ext
+    show coeff 0 (τ m) = 0
+    rw [coeff_zero_eq_constantCoeff_apply, hτ.2 m]
+  obtain ⟨G0, hG00, h1, h2⟩ := compositionalInverse_involutive τ0 linearMatrix linearMatrix⁻¹ hE0 (fun m l => rfl) (Matrix.mul_nonsing_inv linearMatrix hunit)
+  let G : σ → MvPowerSeries σ P := fun m => map ι (G0 m)
+  have hG : IntegralSubring G := ⟨fun i I => by
+    show ‖((coeff I (G0 i) : stalk P) : P)‖ ≤ 1
+    exact mem_integers.1 (coeff I (G0 i)).2, fun i => by
+    show constantCoeff (map ι (G0 i)) = 0
+    rw [← coeff_zero_eq_constantCoeff_apply, coeff_map, coeff_zero_eq_constantCoeff_apply, hG00 i,
+      map_zero]⟩
+  have hs0 := hasSubst_of_constantCoeff hG00
+  have hsτ0 := hasSubst_of_constantCoeff hE0
+  have k1 : ∀ s, subst G (τ s) = X s := fun s => by
+    have e1 : subst G0 (τ0 s) = X s := by
+      have := h1 (X s)
+      rwa [subst_X hsτ0] at this
+    rw [← hτ0 s]
+    have := map_subst (h := ι) hs0 (τ0 s)
+    rw [e1, map_X] at this
+    exact this.symm
+  have k2 : ∀ s, subst τ (G s) = X s := fun s => by
+    have e1 : subst τ0 (G0 s) = X s := by
+      have := h2 (X s)
+      rwa [subst_X hs0] at this
+    have := map_subst (h := ι) hsτ0 (G0 s)
+    rw [e1, map_X] at this
+    simp only [hτ0] at this
+    exact this.symm
+  refine ⟨G, hG, fun f => ?_, fun f => ?_⟩
+  · rw [subst_comp_subst hτ.2 hG.2]
+    simp only [k1]
+    exact subst_X_eq_self f
+  · rw [subst_comp_subst hG.2 hτ.2]
+    simp only [k2]
+    exact subst_X_eq_self f
+
+theorem supNorm_subst_eq {τ : σ → MvPowerSeries σ P} (hτ : IntegralSubring τ) (hdet : ‖(linearPart τ).det‖ = 1)
+    {f : MvPowerSeries σ P} (hf : IsBounded f) : supNorm (subst τ f) = supNorm f := by
+  obtain ⟨G, hG, h1, -⟩ := inverse_mem_integers τ hτ hdet
+  refine le_antisymm (supNorm_subst_le hτ hf) ?_
+  have := supNorm_subst_le hG (hasBoundedCoeffs_subst hτ hf)
+  rwa [h1] at this
+
+theorem subst_surjective {τ : σ → MvPowerSeries σ P} (hτ : IntegralSubring τ) (hdet : ‖(linearPart τ).det‖ = 1)
+    {f : MvPowerSeries σ P} (hf : IsBounded f) : ∃ g : MvPowerSeries σ P, IsBounded g ∧ subst τ g = f := by
+  obtain ⟨G, hG, -, h2⟩ := inverse_mem_integers τ hτ hdet
+  exact ⟨subst G f, hasBoundedCoeffs_subst hG hf, h2 f⟩
+
+end
+
+section
+variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j : ℕ}
+
+lemma isAutomorphism_integralSubst {σ' : Fin j → GlobalFrames.series j P} (h : GlobalFrames.IsAutomorphism σ') (h0 : ∀ i, constantCoeff (σ' i) = 0) :
+    IntegralSubring σ' ∧ ‖(linearPart σ').det‖ = 1 := by
+  refine ⟨⟨fun i I => (h.1 i).1 I, h0⟩, ?_⟩
+  have := h.2
+  unfold GlobalFrames.jacobian at this
+  rw [RingHom.map_det] at this
+  convert this using 3
+  ext a b
+  simp only [linearPart, Matrix.of_apply, RingHom.mapMatrix_apply, Matrix.map_apply]
+  rw [← coeff_zero_eq_constantCoeff_apply, Desingularization.SemistableReduction.RegularModels.AdditiveCurves.SeriesComposition.coeff_pderiv]
+  simp
+
+end
+end Desingularization.SemistableReduction.RegularModels.AnalyticFrame.BoundedSeriesAlgebra

@@ -1,0 +1,83 @@
+import Desingularization.SemistableReduction.ValuedFields.TateAlgebra.OrthogonalDecomposition
+open scoped NNReal
+open MvPowerSeries
+
+universe u
+namespace Desingularization.SemistableReduction.RegularModels.AffineSemistableModels.AffinoidLattice
+open Desingularization.SemistableReduction.RegularModels.AdditiveCurves Desingularization.SemistableReduction.RegularModels.AdditiveCurves.SeriesComposition Desingularization.SemistableReduction.RegularModels.AnalyticFrame.BoundedDegreeApproximation Desingularization.SemistableReduction.RegularModels.AffineSemistableModels
+
+section
+variable {E : Type u} [NormedField E] [IsUltrametricDist E] [CompleteSpace E] {p : ℕ} [hp : Fact p.Prime]
+  [CharP E p] {K' : Subfield E} {j m : ℕ} {u : Fin j → K'} {w : Fin m → E}
+
+lemma eq_truncation_add (hO : IsOrthogonalBasis p u) (hw : ∀ k, ‖w k‖ ≤ 1) {t : E} (ht : term K' w t) :
+    ∃ c : (Fin j → Fin p) × (Fin m → Fin p) → E, (∀ α, term K' w (c α)) ∧
+      t = ∑ α, mapOfFun u w α * c α ^ p := by
+  classical
+  obtain ⟨ρ, s, hsr, hsc, rfl⟩ := ht
+  choose a haK hab hae using fun N0 => orthogonal_decomposition u hO (coeff N0 s) (hsc N0).1
+  let d : (Fin j → Fin p) × (Fin m → Fin p) → MvPowerSeries (Fin m) E :=
+    fun α N => a (pairing (α.2, N)) α.1
+  have hdc : ∀ α N, coeff N (d α) = a (pairing (α.2, N)) α.1 := fun α N => rfl
+  have hdr : ∀ α, Desingularization.SemistableReduction.RegularModels.AdditiveCurves.IsRestricted (d α) := by
+    intro α δ hδ
+    set δ' := min δ 1
+    have hδ' : 0 < δ' := lt_min hδ one_pos
+    have hfin := hsr (δ' ^ p) (pow_pos hδ' p)
+    apply (hfin.preimage (f := fun N => (pairing (m := m) (p := p)) (α.2, N))
+      (fun N _ N' _ h => (Prod.ext_iff.1 ((pairing (m := m) (p := p)).injective h)).2)).subset
+    intro N hN
+    simp only [Set.mem_ofPred_eq, hdc] at hN ⊢
+    calc δ' ^ p ≤ ‖a (pairing (α.2, N)) α.1‖ ^ p :=
+          pow_le_pow_left₀ hδ'.le ((min_le_left _ _).trans hN) p
+      _ ≤ _ := hab _ _
+  have hρ0 : 0 ≤ ρ := (norm_nonneg _).trans (hsc 0).2
+  have hdb : ∀ α N, ‖coeff N (d α)‖ ≤ max 1 ρ := by
+    intro α N
+    rw [hdc]
+    by_cases h1 : ‖a (pairing (α.2, N)) α.1‖ ≤ 1
+    · exact h1.trans (le_max_left _ _)
+    · push Not at h1
+      calc ‖a (pairing (α.2, N)) α.1‖ ≤ ‖a (pairing (α.2, N)) α.1‖ ^ p :=
+            le_self_pow₀ h1.le hp.out.ne_zero
+        _ ≤ _ := hab _ _
+        _ ≤ ρ := (hsc _).2
+        _ ≤ _ := le_max_right _ _
+  have hsig : sigma (mu u) d = s := by
+    ext N0
+    obtain ⟨⟨J, N⟩, rfl⟩ := (pairing (m := m) (p := p)).surjective N0
+    rw [coeff_sigma, hae]
+    exact Finset.sum_congr rfl fun I _ => rfl
+  refine ⟨fun α => evalAt w (d α), fun α => ⟨max 1 ρ, d α, hdr α, fun N => ⟨by rw [hdc]; exact haK _ _,
+    hdb α N⟩, rfl⟩, ?_⟩
+  rw [← hsig, eval_sigma hw (mu u) (mu_le u hO) d hdr]
+  rfl
+
+lemma norm_truncation_le (hO : IsOrthogonalBasis p u) (hG : GaussLemma K' w) {κ : (Fin j → Fin p) × (Fin m → Fin p) → E}
+    (hκ : ∀ α, term K' w (κ α)) {B : ℝ} (hB : 0 ≤ B) (hS : ‖∑ α, mapOfFun u w α * κ α ^ p‖ ≤ B ^ p)
+    (α : (Fin j → Fin p) × (Fin m → Fin p)) : ‖κ α‖ ≤ B := by
+  classical
+  have hw : ∀ k, ‖w k‖ ≤ 1 := hG.1
+  choose ρ d hdr hdc hde using hκ
+  have hsig : evalAt w (sigma (mu u) d) = ∑ α, mapOfFun u w α * κ α ^ p := by
+    rw [eval_sigma hw (mu u) (mu_le u hO) d hdr]
+    exact Finset.sum_congr rfl fun α _ => by rw [hde]; rfl
+  have hsK : ∀ N0, coeff N0 (sigma (mu u) d) ∈ K' := by
+    intro N0
+    obtain ⟨⟨J, N⟩, rfl⟩ := (pairing (m := m) (p := p)).surjective N0
+    rw [coeff_sigma]
+    refine K'.sum_mem fun I _ => K'.mul_mem ?_ (K'.pow_mem (hdc _ N).1 _)
+    unfold mu
+    exact K'.prod_mem fun i _ => K'.pow_mem (u i).2 _
+  have hcoef : ∀ N, ‖coeff N (d α)‖ ≤ B := by
+    intro N
+    have h1 := norm_coeff_le_eval hG (isRestricted_sigma (mu u) (mu_le u hO) d hdr) hsK (pairing (α.2, N))
+    rw [coeff_sigma, hsig] at h1
+    have h2 := norm_le_of_orthogonal u hO (fun I => coeff N (d (I, α.2))) (fun I => (hdc _ N).1) α.1
+    exact (pow_le_pow_iff_left₀ (norm_nonneg _) hB hp.out.ne_zero).1 (h2.trans (h1.trans hS))
+  rw [← hde]
+  exact (norm_eval_le hw _ (isBounded_of_isRestricted (hdr α))).trans (Desingularization.SemistableReduction.RegularModels.AdditiveCurves.SeriesComposition.supNorm_le hB hcoef)
+
+end
+
+end Desingularization.SemistableReduction.RegularModels.AffineSemistableModels.AffinoidLattice

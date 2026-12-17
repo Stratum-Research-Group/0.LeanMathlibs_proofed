@@ -1,0 +1,22 @@
+import Desingularization.FunctorialResolution.JetTubes.JetSetup.ConclusionOfHypotheses
+import Desingularization.FunctorialResolution.ChartChainConditions
+import Desingularization.HironakaResolution.Schemes.IdealSheafDataSupplement
+import Desingularization.LogResolution.PresentationChains.PresentationFamiliesSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.BirationalModelPropertiesSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.FunctionFieldModelSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.RegularParametersSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.CloseUpSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.IdealSheafBasicsSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.LocallyGeneratedIdealsSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.ValuativeBlowupPropertiesSupplement
+import Desingularization.SemistableReduction.SeriesFamilies.DeformationDefs
+import Desingularization.StatementDefinitionsSupplement
+universe u
+
+namespace Desingularization.FunctorialResolution
+
+theorem full_conclusion_forall (hH : Desingularization.FunctorialResolution.JetTubes.FullHypothesesForAll.{u}) (hY3 : Desingularization.FunctorialResolution.FormalTubes.TubeChartIdealOfLift.{u}) : FullTubeOfPrincipalCharts.{u} := by
+  intro k _ _ p _ _ A K _ _ _ _ Q q m _ S T6 hρ hch
+  exact JetTubes.full_conclusion_forall_of_hypotheses hH hY3 k p A K Q q m S T6 hρ hch
+
+end Desingularization.FunctorialResolution

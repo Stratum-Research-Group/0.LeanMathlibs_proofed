@@ -1,0 +1,12 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.FrameLogResolution.CohenPowerSeriesBoundaryMonoid
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.CohenPowerSeriesBase
+universe u
+
+namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates
+
+variable (p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}) [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))]
+
+theorem starSubdivisionRemovesNonSimplicial_of_dictionaryOverZ (hL : ChartToricBoundaryLocalProperties.{u} p) (hS : StarSubdivisionDictionaryOverZ.{u} p) : StarSubdivisionRemovesNonSimplicial.{u} p :=
+  starSubdivisionRemovesNonSimplicial_of_monoidSubsetOfDominates p hL hS (nonSncLiesOverZ p) (boundaryMonoidSubsetOfDominates_of_cohenPowerSeriesBase p)
+
+end Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates

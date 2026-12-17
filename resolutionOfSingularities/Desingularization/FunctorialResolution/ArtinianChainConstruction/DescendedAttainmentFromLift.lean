@@ -1,0 +1,14 @@
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.GeneratorConditions
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.JetBoundGluing
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.JetBounds
+namespace Desingularization.FunctorialResolution.ArtinianChainConstruction.DescendedAttainmentFromLift
+universe u
+
+section
+
+theorem _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.descended_attainment_of_lift (hF : _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.ArcsRegularOverCharts.{u}) (hLi : _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.ArcLiftsToCharts.{u}) (hDe : _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.JetIdealDescendsToChartAlgebra.{u}) : _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.ChartAlgebraAttainsBound.{u} :=
+  _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.chart_algebra_attains_bound_of_arcs_regular hF (_root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.lift_and_descent_bound_of_lift_of_descent hLi hDe)
+
+end
+
+end Desingularization.FunctorialResolution.ArtinianChainConstruction.DescendedAttainmentFromLift

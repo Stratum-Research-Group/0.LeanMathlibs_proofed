@@ -1,0 +1,13 @@
+import Desingularization.Statements
+import Desingularization.SemistableReduction.LocalUniformizationMixedChar.LocalUniformizationMonomialDenominators
+
+universe u
+
+namespace Desingularization
+
+theorem semistableLocalUniformizationResidueCharP_of_localUniformizationMonomialDenominatorsResidueChar (h : Desingularization.SemistableReduction.ValuedFunctionFields.LocalUniformizationMonomialDenominatorsResidueChar.{u}) : SemistableLocalUniformizationResidueCharP.{u} := h
+
+theorem semistableLocalUniformizationResidueCharP_iff_localUniformizationMonomialDenominatorsResidueChar : SemistableLocalUniformizationResidueCharP.{u} ↔ Desingularization.SemistableReduction.ValuedFunctionFields.LocalUniformizationMonomialDenominatorsResidueChar.{u} := Iff.rfl
+
+end Desingularization
+

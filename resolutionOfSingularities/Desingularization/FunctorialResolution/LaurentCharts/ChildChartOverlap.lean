@@ -1,0 +1,12 @@
+import Desingularization.FunctorialResolution.LaurentCharts.CentreNodes
+import Desingularization.FunctorialResolution.LaurentCharts.ChildChartOverlaps.OverlapsAtNodes
+namespace Desingularization.FunctorialResolution.LaurentCharts.ChildChartOverlap
+universe u
+
+section
+
+theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.childChart_overlap : _root_.Desingularization.FunctorialResolution.LaurentCharts.CentreBlowupOverlapStep.{u} := _root_.Desingularization.FunctorialResolution.LaurentCharts.ChildChartOverlaps.childChart_overlap_of_nodes
+
+end
+
+end Desingularization.FunctorialResolution.LaurentCharts.ChildChartOverlap

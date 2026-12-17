@@ -1,0 +1,45 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.BallPointTheorems
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.CotangentIndependenceCriteria
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.GaussNormLaurent
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.IntegralClosureLifts
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.JacobianCriterionCharP
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.JacobianCriterionCharZero
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.JacobianIdealOpenLocus
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.JacobianNormBound
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.OpenBallLogCoordinates
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.PolynomialGaussNormSup
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.PowerSeriesLiftAndJacobian
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.PowerSeriesLiftOfQuotient
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.PowerSeriesLiftOfQuotientSupplement
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.QuotientLiftAndChartBallSupplement
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.RegularLocusAndIndependence
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.RegularLocusOpen
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.RegularLocusOpenFiniteType
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.RegularLocusOpenFiniteTypeSupplement
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.RegularLocusOpenOverIntSupplement
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.RegularQuotient
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.RelativeChartDistance
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.SeminormPointProperties
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.UntiltBasic
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.UntiltPropositions
+namespace Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.RegularLocusAndIndependenceSupplement
+section
+
+universe u v' w
+
+variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
+  (V : _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PerfectCompleteValuation p O) (n : ℕ)
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.existsPowerSeriesLiftOfQuotientMap (n' : ℕ) (S' : Type w) [CommRing S'] : _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ExistsPowerSeriesLiftOfQuotientMap V n n' S' :=
+  _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.existsPowerSeriesLiftOfQuotientMap V n n' S'
+
+end
+
+section
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.regularLocusIsOpen_of_badClosure.{u} (hb : _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PDerivationMinorsVanishOfSpecialization) : _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.SchemeRegularLocusOpenOverInt.{u} :=
+  _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.schemeRegularLocusOpen_of_ring (_root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.regularLocusIsOpen_ring_of_badClosure hb)
+
+end
+
+end Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.RegularLocusAndIndependenceSupplement

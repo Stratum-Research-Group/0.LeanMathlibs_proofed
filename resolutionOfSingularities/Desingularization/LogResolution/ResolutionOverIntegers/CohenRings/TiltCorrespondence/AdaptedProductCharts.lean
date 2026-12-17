@@ -1,0 +1,95 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.TiltCorrespondence.FiniteNormalizationCase
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularDescent.FiniteNormalizationOfAdicComplete
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularLocusOpenness.KunzRegularity
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.CompleteNakayama.BoundaryHomeomorphismCoherence
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.CompleteNakayama.CorrespondingPointsOverCenter
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.TiltCorrespondence.CoherentTiltPair
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.TiltCorrespondence.TiltPointOfChartPoint
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.TiltCorrespondence.TiltPointOfTubePoint
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.TiltCorrespondence.TeichmullerLift
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.IdealNormOfGenerators
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.PowersInRadical
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.CompleteNakayama.TiltIntegralClosure
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.CompleteNakayama.UntiltIntegralClosure
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.ConormalQuotients.SymmetricAlgebraIndependence
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.CompleteNakayama.UntiltReesPrimes
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.CompleteNakayama.TiltReesPrimesOfFrobeniusLift
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.CompleteNakayama.StrictNormalCrossingsTransfer
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.CompleteNakayama.PolydiscIdealNorm
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.CompleteNakayama.IdealNormsOnUnitBall
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.TiltCorrespondence.GradedDoubleCharts.DoubleChartExistence
+import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.HomogeneousZariskiCharts.PrincipalOpensBasisOfFiniteGeneration
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.TiltCorrespondence.GradedDoubleCharts.GradedTiltOfChart
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.TiltCorrespondence.GradedDoubleCharts.LocalFlatnessCriterion
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularLocusOpenness.LocalFlatnessCriterionProof
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.TiltCorrespondence.GradedDoubleCharts.TiltChartHypotheses
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularDescent.GradedStrictChartOfLocalTilt
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.TiltCorrespondence.GradedDoubleCharts.MixedLaurentGradedZariskiChart
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularLocusOpenness.FlatPAdicLift
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.ToricCharts.ClosingPropertiesOfFiniteNormalization
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.FiniteNormalization.FiniteNormalization
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.TiltCorrespondence.GradedDoubleCharts.MixedLaurentExtension
+import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.HomogeneousZariskiCharts.CommonHomogeneousPrincipalOpens
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.TiltCorrespondence.GradedDoubleCharts.LocalTrivialityOfHomogeneousOpens
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.TiltCorrespondence.GradedDoubleCharts.TowerRetractOfCommonPrincipalOpens
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.TiltCorrespondence.GradedDoubleCharts.AdaptedProductChart
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.TiltCorrespondence.GradedDoubleCharts.GradedPresentationFreeConormal
+namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltCorrespondence
+
+universe u
+
+section
+variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] {p : ℕ} [hp : Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p]
+  {red : Λ →+* κ} {e m : ℕ} {s : Fin e → Λ} {t : Fin m → Λ} {φ : Λ →+* Λ} (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red s t φ)
+include hB
+
+theorem finiteNormalization : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ConsOneMulXNormalization.finiteNormalization_of_frobeniusLiftBase p κ Λ red e m s t φ hB
+
+end
+
+section
+variable {p : ℕ} [hp : Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
+  (V : Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PerfectCompleteValuation p O) (Λ κ : Type u) [CommRing Λ] [IsLocalRing Λ] [Field κ] [CharP κ p]
+  {red : Λ →+* κ} {e m : ℕ} {s : Fin e → Λ} {t : Fin m → Λ} {φ : Λ →+* Λ} (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red s t φ)
+include hB
+
+theorem centerLeIffTiltCenterLe_of_reesConditionIffTilt (hReesConditionIffTilt : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.CenterLeIffTiltCenterLeOnChart.ReesConditionIffTiltReesCondition V Λ κ hB) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.CenterLeIffTiltCenterLeOfPrincipalBoundary V Λ κ hB :=
+  centerLeIffTiltCenterLe_of_finiteNormalization V Λ κ hB (finiteNormalization Λ hB) hReesConditionIffTilt
+
+theorem centerLeIffTiltCenterLe_of_integralClosureOfNormBound (hF1 : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.BoundedSeminormsArePullbacks V κ) (hReesPrimesConstantOnPolydisc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ReesPrimesConstantOnPolydisc V Λ κ hB)
+    (hVT : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltIntegralClosureOfNormBound V Λ κ hB) (hVU : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.UntiltIntegralClosureOfNormBound V Λ κ hB)
+    (hTiltReesPrimesEq : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltReesPrimesEqOfMaxNormConstOnPolydisc V Λ κ hB) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.CenterLeIffTiltCenterLeOfPrincipalBoundary V Λ κ hB :=
+  centerLeIffTiltCenterLe_of_reesConditionIffTilt V Λ κ hB (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.reesConditionIffTiltReesCondition_of_normBounds V Λ κ hB hF1 hReesPrimesConstantOnPolydisc hVT hVU hTiltReesPrimesEq)
+
+theorem tubeCorrespondence_of_integralClosureOfNormBound (hReesPrimesConstantOnPolydisc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ReesPrimesConstantOnPolydisc V Λ κ hB) (hVT : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltIntegralClosureOfNormBound V Λ κ hB)
+    (hVU : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.UntiltIntegralClosureOfNormBound V Λ κ hB) (hTiltReesPrimesEq : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltReesPrimesEqOfMaxNormConstOnPolydisc V Λ κ hB) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.BoundaryHomeomorphismCoherent V Λ κ hB :=
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.boundaryHomeomorphismCoherent_of_reesPrimesConstant V Λ κ hB (finiteNormalization Λ hB) hReesPrimesConstantOnPolydisc hVT hVU hTiltReesPrimesEq
+
+theorem tubeCorrespondence_of_reesPrimesConstantOnPolydisc (hReesPrimesConstantOnPolydisc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ReesPrimesConstantOnPolydisc V Λ κ hB) (hTiltReesPrimesEq : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltReesPrimesEqOfMaxNormConstOnPolydisc V Λ κ hB) :
+    Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.BoundaryHomeomorphismCoherent V Λ κ hB :=
+  tubeCorrespondence_of_integralClosureOfNormBound V Λ κ hB hReesPrimesConstantOnPolydisc (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.tiltIntegralClosureOfNormBound_of_frobeniusLiftBase V Λ κ hB) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.untiltIntegralClosureOfNormBound_of_frobeniusLiftBase V Λ κ hB) hTiltReesPrimesEq
+
+theorem tubeCorrespondence : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.BoundaryHomeomorphismCoherent V Λ κ hB :=
+  tubeCorrespondence_of_reesPrimesConstantOnPolydisc V Λ κ hB (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.reesPrimesConstantOnPolydisc_of_frobeniusLiftBase V Λ κ hB) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.tiltReesPrimesEqOfMaxNormConstOnPolydisc_of_frobeniusLiftBase V Λ κ hB)
+
+theorem transferOnTubes_of_transferInCharts (hTR : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.JacobianPolydiscComparison.SncIffTiltSncOnChartOfBoundedSeminorms V Λ κ hB) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.JacobianPolydiscComparison.SncAtCenterIffTiltSnc V Λ κ hB :=
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.JacobianPolydiscComparison.sncAtCenterIffTiltSnc_of_onChart V Λ κ hB hTR (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.chartAxioms_of_frobeniusLiftBase Λ hB) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.varietyProperties Λ hB) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.idealSheafProperties Λ hB)
+    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.valuativePointProperties Λ hB) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.normalizedBlowupProperties Λ hB (finiteNormalization Λ hB))
+    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundations.chartAxioms κ) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundations.varietyProperties κ) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundations.idealSheafProperties κ) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundations.valuativePointProperties κ)
+    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundations.normalizedBlowupProperties κ (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundations.isFrobeniusFinite_of_frobeniusLiftBase hB))
+
+theorem transferNormOnTubes_of_transferNormInCharts (hTR : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.JacobianPolydiscComparison.ExistsSncCoordsSameNormsOnChart V Λ κ hB) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.JacobianPolydiscComparison.ExistsSncCoordsSameNorms V Λ κ hB :=
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.JacobianPolydiscComparison.existsSncCoordsSameNorms_of_onChart V Λ κ hB hTR (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.chartAxioms_of_frobeniusLiftBase Λ hB) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.varietyProperties Λ hB) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.idealSheafProperties Λ hB)
+    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.valuativePointProperties Λ hB) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.normalizedBlowupProperties Λ hB (finiteNormalization Λ hB))
+    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundations.chartAxioms κ) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundations.varietyProperties κ) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundations.idealSheafProperties κ) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundations.valuativePointProperties κ)
+    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundations.normalizedBlowupProperties κ (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundations.isFrobeniusFinite_of_frobeniusLiftBase hB))
+
+theorem idealNormsOnUnitBallEqTilt_of_unitBallCorrespondenceInTiltPair (hBall : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.JacobianPolydiscComparison.UnitBallCorrespondenceInTiltPair V Λ κ hB) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.JacobianPolydiscComparison.IdealNormsOnUnitBallEqTilt V Λ κ hB :=
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.JacobianPolydiscComparison.idealNormsOnUnitBallEqTilt_of_unitBallCorrespondence V Λ κ hB hBall (fun n S _ => everyPointCorrespondsToTilt V n S) (fun n S _ => correspondenceIffNearTeichmullerLift V n S)
+    (fun K Kb _ _ _ _ => existsUntiltPointOfLiftOfBoundaryParameters V Λ K κ Kb hB)
+    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.chartAxioms_of_frobeniusLiftBase Λ hB) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.varietyProperties Λ hB) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.idealSheafProperties Λ hB) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.valuativePointProperties Λ hB)
+    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundations.valuativePointProperties κ)
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltCorrespondence

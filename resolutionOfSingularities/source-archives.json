@@ -1,0 +1,50 @@
+[
+  {
+    "file": "Resolution_part1of8.tar.gz",
+    "size": 6735067,
+    "sha256": "0630df91a482292e0b3256b2e2f8918236bc727d9082c3c0c80caab65b356689",
+    "members": 4329
+  },
+  {
+    "file": "Resolution_part2of8.tar.gz",
+    "size": 6924159,
+    "sha256": "ac5ecf88d66ea21945f5cb007d5afea09ba87d2bb85688c07e271daec0eb04d1",
+    "members": 4151
+  },
+  {
+    "file": "Resolution_part3of8.tar.gz",
+    "size": 7150756,
+    "sha256": "8fcb9f15e7a4a922e1d6ca13345cf37657799cf398e6ab9f3b9109fd2616ba72",
+    "members": 4806
+  },
+  {
+    "file": "Resolution_part4of8.tar.gz",
+    "size": 7657884,
+    "sha256": "2fb9c566411cdf97834b25e45ea5800370ffc0e27121037824f550cab7ed979c",
+    "members": 5695
+  },
+  {
+    "file": "Resolution_part5of8.tar.gz",
+    "size": 6920376,
+    "sha256": "afe224d154327502725afb7c3203bf86e93274b006aa57b6dd52464b52f1dd47",
+    "members": 4721
+  },
+  {
+    "file": "Resolution_part6of8.tar.gz",
+    "size": 7927690,
+    "sha256": "fe515e20768032a7bc573df19fa3f96f2811d1bdc5f29ac51e5bf715247e9b9b",
+    "members": 5885
+  },
+  {
+    "file": "Resolution_part7of8.tar.gz",
+    "size": 8630586,
+    "sha256": "ed596fbfdfc92c1bde6db15127dfdb59492fd4c7f0def67651a8cd0871550820",
+    "members": 5433
+  },
+  {
+    "file": "Resolution_part8of8.tar.gz",
+    "size": 8286435,
+    "sha256": "357b239560323a23f5a705731541ea0e04aa8d109c70128a89d2fd986e04c8cb",
+    "members": 3392
+  }
+]

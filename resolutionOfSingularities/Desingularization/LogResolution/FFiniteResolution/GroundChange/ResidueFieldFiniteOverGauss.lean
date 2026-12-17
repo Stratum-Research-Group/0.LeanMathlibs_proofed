@@ -1,0 +1,17 @@
+import Desingularization.LogResolution.FFiniteResolution.PBasis.NormalizedGroundChange
+import Desingularization.LogResolution.FFiniteResolution.GroundChange.PBasisPowSpan
+import Desingularization.LogResolution.FFiniteResolution.GroundChange.ReductionRelation
+import Desingularization.LogResolution.FFiniteResolution.GroundChange.ResidualIndependence
+import Desingularization.LogResolution.FFiniteResolution.GroundChange.OrthonormalBasisOverAdjoin
+universe u
+
+namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis
+
+variable (p : ℕ) [Fact p.Prime]
+
+theorem existsReductionRelation : ExistsReductionRelation.{u} p := existsReductionRelation_of_existsRingPBasisGenerators p (existsRingPBasisGenerators p) (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.SeparableDenseModel.existsSeparableDenseModel_normed p)
+theorem residueFieldFiniteOverGauss : ResidueFieldFiniteOverGauss.{u} p := residueFieldFiniteOverGauss_of_exists p (existsRingPBasisGenerators p) (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.SeparableDenseModel.existsSeparableDenseModel_normed p)
+theorem isPBasisOfOrthonormal : IsPBasisOfOrthonormal.{u} p := isPBasisOfOrthonormal_of_existsSeparableDenseModel (existsRingPBasisGenerators p) (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.SeparableDenseModel.existsSeparableDenseModel_normed p)
+theorem existsOrthonormalBasisOverAdjoin : ExistsOrthonormalBasisOverAdjoin.{u} p := existsOrthonormalBasisOverAdjoin_of_existsSeparableDenseModel (existsRingPBasisGenerators p) (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.SeparableDenseModel.existsSeparableDenseModel_normed p)
+
+end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis

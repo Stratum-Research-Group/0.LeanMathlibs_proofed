@@ -1,0 +1,14 @@
+import Desingularization.FunctorialResolution.FormalTubes.ValuativeCriterion.IntegralClosure
+import Desingularization.FunctorialResolution.FormalTubes.HahnNorm.Basic
+import Desingularization.FunctorialResolution.FormalTubes.HahnArcLift
+universe u
+
+namespace Desingularization.FunctorialResolution.FormalTubes
+
+theorem valuative_criterion_integralClosure : ValuativeCriterionIntegralClosure.{u} := by
+  exact valuative_criterion_integralClosure_of_basics hahnNorm_properties exists_hahnArc_lift
+
+theorem ideal_eq_of_forall_norm_eq : IntegrallyClosedIdealsEqOfNorms.{u} := by
+  exact ideal_eq_of_forall_norm_eq_of_basics hahnNorm_properties exists_hahnArc_lift
+
+end Desingularization.FunctorialResolution.FormalTubes

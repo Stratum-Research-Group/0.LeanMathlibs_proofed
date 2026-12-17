@@ -1,0 +1,16 @@
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.JetBounds
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.ValuationBoundedSets
+namespace Desingularization.FunctorialResolution.ArtinianChainConstruction.ValuationBoundedSetsFromParts
+universe u
+
+section
+
+noncomputable section
+
+def _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.ValuationBoundedSetLocalizesOfParts : Prop := _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.ChartAlgebraAttainsBound.{u} → _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.ArcPointLiftsFromChartAlgebra.{u} → _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.LocalizedChartAlgebraFG.{u} → _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.ValuationBoundedSetLocalizesOnChartAlgebra.{u}
+
+end
+
+end
+
+end Desingularization.FunctorialResolution.ArtinianChainConstruction.ValuationBoundedSetsFromParts

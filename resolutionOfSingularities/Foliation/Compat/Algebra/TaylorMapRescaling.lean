@@ -1,0 +1,10 @@
+import Foliation.Compat.Algebra.TaylorChartData
+import Foliation.Compat.Algebra.TaylorMapAtPoint
+import Desingularization.SemistableReduction.LogChartAlgebra.TaylorChartData
+import Desingularization.SemistableReduction.LogChartAlgebra.TaylorMapRescaling
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

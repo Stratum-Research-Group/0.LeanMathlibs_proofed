@@ -1,0 +1,48 @@
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ChartMonomialPBasis
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.CorrespondenceExists.TeichmullerSpans
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.CorrespondenceInBall
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TeichmullerLift.TeichmullerLift
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TeichmullerLiftPerfectRing
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.UntiltNormPowerEqTiltNorm.UntiltNormPowerEqTiltNorm
+import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.CorrespondenceChartDistance
+import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.CorrespondenceChartDistanceSupplement
+import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.PolynomialApproximationOfTiltValues
+import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.PolynomialApproximationOfTiltValuesSupplement
+import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.SupBallNormPower
+import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.TeichmullerApproximation
+import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.TeichmullerCorrespondenceSupplement
+import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.TiltNormApproximationSupplement
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.BallPointTheorems
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.BallPointTheoremsSupplement
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.LogChart
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.MonicRootsInUntiltRing
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.RelativeChartDistance
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.UntiltBasic
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.UntiltChartTheorems
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.UntiltLocalRing
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.UntiltNormTheorems
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.WittVectorAdicComplete
+namespace Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.CorrespondenceTheorems
+section
+universe u
+
+variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
+  (V : _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PerfectCompleteValuation p O)
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.correspondsIffInBall (n : ℕ) (S : Type u) [CommRing S] : _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.CorrespondsIffInBall V n S :=
+  _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.correspondsIffInBall_of_untiltNormIsValuation V n S (_root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation V)
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.correspondenceExists (n : ℕ) (S : Type u) [CommRing S] : _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.CorrespondenceExists V n S :=
+  _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.correspondenceExists_of_untiltNormIsValuation V n S (_root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation V) (_root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.isUnitOfDistinguishedDvd V) (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.teichmuller_lift_isPointLift V n S)
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.correspondencePreservesDist (n : ℕ) (S : Type u) [CommRing S] : _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.CorrespondencePreservesDist V n S :=
+  _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.correspondencePreservesDist_of_correspondsIffInBall V n S (_root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation V) (_root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.chartDistUltrametric V n S) (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.exists_unique_teichmuller_lift (p := p) (O := O) n S)
+    (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.teichmuller_lift_isPointLift V n S) (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.correspondsIffInBall V n S)
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.existsPolynomialApproximatingTiltValues (hAC : _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.MonicPolynomialsHaveRoots V) (n : ℕ) (S : Type u) [CommRing S] : _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsPolynomialApproximatingTiltValues V n S :=
+  _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.existsPolynomialApproximatingTiltValues_of_correspondenceExists V n S (_root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation V) (_root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.sharpSurjectiveOfAlgClosed V hAC) (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.correspondenceExists V n S)
+    (_root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.untiltRingMonicHasRoot_of_quotSpanEquivUntiltQuot V (_root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation V) (_root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.wittIsAdicComplete V) (_root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.quotSpanEquivUntiltQuot V)) (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.chartMonomialsFormPBasis n S)
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.CorrespondenceTheorems

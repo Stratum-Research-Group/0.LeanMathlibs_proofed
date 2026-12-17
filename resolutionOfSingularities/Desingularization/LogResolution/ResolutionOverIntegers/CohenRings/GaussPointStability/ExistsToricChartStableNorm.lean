@@ -1,0 +1,32 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.LaurentValueOnBall
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.LaurentExponents
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.ToricChartStableNorm
+namespace Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent end Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent
+namespace Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SaturatedMonomialChart end Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SaturatedMonomialChart
+namespace Desingularization.LogResolution.ExistenceOfResolution.ToricExtension end Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
+namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase
+namespace Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart end Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart
+namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance
+namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity
+namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SaturatedMonomialAlgebra
+open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
+universe u
+variable (k : Type u) [CommRing k] [IsLocalRing k]
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SaturatedMonomialAlgebra.existsChartContainingClosedMoveCenters_of_existsToricChart (hChartDistanceIndependent : ChartLiftSeminorm.ChartDistanceIndependent k) (hX : ChartPointExtendsAlongChartMap.{u})
+    (hA : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.NormalizedBlowupToricChart.ExistsToricChartOfNormalizedBlowup k) (hMonomialChartIntClosed : MonomialChartIntegrallyClosed k) (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k)
+    (hPt : ValuativePointProperties k) (hM : ModelProperties k) : ClosedMoveCenterChart.ExistsChartContainingClosedMoveCenters k :=
+  StableNormOnToricChart.existsChartContainingClosedMoveCenters_of_toricChart k hChartDistanceIndependent hX hA (homogeneousEqSumLaurentMonomials_of_integrallyClosed k hMonomialChartIntClosed) (laurentPolynomialValueConstOnBall k) hB hPt hM
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SaturatedMonomialAlgebra.stableNormLocallyHomogeneousMax_of_existsToricChart (hChartDistanceIndependent : ChartLiftSeminorm.ChartDistanceIndependent k) (hX : ChartPointExtendsAlongChartMap.{u})
+    (hA : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.NormalizedBlowupToricChart.ExistsToricChartOfNormalizedBlowup k) (hMonomialChartIntClosed : MonomialChartIntegrallyClosed k) (hCJ : StableNormOnToricChart.AdmissibleIdealMonomialGeneratorsAway k)
+    (hZL : ToricChartLocalization.ClosedMoveOfLiftInBall k) (hMemAwayOfValuationLeOne : StableNormOnToricChart.MemAwayOfValuationLeOne k) (hM : ModelProperties k) (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (hPt : ValuativePointProperties k) : ClosedOpenMoves.StableNormLocallyHomogeneousMax k :=
+  StableNormOnToricChart.stableNormLocallyHomogeneousMax_of_toricChart k hChartDistanceIndependent hX hA (homogeneousEqSumLaurentMonomials_of_integrallyClosed k hMonomialChartIntClosed) (laurentPolynomialValueConstOnBall k) hCJ hZL hMemAwayOfValuationLeOne hM hB hPt
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SaturatedMonomialAlgebra.closedMoveSupLeOfSameImage_of_existsToricChart (hChartDistanceIndependent : ChartLiftSeminorm.ChartDistanceIndependent k) (hX : ChartPointExtendsAlongChartMap.{u})
+    (hA : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.NormalizedBlowupToricChart.ExistsToricChartOfNormalizedBlowup k) (hMonomialChartIntClosed : MonomialChartIntegrallyClosed k) (hCJ : StableNormOnToricChart.AdmissibleIdealMonomialGeneratorsAway k)
+    (hZL : ToricChartLocalization.ClosedMoveOfLiftInBall k) (hM : ModelProperties k) (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (hPt : ValuativePointProperties k) :
+    ClosedMoveSupremum.ClosedMoveSupLeOfSameImage k :=
+  StableNormOnToricChart.closedMoveSupLeOfSameImage_of_toricChart k hChartDistanceIndependent hX hA (homogeneousEqSumLaurentMonomials_of_integrallyClosed k hMonomialChartIntClosed) (laurentPolynomialValueConstOnBall k) hCJ hZL hM hB hPt
+
+end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SaturatedMonomialAlgebra

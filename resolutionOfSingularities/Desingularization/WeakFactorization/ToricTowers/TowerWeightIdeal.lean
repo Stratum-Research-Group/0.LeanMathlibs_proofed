@@ -1,0 +1,23 @@
+import Desingularization.WeakFactorization.ToricTowers.WeightIdeal.WeightIdealSheaf
+import Desingularization.WeakFactorization.ToricTowers.GradedIdealSheaves
+import Desingularization.SemistableReduction.FunctionFieldModels.BirationalModelPropertiesSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.FunctionFieldModelSupplement
+import Desingularization.SemistableReduction.LocalMonomialization.MonomializationReductionsSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.CloseUpSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.GoodLocusPropertiesSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.IdealSheafBasicsSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.LocallyGeneratedIdealsSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.LogChartLocalPropertiesSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.SncOfEtaleLogChartSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.ValuativeBlowupPropertiesSupplement
+import Desingularization.StatementDefinitionsSupplement
+namespace Desingularization.WeakFactorization.ToricTowers
+
+universe u
+
+theorem tower_weight_ideal_is_ideal_sheaf (k : Type u) [Field k] [PerfectField k] : Desingularization.WeakFactorization.ToricTowers.TowerWeightIdealIsIdealSheaf k := by
+  exact tower_weight_ideal_is_ideal_sheaf_of k
+    (Desingularization.WeakFactorization.WallCharts.ToricLogCharts.toric_chart_of_isChartAt k)
+    (twist_ideal_is_local k) (graded_ideal_is_ideal_sheaf k)
+
+end Desingularization.WeakFactorization.ToricTowers

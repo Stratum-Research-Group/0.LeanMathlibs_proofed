@@ -1,0 +1,9 @@
+import Desingularization.SemistableReduction.GoodOpenLoci.ParamsSnoc
+import Desingularization.SemistableReduction.GoodOpenLoci.LetterOfBaseAtIntegerConstants
+import Desingularization.SemistableReduction.EquivariantFamilies.HenselianInverseSetup
+namespace Desingularization.SemistableReduction.EquivariantActions
+universe u x
+
+theorem specWordAtSemiInvariant : SpecWordAtSemiInvariant.{u, x} := specWordAtSemiInvariant_of_exists_setup existsSetupWithHenselianInverse existsLetterOfBaseAtIntegerConstants
+
+end Desingularization.SemistableReduction.EquivariantActions

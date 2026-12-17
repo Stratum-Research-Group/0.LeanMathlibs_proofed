@@ -1,0 +1,35 @@
+import Desingularization.FunctorialResolution.ChainConstruction.RegularChartChains
+import Desingularization.FunctorialResolution.ChainConstruction.FormalRegularityByGluing
+import Desingularization.FunctorialResolution.ChainConstruction.HeightBoundOfCover
+import Desingularization.FunctorialResolution.ChainConstruction.ChartRegularity.PrimeCharts
+import Desingularization.FunctorialResolution.ChainConstruction.ChartRegularity.Localization
+import Desingularization.FunctorialResolution.ChainConstruction.NormalizedChartIso
+import Desingularization.FunctorialResolution.BlowupChartTransport.ChartRegularityByDescent
+import Desingularization.FunctorialResolution.BlowupChartFiniteness.FiniteGeneration
+import Desingularization.FunctorialResolution.TorusInvariantDescent.PsiIdealDescent
+import Desingularization.FunctorialResolution.ValuativeIdealBounds.PointLiftsToChart
+import Desingularization.FunctorialResolution.ChainConstruction.RegularChartDescent
+import Desingularization.HironakaResolution.Schemes.IdealSheafDataSupplement
+import Desingularization.LogResolution.PresentationChains.PresentationFamiliesSupplement
+import Desingularization.StatementDefinitionsSupplement
+universe u
+
+namespace Desingularization.FunctorialResolution.ChainConstruction
+
+theorem valuative_bound_gluing : ValuationBoundGluing.{u} := by
+  exact valuativeGluing_of_ingredients valuationIdealIsIntegralClosureOnCharts
+    ChartRegularity.normalizedBlowupRegularOverIntegralClosure
+    ChartRegularity.normalizedBlowupRegularOverIsLocal
+
+theorem exists_good_chain_of_chart_regularity (hL : TubeChartLocalization.{u}) : ExistsGoodChain.{u} := by
+  have hF : NormalizedChartRegularity.{u} :=
+    formalRegularity_of_localization_gluing hL valuative_bound_gluing
+  have hDe : ValuativeIdealBounds.PsiIdealDescends.{u} :=
+    TorusInvariantDescent.psiIdealDescends_of_lift ValuativeIdealBounds.pointLiftsToChart
+  have hReg : RegularNormalizedChart.{u} :=
+    regular_chart_of_iso_of_descent normalized_chart_iso
+      (BlowupChartTransport.chart_regularity_of_descent normalized_chart_iso hF hDe)
+  exact regular_chart_chain_of_arc_regularity hF hDe
+    BlowupChartFiniteness.localized_chart_algebra_fg hReg
+
+end Desingularization.FunctorialResolution.ChainConstruction

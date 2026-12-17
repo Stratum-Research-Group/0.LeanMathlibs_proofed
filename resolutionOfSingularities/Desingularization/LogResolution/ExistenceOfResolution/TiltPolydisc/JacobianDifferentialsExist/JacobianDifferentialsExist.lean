@@ -1,0 +1,30 @@
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.BoundaryValuationConditions
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ChartLocalizationDescentCriteria
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsTiltChartPresentation.LogChartHomCast
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.LogJacobianDeterminant.DeterminantFormula
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.PAdicIntegersCase.PAdicIntegersCase
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TiltLiftComparison
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.UntiltChartAtCenterOverIntLocalization
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.UntiltJacobianChartExistence
+import Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartExistenceCharP.TrivialEquationRank
+import Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartRankFormula
+import Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.FiniteTypeChartOverIntLocalization
+import Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.LogLiftOfTrivialEquation
+import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.MonomialDivisibility
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.UntiltBasic
+namespace Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.JacobianDifferentialsExist.JacobianDifferentialsExist
+section
+universe u
+
+variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
+
+section
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.JacobianDifferentialsExist.exists_jacobian_differential_relation (V : _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PerfectCompleteValuation p O) : ∀ (n : ℕ) (S S' : Type u) [CommRing S] [CommRing S'], _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsJacobianDifferentialRelation V n S S' :=
+  fun n S S' _ _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.logJacobianDeterminantFormula V n S S'
+
+end
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.JacobianDifferentialsExist.JacobianDifferentialsExist

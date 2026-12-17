@@ -1,0 +1,36 @@
+import Desingularization.LogResolution.FFiniteResolution.PBasis.PDegreeTranscendenceDegree
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.FFiniteReduction
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.FaceRadicalPrime
+import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.LogChartsOverPerfectField
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LogCharts.LogChartConditions
+open Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LogCharts Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing
+universe u
+variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
+theorem logChartRingPointsGood : LogChartRingPointsGood k := Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.GoodPointProperties.logChartRingPointsGood k
+theorem logChartRingAdjoinSaturated : LogChartRingAdjoinSaturated k := Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.GoodPointProperties.logChartRingAdjoinSaturated k
+theorem strictNormalCrossingsRegularFFinite : Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.SncIffRegularMonomialBoundary k := by
+  have : Fact (ringExpChar k).Prime := ⟨(GoodPointProperties.ringExpChar_prime_and_charP k).1⟩
+  exact GoodPointProperties.sncIffRegularMonomialBoundary_of_pDegreeAddTrdeg k (Desingularization.LogResolution.PBasisDegree.PDegree.pDegreeAddTrdeg _)
+theorem regularPointGoodFFinite : RegularPointIsGood k := GoodPointProperties.regularPointIsGood k
+theorem taylorStableIdealIsMonomial : TaylorStableIdealIsMonomial k := Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.GoodPointProperties.taylorStableIdealIsMonomial k
+theorem chartExistsPointOfFace : ChartExistsPointOfFace k := Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.GoodPointProperties.chartExistsPointOfFace k
+theorem faceIsPrimeFFinite : FaceComplementSpanIsPrime k := GoodPointProperties.faceComplementSpanIsPrime k
+theorem logCoordUnitMonomialExponentZero : LogCoordUnitMonomialExponentZero k := Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.GoodPointProperties.logCoordUnitMonomialExponentZero k
+theorem chartUnitExponentMemFaceClosure : ChartUnitExponentMemFaceClosure k := Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.GoodPointProperties.chartUnitExponentMemFaceClosure k
+theorem stratumConditionFFinite : FreeCoordinatesEmptyOfMonomialRadical k := GoodPointProperties.freeCoordinatesEmptyOfMonomialRadical k
+theorem goodPointHasLogChartRing : GoodPointHasLogChartRing k := Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.GoodPointProperties.goodPointHasLogChartRing k
+
+theorem strictNormalCrossingsRegular : SncIffRegularMonomialBoundary k := ReductionToFFinite.strictNormalCrossingsRegular_of_fFinite k (strictNormalCrossingsRegularFFinite k)
+theorem logChartTaylorMapExistsUnique : LogChartTaylorMapExistsUnique k := ReductionToFFinite.logChartTaylorMapExistsUnique_of_logChartRingTaylorExistsUnique k (GoodPointProperties.logChartRingTaylorExistsUnique k)
+theorem logChartFaceIsUnitFace : LogChartFaceIsUnitFace k := ReductionToFFinite.logChartFaceIsUnitFace_of_chartExistsPointOfFace k (chartExistsPointOfFace k)
+theorem logChartOnBasicOpen : LogChartOnBasicOpen k := ReductionToFFinite.logChartOnBasicOpen_of_goodPointHasLogChartRing k (goodPointHasLogChartRing k)
+theorem separatingBasis : LogCoordIsPBasis k := ReductionToFFinite.separatingBasis_of_fFinite k (GoodPointProperties.logCoordPBasisTaylorIntegral k)
+theorem taylorAtPoint : TaylorMapExistsUniqueAtPoint k := ReductionToFFinite.taylorAtPoint_of_fFinite k (GoodPointProperties.taylorMapExistsUnique k)
+theorem taylorStableIdealMonomial : TaylorStableIdealMonomial k := ReductionToFFinite.taylorStableIdealMonomial_of_taylorStableIdealIsMonomial k (taylorStableIdealIsMonomial k)
+theorem monomialUnitExponentEqZero : MonomialUnitExponentEqZero k := ReductionToFFinite.monomialUnitExponentEqZero_of_logCoordUnitMonomialExponentZero k (logCoordUnitMonomialExponentZero k)
+theorem logChartUnitExponentMemUnitFace : LogChartUnitExponentMemUnitFace k := ReductionToFFinite.logChartUnitExponentMemUnitFace_of_chartUnitExponentMemFaceClosure k (chartUnitExponentMemFaceClosure k)
+theorem stratumCondition : NoFreeParamsAtMonomialPoint k := ReductionToFFinite.stratumCondition_of_fFinite k (stratumConditionFFinite k)
+theorem logChartSaturatedBaseChange : LogChartSaturatedBaseChange k := ReductionToFFinite.logChartSaturatedBaseChange_of_logChartRingAdjoinSaturated k (logChartRingAdjoinSaturated k)
+theorem logChartPointHasLogCoord : LogChartPointHasLogCoord k := ReductionToFFinite.logChartPointHasLogCoord_of_logChartRingPointsGood k (logChartRingPointsGood k)
+theorem faceIsPrime : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ToricModels.FaceRadicalIsPrime k := faceRadicalIsPrime_of_faceComplementSpanIsPrime k (faceIsPrimeFFinite k)
+end Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LogCharts.LogChartConditions

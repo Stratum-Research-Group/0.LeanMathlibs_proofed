@@ -1,0 +1,14 @@
+import Desingularization.FunctorialResolution.GoodSetups.Definitions
+import Desingularization.FunctorialResolution.GoodSetups.PolynomialBaseSmoothness
+import Desingularization.FunctorialResolution.GoodSetups.PullbackOfBases
+import Desingularization.FunctorialResolution.GoodSetups.PushedSmoothness
+namespace Desingularization.FunctorialResolution.GoodSetups.PullbackAssembly
+universe u
+
+section
+
+theorem _root_.Desingularization.FunctorialResolution.GoodSetups.base_conditions_pullback : _root_.Desingularization.FunctorialResolution.GoodSetups.GoodBasePullsBack.{u} := _root_.Desingularization.FunctorialResolution.GoodSetups.base_pullback_of_smooth _root_.Desingularization.FunctorialResolution.GoodSetups.pushed_map_of_smooth _root_.Desingularization.FunctorialResolution.GoodSetups.polyBase_map_of_smooth
+
+end
+
+end Desingularization.FunctorialResolution.GoodSetups.PullbackAssembly

@@ -1,0 +1,17 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.QuasiExcellentRings.LocalResolutionReduction
+import Desingularization.LogResolution.ResolutionOverIntegers.ProjectiveModels.SmoothInCharacteristicZero
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.QuasiExcellentRings.LocalizationQuasiExcellenceProperties
+import Desingularization.LogResolution.ResolutionOverIntegers.ProjectiveModels.RationalFiberReduced
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+
+universe u
+
+namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CohenStructureAndGRings.ExistsBlowupRegularAtCharZeroPoints
+
+open Desingularization.LogResolution.ExistenceOfResolution Desingularization.LogResolution.ExistenceOfResolution.BlowupFlatBaseChange
+
+set_option backward.isDefEq.respectTransparency.types false in
+instance instIsAffineHomGenericFiberToScheme {X : Scheme.{u}} (s : X ⟶ Spec uliftInt.{u}) : IsAffineHom (genericFiberToScheme s) :=
+  MorphismProperty.pullback_fst _ _ (inferInstance : IsAffineHom (Spec.map intCastRat.{u}))
+
+end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CohenStructureAndGRings.ExistsBlowupRegularAtCharZeroPoints

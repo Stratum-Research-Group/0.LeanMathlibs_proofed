@@ -1,0 +1,16 @@
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharacteristic.NormalizationAtForms.HorizontalMonomialMaximalIdeal
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharacteristic.LevelProperties
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.CoherenceAtChartsAndPoints
+open scoped NNReal
+
+universe u
+namespace Desingularization.SemistableReduction.LevelIdeals
+
+theorem taylorStableIdealEqSpanTerms_of_isDiscreteBase {k : Type u} [Field k] (vk : Valuation k ℝ≥0) [Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield vk] (hD : IsDiscreteBase vk) : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.LogCharts.TaylorStableIdealEqSpanTerms vk :=
+  taylorStableIdealEqSpanTerms_of_isMonomial vk (MonomialHasseExpansion.stableIdealIsMonomialHorizontal_of_isDiscreteBase vk hD (Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.specLocalizationProperties_of_isCoherentAtChartsAndPoints k (isCoherentAtChartsAndPoints_of_isDiscreteBase hD)))
+    (MonomialHasseExpansion.stableIdealIsMonomialVertical_of_isDiscreteBase MonomialHasseExpansion.monomialsInSubalgebra MonomialHasseExpansion.logHasseMonomialFormula MonomialHasseExpansion.verticalMaximalIdealEqSpanMonomials MonomialHasseExpansion.exponentMonoidFG MonomialHasseExpansion.existsApproxConstantLift
+      (MonomialHasseExpansion.stableIdealSpannedByMonomials_of_unitMonomialExpansionExists MonomialHasseExpansion.unitMonomialExpansionExists) vk hD (Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.specLocalizationProperties_of_isCoherentAtChartsAndPoints k (isCoherentAtChartsAndPoints_of_isDiscreteBase hD)))
+
+theorem taylorSeparationAtEveryLevel : TaylorSeparationAtEveryLevel.{u} := fun _ _ _ _ L => taylorStableIdealEqSpanTerms_of_isDiscreteBase L.valuation (isDiscreteBase_discreteSubfieldOver L)
+
+end Desingularization.SemistableReduction.LevelIdeals

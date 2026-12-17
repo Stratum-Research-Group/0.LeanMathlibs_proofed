@@ -1,0 +1,10 @@
+import Foliation.Compat.Algebra.DominatingDvr
+import Foliation.Compat.Algebra.IdealSheafAndBlowupProperties
+import Desingularization.SemistableReduction.LogChartAlgebra.IntegralClosureAndIdealSheaves
+import Desingularization.SemistableReduction.LogChartAlgebra.ValuativeCriterion
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

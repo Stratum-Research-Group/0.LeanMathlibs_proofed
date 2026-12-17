@@ -1,0 +1,27 @@
+import Desingularization.FunctorialResolution.JetTubes.ChartMapsForAllSetups
+import Desingularization.FunctorialResolution.JetTubes.JetSetup.PointExtensions
+import Desingularization.FunctorialResolution.JetTubes.JetSetup.CoordinateMapInjectivity
+import Desingularization.HironakaResolution.Schemes.IdealSheafDataSupplement
+import Desingularization.LogResolution.PresentationChains.PresentationFamiliesSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.BirationalModelPropertiesSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.FunctionFieldModelSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.RegularParametersSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.CloseUpSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.IdealSheafBasicsSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.LocallyGeneratedIdealsSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.ValuativeBlowupPropertiesSupplement
+import Desingularization.SemistableReduction.SeriesFamilies.DeformationDefs
+import Desingularization.StatementDefinitionsSupplement
+universe u
+
+namespace Desingularization.FunctorialResolution.JetTubes
+
+theorem coordinate_map_injective_all_setups : InjectivityPropertyForAll.{u} := by
+  intro k _ A K _ _ _ _ Q q m _ S
+  exact S.coordinate_map_injective
+
+theorem point_extensions_match_all_setups : PointPropertyForAll.{u} := by
+  intro k _ A K _ _ _ _ Q q m _ S
+  exact S.point_extensions_match_coordinates
+
+end Desingularization.FunctorialResolution.JetTubes

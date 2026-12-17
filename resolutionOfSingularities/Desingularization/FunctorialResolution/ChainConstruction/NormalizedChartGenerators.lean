@@ -1,0 +1,19 @@
+import Desingularization.FunctorialResolution.ChainConstruction.ChartSetInSpan
+import Desingularization.FunctorialResolution.NormalizedChartCompatibility.ChartSets
+import Desingularization.FunctorialResolution.NormalizedChartIdeals.ChartImage
+import Desingularization.FunctorialResolution.ChainConstruction.FiniteIntegralClosure
+import Desingularization.HironakaResolution.Schemes.IdealSheafDataSupplement
+import Desingularization.LogResolution.PresentationChains.PresentationFamiliesSupplement
+import Desingularization.StatementDefinitionsSupplement
+universe u
+
+namespace Desingularization.FunctorialResolution.ChainConstruction
+
+theorem exists_normalized_chart_generators : ExistsBlowupCenterGenerators.{u} := by
+  exact exists_normalized_chart_generators_of_compatible_power_agree
+    NormalizedChartCompatibility.normalized_chart_sets_compatible
+    NormalizedChartIdeals.exists_pow_subset_normalizedChartImage
+    NormalizedChartIdeals.normalizedChartSet_eq_and_diagonal_eq
+    integralClosure_fg
+
+end Desingularization.FunctorialResolution.ChainConstruction

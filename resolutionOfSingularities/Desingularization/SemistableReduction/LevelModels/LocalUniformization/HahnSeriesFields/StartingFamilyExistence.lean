@@ -1,0 +1,18 @@
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HahnSeriesFields.ChartShiftFixingParametersOfLargeHahnField
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HahnSeriesFields.ShiftRadiusOverHahnField
+import Desingularization.SemistableReduction.LevelModels.StableChartTheorem.HahnEmbedding
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HahnSeriesFields.LargeCompleteHahnField
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HahnSeriesFields.StartingFamiliesOverValuedGround
+namespace Desingularization.SemistableReduction.TerminalPresentations.AbsorbingWords
+open Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases
+
+universe u
+
+theorem existsStartingFamily_of_existsShiftRadius (hHahnFieldIsLargeAndComplete : HahnFieldIsLargeAndComplete.{u}) : ExistsShiftRadiusOverValuedGround.{u} → ValuationAtlases.ExistsStartingFamilyForHahnGround.{u} :=
+  fun hA => existsStartingFamilyForHahnGround_of_existsShiftRadius hA (existsChartShiftFixingParams_of_hahnFieldIsLarge hHahnFieldIsLargeAndComplete) hHahnFieldIsLargeAndComplete
+
+theorem existsStartingFamily_of_divisorOfMonomialIsMonomial (hHahnFieldIsLargeAndComplete : HahnFieldIsLargeAndComplete.{u})
+    (hDv : Desingularization.SemistableReduction.LevelSubrings.ForallHahnGround.{u} fun _ _ gr κ _ _ _ _ => Desingularization.SemistableReduction.TerminalPresentations.ValuationCharts.DivisorOfMonomialIsMonomial gr.Eb (AbsorbingWords.RealHahnSeriesField κ) (normValuation _)) : ValuationAtlases.ExistsStartingFamilyForHahnGround.{u} :=
+  existsStartingFamily_of_existsShiftRadius hHahnFieldIsLargeAndComplete (existsShiftRadiusOverValuedGround_of_hahnField hHahnFieldIsLargeAndComplete hDv)
+
+end Desingularization.SemistableReduction.TerminalPresentations.AbsorbingWords

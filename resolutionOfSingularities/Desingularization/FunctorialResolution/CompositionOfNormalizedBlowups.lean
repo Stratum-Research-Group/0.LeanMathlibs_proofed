@@ -1,0 +1,15 @@
+import Desingularization.FunctorialResolution.Composition.FiniteCompositionOfNormalizedBlowups
+import Desingularization.FunctorialResolution.CompositionFiniteness.FinitenessOfComposition
+import Desingularization.FunctorialResolution.CartierPullback.PullbackIdeal
+import Desingularization.HironakaResolution.Schemes.IdealSheafDataSupplement
+import Desingularization.StatementDefinitionsSupplement
+universe u
+
+namespace Desingularization.FunctorialResolution
+
+theorem normalizedBlowup_comp : Ingredients.NormalizedBlowupComp.{u} := by
+  have hK : Composition.ComposedIdealPullback.{u} := CartierPullback.pullback_ideal_le
+  exact Composition.normalizedBlowup_comp_of_pullback_finite hK
+    (CompositionFiniteness.compositionFinite_of_composedIdealPullback hK)
+
+end Desingularization.FunctorialResolution

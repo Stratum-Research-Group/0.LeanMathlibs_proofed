@@ -1,0 +1,9 @@
+import Foliation.Compat.Algebra.TubeTopologyProperties
+import Foliation.Compat.Patching.NormalizedBlowupIntegrallyClosed
+import Desingularization.SemistableReduction.LogChartAlgebra.TubeSeparationBasic
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

@@ -1,0 +1,11 @@
+import Foliation.AllRanks.Global.Assembly.GoodAtClosedPointsProof
+import Foliation.AllRanks.Global.Assembly.ReductionUnconditional
+
+universe u
+
+namespace Foliation.AllRanks.Global.Assembly
+
+theorem foliationReductionAnyRankGoodAtClosedPoints : FoliationReductionAnyRankGoodAtClosedPoints.{u} :=
+  foliationReductionAnyRankGoodAtClosedPoints_of_foliationReductionAnyRank foliationReductionAnyRank
+
+end Foliation.AllRanks.Global.Assembly

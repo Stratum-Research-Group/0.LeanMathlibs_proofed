@@ -1,0 +1,10 @@
+import Desingularization.LogResolution.StableChartRefinement.PushedJacobianBound
+import Desingularization.LogResolution.StableChartRefinement.JacobianDerivationsOfMonomialization
+import Desingularization.LogResolution.StableChartRefinement.PushedBallLemma
+import Desingularization.LogResolution.StableChartRefinement.PushedValuationWithFamilies
+import Desingularization.LogResolution.StableChartRefinement.PushedValuation
+universe u
+namespace Desingularization.LogResolution.PushedBall.PushedValuation
+theorem pushedJacobianBound : PushedJacobianBound.{u} := JacobianBound.pushedJacobianBound_of_jacobianDerivationsAmbient jacobianDerivationsAmbient
+theorem liftsCloseMovesOfFull : LiftsCloseMovesOfFull.{u} := liftsCloseMovesOfFull_of_pushedJacobianBound pushedJacobianBound PushedBall.pushedBallLemmaOfMem.{u}
+end Desingularization.LogResolution.PushedBall.PushedValuation

@@ -1,0 +1,24 @@
+import Foliation.Curves.GlobalStep.VeryGoodPointStatements
+import Foliation.Curves.GlobalStep.ModelComparisonConclusion
+import Foliation.Curves.GlobalStep.LcLocusClosed
+import Foliation.Curves.GlobalStep.InitialModel
+import Foliation.Curves.GlobalStep.GenericPointIsVG
+
+namespace Foliation.Curves.GlobalStep
+open Statement.CompleteModels
+
+universe u
+
+theorem existsLogCanonicalModificationPrincipalizing_of_preGoodNeighbourhood_genericPointVeryGood (hLOC : PreGoodNeighbourhoodOfStrictTransform.{u}) (hG : GenericPointVeryGood.{u}) : ExistsLogCanonicalModificationPrincipalizing.{u} :=
+  existsLogCanonicalModificationPrincipalizing_of_preGoodModels normalizedBlowupOfSingularIdealIsModel (modelDominatedByPreGoodModel_of_preGoodNeighbourhood hLOC hG) (wholePreGoodModelResolves_of_singularLocusClosedByIdeal singularLocusClosedByIdeal)
+
+theorem existsLogCanonicalModification_of_preGoodNeighbourhood_genericPointVeryGood (hLOC : PreGoodNeighbourhoodOfStrictTransform.{u}) (hG : GenericPointVeryGood.{u}) : ExistsLogCanonicalModification.{u} :=
+  existsLogCanonicalModification_of_principalizing (existsLogCanonicalModificationPrincipalizing_of_preGoodNeighbourhood_genericPointVeryGood hLOC hG)
+
+theorem existsLogCanonicalModificationPrincipalizing_of_preGoodNeighbourhood (hLOC : PreGoodNeighbourhoodOfStrictTransform.{u}) : ExistsLogCanonicalModificationPrincipalizing.{u} :=
+  existsLogCanonicalModificationPrincipalizing_of_preGoodNeighbourhood_genericPointVeryGood hLOC genericPointVeryGood
+
+theorem existsLogCanonicalModification_of_preGoodNeighbourhood (hLOC : PreGoodNeighbourhoodOfStrictTransform.{u}) : ExistsLogCanonicalModification.{u} :=
+  existsLogCanonicalModification_of_principalizing (existsLogCanonicalModificationPrincipalizing_of_preGoodNeighbourhood hLOC)
+
+end Foliation.Curves.GlobalStep

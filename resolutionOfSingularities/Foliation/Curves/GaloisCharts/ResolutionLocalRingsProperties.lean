@@ -1,0 +1,15 @@
+import Foliation.Curves.GaloisCharts.ResolutionContainsBaseSeparatedRegular
+import Foliation.Curves.GaloisCharts.ResolutionCompleteness
+import Foliation.Curves.GaloisCharts.ResolutionIsoOverSmoothLocusProof
+import Foliation.Curves.GaloisCharts.ResolutionDerivationStability
+import Foliation.Curves.GaloisCharts.ResolutionEquivariantAffineCover
+import Foliation.Curves.GaloisCharts.ResolutionAutomorphismStability
+
+universe u
+
+namespace Foliation.Curves.GaloisCharts
+
+theorem resolutionLocalRingsProperties : ResolutionLocalRingsProperties.{u} :=
+  resolutionLocalRingsProperties_of_clauses resolutionLocalRingsContainBase resolutionLocalRingsSeparated resolutionLocalRingsComplete resolutionLocalRingsRegular resolutionIsoOverSmoothLocus resolutionLocalRingsDerivationStable resolutionLocalRingsAutStable resolutionEquivariantSmoothAffineCover
+
+end Foliation.Curves.GaloisCharts

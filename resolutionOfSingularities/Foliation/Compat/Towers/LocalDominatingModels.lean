@@ -1,0 +1,11 @@
+import Foliation.Compat.Resolution.PerfectBaseField
+import Foliation.Compat.Towers.LocalizedFrames
+import Foliation.Compat.Patching.PointwiseToGerm
+import Foliation.Compat.Resolution.ProjectiveResolutionPrimeChar
+import Desingularization.SemistableReduction.LocalDominatingModels.LocalDominatingModels
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

@@ -1,0 +1,40 @@
+import Desingularization.SemistableReduction.SncBlowups.StableIdealsRestrictPullBack
+import Desingularization.LocalUniformization.PerfectBaseField
+import Desingularization.SemistableReduction.LevelModels.ChartPresentations.PresentationChains.ChartFamily
+import Desingularization.SemistableReduction.LevelModels.ChartPresentations.PresentationChains.ChainLifting
+import Desingularization.SemistableReduction.LevelModels.ChartPresentations.GluedCharts.RestrictionCoefficients
+import Desingularization.SemistableReduction.LevelModels.ChartPresentations.GluedCharts.RestrictionIdealStable
+import Desingularization.SemistableReduction.LevelModels.ChartPresentations.GluedCharts.PreimageIntegralClosure
+import Desingularization.SemistableReduction.LevelModels.ChartPresentations.GluedCharts.Restriction
+import Desingularization.SemistableReduction.Patching.SncChartsAndGluing
+import Desingularization.SemistableReduction.GlobalPresentations.LogBlowupsAndTaylorIdeals
+import Desingularization.SemistableReduction.LevelModels.ChartPresentations.CentersOnNormalizedBlowups.SemistableReductionHypotheses
+import Desingularization.SemistableReduction.LevelModels.ChartPresentations.UniformizerFrames.LocalizedFrameCompatibility
+import Desingularization.SemistableReduction.LevelModels.ChartPresentations.UniformizerFrames.UniformizerFrame
+import Desingularization.SemistableReduction.LocalDominatingModels.LocalDominatingModels
+import Desingularization.SemistableReduction.LocalDominatingModels.LocalizedFrames
+import Desingularization.CubePatching.PointwiseToGerm
+import Desingularization.SemistableReduction.ProjectiveResolution.ProjectiveResolutionPrimeChar
+namespace Desingularization.SemistableReduction.BlowupFamilies.StableClosureSnc
+open Desingularization.SemistableReduction Desingularization
+open Desingularization.SemistableReduction.SingularLocusIdeals
+open Desingularization.SemistableReduction.BallPresentations hiding PresentationChain PresentationChain.CodimLE PresentationChain.IsGaussPoint PresentationChain.IsStable PresentationChain.IsPresentationWordAt ChainLiftsToBlowup CodimLEBlowupAndUnitIdeal PresentationFamily PresentationFamily.presentationsAt PresentationFamily.IsStable PresentationFamily.IsStrictlyStable GaussPointUnique GaussPointSeparation StableIdealClosureProperties
+open Desingularization.SemistableReduction.BlowupFamilies.PresentationChain
+open Desingularization.SemistableReduction.BirationalAlgebra
+open Desingularization.SemistableReduction.GermFamilies.ResolutionHypotheses hiding BlowupCompositionStable ExistsIdealSeeingOnRegion Hypotheses MonomialIdealStrictlyStable IsStableUnderIdealOps
+open Desingularization.SemistableReduction.BlowupFamilies.SemistableCenters.PrincipalizingMonomialBlowup
+open Desingularization.SemistableReduction.Cubes hiding LocalizedFrame LocalizedFrame.ExistsIdealSeeingOnRegion LocalizedFrame.BoundsMutually LocalizedFrame.ExistsIdealSeeingOfLowerCodim LocalizedFrame.Point LocalizedFrame.ExistsIdealSeeingOfSmaller LocalizedFrame.IsStable LocalizedFrame.space LocalizedFrame.levelSet LocalizedFrame.CodimLE LocalizedFrame.effectiveDim LocalizedFrame.idealNorm LocalizedFrame.unitIdeal LocalizedFrame.rank LocalizedFrame.uniformizerIdeal IsFrameLocalization LocalizationProperties
+open Desingularization.SemistableReduction.BlowupFamilies.LocalizedFrame
+open Desingularization.SemistableReduction.BallFamilies
+universe u
+
+theorem restrictionPreservesStability_of_hasTorusPresentations {k : Type u} [Field k] [Desingularization.PerfectBaseField k] (hR : NormalizedClosureProperties k) (hT : StrictStabilityProperties k) (hB : SubalgebraSpectrumProperties k)
+    (hV : NormalVarietyProperties k) (hI : CoherentIdealProperties k) (hIc : IntegralClosureProperties k) (hTor : HasTorusPresentations k) (hK : CoeffPreservationProperties k) : RestrictionPreservesStability k := by
+  intro A K' _ _ F' c' ξ ρ φ hres hφ _
+  refine ⟨?_, ?_⟩
+  · intro σ hσ hφσ
+    exact RestrictionPreservesStability.isStable_restrictionIdeal_of_isRestriction hR hB hV hI hIc hTor hK A F' c' ξ ρ φ hres hφ σ hσ hφσ
+  · intro J' hJ'
+    exact RestrictionPreservesStability.isStable_preimageIdeal_integralClosureIdeal hR hT hB hV hI hIc hTor hK A F' c' ξ ρ φ hres hφ J' hJ'
+
+end Desingularization.SemistableReduction.BlowupFamilies.StableClosureSnc

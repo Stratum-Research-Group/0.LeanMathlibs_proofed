@@ -1,0 +1,99 @@
+import Desingularization.LocalUniformization.PerfectBaseField
+import Desingularization.SemistableReduction.PthRootSeries.RadicialFiberExtensionOfHomogeneity
+import Desingularization.SemistableReduction.PthRootSeries.ArcOverconvergenceCharP
+import Desingularization.SemistableReduction.PthRootSeries.FiberConstantDescent
+import Desingularization.SemistableReduction.PthRootSeries.QuotientBaseChangeCharP
+import Desingularization.SemistableReduction.PthRootSeries.IntegralDisplacementAlongContraction
+import Desingularization.SemistableReduction.PthRootSeries.LineFlowExistence
+import Desingularization.SemistableReduction.PthRootSeries.BaseMapHomogeneity
+import Desingularization.SemistableReduction.PthRootSeries.ResidueCoordinates
+import Desingularization.SemistableReduction.PthRootSeries.IndependentReductions
+import Desingularization.SemistableReduction.PthRootSeries.KernelCoordinates
+import Desingularization.SemistableReduction.PthRootSeries.ModelOfKernelCoordinates
+import Desingularization.ReductionOrder.NilpotentDerivation
+import Desingularization.SemistableReduction.PthRootSeries.InitialCoordsPBasisOfHomogeneous
+import Desingularization.SemistableReduction.PthRootSeries.BoundedSeriesFieldExistence
+import Desingularization.SemistableReduction.PthRootSeries.OrderFunctionOfUnitCoeffArc
+import Desingularization.SemistableReduction.DerivationLifting.FiberSystemLifting
+import Desingularization.SemistableReduction.DerivationLifting.PowerSeriesModelOfVisible
+import Desingularization.SemistableReduction.DerivationLifting.StartPointBaseChange
+import Desingularization.SemistableReduction.DerivationLifting.DiscCoordinates
+import Desingularization.SemistableReduction.DerivationLifting.TangentSettingAtStart
+import Desingularization.SemistableReduction.DerivationLifting.TowerFiniteOrbits
+import Desingularization.SemistableReduction.DerivationLifting.GoodFiberSystem
+import Desingularization.SemistableReduction.DerivationLifting.StartPointSeparablyClosed
+import Desingularization.SemistableReduction.DerivationLifting.FormalGaFlowOfArcCriterion
+import Desingularization.SemistableReduction.TaylorPolydiscs.PropertyImplications
+import Desingularization.SemistableReduction.InitialFrames.BaseChangeOfNormOneRetraction
+import Desingularization.SemistableReduction.OrthonormalFrames.IntegralityMultipliers
+import Desingularization.SemistableReduction.OrthonormalFrames.TaylorPoints
+import Desingularization.SemistableReduction.ImmediateRadicialExtensions.VirtualCoordinates
+universe u
+
+namespace Desingularization.SemistableReduction.ArtinSchreierDiscs.FiberSystemCriteria
+
+open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.SemistableReduction.UniversalPolydiscs Desingularization.Ultralimits Desingularization.SemistableReduction.UniversalPolydiscs.FlatLevelCriteria
+
+variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p]
+
+theorem existsRadicialFiberExtension : FiberSystemExtendsAlongPurelyInseparable k p :=
+  existsRadicialFiberExtension_of_fiberSystemHomogeneous (Desingularization.SemistableReduction.UniversalPolydiscs.FlatLevelCriteria.fiberSystemBaseChangeVolume k p) (fiberSystemHomogeneous k p)
+
+theorem fiberPolydiscInModels : AffinoidFrames.FiberIsUniversalPolydisc k p :=
+  fiberPolydiscInModels_of_tangentSystemIsFiberSystem (Desingularization.SemistableReduction.UniversalPolydiscs.FlatLevelCriteria.tangentSystemIsFiberSystem k p) (Desingularization.SemistableReduction.UniversalPolydiscs.FlatLevelCriteria.fiberSystemBaseChangeVolume k p) (fiberSystemHomogeneous k p)
+
+theorem stateBaseChangeExists : AffinoidFrames.StateBaseChangeExists k p :=
+  AffinoidFrames.stateBaseChangeExists_of_existsNormOneRetraction AffinoidFrames.existsNormOneRetraction
+
+theorem baseMapHomogeneous : BaseMapHomogeneous k p :=
+  baseMapHomogeneous_of_fiberSystemHomogeneous existsSeparatingBasisOfIntermediate_of_perfectBaseField (Desingularization.SemistableReduction.UniversalPolydiscs.FlatLevelCriteria.tangentSystemIsFiberSystem k p) (Desingularization.SemistableReduction.UniversalPolydiscs.FlatLevelCriteria.fiberSystemBaseChangeVolume k p) (fiberSystemHomogeneous k p)
+
+theorem flatBaseMapEtaleInjective : FlatBaseMapEtaleInjective k p :=
+  flatBaseMapEtaleInjective_of_quotientBaseChange quotientSurjectiveFiniteFibers quotientBaseChange_of_charP (stateBaseChangeExists k p)
+
+theorem flatQuotientCoordsHomogeneous : FlatQuotientCoordsHomogeneous k p :=
+  flatQuotientCoordsHomogeneous_of_fiberConstantDescends existsSeparatingBasisOfIntermediate_of_perfectBaseField (Desingularization.SemistableReduction.UniversalPolydiscs.FlatLevelCriteria.tangentSystemIsFiberSystem k p) (Desingularization.SemistableReduction.UniversalPolydiscs.FlatLevelCriteria.fiberSystemBaseChangeVolume k p) (fiberSystemHomogeneous k p) fiberConstantDescends
+    quotientSurjectiveFiniteFibers quotientBaseChange_of_charP (stateBaseChangeExists k p)
+
+theorem initialCoordsPBasis : InitialCoordsPBasis k p :=
+  initialCoordsPBasis_of_baseMapHomogeneous (baseMapHomogeneous k p) (flatBaseMapEtaleInjective k p)
+
+theorem existsLineFlow : ExistsLineFlow k p :=
+  existsLineFlow_of_baseMapHomogeneous (baseMapHomogeneous k p) (flatBaseMapEtaleInjective k p)
+
+theorem integralDisplacementAlongContraction : IntegralDisplacementAlongContraction k p :=
+  Desingularization.SemistableReduction.ArtinSchreierDiscs.integralDisplacementAlongContraction overconvergentOfArc_of_charP (flatBaseMapEtaleInjective k p) (baseMapHomogeneous k p) existsSeparatingBasisOfIntermediate_of_perfectBaseField (Desingularization.SemistableReduction.UniversalPolydiscs.FlatLevelCriteria.tangentSystemIsFiberSystem k p)
+
+theorem fiberSystemLifts : ExistsLiftToDiscOfContractive k p :=
+  fiberSystemLifts_of_tangentSystemIsFiberSystem (integralDisplacementAlongContraction k p) (Desingularization.SemistableReduction.UniversalPolydiscs.FlatLevelCriteria.tangentSystemIsFiberSystem k p)
+
+theorem startPointExists : StartPointExists k p :=
+  startPointExists_of_amalgamationProperty amalgamationProperty (existsBigExtension k) (Desingularization.SemistableReduction.UniversalPolydiscs.FlatLevelCriteria.existsUniqueTaylorMap p)
+
+theorem toDiscCoordinates : ToDiscCoordinates k p :=
+  toDiscCoordinates_of_initialCoordsPBasis (Desingularization.SemistableReduction.UniversalPolydiscs.FlatLevelCriteria.existsUniqueTaylorMap p) (initialCoordsPBasis k p)
+
+theorem fiberCoordsDescend : HasNormPreservingFiberCoordsOfFiberSystem k p :=
+  Desingularization.SemistableReduction.ArtinSchreierDiscs.fiberCoordsDescend existsSeparatingBasisOfIntermediate_of_perfectBaseField (Desingularization.SemistableReduction.UniversalPolydiscs.FlatLevelCriteria.tangentSystemIsFiberSystem k p) (existsRadicialFiberExtension k p)
+
+theorem existsModelOfKernelCoordinates (hO : ExistsAlmostOrthogonalPBasis k p) (hT : ExistsTaylorMapWithHasseBound k p) : ExistsModelOfKernelCoordinates k p :=
+  Desingularization.SemistableReduction.ArtinSchreierDiscs.existsModelOfKernelCoordinates existsSeparatingBasisOfIntermediate_of_perfectBaseField (thickOfRadicialSubfield_of_existsAlmostOrthogonalPBasis hO) (existsVirtualCoordinates_of_existsTaylorMap hO hT) (Desingularization.SemistableReduction.UniversalPolydiscs.FlatLevelCriteria.tangentSystemIsFiberSystem k p) (Desingularization.SemistableReduction.UniversalPolydiscs.FlatLevelCriteria.fiberSystemBaseChangeVolume k p)
+
+theorem powerSeriesModelOfVisible (hO : ExistsAlmostOrthogonalPBasis k p) (hT : ExistsTaylorMapWithHasseBound k p) : PowerSeriesModelOfVisible k p :=
+  powerSeriesModelOfVisible_of_existsModelOfKernelCoordinates existsOrderFunctionOfUnitCoeffArc_of_charP (existsKernelCoordinates_of_hasseDerivNormAtOrigin (hasseDerivNormAtOrigin k p) Desingularization.NilpotentDerivations.nilpotentDerivationHasSlice) (existsModelOfKernelCoordinates k p hO hT)
+    (baseMapHomogeneous k p) (hasseDerivNormAtOrigin k p)
+
+theorem woundFiberIndependent (h3 : UnipotentFrames.ExistsFrameOverEtaleExtension.{u} p) : HasIndependentReductionsOfWound k p :=
+  woundFiberIndependent_of_fiberSystemLifts h3 existsResidueCoordinates (fiberSystemLifts k p) (AffinoidFrames.restrictionIsometric_of_existsUniqueTaylorMap (Desingularization.SemistableReduction.UniversalPolydiscs.FlatLevelCriteria.existsUniqueTaylorMap p))
+
+theorem existsGoodFiberSystem_of_leafDiscExists (hL : LeafDiscExists k p) : ExistsFiberSystemWithUnitDisplacement k p :=
+  Desingularization.SemistableReduction.ArtinSchreierDiscs.existsGoodFiberSystem_of_leafDiscExists (towerFiniteOrbitsOfPos_of_fiberConstantDescends (Desingularization.SemistableReduction.UniversalPolydiscs.FlatLevelCriteria.towerProperties p) fiberConstantDescends) hL (baseMapHomogeneous k p) (flatBaseMapEtaleInjective k p)
+    (integralDisplacementAlongContraction k p) (existsRadicialFiberExtension k p) existsSeparatingBasisOfIntermediate_of_perfectBaseField (Desingularization.SemistableReduction.UniversalPolydiscs.FlatLevelCriteria.tangentSystemIsFiberSystem k p) (existsBigExtension k)
+
+theorem tangentSettingAtStartExists (h4 : AffinoidFrames.ExistsOrthonormalFrameExtending k p) : TangentSettingAtStartExists k p :=
+  tangentSettingAtStartExists_of_coordinates (toDiscCoordinates k p) h4 (initialCoordsPBasis k p)
+
+theorem formalGaFlowExists (h4 : AffinoidFrames.ExistsOrthonormalFrameExtending k p) (hN : ArcCriterion k p) : FormalGaFlowExists k p :=
+  formalGaFlowExists_of_arcCriterion (inertiaActionFixesTaylor_of_coordinates (toDiscCoordinates k p) h4 (initialCoordsPBasis k p)) hN (initialCoordsPBasis k p)
+
+end Desingularization.SemistableReduction.ArtinSchreierDiscs.FiberSystemCriteria

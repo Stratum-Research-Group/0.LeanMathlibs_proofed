@@ -1,0 +1,25 @@
+import Foliation.Compat.Families.DeformationDefs
+import Foliation.Compat.Algebra.TubeTopologyProperties
+import Foliation.Compat.Algebra.LogChartLocalStructure
+import Desingularization.SemistableReduction.SeriesFamilies.CarrierDefs
+import Batteries.Tactic.Alias
+import Desingularization.SemistableReduction.SeriesFamilies.HomogeneousSpan
+import Desingularization.SemistableReduction.SeriesFamilies.InvariantIdealCoeffs
+import Desingularization.SemistableReduction.SeriesFamilies.MultiplicativeFormalGroupLaw
+import Desingularization.SemistableReduction.SeriesFamilies.TorusAction
+import Desingularization.SemistableReduction.SeriesFamilies.TorusCharacter
+import Desingularization.SemistableReduction.SeriesFamilies.TorusInvariantCharts
+import Desingularization.SemistableReduction.SeriesFamilies.TorusPresentationEq
+import Desingularization.SemistableReduction.SeriesFamilies.TwistComponents
+import Foliation.Compat.Families.TorusCharacter
+import Foliation.Compat.Families.TwistComponents
+import Foliation.Compat.Families.TorusAction
+import Foliation.Compat.Families.TorusPresentationEq
+import Foliation.Compat.Families.MultiplicativeFormalGroupLaw
+import Foliation.Compat.Families.TorusInvariantCharts
+import Foliation.Compat.Families.HomogeneousSpan
+
+set_option autoImplicit false
+noncomputable section
+
+end

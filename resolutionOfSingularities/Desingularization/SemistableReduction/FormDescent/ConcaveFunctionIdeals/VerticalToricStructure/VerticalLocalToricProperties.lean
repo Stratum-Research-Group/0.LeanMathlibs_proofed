@@ -1,0 +1,31 @@
+import Desingularization.SemistableReduction.ResidueCharP.ConcaveFunctionIdeals.FaceIdeals.LocalToricity
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharacteristic.ToricVerticalPoints.VerticalLocalToricProperties
+import Mathlib
+import Desingularization.SemistableReduction.FormDescent.DiscreteSubfields.DiscreteSubfieldLevels
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.GroundResidueMap
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.FunctionFieldForms
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.DimensionFormula.JacobianParametersOverIntegers
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.VertexValuations
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.FieldFormProperties
+import Desingularization.SemistableReduction.LevelModels.SpreadingOut.NormalizationFiniteness
+import Desingularization.SemistableReduction.LocalUniformizationMixedChar.LocalUniformizationMonomialDenominators
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.FormModels
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.IdealFormsOnCharts
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.EquivariantBlowups.PresentationFamilies
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharacteristic.DiscreteLevelProperties
+open scoped NNReal
+
+universe u
+
+namespace Desingularization.SemistableReduction.LevelIdeals.ResidueCharP
+
+open Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra
+open Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.BoundaryStrata
+
+theorem verticalLocalToricProperties_of_levelPropertiesOfDiscrete {kk : Type u} [Field kk] {g : RankOneBase kk} (h : LevelPropertiesOfDiscrete g) (L : DiscreteSubfield g) :
+    Desingularization.SemistableReduction.FiniteNormalization.BlowupAlgebra.VerticalStrata.PullbackMonomialsLocallyToric L.valuation :=
+  Desingularization.SemistableReduction.LevelIdeals.verticalLocalToricProperties_of_isDiscretelyValued L.valuation (Desingularization.SemistableReduction.LevelIdeals.isDiscretelyValued_discreteSubfieldOver L) (h.specLocalization_properties L) (h.varietyProperties L) (h.idealSheafProperties L) (h.krullDomainProperty L)
+    (h.logChartNearGoodPoint L) (h.logChartGoodAtVerticalPoints L) (h.monomialEqUnitMulTerm L) (h.termMemMonomialsAndNonUnitIff L)
+    (Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.LogCharts.faceRadicalPrime_of_logChartNearGoodPoint L.valuation (h.specLocalization_properties L) (h.logChartNearGoodPoint L))
+
+end Desingularization.SemistableReduction.LevelIdeals.ResidueCharP

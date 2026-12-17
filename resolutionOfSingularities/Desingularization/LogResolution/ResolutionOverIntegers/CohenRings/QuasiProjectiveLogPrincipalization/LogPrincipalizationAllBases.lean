@@ -1,0 +1,9 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.QuasiProjectiveLogPrincipalization.ClosedSubvarietyEmbedding
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RelativeResolutionHypotheses
+namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames
+open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
+universe u
+
+def PointLiftAllBases : Prop := ∀ (Λ : Type u) [CommRing Λ], NormSphereLiftsAlongClosedEmbedding Λ
+
+end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames

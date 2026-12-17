@@ -1,0 +1,39 @@
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.BallLemmaAcrossValuations
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.TeichmullerCoefficients
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.HahnEmbeddings.UniversalHahnDomain
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.FormalFlows
+import Desingularization.SemistableReduction.ResidueCharP.AmbientFields.CorankInductionReduction
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.CorankInduction.HahnInductionDefs
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.CorankInduction.StartOverField
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.CorankInduction.TowerWithBound
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.CorankInduction.BackwardStabilityDefs
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.CorankInduction.PushedEmbeddingDefs
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.UniformizationReduction.ChartDescent
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.HenselizationInvariance.AdmissibleBaseHenselization
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.HenselizationInvariance.HenselizationImmediate
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.HenselizationInvariance.ConjugateInvariantSeparable
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.HenselizationInvariance.ConjugateInvariantHenselization
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.GradedEmbeddings.PointClass
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.GradedEmbeddings.MoveSystem
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.GradedEmbeddings.EntireAdditiveLetter
+open Desingularization.SemistableReduction.LevelIdeals.TeichmullerExpansion
+noncomputable section
+
+open scoped NNReal
+open MvPolynomial
+open Desingularization.SemistableReduction.TerminalPresentations.ValuationChartsAndHenselization
+open Desingularization.SemistableReduction.TerminalPresentations.ValuationCharts
+universe u
+namespace Desingularization.SemistableReduction.MixedCharacteristicReduction.PushedValuation.BallLemma
+open Desingularization.SemistableReduction.TerminalPresentations hiding AbsorbingWords.RealHahnSeriesField AbsorbingWords.hahnField_isAlgClosed
+open Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases
+open Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.MonomialEquations
+
+theorem ballLemma : BallLemmaAcrossValuations.{u} := by
+  intro kk _ _ gr _ κ _ _ _ _ _ p _ _ _ _ K hK _ N a _ n FF nA ℓA
+  have : IsAlgClosed (OfResidueField κ) := LetterWord.ofResidueFieldIsAlgClosed κ
+  have hw : ValuationCharts.GroundFields.IsGround gr.Eb (OfResidueField κ) (normValuation (OfResidueField κ)) := hK.2.1
+  haveI : IsAlgClosed gr.Eb := hw.1
+  exact ballLemmaAcrossValuationsFor_of_isGround (k := gr.Eb) (Ω := OfResidueField κ) hw p K a FF ℓA
+
+end Desingularization.SemistableReduction.MixedCharacteristicReduction.PushedValuation.BallLemma

@@ -1,0 +1,59 @@
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BarycentricConeFiniteness.Defs
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BarycentricConeFiniteness.OrderExistence
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartGluing.GluingOfUnimodularMinimum
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.EventualUnimodularity.GordanLemma
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FibreChartRings.FibreChartsAndDescentGradings
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MaximumPrinciple.LocalizedIntegers
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MonoidalLogResolution.AdmissibleRules
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MonoidalLogResolution.MonoidalRules
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MonoidalLogResolution.OrderRules
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MovesOverBase.OpenTowerModels
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MovesOverBase.TubePoints
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.OrderFunctionGluing.PiecewiseLinearCharts
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.SncOfNormalCrossings.SncOfNormalCrossings
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ToroidalCharts.BarycentricAtlasesAndConeResolution
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ToroidalLogResolution.DescentOfLogResolution
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.UnimodularCharts.UnimodularBases
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.UnimodularCharts.UnimodularChartsOfMinimum
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.UnimodularGluing.Gluing
+namespace Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MonomialRules.MonomialRulesAndConeCovers
+universe u
+
+section
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GlobalCharts.uniform_cone_cover : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.UnimodularCharts.UnimodularMinimumProperty.{u} := by
+  apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.UnimodularGluing.unimodular_gluing
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BarycentricGluing.exists_tower_of_finite_class : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BarycentricConeFiniteness.AdmissibleGluing.{u} := by
+  apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartGluing.gluing_of_unimodularMinimum <;>
+    first
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GlobalCharts.uniform_cone_cover
+    | exact fun q _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GlobalCharts.uniform_cone_cover q
+    | exact fun _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GlobalCharts.uniform_cone_cover
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MonomialRules.exists_order_rule : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MonoidalLogResolution.AdmissibleOrderRuleExists.{u} := by
+  apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BarycentricConeFiniteness.order_exists_of_resolution_barycentric_gluing <;>
+    first
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MonomialRules.ConeSubdivision.exists_cone_resolution
+    | exact fun q _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MonomialRules.ConeSubdivision.exists_cone_resolution q
+    | exact fun _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MonomialRules.ConeSubdivision.exists_cone_resolution
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BarycentricGluing.exists_natural_barycentric_atlas
+    | exact fun q _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BarycentricGluing.exists_natural_barycentric_atlas q
+    | exact fun _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BarycentricGluing.exists_natural_barycentric_atlas
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BarycentricGluing.exists_tower_of_finite_class
+    | exact fun q _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BarycentricGluing.exists_tower_of_finite_class q
+    | exact fun _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BarycentricGluing.exists_tower_of_finite_class
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MonomialRules.exists_monomial_rule : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MonoidalLogResolution.AdmissibleMonoidalRuleExists.{u} := by
+  apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MonoidalLogResolution.admissibleMonoidalRuleExists_of <;>
+    first
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MonomialRules.order_rule_monomial
+    | exact fun q _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MonomialRules.order_rule_monomial q
+    | exact fun _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MonomialRules.order_rule_monomial
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MonomialRules.exists_order_rule
+    | exact fun q _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MonomialRules.exists_order_rule q
+    | exact fun _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MonomialRules.exists_order_rule
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MonomialRules.MonomialRulesAndConeCovers

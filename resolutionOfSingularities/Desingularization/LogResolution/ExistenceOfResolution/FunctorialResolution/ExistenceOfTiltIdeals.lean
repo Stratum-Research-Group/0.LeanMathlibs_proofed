@@ -1,0 +1,14 @@
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltIdealExistence.LargeRootExponent
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltIdealExistence.SmallRootExponent
+import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.RootedSetups.WindowDataSupplement
+namespace Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ExistenceOfTiltIdeals
+section
+
+universe u
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.tilt_ideal_exists (p : ℕ) [Fact p.Prime] : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.TiltIdealExists.{u} p :=
+  _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltIdealExistence.tilt_ideal_exists_of_two_le_rootExponent _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltIdealExistence.two_le_rootExponent
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ExistenceOfTiltIdeals

@@ -1,0 +1,38 @@
+import Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.MonomialStructureTransfer
+import Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.RegularQuotientOfEtale
+import Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.UnramifiedAndNormalProperties
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ChartAxioms
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricBoundary.AdjoinInverseIntegral
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricBoundary.DenominatorIdeal
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricBoundary.DenominatorIdealSupplement
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricBoundary.EtaleToricBoundaryHypothesesSupplement
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricBoundary.LaurentLocalizationSupplement
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricBoundary.LaurentMonomialEvaluation
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricBoundary.LaurentMonomialIndependence
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricBoundary.LaurentToricFaceDuality
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricBoundary.MonomialAdjoinNormalization
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricBoundary.QuotientIsDomain
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricBoundary.ToricFaceDuality
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToroidalChart
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToroidalChartSupplement
+namespace Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.NormalityCharZero
+open scoped BigOperators
+section
+universe u
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.normal_of_toroidalChart_of_charZero (k : Type u) [CommRing k] [IsDomain k] [IsNoetherianRing k] [CharZero k] :
+    _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.NormalOfToroidalChart k := by
+  intro K _ _ _ A p r Q e α hp hpu hpm T hN
+  have hTD : _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization.ToricFaceDuality := _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.toricFaceDuality
+  have hR : _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.QuotientIsRegularOfEtale k := _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.quotientIsRegularOfEtale k
+  have hM : _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToroidalChartMonomialStructure k := _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.monomialStructure_of_quotientIsDomain_of_regular k (_root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.quotientIsDomainWithMonomialValuations k) @hR
+  refine _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization.mem_of_isIntegral_of_exists_unitMonomial_mul_mem T hTD hM hp hpu hpm (fun x hx => ?_)
+  have hg : _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.unitMonomial e α ∈ A := _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization.unitMonomial_mem T T.αint.1
+  have hle : A ≤ _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.away A (_root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.unitMonomial e α) := fun a ha => Algebra.subset_adjoin (Or.inl ha)
+  have hx' : x ∈ _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization.adjoinInv A (_root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.unitMonomial e α) := hN x (_root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization.isIntegral_of_le hle hx)
+  obtain ⟨N, hN'⟩ := _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization.exists_pow_mul_mem_of_mem_adjoinInv A hg (_root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization.unitMonomial_ne_zero _ _) x hx'
+  exact ⟨N, by rw [_root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization.unitMonomial_nsmul]; exact hN'⟩
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.NormalityCharZero

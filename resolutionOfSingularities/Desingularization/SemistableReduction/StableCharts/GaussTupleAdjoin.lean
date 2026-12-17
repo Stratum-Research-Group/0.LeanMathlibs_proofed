@@ -1,0 +1,93 @@
+import Desingularization.SemistableReduction.StableCharts.UnitBallDynamics
+import Desingularization.SemistableReduction.StableCharts.AppendExponents
+import Desingularization.SemistableReduction.StableCharts.GaussTupleSwap
+open IntermediateField MvPolynomial
+open scoped NNReal
+universe u
+namespace Desingularization.SemistableReduction.FormalFlows
+open Desingularization.SemistableReduction.LocalMonomialization
+namespace TowerExtensions
+namespace GaussBaseField
+variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
+
+theorem adjoinTuple_le {F M : IntermediateField k Ω} {m : ℕ} {x : Fin m → Ω} (hF : F ≤ M) (hx : ∀ i, x i ∈ M) :
+    adjoinTuple F x ≤ M :=
+  sup_le hF (IntermediateField.adjoin_le_iff.2 (by rintro _ ⟨i, rfl⟩; exact hx i))
+
+theorem mem_adjoinTuple (F : IntermediateField k Ω) {m : ℕ} (x : Fin m → Ω) (i : Fin m) : x i ∈ adjoinTuple F x :=
+  (le_sup_right : adjoin k (Set.range x) ≤ adjoinTuple F x) (subset_adjoin k _ ⟨i, rfl⟩)
+
+theorem le_adjoinTuple (F : IntermediateField k Ω) {m : ℕ} (x : Fin m → Ω) : F ≤ adjoinTuple F x := le_sup_left
+
+theorem adjoinTuple_comm (F : IntermediateField k Ω) {s N : ℕ} (v : Fin s → Ω) (a : Fin N → Ω) :
+    adjoinTuple (adjoinTuple F v) a = adjoinTuple (adjoinTuple F a) v := by
+  simp only [adjoinTuple]
+  rw [sup_assoc, sup_assoc, sup_comm (adjoin k (Set.range v))]
+
+theorem append_one {n m : ℕ} : (Fin.append (1 : Fin n → ℝ≥0) (1 : Fin m → ℝ≥0)) = 1 := by
+  funext i
+  refine Fin.addCases (fun j => ?_) (fun j => ?_) i <;> simp
+
+theorem isGaussTuple_comp_cast {L : IntermediateField k Ω} {n n' : ℕ} (h : n = n') {x : Fin n → Ω} {r : Fin n → ℝ≥0}
+    (hG : IsGaussTuple (normValuation Ω) L.val x r) : IsGaussTuple (normValuation Ω) L.val (x ∘ Fin.cast h.symm) (r ∘ Fin.cast h.symm) := by
+  subst h
+  exact hG
+
+theorem isGaussTuple_of_append_left {F : IntermediateField k Ω} {N M : ℕ} {a : Fin N → Ω} {c : Fin M → Ω}
+    {r : Fin N → ℝ≥0} {r' : Fin M → ℝ≥0}
+    (hG : IsGaussTuple (normValuation Ω) F.val (Fin.append a c) (Fin.append r r')) : IsGaussTuple (normValuation Ω) F.val a r := by
+  refine ⟨fun i => by simpa using hG.1 (Fin.castAdd M i), fun p d => ?_⟩
+  have h := hG.2 (MvPolynomial.rename (Fin.castAdd M) p) (d.mapDomain (Fin.castAdd M))
+  rw [MvPolynomial.coeff_rename_mapDomain _ (Fin.castAdd_injective _ _), MvPolynomial.eval₂_rename] at h
+  have e : (Fin.append a c ∘ Fin.castAdd M) = a := by funext i; simp
+  rw [e] at h
+  have h1 : ∀ i : Fin M, (d.mapDomain (Fin.castAdd M)) (Fin.natAdd N i) = 0 := fun i =>
+    Finsupp.mapDomain_of_notMem_range _ _ (by
+      rintro ⟨j, hj⟩; have := congrArg Fin.val hj; simp at this; omega)
+  have hp : ∏ i, (Fin.append r r') i ^ (d.mapDomain (Fin.castAdd M)) i = ∏ i, r i ^ d i := by
+    rw [Fin.prod_univ_add]
+    simp [Finsupp.mapDomain_apply_of_injective (Fin.castAdd_injective _ _), h1]
+  rwa [hp] at h
+
+theorem isGaussTuple_cons_of_append {L : IntermediateField k Ω} {m : ℕ} {u : Ω} {b : Fin m → Ω} {ru : ℝ≥0} {r : Fin m → ℝ≥0}
+    (hG : IsGaussTuple (normValuation Ω) L.val (Fin.append ![u] b) (Fin.append ![ru] r)) :
+    IsGaussTuple (normValuation Ω) L.val (Fin.cons u b : Fin (m + 1) → Ω) (Fin.cons ru r) := by
+  have h := isGaussTuple_comp_cast (Nat.add_comm 1 m) hG
+  rw [Fin.append_left_eq_cons, Fin.append_left_eq_cons] at h
+  convert h using 1 <;> funext i <;> simp
+
+section
+variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
+  {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA} {Y : PushedValuation X}
+
+theorem fieldRange_extendedEmbedding (Z : LaterGaussExtension Y) : Z.Qb.fieldRange = adjoinTuple Y.Q.fieldRange Z.b := by
+  apply le_antisymm
+  · rintro z ⟨y, rfl⟩
+    let T : IntermediateField k Ω :=
+      (IntermediateField.comap Z.Qb (adjoinTuple Y.Q.fieldRange Z.b)).map (adjoinTuple (adjoinTuple K ![Y.u]) Z.b).val
+    have hAdjoinLe : adjoinTuple (adjoinTuple K ![Y.u]) Z.b ≤ T := by
+      refine sup_le (fun x hx => ?_) (IntermediateField.adjoin_le_iff.2 ?_)
+      · have hxL : x ∈ adjoinTuple (adjoinTuple K ![Y.u]) Z.b := le_adjoinTuple _ _ hx
+        refine ⟨⟨x, hxL⟩, ?_, rfl⟩
+        show Z.Qb ⟨x, hxL⟩ ∈ adjoinTuple Y.Q.fieldRange Z.b
+        rw [Z.Qb_Q ⟨x, hx⟩ ⟨x, hxL⟩ rfl]
+        exact le_adjoinTuple _ _ (AlgHom.mem_fieldRange.2 ⟨_, rfl⟩)
+      · rintro _ ⟨i, rfl⟩
+        refine ⟨⟨Z.b i, mem_adjoinTuple _ _ i⟩, ?_, rfl⟩
+        show Z.Qb ⟨Z.b i, mem_adjoinTuple _ _ i⟩ ∈ adjoinTuple Y.Q.fieldRange Z.b
+        rw [Z.Qb_b i _ rfl]
+        exact mem_adjoinTuple _ _ i
+    obtain ⟨y', hy', hyy⟩ := hAdjoinLe y.2
+    have : y' = y := Subtype.ext hyy
+    subst this
+    exact hy'
+  · refine sup_le ?_ (IntermediateField.adjoin_le_iff.2 ?_)
+    · rintro _ ⟨f, rfl⟩
+      exact ⟨⟨f, le_adjoinTuple _ _ f.2⟩, Z.Qb_Q f _ rfl⟩
+    · rintro _ ⟨i, rfl⟩
+      exact ⟨⟨Z.b i, mem_adjoinTuple _ _ i⟩, Z.Qb_b i _ rfl⟩
+
+end
+end GaussBaseField
+end TowerExtensions
+end Desingularization.SemistableReduction.FormalFlows

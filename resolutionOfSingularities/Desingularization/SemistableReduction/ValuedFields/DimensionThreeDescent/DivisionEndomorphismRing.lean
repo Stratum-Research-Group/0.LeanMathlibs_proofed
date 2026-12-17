@@ -1,0 +1,33 @@
+import Desingularization.SemistableReduction.ValuedFields.SemistableModel.InfinitePerfectField
+import Desingularization.SemistableReduction.ValuedFields.DimensionThreeDescent.FrameInvariantDescent
+import Desingularization.SemistableReduction.ValuedFields.DimensionThreeDescent.ConstantEndomorphism
+import Desingularization.SemistableReduction.ValuedFields.DimensionThreeDescent.SpecialCoordinates
+import Desingularization.SemistableReduction.ValuedFields.DimensionThreeDescent.NormalCrossingsEndomorphism
+import Desingularization.SemistableReduction.ValuedFields.DimensionThreeDescent.DimensionOne
+import Desingularization.SemistableReduction.ValuedFields.DimensionThreeDescent.EndomorphismLift
+import Desingularization.SemistableReduction.ValuedFields.DimensionThreeDescent.RestrictedAlgebraicIndependence
+import Desingularization.SemistableReduction.ValuedFields.TateAlgebra.TaylorExpansion
+import Desingularization.SemistableReduction.ValuedFields.TateAlgebra.StableTensorProduct
+import Desingularization.SemistableReduction.ValuedFields.ClosedLoci.ClosedFibers
+import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.BestApproximation
+open Desingularization.SemistableReduction.RegularModels.AdditiveCurves
+
+universe u
+
+namespace Desingularization.SemistableReduction.RegularModels.AdditiveNormalForm
+
+variable {k : Type u} [Field k] [Desingularization.SemistableReduction.RegularModels.InfinitePerfectField k] {p : ℕ} [Fact p.Prime] [CharP k p]
+
+theorem splittingCoordinates_valid : splittingCoordinates k p :=
+  exists_special_coordinates AffineSemistableModels.tensorProductStable
+
+theorem genericTrace_valid : genericTrace k p :=
+  exists_algebraicIndependent_of_restricted HullDynamics.ClosedFiniteLocus.universal_extension bestApproximation taylorPullback_of_prime
+    (AffineSemistableModels.residueField_extension_finite (HullDynamics.ClosedFiniteLocus.exists_taylor_expansion p))
+
+theorem isDivisionRing_end_of_finite (h3 : DimensionThree.SemistableReductionDimThree.{u} p) (hF : IsFiniteEndomorphism.{u} p) (hG : GlobalFrames.ExistsGlobalFrame k p) :
+    AffineSemistableModels.TerminalDomain k p :=
+  terminalDomain_of_constantEndomorphism (constantEndomorphism_of_isNormalCrossingsEndomorphism (endomorphism_lift_exists h3) splittingCoordinates_valid)
+    (exists_of_dim_one hF splittingCoordinates_valid traceOfWound_valid hG bestApproximation) genericTrace_valid
+
+end Desingularization.SemistableReduction.RegularModels.AdditiveNormalForm

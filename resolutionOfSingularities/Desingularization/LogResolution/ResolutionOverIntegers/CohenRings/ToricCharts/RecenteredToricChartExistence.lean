@@ -1,0 +1,13 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.ToricCharts.RecenteredChartOfRankCount
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.ToricCharts.DimensionPDegreeCount
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.ToricCharts.ToricChartOfUnitFaceQuotient
+namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts
+namespace RecentredToricChart
+
+universe u
+
+theorem toricChartOfRecentredChart (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] : ToricChartCriterion.ToricChartOfRecentredChart Λ :=
+  toricChartOfRecentredChart_of_rankAddNumVarsEq Λ (DifferentialRankCount.rankAddNumVarsEqDimAddPDegree Λ) MonomialFaceCharts.toricChartOfUnitFaceQuotient
+
+end RecentredToricChart
+end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts

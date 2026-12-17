@@ -1,0 +1,33 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.InterpolatingIdeals.BoundaryRegularOpenConditions
+import Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.InterpolatingIdeals.CubeOpennessConditions
+import Desingularization.LogResolution.ResolutionOverIntegers.TorusQuotients.TorusQuotientLogRegularity
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricExtensionDomination
+import Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.TorusFrames.TorsorCharts
+import Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.TorusFrames.LogBlowupTower
+import Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.TorusFrames.PullToExtensionAdmissibility
+import Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.TorusFrames.BaseRestriction
+import Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.GermBaseConditions
+import Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.CubeTowerBoundaryIdeal
+import Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.TorusFrames.DominatingIdealsOnTower
+import Desingularization.LogResolution.ResolutionOverIntegers.TorusQuotients.IdealNormPullToExtension
+import Desingularization.LogResolution.ResolutionOverIntegers.TorusQuotients.SeminormRestriction
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricExtension
+import Desingularization.LogResolution.ResolutionOverIntegers.TorusQuotients.MonomialHullPullback
+import Desingularization.LogResolution.ResolutionOverIntegers.TorusQuotients.LogBlowupOpenInModel
+import Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.TorusFrames.RadiusTorsorOpen
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.RadiusTorsorChartGrading
+import Desingularization.LogResolution.ResolutionOverIntegers.TorusQuotients.TorsorBlowups.CubeHomogeneousCharts
+namespace Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.RadiusTorsorConstruction.BoundaryRegularOpen.TorsorFramePullback
+open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution
+universe u
+
+section
+variable {k K : Type u} [CommRing k] [IsDomain k] [IsDiscreteValuationRing k] [CharZero k] [Field K] [Algebra k K]
+
+theorem restrictLocalSeminorm_eq {K₁ K₂ : Type u} [Field K₁] [Algebra k K₁] [Field K₂] [Algebra k K₂] [Algebra K₁ K₂]
+    [IsScalarTower k K₁ K₂] (w : LocalSeminorm k K₂) :
+    Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.restrictToSubfield (K := K₁) w = Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricExtensionTube.restrict (K := K₁) w := rfl
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.RadiusTorsorConstruction.BoundaryRegularOpen.TorsorFramePullback

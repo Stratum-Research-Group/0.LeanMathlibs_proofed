@@ -1,0 +1,10 @@
+import Foliation.Compat.Algebra.IdealSheafAndBlowupProperties
+import Foliation.Compat.Patching.NormalizedBlowupIntegrallyClosed
+import Desingularization.SemistableReduction.LogChartAlgebra.IntegralClosureAndIdealSheaves
+import Desingularization.SemistableReduction.LogChartAlgebra.MulPowIdeals
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

@@ -1,0 +1,9 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.ToricAdicCharts.FiniteMonomialSum
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.ToricAdicCharts.ChartMonomials
+universe u
+namespace Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.ToricTensorChart
+
+theorem unitClassSumNotMemNonunitMonomialIdeal (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.UnitClassSumNotMemNonunitMonomialIdeal Λ :=
+  unitClassSumNotMemNonunitMonomialIdeal_of_chartMonomialProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.chartMonomialProperties Λ)
+
+end Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.ToricTensorChart

@@ -1,0 +1,23 @@
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.EtaleLogCharts
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerBallBounds.CartierNormConstancy
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerBallBounds.ChartConditions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerBallBounds.LocalGeneratorsOnStrictCharts
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerBallBounds.SchwarzLemma
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerBallBounds.TowerInduction
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WindowTowerCartier.InvarianceConditions
+namespace Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerBallBounds.BoundFromStrictCharts
+universe u
+
+section
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerBallBounds.tower_ball_bound_of_local_generator (p : ℕ) [Fact p.Prime] (hL : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerBallBounds.HasLocalGeneratorOnStrictCharts.{u} p) (hSC : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.StrictEtaleLogChartsExist.{u} p) :
+    _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WindowTowerCartier.TowerStepNormLeOnBall.{u} p :=
+  _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerBallBounds.tower_ball_bound p (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerBallBounds.schwarz_lemma_on_charts p) (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerBallBounds.cartier_norm_constant_of_local_generator p hL) hSC
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerBallBounds.tower_ball_bound_of_strict_charts (p : ℕ) [Fact p.Prime] (hSC : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.StrictEtaleLogChartsExist.{u} p) :
+    _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WindowTowerCartier.TowerStepNormLeOnBall.{u} p :=
+  _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerBallBounds.tower_ball_bound_of_local_generator p (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerBallBounds.local_generator_on_strict_charts p) hSC
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerBallBounds.BoundFromStrictCharts

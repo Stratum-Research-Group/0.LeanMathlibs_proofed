@@ -1,0 +1,28 @@
+import Desingularization.SemistableReduction.ResidueCharP.SemistableBlowups.SemistableReductionImplications
+import Desingularization.SemistableReduction.ResidueCharP.SemistableBlowups.ChartAndTowerPrerequisites
+import Desingularization.SemistableReduction.FormDescent.Toroidalization.RelativeResolutionInduction
+import Desingularization.SemistableReduction.FormDescent.Toroidalization.LocalChartInputsOfSemistableRefinement
+import Mathlib
+import Desingularization.SemistableReduction.FormDescent.Dilatations.BlowupIdealForms
+import Desingularization.SemistableReduction.FormDescent.Dilatations.GaussValuationCharts
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.VertexValuations
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.FieldFormProperties
+import Desingularization.SemistableReduction.LevelModels.SpreadingOut.NormalizationFiniteness
+import Desingularization.SemistableReduction.LocalUniformizationMixedChar.LocalUniformizationMonomialDenominators
+import Desingularization.SemistableReduction.FormDescent.Toroidalization.ChartConstructionInputs
+import Desingularization.SemistableReduction.FormDescent.Toroidalization.LocalChartInputs
+import Desingularization.SemistableReduction.FormDescent.Toroidalization.SemistableReductionPropositions
+import Desingularization.SemistableReduction.FormDescent.Toroidalization.LocalToroidalization
+import Desingularization.SemistableReduction.FormDescent.Toroidalization.FormDescentHypothesis
+universe u
+
+namespace Desingularization.SemistableReduction.LevelIdeals.ResidueCharP
+
+theorem dimensionLowering_of_formDescentProperties (h : _root_.Desingularization.SemistableReduction.LevelIdeals.ResidueCharP.FormDescentProperties.{u}) : InductionInputsOfToricRefinement.{u} :=
+  fun p _ kk _ _ _ g rft _ => hasCodimDimAddRank_and_abhyankarInequality g (algebraFamilyMonoidHypotheses_of_isAlgClosed g rft (h p kk g rft))
+
+theorem induction_of_formDescentProperties (h : _root_.Desingularization.SemistableReduction.LevelIdeals.ResidueCharP.FormDescentProperties.{u}) : RelativeResolutionByInduction.{u} :=
+  fun p _ kk _ _ _ g rft _ _ _ _ _ st n hC hL =>
+    extensionPropertyOfDimLe_of_localCubeRefinement g (algebraFamilyMonoidHypotheses_of_isAlgClosed g rft (h p kk g rft)) st n hC hL
+
+end Desingularization.SemistableReduction.LevelIdeals.ResidueCharP

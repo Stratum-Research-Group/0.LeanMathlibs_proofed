@@ -1,0 +1,22 @@
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.RankOneBaseAxioms
+import Desingularization.SemistableReduction.LevelModels.SpreadingOut.RankOneValuationsAndDescent.FreeParameterPrime
+import Desingularization.SemistableReduction.LevelModels.PolytopeMonoid.GordanLemma
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.DimensionFormula.LogChartsNearGoodPoints
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.DimensionFormula.FiniteTypeDimensionFormula
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.DimensionFormula.EtaleOfUnramified
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.DimensionFormula.MonoidTermAlgebraNormality
+universe u
+namespace Desingularization.SemistableReduction.LevelIdeals
+
+theorem logChartNearGoodPoint_of_rankOneBase {kk : Type u} [Field kk] (g : RankOneBase kk) : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.LogCharts.LogChartNearGoodPoint g.vE := by
+  haveI : IsAlgClosed g.Eb := g.ground.1
+  exact Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.LogCharts.logChartNearGoodPoint_of_perfectBaseField g.Eb (NormalizedBlowupCharts.specLocalization_rankOneBase g) (NormalizedBlowupCharts.varietyProperties_rankOneBase g)
+    (Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.LogCharts.dimensionFormulaFiniteType_of_perfectBaseField g.Eb (vk := g.vE))
+    (Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.LogCharts.etaleOfFormallyUnramifiedInjective g.vE) (Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.LogCharts.monoidTermAlgebraIsIntegrallyClosed_of_perfectBaseField g.Eb) Desingularization.SemistableReduction.TerminalPresentations.PolytopeMonoids.polytopeMonoidFinitelyGenerated
+
+theorem freeParameterPrime_of_rankOneBase {kk : Type u} [Field kk] (g : RankOneBase kk) : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.LogCharts.FreeParameterPrime g.vE := by
+  haveI : IsAlgClosed g.Eb := g.ground.1
+  exact Desingularization.SemistableReduction.LevelSubrings.LogMonomials.freeParameterPrime_of_logChartNearGoodPoint (NormalizedBlowupCharts.specLocalization_rankOneBase g) (logChartNearGoodPoint_of_rankOneBase g)
+    (Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.LogCharts.monoidTermAlgebraIsIntegrallyClosed_of_perfectBaseField g.Eb) Desingularization.SemistableReduction.TerminalPresentations.PolytopeMonoids.polytopeMonoidFinitelyGenerated
+
+end Desingularization.SemistableReduction.LevelIdeals

@@ -1,0 +1,13 @@
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.ChartAlgebras
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.GeneratorConditions
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.JetBounds
+namespace Desingularization.FunctorialResolution.ArtinianChainConstruction.JetGeneratorsFromBounds
+universe u
+
+section
+
+def _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.JetGeneratorsExistOfBounds : Prop := _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.IntegralClosureFiniteOverIntermediate.{u} → _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.JetBoundsAttainedAndCompatible.{u} → _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.JetGeneratorsExist.{u}
+
+end
+
+end Desingularization.FunctorialResolution.ArtinianChainConstruction.JetGeneratorsFromBounds

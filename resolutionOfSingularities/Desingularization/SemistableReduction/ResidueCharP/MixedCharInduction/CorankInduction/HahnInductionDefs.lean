@@ -1,0 +1,25 @@
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.StabilizingGaussExtensions
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.TeichmullerCoefficients
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.HahnEmbeddings.UniversalHahnDomain
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.FormalFlows
+import Desingularization.SemistableReduction.ResidueCharP.AmbientFields.CorankInductionReduction
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.CorankInduction.BackwardStabilityDefs
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.UniformizationReduction.ChartDescent
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.GradedEmbeddings.PointClass
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.GradedEmbeddings.MoveSystem
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.GradedEmbeddings.EntireAdditiveLetter
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.CorankInduction.CorankInductionDefs
+open Desingularization.SemistableReduction.LevelIdeals.TeichmullerExpansion
+noncomputable section
+open IntermediateField
+open scoped NNReal
+universe u
+namespace Desingularization.SemistableReduction.MixedCharacteristicReduction.PushedValuation
+open Desingularization.SemistableReduction.TerminalPresentations hiding AbsorbingWords.RealHahnSeriesField
+open Desingularization.SemistableReduction.TerminalPresentations.AbsorbingWords in
+def InductionStepHahn : Prop := Desingularization.SemistableReduction.MixedCharHahnFields.ForallHahnEmbeddingOfInfiniteTranscendence.{u} fun _ _ gr κ _ _ _ _ _ => InductionStep gr.Eb (OfResidueField κ)
+
+open Desingularization.SemistableReduction.TerminalPresentations.AbsorbingWords in
+def InductionBaseHahn : Prop := Desingularization.SemistableReduction.MixedCharHahnFields.ForallHahnEmbeddingOfInfiniteTranscendence.{u} fun _ _ gr κ _ _ _ _ _ => InductionBase gr.Eb (OfResidueField κ)
+
+end Desingularization.SemistableReduction.MixedCharacteristicReduction.PushedValuation

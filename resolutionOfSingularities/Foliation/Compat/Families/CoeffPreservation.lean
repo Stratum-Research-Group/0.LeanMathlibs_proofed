@@ -1,0 +1,11 @@
+import Foliation.Compat.Resolution.PerfectBaseField
+import Foliation.Compat.Families.CoeffPreservationLocalization
+import Foliation.Compat.Families.CoeffPreservationNormalizedBlowup
+import Foliation.Compat.Families.PrincipalSpanIn
+import Desingularization.SemistableReduction.SeriesFamilies.CoeffPreservation
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

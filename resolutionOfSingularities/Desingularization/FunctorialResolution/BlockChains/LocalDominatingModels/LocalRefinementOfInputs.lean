@@ -1,0 +1,18 @@
+import Desingularization.SemistableReduction.LocalDominatingModels.LocalRefinementOfInputs
+import Desingularization.FunctorialResolution.BlockChains.LocalDominatingModels.LocalRefinement
+import Desingularization.FunctorialResolution.BlockChains.LocalDominatingModels.ModelOnAnnulus
+import Desingularization.FunctorialResolution.BlockChains.LocalDominatingModels.RoundDecreasingCodim
+import Desingularization.FunctorialResolution.BlockChains.LocalDominatingModels.SemistableReductionInputs
+namespace Desingularization.SemistableReduction.Cubes
+universe u
+variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
+namespace SemistableReductionInputs
+theorem _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.SemistableReductionInputs.existsRoundDecreasingCodim (E : _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.SemistableReductionInputs k) : _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.ExistsRoundDecreasingCodim k := _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.existsRoundDecreasingCodim E.localAlgebraInputs E.cubeFamilyProperties E.normCalculus E.familyProperties
+end SemistableReductionInputs
+namespace SemistableReductionInputs
+theorem _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.SemistableReductionInputs.existsModelOnAnnulusOfLowerCodim (E : _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.SemistableReductionInputs k) : _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.ExistsModelOnAnnulusOfLowerCodim k :=
+  _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.existsModelOnAnnulusOfLowerCodim_of_existsRoundDecreasingCodim E.localAlgebraInputs E.cubeFamilyProperties E.normCalculus E.pointwiseRelativeExtensionOfUniform E.existsSliceAtWallPoint E.existsRoundDecreasingCodim E.roundTubeDescription E.roundExtendsToCube E.existsLambdaRadius (_root_.Desingularization.FunctorialResolution.BlockChains.Cubes.existsOneVariableCube_of_cubeFamily E.cubeFamilyProperties)
+end SemistableReductionInputs
+theorem _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.localRefinementUpToDim_of_semistableReductionInputs (E : _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.SemistableReductionInputs k) (h5 : _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.ExistsRefinementOfSmallerCodim k) (n : ℕ) (h6 : _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.HasLocalDominatingModelsUpToDim k n) (h7 : _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.ExistsLocalRadiusModelUpToDim k n) : _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.LocalRefinementUpToDim k n :=
+  _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.localRefinementUpToDim E.localAlgebraInputs E.cubeFamilyProperties E.normCalculus E.existsCubeSystem E.codDim E.abhyankarInequalityForAllFrames E.existsPatchOnSliceForAllFrames (E.existsPatchingFamilyOfLowerCodim E.existsRoundDecreasingCodim) E.existsModelOnAnnulusOfLowerCodim h5 n h6 h7
+end Desingularization.SemistableReduction.Cubes

@@ -1,0 +1,24 @@
+import Foliation.AllRanks.Global.Assembly.ReductionHypothesisFree
+import Foliation.AllRanks.Global.ListedStructures.ListedStructureUnion
+import Foliation.AllRanks.Global.Assembly.RegularPointSmooth
+import Foliation.AllRanks.Global.Assembly.GoodAtRegularPointsAndClosedSingularLocus
+import Foliation.AllRanks.Global.Assembly.BadLocusClosed
+
+universe u
+
+namespace Foliation.AllRanks.Global.Assembly
+
+theorem foliationReductionAnyRank : Statement.FoliationReductionAnyRank.{u} :=
+  foliationReductionAnyRank_of_gRho ListedStructures.listedStructuresGlue_forall
+
+theorem foliationReductionAnyRankSingularLocus : Statement.FoliationReductionAnyRankSingularLocus.{u} :=
+  foliationReductionAnyRankSingularLocus_of_foliationReductionAnyRank foliationReductionAnyRank regularPointIsSmooth_holds singularLocusIsClosed_holds
+    regularPointIsFreeStronglyGood_holds
+
+theorem foliationReductionAnyRankBadLocus_of_badLocusIsClosed (hBC : BadLocusIsClosed.{u}) : Statement.FoliationReductionAnyRankBadLocus.{u} :=
+  foliationReductionAnyRankBadLocus_of_foliationReductionAnyRank foliationReductionAnyRank regularPointIsSmooth_holds hBC functionFieldDerivationsFinite
+
+theorem foliationReductionAnyRankBadLocus : Statement.FoliationReductionAnyRankBadLocus.{u} :=
+  foliationReductionAnyRankBadLocus_of_badLocusIsClosed badLocus_isClosed
+
+end Foliation.AllRanks.Global.Assembly

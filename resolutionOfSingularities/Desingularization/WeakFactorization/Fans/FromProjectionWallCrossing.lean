@@ -1,0 +1,12 @@
+import Desingularization.WeakFactorization.Fans.FromCobordismWallCrossing
+import Desingularization.WeakFactorization.Fans.GenericFunctions
+import Desingularization.WeakFactorization.Fans.ProjectiveCobordism
+import Desingularization.StatementDefinitionsSupplement
+namespace Desingularization.WeakFactorization.Fans
+open Desingularization.WeakFactorization
+
+theorem toric_weak_factorization_of_projection_desingularization_wall_crossing (h2 : HasProjectionDesingularization) (hX : SliceIsRegularFan → WallCrossingIsMove) : ToricWeakFactorization := by
+  exact toric_weak_factorization_of_cobordism_desingularization_wall_crossing
+    exists_projective_cobordism h2 exists_generic_function hX
+
+end Desingularization.WeakFactorization.Fans

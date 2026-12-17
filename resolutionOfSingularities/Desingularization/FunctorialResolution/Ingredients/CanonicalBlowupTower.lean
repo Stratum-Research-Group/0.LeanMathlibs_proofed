@@ -1,0 +1,14 @@
+import Desingularization.FunctorialResolution.Ingredients.CanonicalTowerBaseChange
+import Desingularization.FunctorialResolution.BaseChangeTheorem
+import Desingularization.HironakaResolution.Schemes.IdealSheafDataSupplement
+import Desingularization.LogResolution.FunctionFieldModels.CotangentRankSupplement
+import Desingularization.LogResolution.PresentationChains.PresentationFamiliesSupplement
+import Desingularization.StatementDefinitionsSupplement
+universe u
+
+namespace Desingularization.FunctorialResolution.Ingredients
+
+theorem canonical_blowup_tower : BlowupTowerIdealsInvariant.{u} := by
+  exact canonical_blowup_tower_of_base_change Desingularization.FunctorialResolution.local_base_change
+
+end Desingularization.FunctorialResolution.Ingredients

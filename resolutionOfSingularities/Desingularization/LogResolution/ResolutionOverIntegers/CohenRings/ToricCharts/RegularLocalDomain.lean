@@ -1,0 +1,11 @@
+import Desingularization.RegularLocalRing.RegularLocalRingIsDomain
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricBoundary.ToricKrullDimension
+namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.RegularLocalDomain
+
+universe u
+
+theorem isDomainOfRegularLocal : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.ToricKrullDim.IsDomainOfRegularLocal.{u} := fun R _ h => by
+  haveI := h
+  exact Desingularization.RegularLocalRings.Normality.IsRegularLocalRing.isDomain R
+
+end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.RegularLocalDomain

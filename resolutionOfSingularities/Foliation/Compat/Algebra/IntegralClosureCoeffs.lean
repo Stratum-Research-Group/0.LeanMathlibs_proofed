@@ -1,0 +1,10 @@
+import Foliation.Compat.Families.DeformationDefs
+import Foliation.Compat.Algebra.IdealSheafAndBlowupProperties
+import Foliation.Compat.Patching.NormalizedBlowupIntegrallyClosed
+import Desingularization.SemistableReduction.LogChartAlgebra.IntegralClosureCoeffs
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

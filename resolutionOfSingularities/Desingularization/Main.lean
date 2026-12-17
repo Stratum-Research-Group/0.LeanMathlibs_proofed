@@ -1,0 +1,162 @@
+import Desingularization.Statements
+import Desingularization.Theorems.SingularLocus
+import Desingularization.Theorems.StandardBases
+import Desingularization.Theorems.WeakLocalUniformization
+import Desingularization.Theorems.LogResolutionOfPairs
+import Desingularization.Theorems.StrictNormalCrossingsModels
+import Desingularization.Theorems.CompleteDiscreteValuationRings
+import Desingularization.Theorems.Principalization
+import Desingularization.EquivalentForms.StrictLogResolutionOfProperBlowup
+import Desingularization.EquivalentForms.QuasiExcellenceAndResolutionCorollaries
+import Desingularization.EquivalentForms.FunctorialResolutionCharZero
+import Desingularization.EquivalentForms.PrincipalizationAlgorithm
+import Desingularization.EquivalentForms.SemistableDefinitionsComparison
+import Desingularization.EquivalentForms.SemistableReductionFamiliesEquivalentForm
+import Desingularization.EquivalentForms.SemistableLocalUniformizationEqualCharEquivalentForm
+import Desingularization.EquivalentForms.SemistableLocalUniformizationMixedCharEquivalentForm
+import Desingularization.EquivalentForms.SemistableLocalUniformizationResidueCharPEquivalentForm
+import Desingularization.LogResolution.OpenRegularLocus
+import Desingularization.HironakaResolution.Blowup.BlowupProper
+import Desingularization.HironakaResolution.Blowup.BlowupExistence
+import Desingularization.HironakaResolution.Schemes.IdealSheafData
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.ReesBlowupCharts.BlowupChartsOfReesChartEquiv
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.ReesBlowupCharts.ReesAlgebraChartEquiv
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.StrictLogResolution.FrobeniusFiniteBoundary
+import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.HironakaTheorem
+import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.StrongResolution.PrincipalizationWithRadicalCenters
+import Desingularization.SemistableReduction.FormDescent.Toroidalization.EtaleLocallyStandardReduction
+import Desingularization.SemistableReduction.FamiliesOverCurves.SemistableFamilyOverCurve
+import Desingularization.SemistableReduction.LocalUniformizationMixedChar.MixedCharacteristicLocalUniformization
+import Desingularization.SemistableReduction.ValuedFields.PosCharLocalUniformization.PosCharLocalUniformization
+
+universe u
+
+namespace Desingularization
+
+theorem blowupChartsTheorem : BlowupChartsTheorem.{u} :=
+  fun X W _ π J hπ => Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.BlowupChartsAndQuasiExcellence.hasBlowupChartsOverAffineOpens_of_reesChartRingEquiv Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.BlowupChartsAndQuasiExcellence.reesChartRingEquivBlowupChartSubalgebra X W π J hπ
+
+theorem blowupExistenceTheorem : BlowupExistenceTheorem.{u} :=
+  fun X I => Desingularization.Blowup.exists_isBlowupAlongIdealSheaf X I
+
+theorem blowupProperTheorem : BlowupProperTheorem.{u} :=
+  fun _ _ _ _ _ hπ => Desingularization.Blowup.isProper_of_isBlowupAlongIdealSheaf hπ
+
+theorem strictLogResolutionTheorem : StrictLogResolutionTheorem.{u} :=
+  strictLogResolutionTheorem_of_strictLogResolutionOfFFiniteBoundary Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.strictLogResolutionOfFFiniteBoundary blowupProperTheorem
+
+theorem resolutionTheorem : ResolutionTheorem.{u} :=
+  resolutionTheorem_of strictLogResolutionTheorem
+
+theorem logResolutionOfPairsTheorem : LogResolutionOfPairsTheorem.{u} :=
+  logResolutionOfPairsTheorem_of strictLogResolutionTheorem
+
+theorem principalizationTheorem : PrincipalizationTheorem.{u} :=
+  principalizationTheorem_of strictLogResolutionTheorem blowupChartsTheorem blowupExistenceTheorem blowupProperTheorem
+    (fun _ _ I f U V e => AlgebraicGeometry.Scheme.IdealSheafData.comap_ideal_eq_map_appLE I f U V e)
+    residueFieldFiniteGenerationTheorem fFiniteFiniteGenerationTheorem finiteTypeQuasiExcellentTheorem
+
+theorem localUniformizationTheorem : LocalUniformizationTheorem.{u} :=
+  localUniformization_of strictLogResolutionTheorem
+
+theorem logResolutionOverQuasiExcellent : LogResolutionOverQuasiExcellent.{u} :=
+  logResolutionOverQuasiExcellent_of_strictLogResolution strictLogResolutionTheorem
+
+theorem logResolutionPerfectCharP : LogResolutionPerfectCharP.{u} :=
+  logResolutionPerfectCharP_of_strictLogResolution strictLogResolutionTheorem
+
+theorem resolutionPerfectCharP : ResolutionPerfectCharP.{u} :=
+  resolutionPerfectCharP_of_strictLogResolution strictLogResolutionTheorem
+
+theorem logResolutionFFiniteField : LogResolutionFFiniteField.{u} :=
+  logResolutionFFiniteField_of_strictLogResolution strictLogResolutionTheorem
+
+theorem resolutionFFiniteField : ResolutionFFiniteField.{u} :=
+  resolutionFFiniteField_of_strictLogResolution strictLogResolutionTheorem
+
+theorem logResolutionCharZeroField : LogResolutionCharZeroField.{u} :=
+  logResolutionCharZeroField_of_strictLogResolution strictLogResolutionTheorem
+
+theorem resolutionCharZeroField : ResolutionCharZeroField.{u} :=
+  resolutionCharZeroField_of_strictLogResolution strictLogResolutionTheorem
+
+theorem logResolutionNumberField : LogResolutionNumberField.{u} :=
+  logResolutionNumberField_of_strictLogResolution strictLogResolutionTheorem
+
+theorem resolutionNumberField : ResolutionNumberField.{u} :=
+  resolutionNumberField_of_strictLogResolution strictLogResolutionTheorem
+
+theorem logResolutionInt : LogResolutionInt.{u} :=
+  logResolutionInt_of_strictLogResolution strictLogResolutionTheorem
+
+theorem resolutionInt : ResolutionInt.{u} :=
+  resolutionInt_of_strictLogResolution strictLogResolutionTheorem
+
+theorem logResolutionRingOfIntegers : LogResolutionRingOfIntegers.{u} :=
+  logResolutionRingOfIntegers_of_strictLogResolution strictLogResolutionTheorem
+
+theorem resolutionRingOfIntegers : ResolutionRingOfIntegers.{u} :=
+  resolutionRingOfIntegers_of_strictLogResolution strictLogResolutionTheorem
+
+theorem logResolutionWittVectors : LogResolutionWittVectors.{u} :=
+  logResolutionWittVectors_of_strictLogResolution strictLogResolutionTheorem
+
+theorem resolutionWittVectors : ResolutionWittVectors.{u} :=
+  resolutionWittVectors_of_strictLogResolution strictLogResolutionTheorem
+
+theorem logResolutionCompleteDVRCharZero : LogResolutionCompleteDVRCharZero.{u} :=
+  logResolutionCompleteDVRCharZero_of strictLogResolutionTheorem finiteTypeQuasiExcellentTheorem
+    residueFieldFiniteGenerationTheorem fFiniteFiniteGenerationTheorem completeDVRQuasiExcellentTheorem
+    (fun O _ _ _ h0 => Desingularization.LogResolution.OpenRegularLocusOverDvr.isQuasiExcellentRing_dvr O h0)
+
+theorem resolutionCompleteDVRCharZero : ResolutionCompleteDVRCharZero.{u} :=
+  resolutionCompleteDVRCharZero_of strictLogResolutionTheorem finiteTypeQuasiExcellentTheorem
+    residueFieldFiniteGenerationTheorem fFiniteFiniteGenerationTheorem singularLocusClosedTheorem
+    completeDVRQuasiExcellentTheorem (fun O _ _ _ h0 => Desingularization.LogResolution.OpenRegularLocusOverDvr.isQuasiExcellentRing_dvr O h0)
+
+theorem logResolutionPadicIntegers : LogResolutionPadicIntegers :=
+  logResolutionPadicIntegers_of_completeDVRCharZero logResolutionCompleteDVRCharZero.{0}
+
+theorem resolutionPadicIntegers : ResolutionPadicIntegers :=
+  resolutionPadicIntegers_of_completeDVRCharZero resolutionCompleteDVRCharZero.{0}
+
+theorem strictNormalCrossingsModelRingOfIntegers : StrictNormalCrossingsModelRingOfIntegers.{u} :=
+  strictNormalCrossingsModelRingOfIntegers_of logResolutionRingOfIntegers
+
+theorem semistableReductionResidueCharP : SemistableReductionResidueCharP.{u} :=
+  semistableReductionResidueCharP_of_semistableReductionEtaleLocallyStandard Desingularization.SemistableReduction.LevelIdeals.ResidueCharP.semistableReductionEtaleLocallyStandardOfResidueCharP
+
+theorem semistableReductionPowerSeries : SemistableReductionPowerSeries.{u} :=
+  semistableReductionPowerSeries_of_residueCharP semistableReductionResidueCharP
+
+theorem semistableReductionWittVectors : SemistableReductionWittVectors.{u} :=
+  semistableReductionWittVectors_of_residueCharP semistableReductionResidueCharP
+
+theorem semistableReductionPadicIntegers : SemistableReductionPadicIntegers :=
+  semistableReductionPadicIntegers_of_residueCharP semistableReductionResidueCharP.{0}
+
+theorem semistableReductionNumberField : SemistableReductionNumberField.{u} :=
+  semistableReductionNumberField_of_residueCharP semistableReductionResidueCharP
+
+theorem semistableReductionFamilies : SemistableReductionFamilies.{u} :=
+  semistableReductionFamilies_of_semistableReductionFamilyOverCurve Desingularization.SemistableReduction.SemistableModelsOverDvr.semistableReduction_family
+
+theorem semistableLocalUniformizationEqualChar : SemistableLocalUniformizationEqualChar.{u} :=
+  semistableLocalUniformizationEqualChar_of_posCharLocalUniformizationMonomialDenominators Desingularization.SemistableReduction.RegularModels.PositiveCharacteristic.posCharLocalUniformizationMonomialDenominators
+
+theorem semistableLocalUniformizationEqualCharWeak : SemistableLocalUniformizationEqualCharWeak.{u} :=
+  semistableLocalUniformizationEqualCharWeak_of semistableLocalUniformizationEqualChar
+
+theorem semistableLocalUniformizationMixedChar : SemistableLocalUniformizationMixedChar.{u} :=
+  semistableLocalUniformizationMixedChar_of_localUniformizationMonomialDenominatorsMixedChar Desingularization.SemistableReduction.ValuedFunctionFields.localUniformizationMonomialDenominatorsMixedChar
+
+theorem semistableLocalUniformizationResidueCharP : SemistableLocalUniformizationResidueCharP.{u} :=
+  semistableLocalUniformizationResidueCharP_of_localUniformizationMonomialDenominatorsResidueChar Desingularization.SemistableReduction.ValuedFunctionFields.localUniformizationMonomialDenominatorsResidueChar
+
+theorem functorialResolutionCharZero : FunctorialResolutionCharZero.{u} :=
+  functorialResolutionCharZero_of_strongResolutionOfSingularitiesCharZero Desingularization.LogResolution.CharZeroEmbeddedResolution.strongResolutionOfSingularitiesCharZero
+
+theorem functorialPrincipalizationCharZero : FunctorialPrincipalizationCharZero.{u} :=
+  functorialPrincipalizationCharZero_of_isFunctorialPrincipalization Desingularization.LogResolution.CharZeroEmbeddedResolution.principalizationWithRadicalCenters Desingularization.LogResolution.CharZeroEmbeddedResolution.isFunctorialPrincipalization_principalizationWithRadicalCenters
+
+end Desingularization

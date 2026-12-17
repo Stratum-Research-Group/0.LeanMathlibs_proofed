@@ -1,0 +1,123 @@
+import Desingularization.LogResolution.OrthonormalFrames.SphericallyCompleteFieldRange
+open MvPowerSeries
+universe u
+namespace Desingularization.LogResolution.DeckTransformations.VerticalExpansion
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.DeckTransformations
+
+section
+variable {E : Type u} [NormedField E] {d : ℕ} (σ : E →+* E) (b : Fin d → E)
+
+def InBasisSpan (x : E) : Prop := ∃ c : Fin d → E, x = ∑ i, σ (c i) * b i
+
+lemma inBasisSpan_zero : InBasisSpan σ b 0 := ⟨0, by simp⟩
+
+lemma inBasisSpan_add {x y : E} (hx : InBasisSpan σ b x) (hy : InBasisSpan σ b y) : InBasisSpan σ b (x + y) := by
+  obtain ⟨c, rfl⟩ := hx
+  obtain ⟨c', rfl⟩ := hy
+  exact ⟨c + c', by simp [add_mul, Finset.sum_add_distrib]⟩
+
+lemma inBasisSpan_mul_left (y : E) {x : E} (hx : InBasisSpan σ b x) : InBasisSpan σ b (σ y * x) := by
+  obtain ⟨c, rfl⟩ := hx
+  exact ⟨fun i => y * c i, by simp [Finset.mul_sum, mul_assoc]⟩
+
+lemma inBasisSpan_sum {ι : Type*} (s : Finset ι) (f : ι → E) (h : ∀ i ∈ s, InBasisSpan σ b (f i)) :
+    InBasisSpan σ b (∑ i ∈ s, f i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simpa using inBasisSpan_zero σ b
+  | insert a s ha ih =>
+    rw [Finset.sum_insert ha]
+    exact inBasisSpan_add σ b (h a (by simp)) (ih fun i hi => h i (by simp [hi]))
+
+lemma inBasisSpan_mul (hbb : ∀ i l, InBasisSpan σ b (b i * b l)) {x y : E} (hx : InBasisSpan σ b x) (hy : InBasisSpan σ b y) :
+    InBasisSpan σ b (x * y) := by
+  obtain ⟨c, rfl⟩ := hx
+  obtain ⟨c', rfl⟩ := hy
+  rw [Finset.sum_mul_sum]
+  refine inBasisSpan_sum σ b _ _ fun i _ => inBasisSpan_sum σ b _ _ fun l _ => ?_
+  have : σ (c i) * b i * (σ (c' l) * b l) = σ (c i * c' l) * (b i * b l) := by
+    rw [map_mul]; ring
+  rw [this]
+  exact inBasisSpan_mul_left σ b _ (hbb i l)
+
+lemma mem_span_range_iff_inBasisSpan (x : E) : x ∈ Submodule.span σ.fieldRange (Set.range b) ↔ InBasisSpan σ b x := by
+  rw [Submodule.mem_span_range_iff_exists_fun]
+  constructor
+  · rintro ⟨c, rfl⟩
+    choose y hy using fun i => (RingHom.mem_fieldRange).1 (c i).2
+    refine ⟨y, Finset.sum_congr rfl fun i _ => ?_⟩
+    rw [Algebra.smul_def, hy]; rfl
+  · rintro ⟨c, rfl⟩
+    refine ⟨fun i => ⟨σ (c i), RingHom.mem_fieldRange.2 ⟨_, rfl⟩⟩,
+      Finset.sum_congr rfl fun i _ => ?_⟩
+    rw [Algebra.smul_def]; rfl
+
+lemma inBasisSpan_inv (h1 : InBasisSpan σ b 1) (hbb : ∀ i l, InBasisSpan σ b (b i * b l)) {x : E} (hx : InBasisSpan σ b x) :
+    InBasisSpan σ b x⁻¹ := by
+  let A : Subalgebra σ.fieldRange E :=
+    { carrier := {x | InBasisSpan σ b x}
+      mul_mem' := fun ha hb' => inBasisSpan_mul σ b hbb ha hb'
+      add_mem' := fun ha hb' => inBasisSpan_add σ b ha hb'
+      algebraMap_mem' := fun r => by
+        obtain ⟨y, hy⟩ := (RingHom.mem_fieldRange).1 r.2
+        have := inBasisSpan_mul_left σ b y h1
+        rw [mul_one, hy] at this
+        exact this }
+  have hA : Subalgebra.toSubmodule A = Submodule.span σ.fieldRange (Set.range b) := by
+    ext z; rw [mem_span_range_iff_inBasisSpan]; rfl
+  have hFG : (Subalgebra.toSubmodule A).FG := by
+    rw [hA]; exact Submodule.fg_span (Set.finite_range b)
+  have hint : IsIntegral σ.fieldRange x := IsIntegral.of_mem_of_fg A hFG x hx
+  exact Subalgebra.inv_mem_of_algebraic A (x := ⟨x, hx⟩) hint.isAlgebraic
+
+lemma inBasisSpan_of_approx [CompleteSpace E] (hσ : ∀ x, ‖σ x‖ = ‖x‖)
+    (horth : ∀ (c : Fin d → E) i, ‖c i‖ ≤ ‖∑ l, σ (c l) * b l‖) (x : E)
+    (h : ∀ ε : ℝ, 0 < ε → ∃ y, InBasisSpan σ b y ∧ ‖x - y‖ < ε) : InBasisSpan σ b x := by
+  choose y hy using fun n : ℕ => h (1 / ((n : ℝ) + 1)) (by positivity)
+  choose c hc using fun n => (hy n).1
+  have hyx : ∀ n, ‖y n - x‖ < 1 / ((n : ℝ) + 1) := fun n => by
+    rw [norm_sub_rev]; exact (hy n).2
+  have hcau : ∀ i, CauchySeq fun n => c n i := by
+    intro i
+    rw [Metric.cauchySeq_iff']
+    intro ε hε
+    obtain ⟨N, hN⟩ := exists_nat_gt (2 / ε)
+    refine ⟨N, fun n hn => ?_⟩
+    rw [dist_eq_norm]
+    have e1 : y n - y N = ∑ l, σ ((fun l => c n l - c N l) l) * b l := by
+      rw [hc n, hc N, ← Finset.sum_sub_distrib]
+      refine Finset.sum_congr rfl fun l _ => ?_
+      rw [map_sub, sub_mul]
+    have h2 := horth (fun l => c n l - c N l) i
+    rw [← e1] at h2
+    have h3 : ‖y n - y N‖ ≤ ‖y n - x‖ + ‖x - y N‖ := by
+      have := norm_sub_le (y n - x) (y N - x)
+      simpa [norm_sub_rev x (y N)] using this
+    have h4 : ‖x - y N‖ < 1 / ((N : ℝ) + 1) := (hy N).2
+    have h5 : 1 / ((n : ℝ) + 1) ≤ 1 / ((N : ℝ) + 1) := by
+      apply one_div_le_one_div_of_le (by positivity)
+      exact_mod_cast Nat.add_le_add_right hn 1
+    have h6 : 2 / ((N : ℝ) + 1) < ε := by
+      rw [div_lt_iff₀ (by positivity)]
+      rw [div_lt_iff₀ hε] at hN
+      nlinarith
+    calc ‖c n i - c N i‖ ≤ ‖y n - y N‖ := h2
+      _ < 1 / ((N : ℝ) + 1) + 1 / ((N : ℝ) + 1) := by linarith [hyx n]
+      _ = 2 / ((N : ℝ) + 1) := by ring
+      _ < ε := h6
+  choose z hz using fun i => cauchySeq_tendsto_of_complete (hcau i)
+  have hσc : Continuous σ := (AddMonoidHomClass.isometry_of_norm σ hσ).continuous
+  have t1 : Filter.Tendsto y Filter.atTop (nhds (∑ i, σ (z i) * b i)) := by
+    have : Filter.Tendsto (fun n => ∑ i, σ (c n i) * b i) Filter.atTop
+        (nhds (∑ i, σ (z i) * b i)) :=
+      tendsto_finsetSum _ fun i _ => ((hσc.tendsto _).comp (hz i)).mul_const _
+    exact this.congr fun n => (hc n).symm
+  have t2 : Filter.Tendsto y Filter.atTop (nhds x) := by
+    rw [tendsto_iff_norm_sub_tendsto_zero]
+    refine squeeze_zero (fun n => norm_nonneg _) (fun n => (hyx n).le) ?_
+    exact tendsto_one_div_add_atTop_nhds_zero_nat
+  exact ⟨z, tendsto_nhds_unique t2 t1⟩
+
+end
+
+end Desingularization.LogResolution.DeckTransformations.VerticalExpansion

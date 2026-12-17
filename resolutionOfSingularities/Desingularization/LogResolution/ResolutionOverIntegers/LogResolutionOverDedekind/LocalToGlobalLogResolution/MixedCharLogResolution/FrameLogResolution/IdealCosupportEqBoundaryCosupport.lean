@@ -1,0 +1,24 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.NormalizedBlowupChartAxioms.SpecAxioms
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.FrameLogResolution.BlowupOfBlowupCenterIdeal
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.FrameLogResolution.BoundaryIdealOnClosure
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.FrameLogResolution.ConductorAdmissible
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.CohenPowerSeriesBase
+open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
+
+universe u
+
+namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.NormalizedBlowupProperties
+
+variable (p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}) [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))]
+
+theorem blowupBoundaryConductorIdealEq : BlowupBoundaryConductorIdealEq.{u} p := by
+  intro K _ _ _ h _ j0 MM _ hMM hbl hpr
+  exact subset_antisymm (CompositeValuationRing.blowup_blowupCenterIdeal_subset_normalizedBlowup h hMM hbl hpr) (CompositeValuationRing.normalizedBlowup_subset_blowup_blowupCenterIdeal h hMM hbl hpr)
+
+theorem idealCosupportEqBoundaryCosupport_of_conductorAdmissible (hCond : ConductorAdmissible.{u} p) : IdealCosupportEqBoundaryCosupport.{u} p := by
+  intro K _ _ _ h _ MM hMM hcos
+  exact ⟨fun S hS => CompositeValuationRing.boundaryIdealOnClosure_subset_radicalIn_blowupCenterIdeal h hCond hMM hcos hS, fun S _ => CompositeValuationRing.blowupCenterIdeal_subset_radicalIn_boundaryIdealOnClosure h⟩
+
+theorem idealCosupportEqBoundaryCosupport : IdealCosupportEqBoundaryCosupport.{u} p := idealCosupportEqBoundaryCosupport_of_conductorAdmissible p (conductorAdmissible p)
+
+end Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.NormalizedBlowupProperties

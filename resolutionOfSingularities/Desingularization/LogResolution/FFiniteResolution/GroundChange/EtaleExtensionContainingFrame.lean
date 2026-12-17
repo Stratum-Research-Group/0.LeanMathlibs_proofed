@@ -1,0 +1,11 @@
+import Desingularization.LogResolution.FFiniteResolution.GroundChange.SmallFrameCoordinates
+import Desingularization.LogResolution.FFiniteResolution.GroundChange.StableFrameWithinOne
+import Desingularization.LogResolution.FFiniteResolution.GroundChange.WoundCompleteTargetsWindow
+import Desingularization.LogResolution.FFiniteResolution.GroundChange.AmbientFrame
+universe u
+namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.GroundFrameCorrespondence
+
+theorem existsEtaleExtensionContainingFrame (p : ℕ) [Fact p.Prime] : ExistsEtaleExtensionContainingFrame.{u} p :=
+  existsEtaleExtensionContainingFrame_of_frameExtension p (AnchorMovingBasis.existsEtaleFrameExtensionOfOrthoBasis_of_limitFrameDatum (AnchorMovingBasis.movingWindowOfIsWoundCompleteTargets p) (AnchorMovingBasis.limitFrameDatumWoundStable p))
+
+end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.GroundFrameCorrespondence

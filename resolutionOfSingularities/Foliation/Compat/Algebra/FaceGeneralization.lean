@@ -1,0 +1,11 @@
+import Foliation.Compat.Resolution.PerfectBaseField
+import Foliation.Compat.Algebra.FacePrimeIdeals
+import Foliation.Compat.Algebra.LogChartLocalStructure
+import Foliation.Compat.Patching.NormalizedBlowupIntegrallyClosed
+import Desingularization.SemistableReduction.LogChartAlgebra.FaceGeneralization
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

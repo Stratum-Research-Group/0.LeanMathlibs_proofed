@@ -1,0 +1,10 @@
+import Desingularization.SemistableReduction.LevelModels.SemistableReductionCriteria.SemistableReductionImplications
+import Desingularization.SemistableReduction.PositiveCharacteristicResolution.ResolutionInPositiveCharacteristic
+import Desingularization.SemistableReduction.StableCharts.StableChartsInAllAmbients
+universe u
+namespace Desingularization.SemistableReduction.LevelSubrings
+
+theorem fieldExtensionPropertyPosChar : Desingularization.SemistableReduction.LevelSubrings.FieldExtensionPropertyPosChar.{u} := fun p _ kk _ _ _ n =>
+  Desingularization.SemistableReduction.LocalRefinement.ResolutionTheorems.localRefinementUpToDim Desingularization.SemistableReduction.FormalFlows.existsStableChartAdaptedToAxesInAllAmbients kk p n
+
+end Desingularization.SemistableReduction.LevelSubrings

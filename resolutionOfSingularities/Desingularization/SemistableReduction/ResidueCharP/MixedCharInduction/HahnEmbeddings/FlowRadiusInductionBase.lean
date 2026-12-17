@@ -1,0 +1,23 @@
+import Desingularization.SemistableReduction.LevelModels.StableChartTheorem.StableChartHahnComponents
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.CorankZero
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.FormalFlows
+import Desingularization.SemistableReduction.ResidueCharP.AmbientFields.CorankInductionReduction
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.CorankInduction.CorankInductionDefs
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.UniformizationReduction.ChartDescent
+import Desingularization.SemistableReduction.ResidueCharP.AmbientFields.CorankInductionBase
+open IntermediateField
+open scoped NNReal
+universe u
+namespace Desingularization.SemistableReduction.MixedCharacteristicReduction.PushedValuation.HahnFieldInduction
+open Desingularization.SemistableReduction.TerminalPresentations Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases Desingularization.SemistableReduction.TerminalPresentations.ValuationChartsAndHenselization Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.PushedValuationInduction
+open Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.InductionOnCorank
+section
+variable (k Ω : Type u) [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
+
+def InductionBaseOfFlowRadiusProperties : Prop := FormalFlowRadiusProperties k Ω → FlowCoeffsIntegralOfStable k Ω → HasUnitFlowCoeffOfMonomialWitness k Ω → ExistsStableToricRefinement k Ω (normValuation Ω) → StabilityProperties k Ω → TorusInvariantValuationIsGauss k Ω →
+  (∀ [Desingularization.SemistableReduction.TerminalPresentations.PerfectBaseField k] [IsAlgClosed Ω], IsLargeExtension k Ω → Desingularization.SemistableReduction.TerminalPresentations.ValuationCharts.ExistsToricRefinement k Ω (normValuation Ω)) → Desingularization.SemistableReduction.MixedCharacteristicReduction.PushedValuation.InductionBase k Ω
+
+theorem inductionBaseOfFlowRadiusProperties : InductionBaseOfFlowRadiusProperties k Ω := fun hAx hSA hWellBehaved hL hSphericallyComplete hTor hToric =>
+  Desingularization.SemistableReduction.LevelIdeals.corankInductionBase_of_flowProperties k Ω hAx hSA hWellBehaved hL hSphericallyComplete hTor hToric
+end
+end Desingularization.SemistableReduction.MixedCharacteristicReduction.PushedValuation.HahnFieldInduction

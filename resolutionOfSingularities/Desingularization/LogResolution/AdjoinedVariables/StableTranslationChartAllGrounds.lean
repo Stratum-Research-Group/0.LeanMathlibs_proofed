@@ -1,0 +1,8 @@
+import Desingularization.LogResolution.AdjoinedVariables.StableTranslationChartOfTower
+import Desingularization.LogResolution.AdjoinedVariables.TowerWithRadiusBound
+universe u
+namespace Desingularization.LogResolution.PushedBall
+
+theorem existsStableTranslationChartOverAllGrounds : Desingularization.LogResolution.StableCharts.ExistsStableTranslationChartOverAllGrounds.{u} := StabilizingChart.existsStableTranslationChart_of_existsTowerWithRadiusBound Desingularization.LogResolution.PushedBall.existsTowerWithRadiusBound
+
+end Desingularization.LogResolution.PushedBall

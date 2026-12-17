@@ -1,0 +1,8 @@
+import Foliation.Compat.Valuations.ValuationExtensionProperties
+import Desingularization.SemistableReduction.AbhyankarInequality.DerivationExtension
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

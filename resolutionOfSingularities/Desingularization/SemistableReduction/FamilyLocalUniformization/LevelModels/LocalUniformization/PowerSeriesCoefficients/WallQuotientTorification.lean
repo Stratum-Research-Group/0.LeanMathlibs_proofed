@@ -1,0 +1,50 @@
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.EmbeddedLocalUniformization.PerfectBaseField
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.WallTorification
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.WallQuotientOfDescentIdeal
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.GradingByPowers
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.InvariantChartComap
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.WallOpenInvariant
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.TorusIdealStability
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.PullbackPrincipalOnWall
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.QuotientLiesOverOpen
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.TorsorLocalization
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.WallBlowupOfPullback
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.StableDescentIdeal
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.DescentIdealCosupport
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.LocalUniformization.PowerSeriesCoefficients.DescentIdealCoherence
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.DescentIdealPreservation
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.DescentIdealBlowupQuotient
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.FieldOfDefinition
+noncomputable section
+namespace Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.BallFamilies
+open Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.CommutativeAlgebra Desingularization.SemistableReduction.TerminalPresentations.ValuationSpaceFamilies.StableBlowupConditions Desingularization.SemistableReduction.TerminalPresentations.CubeTowers
+universe u
+variable {k : Type u} [Field k] (vk : Valuation k NNReal) [Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield vk] [Desingularization.SemistableReduction.TerminalPresentations.PerfectBaseField k]
+
+theorem wallTorification_of_goodOfTorificBlowupOnWall (hExtUp : Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.StrictlyStableIdealExtends vk) (hTG : Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.GoodOfTorificBlowupOnWall vk) (hB : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.SpecLocalizationProperties vk) (hV : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.VarietyProperties vk) (hG : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.GradedSubalgebraProperties vk)
+    (hI : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.IdealSheafProperties vk) (hN : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.NormalizedBlowupProperties vk) (hCF : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.CubeProperties vk) (hChF : Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.ChainProperties vk) (hStab : Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.StabilityProperties vk) (hK : Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.CoeffPreservationProperties vk) (hTor : Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.TorusPresentationProperties vk)
+    (hS : Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.CoeffSpanProperties vk) (hIcl : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.IntegralClosureOfIdealProperties vk) (hCG : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.ExtendByClosureProperties vk) : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.WallTorification vk := by
+  have hMu := Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.existsGradingByPowers vk
+  have hGL := Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.invariantChartComapIsChart_of_specLocalization vk hB
+  have hWO := Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.wallIsOpenInvariant_of_axioms vk hB hV hG hI hN
+  have hWP := Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.pullbackPrincipalOnWall vk hB
+  have hTS := Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.torusIdealStrictlyStableOnWall vk hMu hGL hWO hWP hCF hChF hStab hK hTor hB hV hG hI hN hS hIcl
+  exact Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.wallTorification_of_torusIdealStrictlyStable vk hExtUp hWO hTS hTG hB hV hN hCG
+
+theorem wallQuotient_of_cubeProperties (hExtUp : Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.StrictlyStableIdealExtends vk) (hB : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.SpecLocalizationProperties vk) (hV : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.VarietyProperties vk) (hG : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.GradedSubalgebraProperties vk) (hI : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.IdealSheafProperties vk) (hN : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.NormalizedBlowupProperties vk)
+    (hIc : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.IntegralClosureOfIdealProperties vk) (hNF : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.NormalizationFinite vk) (hNI : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.NormalizationGradingInvariant vk) (hCG : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.ExtendByClosureProperties vk) (hSO : Desingularization.SemistableReduction.TerminalPresentations.ValuationSpaceFamilies.StableBlowupConditions.StableUnderIdealOperations vk) (hChF : Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.ChainProperties vk)
+    (hSt : Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.StabilityProperties vk) (hCF : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.CubeProperties vk) : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.WallQuotient vk := by
+  have hMu := Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.existsGradingByPowers vk
+  have hGL := Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.invariantChartComapIsChart_of_specLocalization vk hB
+  have hWO := Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.wallIsOpenInvariant_of_axioms vk hB hV hG hI hN
+  have hWP := Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.pullbackPrincipalOnWall vk hB
+  have hQU := Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.quotientOfWallLiesOverOpen vk hWP hSO hB hV hI hN
+  have hTP := Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.wallPointIsTorsorLocalization vk hB hG hMu hWO
+  have hWallIsBlowupOfPullback := Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.wallIsBlowupOfPullback_of_cubeProperties vk hWP hTP hCF hB hV hI hN
+  have h1 := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.BallFamilies.descentIdealIsCoherent vk hB hV hI hN hIc hG hNF hNI hMu hGL hQU
+  have h2 := Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.presentationsPreserveDescentIdeal hB hV hI hN hIc hChF hSt hCF hQU
+  have h3 := Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.descentIdealCosupported vk hB hV hI
+  have h4 := Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.quotientMemBlowupOfDescentIdeal_of_properties vk hB hI hV hN hG hNF hNI hMu hGL hWP hQU
+  have hR := Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.existsStableDescentIdeal_of_descentIdealIsCoherent vk hV hI hN hCG hQU h1 h2 h3 h4
+  exact Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.wallQuotient_of_stableDescentIdeal vk hExtUp hWP hQU hR hWallIsBlowupOfPullback
+end Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.BallFamilies

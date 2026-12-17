@@ -1,0 +1,136 @@
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.SemistableReductionCriteria.StandingHypotheses
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.SemistableReductionCriteria.OpenExtensionHypotheses
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.SemistableReductionCriteria.LocalCubeRefinement
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.SemistableReductionCriteria.ChartHypotheses
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.RationalCones.LevelBlowupSemistable
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.RationalCones.CommonLevelStrata
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.DimensionFormula.NormalizedBlowupVariety
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PolydiscInvariance.TorusSplittingByWeights
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.LocalUniformization.LocalizedFrames.CubeTowerExtension
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.SpreadingOut.RankOneValuationsAndDescent.ContractionConstant
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.SpreadingOut.RankOneValuationsAndDescent.EtaleSeriesCoefficients
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.SpreadingOut.RankOneValuationsAndDescent.NonunitsNormBound
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.SpreadingOut.RankOneValuationsAndDescent.FreeParameterPrime
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.RationalCones.SemistableLevelFormSnc
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.RationalCones.SemistableRefinementOverAlgClosed
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.RationalCones.ToroidalReductionRefinement
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.StableSncRefinement
+universe u
+namespace Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings
+
+theorem chartAlgebraHypotheses_of_normalizationIsFG {kk : Type u} [Field kk] [IsAlgClosed kk] (g : Desingularization.SemistableReduction.LevelSubrings.ValuedGround kk) (h : Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.NormalizationIsFG g.vE) : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.ChartAlgebraHypotheses g.vE where
+  coh := Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.isCoherentAtChartsAndPoints_valuation g
+  complementOfOpenIsZeroLocus := Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.complementOfOpenIsZeroLocus_valuation g
+  coefFG := Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.coeffSpanFGOfFiniteLevel_groundValuation g
+  move_finite_level := Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.moveOfLevelMapsToFiniteLevel_valuation g
+  etRelLev := Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.etaleFlatnessRelationOfFiniteLevel_valuedGround g
+  normFin := Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.normalizationFinite_of_normalizationIsFG g.vE h
+  kr := Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.localizationHeightLeOneIsRankOne_valuedGround g
+  minimalPrimes_finite := Desingularization.SemistableReduction.LevelSubrings.chartMinimalPrimesSpanFinite_valuation g
+  pit := Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.principalIdealTheoremAtPoint_valuedGround g
+  ht1Inter := Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.pointEqInterHeightOneLocalizations_valuedGround g
+  domRk1 := Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.dominatedByRankOneValuation_valuedGround g
+  dimV := Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.dimensionFormulaVerticalPoint_valuation g
+
+theorem normalizedBlowupIsVariety_of_localUniformization (_hR : Desingularization.SemistableReduction.PositiveCharUniformization.PosCharLocalUniformizationMonomialDenominators.{u}) : Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.NormalizedBlowupIsVariety.{u} :=
+  fun kk _ _ g _ _ _ _ _ rft hX hJ => Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.isSeparatedVariety_normalizedBlowup_of_chartAlgebraHypotheses g.vE (Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.chartAlgebraHypotheses_of_normalizationIsFG g rft) hX hJ
+
+theorem openExtensionHypotheses_of_localUniformization (hR : Desingularization.SemistableReduction.PositiveCharUniformization.PosCharLocalUniformizationMonomialDenominators.{u}) : Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.AlgebraFamilyMonoidHypotheses.{u} :=
+  fun p _ kk _ _ _ g _ _ => Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.algebraFamilyMonoidHypotheses_of_localUniformization hR p kk g
+
+theorem extensionHypotheses_of_localUniformization (hR : Desingularization.SemistableReduction.PositiveCharUniformization.PosCharLocalUniformizationMonomialDenominators.{u}) : Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.CubeTowerConditions.{u} := Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.extensionHypotheses_of_openExtension (Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.openExtensionHypotheses_of_localUniformization hR)
+
+theorem codimRankPatchingConditions_of_localUniformization (hR : Desingularization.SemistableReduction.PositiveCharUniformization.PosCharLocalUniformizationMonomialDenominators.{u}) : Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.CodimRankPatchingConditions.{u} := Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.codimRankPatchingConditions_of_extensionHypotheses (Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.extensionHypotheses_of_localUniformization hR)
+
+theorem inductionHypotheses_of_localUniformization (hR : Desingularization.SemistableReduction.PositiveCharUniformization.PosCharLocalUniformizationMonomialDenominators.{u}) : Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.InductionConditionsForCubeTowers.{u} := fun p _ kk _ _ _ g _ =>
+  haveI : IsAlgClosed g.Eb := g.ground.1
+  have E := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.cubeTowerInputs g.vE (Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.algebraFamilyMonoidHypotheses_of_localUniformization hR p kk g)
+  ⟨E.algebraicLemmas, E.familyCubeFamilyProperties, E.familyLogTaylorCalculus, E.familyExistsCubeSystem⟩
+
+theorem seriesAndTowerHypotheses_of_localUniformization (hR : Desingularization.SemistableReduction.PositiveCharUniformization.PosCharLocalUniformizationMonomialDenominators.{u}) : Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.SeriesAndTowerPropertiesForAllValuedGrounds.{u} := fun p _ kk _ _ _ g rft =>
+  haveI : IsAlgClosed g.Eb := g.ground.1
+  have hE := Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.algebraFamilyMonoidHypotheses_of_localUniformization hR p kk g
+  {
+    base := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.satisfies_specLocalization g.vE hE
+    seriesExpansion_exists := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.seriesExpansionExists g.vE hE
+    hSeriesHomExtension := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.seriesExpansionUnique g.vE hE
+    keep := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.coeffPreservationProperties g.vE hE
+    qcen := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.cubePointLiesOverUniquePoint g.vE hE
+    extLev := Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.extensionMapsFieldOfDefinitionToPowerSeries g.vE
+    standardTowerProperties := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.standardProperties g.vE hE
+    famL := (Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.cubeTowerInputs g.vE hE).familyCubeFamilyProperties
+    famC := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.familyLemmas g.vE hE
+    calcu := (Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.cubeTowerInputs g.vE hE).familyLogTaylorCalculus
+    cancel := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.isCube_of_comp g.vE hE
+    existsUniqueGaussPoint := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.globalCoveringProperty g.vE hE
+    gaussPointSeparation := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.globalExtensionProperty g.vE hE }
+
+theorem chartAndBlowupHypotheses_of_knudsenMumfordWaterman (hR : Desingularization.SemistableReduction.PositiveCharUniformization.PosCharLocalUniformizationMonomialDenominators.{u}) (hK : Desingularization.SemistableReduction.KnudsenMumfordWaterman.KnudsenMumfordWaterman) : Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.ChartAndBlowupPropertiesForAllValuedGrounds.{u} := fun p _ kk _ _ _ g rft =>
+  haveI : IsAlgClosed g.Eb := g.ground.1
+  have hE := Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.algebraFamilyMonoidHypotheses_of_localUniformization hR p kk g
+  {
+    closeGen := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.extendByClosureProperties g.vE hE
+    gChartGood := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.pointsOfLogChartGood g.vE hE
+    gDimPt := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.dimensionFormulaPoint g.vE hE
+    gExpInj := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.exponentEqZeroOfIsUnitTerm g.vE hE
+    gGoodChart := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.logChartNearGoodPoint g.vE hE
+    gMLocal := Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.taylorStableIdealEqSpanTerms_valuedGround p g
+    gMonoForm := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.monomialEqUnitMulTerm g.vE hE
+    gReparam := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.gaussNormCoeffSpanOfSubstReparam g.vE hE
+    gSepBasis := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.logCoordIsSeparatingTranscendenceBasis g.vE hE
+    gTaylorPt := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.taylorMapExistsUnique g.vE hE
+    grad := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.satisfies_grading g.vE hE
+    icl := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.integralClosureOfIdealProperties g.vE hE
+    krull := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.krullDomainProperty g.vE hE
+    idls := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.idealSheafProperties g.vE hE
+    model := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.modelProperties g.vE hE
+    normalizedBlowup_properties := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.normalizedBlowupProperties g.vE hE
+    normFin := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.normalizationFinite g.vE hE
+    valuation_point := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.valuationPointProperties g.vE hE
+    valTest := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.valuativeTest g.vE hE
+    var := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.varietyProperties g.vE hE
+    chainProperties := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.chainProperties g.vE hE
+    chainLifts' := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.chainLiftsToBlowup g.vE hE
+    commBall := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.moveCommutesWithBall g.vE hE
+    diffExt' := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.existsDiffIdealOfStrictlyStable g.vE hE
+    extUp := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.strictlyStableIdealExtends g.vE hE
+    gauss := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.gaussNormProperties g.vE hE
+    goodDesc := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.goodnessDescendsFromGenericTranslate g.vE hE
+    homCoord := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.existsHomogeneousLogCoord g.vE hE
+    monoQuot := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.monomial_isQuotient_of_stableIdeals g.vE hE
+    qCharts := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.cubeChartsOverPrincipalChart g.vE hE
+    qGrad := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.cubeGradingDetermined g.vE hE
+    cube_point_normalizedBlowup_properties := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.cubeBlowupLiesOverBlowup g.vE hE
+    sncRef := Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.StrictlyStableIdealExtends.existsStableSncRefinement g.vE (Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.satisfies_specLocalization g.vE hE)
+      (Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.varietyProperties g.vE hE) (Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.idealSheafProperties g.vE hE)
+      (Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.normalizedBlowupProperties g.vE hE) (Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.modelProperties g.vE hE)
+      (Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.extendByClosureProperties g.vE hE) (Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.stabilityProperties g.vE hE)
+      (Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.chainLiftsToBlowup g.vE hE) (Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.blowup_blowup_isStableBlowup g.vE hE)
+      (Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.goodLocusIsOpen g.vE hE)
+      (Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.semistableRefinementExists_of_existsSemistableRefinement g (Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.satisfies_specLocalization g.vE hE) (Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.varietyProperties g.vE hE)
+        (Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.idealSheafProperties g.vE hE) (Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.normalizedBlowupProperties g.vE hE)
+        (Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.modelProperties g.vE hE) (Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.isSncOfIsSemistableLevelForm_of_isAlgClosed p g) (Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.existsSemistableRefinementOfToroidalReduction hK p kk g rft))
+    stability := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.stabilityProperties g.vE hE
+    subm := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.logSubmersiveOfUnitLogJacobian g.vE hE
+    tor := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.torusActionProperties g.vE hE
+    wordCube := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.cubeOfWord g.vE hE
+    selfModel := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.variety_isAdmissibleBlowup g.vE hE
+    cube_properties := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.cubeProperties g.vE hE }
+
+theorem chartLemmaHypotheses_of_localUniformization (hR : Desingularization.SemistableReduction.PositiveCharUniformization.PosCharLocalUniformizationMonomialDenominators.{u}) : Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.ChartLemmaHypothesesForAllValuedGrounds.{u} := fun p _ kk _ _ _ g rft _ L _ S0 =>
+  haveI : IsAlgClosed g.Eb := g.ground.1
+  have hE := Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.algebraFamilyMonoidHypotheses_of_localUniformization hR p kk g
+  {
+    nbl2 := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.normalizedBlowupUniversalProperty g.vE hE
+    gaussPointProperties := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.gaussPointProperties g.vE hE
+    torSplit := Desingularization.SemistableReduction.TerminalPresentations.CoordinateShiftsOnBalls.torusSplitsByWeights_of_weightedBoundProperties g.vE S0.gr L.seriesExpansion_exists L.hSeriesHomExtension
+    locusIdl := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.goodLocus_and_semistableLocus_isOpen g.vE hE
+    locKeep := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.localization_preserves_structure g.vE hE
+    modelUp := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.stableIdeal_on_model_descends g.vE hE
+    seeCalc := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.principalizationRelationProperties g.vE hE
+    stableOps := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.stable_under_idealOperations g.vE hE
+    locEx := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.exists_localization g.vE hE
+    sysEx := (Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.cubeTowerInputs g.vE hE).familyExistsCubeSystem
+    pSlice := (Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.SemistableModels.LogBlowupProperties.cubeTowerInputs g.vE hE).familyPatchingAlongSliceForAllFrames }
+
+end Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings

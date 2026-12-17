@@ -1,0 +1,68 @@
+import Desingularization.LocalUniformization.PerfectBaseField
+import Desingularization.SemistableReduction.LogChartAlgebra.ValuativeBlowupProperties
+import Desingularization.SemistableReduction.LogChartAlgebra.LogChartProperties
+import Desingularization.CommutativeAlgebra.NonzeroBoxPoint
+import Desingularization.CommutativeAlgebra.StarSubdivisionIndex
+import Desingularization.SemistableReduction.LogChartAlgebra.MonomialGenerization
+import Desingularization.SemistableReduction.LogChartAlgebra.StratumPointUniqueness
+import Desingularization.SemistableReduction.LogChartAlgebra.SncPullbackLattice
+import Desingularization.SemistableReduction.LogChartAlgebra.GoodModelNormalizedBlowup
+import Desingularization.SemistableReduction.LogChartAlgebra.LogBlowupTransitivity
+import Desingularization.SemistableReduction.LogChartAlgebra.MinimalNonSimplicialSubdivision
+import Desingularization.SemistableReduction.LogChartAlgebra.MultiplicityLowering
+import Desingularization.SemistableReduction.LogChartAlgebra.ToricResolutionGlobal
+import Desingularization.SemistableReduction.LogChartAlgebra.ChartAdjoinSaturation
+import Desingularization.SemistableReduction.LogChartAlgebra.ComponentsChartFacets
+import Desingularization.CommutativeAlgebra.FarkasWeyl
+import Desingularization.SemistableReduction.LogChartAlgebra.FarkasNormalFan
+import Desingularization.SemistableReduction.LogChartAlgebra.StarSubdivisionCharts
+namespace Desingularization.SemistableReduction.BirationalAlgebra.ToricResolution.ToricProperties
+open Desingularization.SemistableReduction.BallPresentations Desingularization.LogRegularModels Desingularization.SemistableReduction.BirationalAlgebra Desingularization.CommutativeAlgebraAndCones Desingularization.SemistableReduction.BirationalAlgebra.LogCharts Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra
+universe u
+variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
+
+theorem localToricStructure (hGC : ExistsLogChartNearPoint k) (hCG : LogChartPointHasLogCoord k) (hMonomialDivisorUnit : MonomialDivisorUnitTimesMonomial k) (hNoFreeParametersOnStratum : NoFreeParametersOnStratum k) (hFP : RadicalOfFaceComplementIsPrime k)
+    (hUnitMonomialExpMemFaceGroup : UnitMonomialExponentMemUnitFaceGroup k) (hSI : SncIffMonoidFree k) (hLogBlowupReparam : LogBlowupPointReparametrization k) : LocalToricStructure k where
+  ordF := ord_properties_of_isBoundaryComponent k
+  fin := components_finite k (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.idealSheafAxioms k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalVarietyProperties k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.krullProperty k)
+  div := div_mem_iff_ord_le k (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.idealSheafAxioms k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalVarietyProperties k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.krullProperty k)
+  gen := exists_monomial_characterizing_generization k (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.idealSheafAxioms k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalVarietyProperties k) hGC hCG hMonomialDivisorUnit (LogCharts.LogChartProperties.monoidMonomialsAreMonomial k) hFP
+  face := exists_stratumPoint_le_iff_ord_eq_zero k (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalVarietyProperties k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.idealSheafAxioms k) hGC hCG hMonomialDivisorUnit (LogCharts.LogChartProperties.monoidMonomialsAreMonomial k)
+    (LogCharts.LogChartProperties.logChartFaceGeneralization k) hFP
+  uniq := eq_of_isStratumPoint_of_components_eq k (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalVarietyProperties k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.idealSheafAxioms k) hGC hCG hMonomialDivisorUnit (LogCharts.LogChartProperties.monoidMonomialsAreMonomial k) hNoFreeParametersOnStratum
+    (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.krullProperty k) hFP
+  strata := strata_finite_of_isGoodModelOver k (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalVarietyProperties k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.idealSheafAxioms k) hGC hCG hMonomialDivisorUnit
+  snc := strictNormalCrossings_pullback_iff_lattice_eq_top k (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalVarietyProperties k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.idealSheafAxioms k) hGC hCG hMonomialDivisorUnit (LogCharts.LogChartProperties.monoidMonomialsAreMonomial k) hNoFreeParametersOnStratum
+    (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.krullProperty k) (LogCharts.LogChartProperties.logChartFaceGeneralization k) hFP hUnitMonomialExpMemFaceGroup hSI
+  prim := exists_monomialLattice_apply_eq_one k (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.idealSheafAxioms k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalVarietyProperties k) hGC hCG hMonomialDivisorUnit (LogCharts.LogChartProperties.monoidMonomialsAreMonomial k)
+  isGoodModelOver_normalizedBlowup := isGoodModelOver_normalizedBlowup k (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalVarietyProperties k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.idealSheafAxioms k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalizedBlowupChartDescription k) hMonomialDivisorUnit hLogBlowupReparam
+
+theorem logBlowupTransitive (hGC : ExistsLogChartNearPoint k) (hCS : LogChartSaturatedExtension k) (hML : TaylorStableIdealMonomial k) (hMonomialDivisorUnit : MonomialDivisorUnitTimesMonomial k) : LogBlowupTransitive k :=
+  Desingularization.SemistableReduction.BirationalAlgebra.ToricResolution.logBlowupTransitive k (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalVarietyProperties k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.idealSheafAxioms k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalizedBlowupChartDescription k)
+    (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.closureExtensionProperties k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalizedBlowupComp k) hGC (LogCharts.LogChartProperties.logChartTaylorExistsUnique k) hCS hML hMonomialDivisorUnit (LogCharts.LogChartProperties.taylorPreservesMonomialDivisor k) (LogCharts.LogChartProperties.monoidMonomialsAreMonomial k)
+
+theorem toricResolution_and_principalizing_of_starSubdivisionCharts (hGC : ExistsLogChartNearPoint k) (hCG : LogChartPointHasLogCoord k) (hMonomialDivisorUnit : MonomialDivisorUnitTimesMonomial k) (hNoFreeParametersOnStratum : NoFreeParametersOnStratum k)
+    (hFP : RadicalOfFaceComplementIsPrime k) (hUnitMonomialExpMemFaceGroup : UnitMonomialExponentMemUnitFaceGroup k) (hSI : SncIffMonoidFree k) (hLogBlowupReparam : LogBlowupPointReparametrization k) (hCS : LogChartSaturatedExtension k) (hML : TaylorStableIdealMonomial k)
+    (hSD : StarSubdivisionCharts k) : ToricResolution k ∧ ToricResolutionPrincipalizing k ∧ Desingularization.SemistableReduction.BallPresentations.ToricResolution k :=
+  toricResolution_local_principalizing_global k (localToricStructure k hGC hCG hMonomialDivisorUnit hNoFreeParametersOnStratum hFP hUnitMonomialExpMemFaceGroup hSI hLogBlowupReparam)
+    (starSubdivisionRemovesMinimalNonSimplicial k (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalVarietyProperties k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.idealSheafAxioms k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalizedBlowupChartDescription k)
+      (localToricStructure k hGC hCG hMonomialDivisorUnit hNoFreeParametersOnStratum hFP hUnitMonomialExpMemFaceGroup hSI hLogBlowupReparam) hSD Desingularization.CommutativeAlgebraAndCones.RationalCones.starSubdivisionFiniteIndexIff)
+    (starSubdivisionLowersMultiplicity k (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.idealSheafAxioms k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalizedBlowupChartDescription k)
+      (localToricStructure k hGC hCG hMonomialDivisorUnit hNoFreeParametersOnStratum hFP hUnitMonomialExpMemFaceGroup hSI hLogBlowupReparam) hSD Desingularization.CommutativeAlgebraAndCones.RationalCones.existsNonzeroBoxPoint Desingularization.CommutativeAlgebraAndCones.RationalCones.starSubdivisionIndexLt)
+    (logBlowupTransitive k hGC hCS hML hMonomialDivisorUnit) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalizedBlowupChartDescription k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.idealSheafAxioms k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalizedBlowupModelProperties k)
+    (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalVarietyProperties k)
+
+theorem starSubdivisionCharts (hGC : ExistsLogChartNearPoint k) (hCG : LogChartPointHasLogCoord k) (hMonomialDivisorUnit : MonomialDivisorUnitTimesMonomial k) (hNoFreeParametersOnStratum : NoFreeParametersOnStratum k)
+    (hFP : RadicalOfFaceComplementIsPrime k) (hUnitMonomialExpMemFaceGroup : UnitMonomialExponentMemUnitFaceGroup k) (hSI : SncIffMonoidFree k) (hLogBlowupReparam : LogBlowupPointReparametrization k) (hCS : LogChartSaturatedExtension k) : StarSubdivisionCharts k :=
+  starSubdivisionCharts_of_localToricStructure k (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalVarietyProperties k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.idealSheafAxioms k) (localToricStructure k hGC hCG hMonomialDivisorUnit hNoFreeParametersOnStratum hFP hUnitMonomialExpMemFaceGroup hSI hLogBlowupReparam)
+    hGC hCG hMonomialDivisorUnit
+    (componentsEqualChartFacets k (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalVarietyProperties k) (localToricStructure k hGC hCG hMonomialDivisorUnit hNoFreeParametersOnStratum hFP hUnitMonomialExpMemFaceGroup hSI hLogBlowupReparam).toLocalMonomialOrders hFP
+      (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.krullProperty k) (LogCharts.LogChartProperties.logChartFaceGeneralization k) hCG hMonomialDivisorUnit hUnitMonomialExpMemFaceGroup)
+    (LogCharts.LogChartProperties.logChartFaceGeneralization k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalizedBlowupChartDescription k) (normalizedBlowupChartEqAdjoinSaturation_of_saturated k hCS) hCS (starSubdivisionNormalFan_of_farkas Desingularization.CommutativeAlgebraAndCones.RationalCones.farkasLemma)
+
+theorem toricResolution_and_principalizing (hGC : ExistsLogChartNearPoint k) (hCG : LogChartPointHasLogCoord k) (hMonomialDivisorUnit : MonomialDivisorUnitTimesMonomial k) (hNoFreeParametersOnStratum : NoFreeParametersOnStratum k)
+    (hFP : RadicalOfFaceComplementIsPrime k) (hUnitMonomialExpMemFaceGroup : UnitMonomialExponentMemUnitFaceGroup k) (hSI : SncIffMonoidFree k) (hLogBlowupReparam : LogBlowupPointReparametrization k) (hCS : LogChartSaturatedExtension k) (hML : TaylorStableIdealMonomial k) :
+    ToricResolution k ∧ ToricResolutionPrincipalizing k ∧ Desingularization.SemistableReduction.BallPresentations.ToricResolution k :=
+  toricResolution_and_principalizing_of_starSubdivisionCharts k hGC hCG hMonomialDivisorUnit hNoFreeParametersOnStratum hFP hUnitMonomialExpMemFaceGroup hSI hLogBlowupReparam hCS hML (starSubdivisionCharts k hGC hCG hMonomialDivisorUnit hNoFreeParametersOnStratum hFP hUnitMonomialExpMemFaceGroup hSI hLogBlowupReparam hCS)
+
+end Desingularization.SemistableReduction.BirationalAlgebra.ToricResolution.ToricProperties

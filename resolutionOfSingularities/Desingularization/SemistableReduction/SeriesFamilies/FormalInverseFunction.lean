@@ -1,0 +1,29 @@
+import Desingularization.LocalUniformization.PerfectBaseField
+import Desingularization.SemistableReduction.SeriesFamilies.AlgebraicIndependenceOfJacobian
+open scoped BigOperators
+open MvPowerSeries
+namespace Desingularization.SemistableReduction.BallFamilies
+open Desingularization.SemistableReduction.BallPresentations Desingularization.LogRegularModels Desingularization.SemistableReduction.BirationalAlgebra
+universe u
+variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
+
+theorem SubstitutionInverse.exists_subst_inverse_of_isUnit_det : ∀ {K : Type u} [Field K] [Algebra k K] {σ σ' : Type} [Fintype σ] [DecidableEq σ] [Finite σ']
+    {R : Subalgebra k K} (c : σ → MvPowerSeries σ' K) (a : σ → σ'), HasZeroConstantCoeffIn R c →
+    Desingularization.LogRegularModels.IsUnitIn R (Matrix.det (Matrix.of fun i l => coeff (Finsupp.single (a l) 1) (c i))) →
+    ∃ c' : σ' → MvPowerSeries σ K, HasZeroConstantCoeffIn R c' ∧ ∀ F : MvPowerSeries σ K, subst c' (subst c F) = F := by
+  intro K _ _ σ σ' _ _ _ R c a hc hU
+  obtain ⟨c', h1, h2, h3⟩ := SubstitutionInverse.exists_subst_leftInverse_of_det_isUnit R.toSubring c a (fun i => (hc i).1) (fun i => (hc i).2) hU
+  exact ⟨c', fun j => ⟨h1 j, h2 j⟩, h3⟩
+
+theorem SubstitutionInverse.algebraicIndependent_of_det_coeff_single_ne_zero : ∀ {L : Type u} [Field L] {σ σ' : Type} [Fintype σ] [DecidableEq σ] [Finite σ']
+    (F : σ → MvPowerSeries σ' L) (a : σ → σ'),
+    Matrix.det (Matrix.of fun i l => coeff (Finsupp.single (a l) 1) (F i)) ≠ 0 → AlgebraicIndependent L F :=
+  fun F a h => SubstitutionInverse.algebraicIndependent_of_det_linearCoeff_ne_zero F a h
+
+theorem SubstitutionInverse.forall_exists_linearExtension_algEquiv : ∀ {K : Type u} [Field K] [Algebra k K] {σ : Type} [Finite σ] (τ : SeriesAlgHom k K σ), IsDeformation τ →
+    ∃ θ : MvPowerSeries σ K ≃ₐ[k] MvPowerSeries σ K, (∀ F, θ F = Desingularization.SemistableReduction.BallFamilies.linearExtension τ F) ∧ (∀ i, θ (X i) = X i) ∧
+      (∀ f, θ (C f) = τ f) ∧ (∀ F, constantCoeff (θ F) = constantCoeff F) ∧
+      ∀ S : AddSubgroup K, PreservesCoeffs τ S → ∀ F, HasCoeffsIn S (θ F) ↔ HasCoeffsIn S F :=
+  fun τ hτ => SubstitutionInverse.exists_linearExtension_algEquiv τ hτ
+
+end Desingularization.SemistableReduction.BallFamilies

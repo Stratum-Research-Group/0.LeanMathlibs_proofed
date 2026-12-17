@@ -1,0 +1,38 @@
+import Desingularization.SemistableReduction.GlobalPresentations.StableRefinement
+import Desingularization.SemistableReduction.SeriesFamilies.PresentationChains
+import Desingularization.SemistableReduction.SncBlowups.StableSncModelDefs
+import Desingularization.SemistableReduction.LevelModels.ChartPresentations.ChainFamilies.StableChains
+import Desingularization.SemistableReduction.LevelModels.ChartPresentations.PresentationChains.ChartFamily
+import Desingularization.SemistableReduction.LevelModels.ChartPresentations.PresentationChains.ChainLifting
+import Desingularization.SemistableReduction.LevelModels.ChartPresentations.GluedCharts.Restriction
+import Desingularization.SemistableReduction.Patching.SncChartsAndGluing
+import Desingularization.LocalUniformization.PerfectBaseField
+import Desingularization.SemistableReduction.GlobalPresentations.LogBlowupsAndTaylorIdeals
+import Desingularization.SemistableReduction.LevelModels.ChartPresentations.CentersOnNormalizedBlowups.SemistableReductionHypotheses
+import Desingularization.SemistableReduction.LevelModels.ChartPresentations.UniformizerFrames.LocalizedFrameCompatibility
+import Desingularization.SemistableReduction.LevelModels.ChartPresentations.UniformizerFrames.UniformizerFrame
+import Desingularization.SemistableReduction.LocalDominatingModels.LocalDominatingModels
+import Desingularization.SemistableReduction.LocalDominatingModels.LocalizedFrames
+import Desingularization.CubePatching.PointwiseToGerm
+import Desingularization.SemistableReduction.ProjectiveResolution.ProjectiveResolutionPrimeChar
+open scoped BigOperators
+open MvPowerSeries
+namespace Desingularization.SemistableReduction.BlowupFamilies.ChainFamilyStability
+open Desingularization.SemistableReduction Desingularization
+open Desingularization.SemistableReduction.BallFamilies
+open Desingularization.SemistableReduction.BallPresentations Desingularization.LogRegularModels
+open Desingularization.SemistableReduction.BlowupFamilies.PresentationChain
+open Desingularization.SemistableReduction.BirationalAlgebra
+open Desingularization.SemistableReduction.GermFamilies.ResolutionHypotheses
+open Desingularization.SemistableReduction.BlowupFamilies.SemistableCenters.PrincipalizingMonomialBlowup
+open Desingularization.SemistableReduction.SingularLocusIdeals
+open Desingularization.SemistableReduction.BlowupFamilies.StableClosureSnc
+open Desingularization.SemistableReduction.Cubes hiding LocalizedFrame LocalizedFrame.ExistsIdealSeeingOnRegion LocalizedFrame.BoundsMutually LocalizedFrame.ExistsIdealSeeingOfLowerCodim LocalizedFrame.Point LocalizedFrame.ExistsIdealSeeingOfSmaller LocalizedFrame.IsStable LocalizedFrame.space LocalizedFrame.levelSet LocalizedFrame.CodimLE LocalizedFrame.effectiveDim LocalizedFrame.idealNorm LocalizedFrame.unitIdeal LocalizedFrame.rank LocalizedFrame.uniformizerIdeal IsFrameLocalization LocalizationProperties
+open Desingularization.SemistableReduction.BlowupFamilies.LocalizedFrame
+universe u
+variable (k : Type u) [Field k]
+
+def StrictlyStableIdealExtends : Prop := ∀ (A : UniformizerFrame k) (s : Desingularization.LogRegularModels.IdealSheaf k A.K) (V : Desingularization.LogRegularModels.Model k A.K) (J : Desingularization.LogRegularModels.IdealSheaf k A.K), A.IsStableIdeal s → Desingularization.LogRegularModels.IsOpenSubspace V (Desingularization.LogRegularModels.normalizedBlowup A.space s) →
+  V.Nonempty → IsStrictlyStable A.c V J → Desingularization.LogRegularModels.IsCosupportedIn V J A.piIdeal → ∃ (I : Desingularization.LogRegularModels.IdealSheaf k A.K) (d : ℕ), A.IsStableIdeal I ∧
+    Desingularization.LogRegularModels.normalizedBlowup A.space I = Desingularization.LogRegularModels.normalizedBlowup (Desingularization.LogRegularModels.normalizedBlowup A.space s) (Desingularization.LogRegularModels.extendByClosure V J) ∧ ∀ R ∈ V, Desingularization.LogRegularModels.pullback A.space I R = mulIdeal (powIdeal (Desingularization.LogRegularModels.pullback A.space s) d) J R
+end Desingularization.SemistableReduction.BlowupFamilies.ChainFamilyStability

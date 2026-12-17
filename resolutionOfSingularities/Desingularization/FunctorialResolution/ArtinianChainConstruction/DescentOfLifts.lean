@@ -1,0 +1,13 @@
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.ElementRepresentations
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.JetBounds
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.ValuationBoundedSets
+namespace Desingularization.FunctorialResolution.ArtinianChainConstruction.DescentOfLifts
+universe u
+
+section
+
+def _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.DescentOfLiftAndRelation : Prop := _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.EmbeddingRelationOfLift.{u} → _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.ArcLiftsToCharts.{u} → _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.JetIdealDescendsToChartAlgebra.{u}
+
+end
+
+end Desingularization.FunctorialResolution.ArtinianChainConstruction.DescentOfLifts

@@ -1,0 +1,127 @@
+import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.TopologicalClosure
+open Polynomial IntermediateField
+open scoped Matrix
+
+universe u
+namespace Desingularization.SemistableReduction.RegularModels.AdditiveCurves
+namespace StabilizerClosure
+
+theorem coeff_monicSum {R : Type*} [CommRing R] (n : ℕ) (c : Fin n → R) (k : ℕ) :
+    (X ^ n + ∑ i : Fin n, C (c i) * X ^ (i : ℕ) : R[X]).coeff k =
+      (if k = n then 1 else 0) + (if h : k < n then c ⟨k, h⟩ else 0) := by
+  classical
+  rw [coeff_add, coeff_X_pow, finsetSum_coeff]
+  congr 1
+  simp only [coeff_C_mul_X_pow]
+  split_ifs with h
+  · rw [Finset.sum_eq_single ⟨k, h⟩]
+    · simp
+    · intro b _ hb; rw [if_neg]; intro hk; exact hb (Fin.ext hk.symm)
+    · simp
+  · refine Finset.sum_eq_zero fun i _ => ?_
+    rw [if_neg]; intro hk; exact h (hk ▸ i.2)
+
+theorem monic_monicSum {R : Type*} [CommRing R] [Nontrivial R] (n : ℕ) (c : Fin n → R) :
+    (X ^ n + ∑ i : Fin n, C (c i) * X ^ (i : ℕ) : R[X]).Monic :=
+  monic_X_pow_add (degree_sum_fin_lt _)
+
+theorem natDegree_monicSum {R : Type*} [CommRing R] [Nontrivial R] (n : ℕ) (c : Fin n → R) :
+    (X ^ n + ∑ i : Fin n, C (c i) * X ^ (i : ℕ) : R[X]).natDegree = n := by
+  rw [natDegree_add_eq_left_of_degree_lt, natDegree_X_pow]
+  rw [degree_X_pow]; exact degree_sum_fin_lt _
+
+theorem eval_monicSum {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) (n : ℕ) (c : Fin n → R)
+    (y : S) : ((X ^ n + ∑ i : Fin n, C (c i) * X ^ (i : ℕ) : R[X]).map φ).eval y =
+      y ^ n + ∑ i : Fin n, φ (c i) * y ^ (i : ℕ) := by
+  simp [Polynomial.map_add, Polynomial.map_sum, eval_finsetSum]
+
+end StabilizerClosure
+end Desingularization.SemistableReduction.RegularModels.AdditiveCurves
+
+namespace Desingularization.SemistableReduction.RegularModels.AdditiveCurves
+namespace StabilizerClosure
+
+variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] {K₀ : Subfield Ω} {e : ℕ} {s : Fin e → Ω}
+
+noncomputable scoped instance instNormalAlgebra (Kc : Subfield Ω) : NormedAlgebra Kc Ω := normalAlgebra Kc
+
+theorem aeval_mem_topologicalClosure (a : MvPolynomial (Fin e) K₀) : MvPolynomial.aeval s a ∈ compositeField K₀ s :=
+  baseField_le_topologicalClosure (AdmissibleBasis.aeval_mem (E := baseExtension K₀ s) le_sup_left
+    (fun i => le_sup_right (a := K₀) (Subfield.subset_closure ⟨i, rfl⟩)) a)
+
+theorem exists_parameter [CompleteSpace Ω] [IsAlgClosed Ω] (honto : ∀ r : ℝ, 0 ≤ r → ∃ x ∈ K₀, ‖x‖ = r)
+    (hG : ∀ G : MvPolynomial (Fin e) Ω, (∀ I, G.coeff I ∈ K₀) → ∀ I, ‖G.coeff I‖ ≤ ‖MvPolynomial.eval s G‖)
+    (hs1 : ∀ i, ‖s i‖ ≤ 1) {θ : Ω} (hsep : IsSeparable (compositeField K₀ s) θ) :
+    ∃ (G : Polynomial (MvPolynomial (Fin e) K₀)) (t : Ω), G.Monic ∧
+      G.natDegree = (minpoly (compositeField K₀ s) θ).natDegree ∧
+      (G.map (MvPolynomial.aeval s).toRingHom).eval t = 0 ∧ θ ∈ (compositeField K₀ s)⟮t⟯ := by
+  classical
+  set Kc := compositeField K₀ s with hKc
+  letI := normalizedNormalForm Kc (topologicalClosure_nontrivial honto)
+  haveI : CompleteSpace Kc := isClosed_topologicalClosure.completeSpace_coe
+  haveI : IsUltrametricDist Kc := ⟨fun a b c => IsUltrametricDist.dist_triangle_max (a : Ω) b c⟩
+  obtain ⟨δ, hδ, hK⟩ := krasner_adjoin_le (K := Kc) hsep
+  set g := minpoly Kc θ with hg
+  set n := g.natDegree with hn
+  have hint : IsIntegral Kc θ := hsep.isIntegral
+  have hn0 : 0 < n := minpoly.natDegree_pos hint
+  have happ : ∀ i : Fin n, ∃ y ∈ baseExtension K₀ s, ‖((g.coeff i : Kc) : Ω) - y‖ < δ :=
+    fun i => exists_approx_mem_topologicalClosure (g.coeff i).2 hδ
+  choose ev hev hevd using happ
+  obtain ⟨a, h, hh, hab⟩ := AdmissibleBasis.exists_common_denominator ev
+    (fun i => AdmissibleBasis.le_fractionField hG hs1 (hev i))
+  set hs := MvPolynomial.aeval s h with hhs
+  have hh0 : hs ≠ 0 := AdmissibleBasis.ne_zero_of_norm_one hh
+  let evK : Fin n → Kc := fun i => ⟨ev i, baseField_le_topologicalClosure (hev i)⟩
+  set g' : Kc[X] := X ^ n + ∑ i : Fin n, C (evK i) * X ^ (i : ℕ) with hg'
+  have hg'm : g'.Monic := monic_monicSum n evK
+  have hg'n : g'.natDegree = n := natDegree_monicSum n evK
+  have hcl : ∀ k, ‖g'.coeff k - g.coeff k‖ ≤ δ := by
+    intro k
+    rw [hg', coeff_monicSum]
+    by_cases hk : k < n
+    · rw [if_neg hk.ne, zero_add, dif_pos hk]
+      have := hevd ⟨k, hk⟩
+      rw [← norm_neg, neg_sub]
+      exact this.le
+    · rw [dif_neg hk, add_zero]
+      by_cases hkn : k = n
+      · have hmc : g.coeff n = 1 := (minpoly.monic hint).coeff_natDegree
+        rw [if_pos hkn, hkn, hmc, sub_self, norm_zero]
+        exact hδ.le
+      · rw [if_neg hkn, coeff_eq_zero_of_natDegree_lt (by omega), sub_zero, norm_zero]
+        exact hδ.le
+  obtain ⟨θ', hθ', hmem⟩ := hK g' hg'm hg'n hcl
+  set t := hs * θ' with ht
+  refine ⟨X ^ n + ∑ i : Fin n, C (a i * h ^ (n - 1 - (i : ℕ))) * X ^ (i : ℕ), t,
+    monic_monicSum n _, natDegree_monicSum n _, ?_, ?_⟩
+  · rw [eval_monicSum]
+    have h1 : aeval θ' g' = θ' ^ n + ∑ i : Fin n, ev i * θ' ^ (i : ℕ) := by
+      rw [hg']; simp [aeval_def, eval₂_finsetSum]; rfl
+    rw [hθ'] at h1
+    have h2 : ∀ i : Fin n, (MvPolynomial.aeval s).toRingHom (a i * h ^ (n - 1 - (i : ℕ))) * t ^ (i : ℕ)
+        = hs ^ n * (ev i * θ' ^ (i : ℕ)) := by
+      intro i
+      have hi : n - 1 - (i : ℕ) + (i : ℕ) = n - 1 := by have := i.2; omega
+      have hn1 : n = n - 1 + 1 := by omega
+      simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, map_mul, map_pow, ht, mul_pow]
+      rw [hab i, ← hhs]
+      have hp1 : hs ^ (n - 1) = hs ^ (n - 1 - (i : ℕ)) * hs ^ (i : ℕ) := by rw [← pow_add, hi]
+      have hp2 : hs ^ n = hs ^ (n - 1) * hs := by rw [← pow_succ, Nat.sub_add_cancel hn0]
+      calc MvPolynomial.aeval s (a i) * hs ^ (n - 1 - (i : ℕ)) * (hs ^ (i : ℕ) * θ' ^ (i : ℕ))
+          = MvPolynomial.aeval s (a i) * hs ^ (n - 1) * θ' ^ (i : ℕ) := by rw [hp1]; ring
+        _ = hs ^ n * (MvPolynomial.aeval s (a i) / hs * θ' ^ (i : ℕ)) := by
+          rw [hp2]; field_simp
+    rw [Finset.sum_congr rfl fun i _ => h2 i, ← Finset.mul_sum, ht, mul_pow, ← mul_add]
+    rw [← h1, mul_zero]
+  · have hθ't : θ' ∈ Kc⟮t⟯ := by
+      have hsK : hs ∈ Kc := aeval_mem_topologicalClosure h
+      have : θ' = (⟨hs, hsK⟩ : Kc)⁻¹ • t := by
+        rw [Algebra.smul_def, ht]
+        change θ' = ((⟨hs, hsK⟩ : Kc)⁻¹ : Kc) * (hs * θ')
+        rw [Subfield.coe_inv]; field_simp
+      rw [this]; exact Subalgebra.smul_mem _ (mem_adjoin_simple_self Kc t) _
+    exact (adjoin_simple_le_iff.2 hθ't) hmem
+
+end StabilizerClosure
+end Desingularization.SemistableReduction.RegularModels.AdditiveCurves

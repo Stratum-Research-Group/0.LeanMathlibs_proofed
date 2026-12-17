@@ -1,0 +1,15 @@
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.StabilizingGaussExtensions
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharAmbientFields.CharPOpenGround
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharInduction.HahnFields.StandingHypotheses
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharInduction.PushedGaussExtensions.BackwardStabilityDefs
+noncomputable section
+open IntermediateField
+open scoped NNReal
+universe u
+namespace Desingularization.SemistableReduction.EqualCharacteristicReduction.PushedFamily
+open Desingularization.SemistableReduction.TerminalPresentations
+open Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases
+open Desingularization.SemistableReduction.TerminalPresentations.AbsorbingWords in
+def InductionStepHahn : Prop := Desingularization.SemistableReduction.EqualCharHahnFields.ForallStandingHypotheses.{u} fun _ _ gr _ κ _ _ _ _ => StabilizingGaussExtensionCorankSucc gr.Eb (AbsorbingWords.RealHahnSeriesField κ)
+
+end Desingularization.SemistableReduction.EqualCharacteristicReduction.PushedFamily

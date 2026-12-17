@@ -1,0 +1,12 @@
+import Foliation.Theorems.LocalReductionConditional
+import Foliation.AllRanks.Local.Assembly.AllRanksProved
+
+universe u
+
+namespace Foliation.Theorems
+
+theorem rationalChartsExistAllDims : Statement.RationalChartsExistAllDims.{u} := Main.Conditional.rationalChartsExistAllDims_of_isFreeStronglyGoodAt_of_newChartForAllFields AllRanks.Local.Assembly.isFreeStronglyGoodAt_NewChartForAllFields_holds
+
+theorem relativeUniformization : Statement.RationalCharts.RelativeUniformization.{u} := Main.Conditional.relativeUniformization_of_isFreeStronglyGoodAt_of_newChartForAllFields AllRanks.Local.Assembly.isFreeStronglyGoodAt_NewChartForAllFields_holds
+
+end Foliation.Theorems

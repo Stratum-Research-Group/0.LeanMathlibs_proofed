@@ -1,0 +1,29 @@
+import Desingularization.SemistableReduction.ResidueCharP.NormalizedBlowups.FormDescent
+import Desingularization.SemistableReduction.ResidueCharP.NormalizedBlowups.HorizontalNormalizedBlowup
+import Desingularization.SemistableReduction.FormDescent.NormalizedBlowups.FormsOnCharts
+import Desingularization.SemistableReduction.FormDescent.Toroidalization.FormDescentHypothesis
+import Desingularization.SemistableReduction.ResidueCharP.SemistableBlowups.StandingHypotheses
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.DimensionFormula.AdmissibleIdeal
+import Mathlib
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.FormModels
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.FieldFormProperties
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.IdealFormsOnCharts
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.EquivariantBlowups.PresentationFamilies
+import Desingularization.SemistableReduction.FormDescent.Toroidalization.SingleIdealOfNormalizedBlowup
+import Desingularization.SemistableReduction.FormDescent.Toroidalization.SemistableReductionPropositions
+open scoped NNReal Pointwise
+universe u
+namespace Desingularization.SemistableReduction.LevelIdeals.ResidueCharP
+open Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra
+
+theorem existsSingleIdealOfNormalizedBlowupComp_of_formDescent (h : _root_.Desingularization.SemistableReduction.LevelIdeals.ResidueCharP.FormDescentProperties.{u}) : ExistsSingleIdealOfNormalizedBlowupComp.{u} := by
+  intro p _ kk _ _ _ g rft K _ _ X I 𝔨 L _ hV hI hIc hVv h𝔨 h𝔨c _ hXl hIl hVl h𝔨l
+  have hE : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraFamilyMonoidHypotheses g.vE := algebraFamilyMonoidHypotheses_of_isAlgClosed g rft (h p kk g rft)
+  exact FiniteChartCover.exists_idealHasFormOnCharts_normalizedBlowup_eq (StandingAxioms.idealSheafProperties g hE) (Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.extendByClosureProperties g.vE hE)
+    (Desingularization.SemistableReduction.TerminalPresentations.SemistableModels.LogBlowupProperties.normalizedBlowupCompEq g.vE hE)
+    hV hI hIc hVv h𝔨 h𝔨c hXl hIl hVl h𝔨l
+
+theorem existsSemistableBlowupForm_of_formDescent (h : _root_.Desingularization.SemistableReduction.LevelIdeals.ResidueCharP.FormDescentProperties.{u}) : _root_.Desingularization.SemistableReduction.LevelIdeals.ResidueCharP.ExistsSemistableBlowupFormOfGoodBlowup.{u} :=
+  fieldSemistable_of_levelOneIdeal_of_horizontal existsFormWithVarietyAndIdealOnCharts (existsSingleIdealOfNormalizedBlowupComp_of_formDescent h) memOfHorizontalMemNormalizedBlowup
+
+end Desingularization.SemistableReduction.LevelIdeals.ResidueCharP

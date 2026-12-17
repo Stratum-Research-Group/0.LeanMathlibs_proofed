@@ -1,0 +1,21 @@
+import Foliation.Theorems.AllRanksStrong
+import Foliation.AllRanks.Global.Assembly.ZariskiChartsTheorem
+import Foliation.AllRanks.Global.Assembly.ResolutionWithOverlapClause
+
+universe u
+
+namespace Foliation.Theorems
+
+theorem foliationReductionAnyRankOpenCharts : Statement.FoliationReductionAnyRankOpenCharts.{u} := AllRanks.Global.Assembly.foliationReductionAnyRankOpenCharts_holds
+
+theorem foliationReductionAnyRankSingularLocusOpenCharts : Statement.FoliationReductionAnyRankSingularLocusOpenCharts.{u} := AllRanks.Global.Assembly.foliationReductionAnyRankSingularLocusOpenCharts_holds
+
+theorem foliationReductionAnyRankBadLocusOpenCharts : Statement.FoliationReductionAnyRankBadLocusOpenCharts.{u} := AllRanks.Global.Assembly.foliationReductionAnyRankBadLocusOpenCharts_holds
+
+theorem foliationReductionAnyRankEtaleOverlaps : Statement.FoliationReductionAnyRankEtaleOverlaps.{u} := AllRanks.Global.Assembly.foliationReductionAnyRankEtaleOverlaps_holds
+
+theorem foliationReductionAnyRankSingularLocusEtaleOverlaps : Statement.FoliationReductionAnyRankSingularLocusEtaleOverlaps.{u} := AllRanks.Global.Assembly.foliationReductionAnyRankSingularLocusEtaleOverlaps_holds
+
+theorem foliationReductionAnyRankBadLocusEtaleOverlaps : Statement.FoliationReductionAnyRankBadLocusEtaleOverlaps.{u} := AllRanks.Global.Assembly.foliationReductionAnyRankBadLocusEtaleOverlaps_holds
+
+end Foliation.Theorems

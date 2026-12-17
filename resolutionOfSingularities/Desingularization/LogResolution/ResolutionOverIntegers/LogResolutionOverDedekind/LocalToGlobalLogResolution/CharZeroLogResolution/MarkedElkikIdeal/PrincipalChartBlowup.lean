@@ -1,0 +1,88 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.CharZeroLogResolution.CompleteIntersectionPropositions
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.CompleteLocalLogResolution.InvertibleIdealStalks.LogResolutionNearBlowupProdElkik
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.CompleteLocalLogResolution.InvertibleIdealStalks.SpecLogResolutionOfDvdPow
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.CompleteLocalLogResolution.InvertibleIdealStalks.SpecLogResolutionTorsionQuotient
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.CharZeroCompleteIntersection.RegularPolynomialRings
+open AlgebraicGeometry CategoryTheory Desingularization.LogResolution.CharZeroEmbeddedResolution Desingularization.Blowup
+
+universe u
+
+namespace Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.CharacteristicZeroReduction
+
+open Desingularization.LogResolution.JacobianResolution Desingularization.LogResolution.JacobianResolution.AdicCompletionResolution Desingularization.LogResolution.JacobianResolution.IntermediateLocalization Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ElkikReduction
+
+theorem goodAtBlowup_of_jacobianDivisibility_of_localLogResolution (hD : MarkedJacobianDivisibilityOnPrincipalChart.{u}) (hR : LocalLogResolutionOfLocalizedCompleteIntersection.{u}) : GoodAtBlowupOfMarkedElkikIdeal.{u} := by
+  intro hLocalLogResCompleteInt κ _ _ m N B _ φ hφ c col hcol π M j' ht hM Y₁ b hb hπ y _
+  have hDr : SpecHasLogResolutionOfDvdPow.{u} := specHasLogResolution_of_dvd_pow isSncIdealFamilyOfVerticalPrincipal
+  have hO : HasLogResolutionAfterBlowupOfSpec.{u} := hasLogResolutionAfterBlowupOfSpec
+  have : IsNoetherianRing (PolynomialRingOverPowerSeries κ m N) := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.HironakaCharZero.RegularPolynomialPowerSeriesRings.isNoetherianAndRegularPolynomialRings κ m N).1
+  have : IsNoetherianRing B := isNoetherianRing_of_surjective _ _ φ hφ
+  set I := prodMarkedElkikIdeal φ col * j' with hIdef
+  obtain ⟨e, he⟩ := hb.exists_iso (Desingularization.Blowup.isBlowupAlongIdealSheaf_affineBlowup_toSpec I)
+  obtain ⟨g, Q, hQ⟩ : ∃ g : I, e.hom.base y ∈ Set.range (Desingularization.Blowup.affineBlowupChart I g).base :=
+    ⟨(Desingularization.Blowup.affineBlowupAffineOpenCover I).idx _, (Desingularization.Blowup.affineBlowupAffineOpenCover I).covers _⟩
+  let β := Desingularization.Blowup.chartRingHom I g
+  have hL : IsIntermediateLocalizationAway β (g : B) := isIntermediateLocalizationAway_chartRingHom I g
+  have hmul : I.map β = Ideal.span {β g} := Desingularization.Blowup.map_chartRingHom_eq_span_singleton I g
+  have := PrimeSpectrum.isPrime Q
+  obtain ⟨S, a, haQ, hal, l, F, s, h, hF, hh, hsk, hdv⟩ :=
+    hD κ m N _ _ φ β c col j' (β g) hL.nzd hmul (PrimeSpectrum.asIdeal Q)
+  obtain ⟨n, a', ha', hL₂⟩ := hL.exists_comp_localizationAway a
+  let lam : HomogeneousLocalization.Away (Desingularization.Blowup.reesGrading I) (Desingularization.Blowup.reesGenerator I g) →+* Localization.Away a :=
+    algebraMap _ _
+  have hu : IsUnit (lam a) := IsLocalization.Away.algebraMap_isUnit a
+  have hg : β g ∣ β π ^ M := by
+    have : β (π ^ M) ∈ I.map β := Ideal.mem_map_of_mem _ hM
+    rw [hmul, Ideal.mem_span_singleton, map_pow] at this
+    exact this
+  have hg' : lam (β g) ∣ lam (β π) ^ M := by rw [← map_pow]; exact map_dvd lam hg
+  have hc : (lam.comp β) (g * a') ∣ (lam.comp β) π ^ (M + M * n) := by
+    rw [RingHom.comp_apply, RingHom.comp_apply, map_mul, ← ha', map_mul, map_mul, map_pow, pow_add,
+      pow_mul]
+    exact mul_dvd_mul hg' ((hu.mul_right_dvd).2 (pow_dvd_pow_of_dvd hg' n))
+  have hx : (lam.comp β) (φ (h * Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.HironakaCharZero.jacobianDet (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.HironakaCharZero.pderivOverPowerSeries κ m N ∘ s) F)) ∣
+      (lam.comp β) π ^ (M + M * n) := by
+    have h1 := map_dvd lam hdv
+    rw [map_mul lam (β g) a, hu.dvd_mul_right] at h1
+    rw [pow_add]
+    exact (h1.trans hg').trans (dvd_mul_right _ _)
+  have hZ := hR hLocalLogResCompleteInt κ m N B (Localization.Away a) φ hφ (lam.comp β) _ π hL₂ _ l F s h
+    (fun i => (RingHom.mem_ker).1 (hF i)) (fun f hf => hh f ((RingHom.mem_ker).2 hf)) hc hx ht
+    (S : Set (Fin c)) (fun i => col i.1) (fun i k hik => Subtype.ext (hcol hik))
+    (fun j i => hsk j i.1 i.2)
+  have hZ₁ := hDr (Localization.Away a) ((lam.comp β) π) (Fin c)
+    (fun i => (lam.comp β) (φ (MvPolynomial.X (col i)))) (S : Set (Fin c)) (fun i hi => by
+      refine ⟨M, ?_⟩
+      have h1 := map_dvd lam (hal i hi)
+      rw [map_mul lam (β g) a, hu.dvd_mul_right] at h1
+      rw [RingHom.comp_apply, RingHom.comp_apply, ← map_pow]
+      exact h1.trans (by rw [map_pow]; exact hg')) hZ
+  have : IsNoetherianRing (Localization.Away a) := by
+    let _ := (lam.comp β).toAlgebra
+    exact Algebra.FiniteType.isNoetherianRing B _ (h := hL₂.ft)
+  have hZ' := hO _ _ (Fin c) _ (hL₂.map_mem_nonZeroDivisors_of_mem_nonZeroDivisors hπ) hZ₁
+  let j : Spec (CommRingCat.of (Localization.Away a)) ⟶ Y₁ :=
+    Spec.map (CommRingCat.ofHom lam) ≫ Desingularization.Blowup.affineBlowupChart I g ≫ e.inv
+  have hjb : j ≫ b = Spec.map (CommRingCat.ofHom (lam.comp β)) := by
+    simp only [j, Category.assoc, ← he, Iso.inv_hom_id_assoc, Desingularization.Blowup.affineBlowupChart_comp_toSpec]
+    rw [← Spec.map_comp]
+    rfl
+  have : IsOpenImmersion (Spec.map (CommRingCat.ofHom lam)) := IsOpenImmersion.of_isLocalization a
+  have hpb : ∀ z : B, ((idealSheafSpanSingleton z).comap b).comap j = idealSheafSpanSingleton ((lam.comp β) z) := fun z => by
+    rw [← Scheme.IdealSheafData.comap_comp, hjb, SpanSingletonComap.idealSheafSpanSingleton_comap_specMap]
+  refine ⟨Spec (CommRingCat.of (Localization.Away a)), j, inferInstance, ?_, ?_⟩
+  · have hr : Q ∈ Set.range (PrimeSpectrum.comap lam) := by
+      rw [PrimeSpectrum.localization_away_comap_range (Localization.Away a) a]
+      exact haQ
+    obtain ⟨Q', hQ'⟩ := hr
+    refine ⟨Q', ?_⟩
+    have : (Spec.map (CommRingCat.ofHom lam)).base Q' = Q := hQ'
+    show e.inv.base ((Desingularization.Blowup.affineBlowupChart I g).base ((Spec.map (CommRingCat.ofHom lam)).base Q')) = y
+    rw [this, hQ]
+    exact congrArg (fun f : Y₁ ⟶ Y₁ => f.base y) e.hom_inv_id
+  · have hdd : comapFamily (comapFamily (fun i => idealSheafSpanSingleton (φ (MvPolynomial.X (col i)))) b) j =
+        fun i => idealSheafSpanSingleton ((lam.comp β) (φ (MvPolynomial.X (col i)))) := funext fun i => hpb _
+    rw [hpb, hdd]
+    exact hZ'
+
+end Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.CharacteristicZeroReduction

@@ -1,0 +1,9 @@
+import Foliation.Compat.Families.TwistComponents
+import Desingularization.SemistableReduction.SeriesFamilies.CarrierDefs
+import Desingularization.SemistableReduction.SeriesFamilies.TorusAction
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

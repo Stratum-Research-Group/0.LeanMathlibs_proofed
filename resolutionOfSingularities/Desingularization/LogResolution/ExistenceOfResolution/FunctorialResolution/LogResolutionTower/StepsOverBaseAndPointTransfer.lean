@@ -1,0 +1,86 @@
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BallPullbackSurjectivity.Definitions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BerkovichModel.ClosedGraphModel
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BerkovichModel.Definitions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartModels.ModelTiesAndLogLiftRefinement
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartModels.RootTorsorLiftsAndPrincipalPowers
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartSurjectivity.SurjectivityFromCoordinates
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartsOverMorphisms.StrictChartsAndLocalizedDomains
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.EtaleBallTransportOfLogLift.TransportOfLogLifts
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FirstOrderJetEvaluation.ChartJetQuotients
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.JetNormMonotonicityAcrossCharts
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.JetPsiBoundOfTransfer
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.JetExponents
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.OverBaseConditions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MovesOverBase.BallIsomorphisms
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MovesOverBase.ChartConditions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MovesOverBase.ChartLifts
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MovesOverBase.DominatingChartPairs
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MovesOverBase.InverseChartIsomorphisms
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MovesOverBase.IsomorphismConditions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MovesOverBase.LocalModelConditions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MovesOverBase.MonomialFactorization
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MovesOverBase.NormalizedBlowupDescent
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MovesOverBase.OpenTowerModels
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MovesOverBase.PullbackStability
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MovesOverBase.StepOverBase
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.PointRefinementOfLogLift
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.PrincipalChartDistance.TransportConditions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.PsiTransferCondition
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.SameCenterRefinement.Refinements
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TubeChartModels.ChartModelRing.ChartModelRing
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.UntiltQuotientNorm.ChartIndependence
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ValuationPointDictionary.CenterDictionary
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WindowIdealUniqueness.QuotientNorms
+namespace Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.StepsOverBaseAndPointTransfer
+section
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.move_stable_comap_of_base_power (p : ℕ) [Fact p.Prime] : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.MoveStableComapOfPowerBound p := by
+  apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MovesOverBase.pullbackStable
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.normalized_blowup_step_over_base (p : ℕ) [Fact p.Prime] : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.OverBaseStableUnderNormalizedBlowup p := by
+  apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MovesOverBase.stepOverBase_of_existsStrictCharts <;>
+    first
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.exists_strict_chart_near_boundary_point
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.exists_strict_chart_near_boundary_point _
+    | exact fun q _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.exists_strict_chart_near_boundary_point q
+    | exact fun q => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.exists_strict_chart_near_boundary_point q
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.EtaleDistance.exists_point_transfer_of_dist_lt_one (p : ℕ) [Fact p.Prime] : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.PrincipalChartDistance.PrincipalChartsBallTransport p := by
+  apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.EtaleBallTransportOfLogLift.ball_transport_etale_of_log_lift <;>
+    first
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogLiftRefinement.exists_log_lift_refinement
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogLiftRefinement.exists_log_lift_refinement _
+    | exact fun q _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogLiftRefinement.exists_log_lift_refinement q
+    | exact fun q => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogLiftRefinement.exists_log_lift_refinement q
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.EtaleDistance.dist_le_of_same_point (p : ℕ) [Fact p.Prime] : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.PrincipalChartDistance.PrincipalChartsDistanceNonincreasing p := by
+  apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.EtaleBallTransportOfLogLift.chart_dist_le_etale_of_log_lift <;>
+    first
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogLiftRefinement.exists_log_lift_refinement
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogLiftRefinement.exists_log_lift_refinement _
+    | exact fun q _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogLiftRefinement.exists_log_lift_refinement q
+    | exact fun q => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogLiftRefinement.exists_log_lift_refinement q
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartModels.dictionary_of_model_tie (p : ℕ) [Fact p.Prime] : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TubeChartModels.ChartModelDictionaryExists p := by
+  apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ValuationPointDictionary.center_dictionary_of_points <;>
+    first
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartModels.blowup_points_of_model_tie
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartModels.blowup_points_of_model_tie _
+    | exact fun q _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartModels.blowup_points_of_model_tie q
+    | exact fun q => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartModels.blowup_points_of_model_tie q
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartModels.tilt_points_of_model_tie
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartModels.tilt_points_of_model_tie _
+    | exact fun q _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartModels.tilt_points_of_model_tie q
+    | exact fun q => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartModels.tilt_points_of_model_tie q
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartSurjectivity.exists_lift_of_chart_point (p : ℕ) [Fact p.Prime] : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BallPullbackSurjectivity.ChartPointsLiftAlongSmooth p := by
+  apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartSurjectivity.chartSurjective_of_coordinates <;>
+    first
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartCoordinates.coordinate_compatibility
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartCoordinates.coordinate_compatibility _
+    | exact fun q _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartCoordinates.coordinate_compatibility q
+    | exact fun q => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartCoordinates.coordinate_compatibility q
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.StepsOverBaseAndPointTransfer

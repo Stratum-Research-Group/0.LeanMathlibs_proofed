@@ -1,0 +1,12 @@
+import Desingularization.SemistableReduction.TaylorPolydiscs.IsometryExtension
+import Desingularization.SemistableReduction.TaylorPolydiscs.SmallExtensionEmbedding
+namespace Desingularization.SemistableReduction.UniversalPolydiscs
+
+universe u
+
+theorem isometryExtends : IsometryExtends.{u} := Desingularization.SemistableReduction.UniversalPolydiscs.MaximalIsometricGraphs.isometryExtends
+
+theorem smallExtensionEmbeds (hA : Desingularization.NonarchimedeanAnalysis.ExistsIsometricCompleteAlgClosed.{u}) : SmallExtensionEmbeds.{u} :=
+  Desingularization.SemistableReduction.UniversalPolydiscs.MaximalIsometricGraphs.smallExtensionEmbeds hA
+
+end Desingularization.SemistableReduction.UniversalPolydiscs

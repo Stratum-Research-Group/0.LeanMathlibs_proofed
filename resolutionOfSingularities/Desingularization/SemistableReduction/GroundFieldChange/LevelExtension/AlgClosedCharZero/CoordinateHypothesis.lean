@@ -1,0 +1,58 @@
+import Desingularization.SemistableReduction.ResidueCharP.SemistableBlowups.FormDescent
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.CoherenceAtChartsAndPoints
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.ComplementOfOpenZeroLocus
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.CoeffSpanValuation
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.EtaleFlatnessRelation
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.HeightOneLocalizations
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.ArchimedeanDomination
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.DimensionFormulaVertical
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.TranslationPowerSeries
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.CoefficientVectorSpan
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.ContractionFiniteness
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.CloseUpSpan
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.LogCoordinateBoundary
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.LogCoordinateLevel
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.TaylorCoefficients
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.FieldOfDefinitionExistence
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.HorizontalClosure
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.ResidueMapFieldOfDefinition
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.ContractionConstantMembership
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.EtaleSeriesCoefficients
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.NonunitsNormBoundAtLocalization
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.LogChartNearGoodPoint
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.RankOneBaseAxioms
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.CoherenceAtChartsAndPoints
+import Desingularization.SemistableReduction.GroundFieldChange.LevelExtension.AlgClosedCharZero.LocalConditionCharZero
+import Desingularization.SemistableReduction.GroundFieldChange.SemistableRefinement.LevelExtension
+
+universe u
+namespace Desingularization.SemistableReduction.LevelIdeals.GroundFieldDescent
+
+theorem conditions_of_isAlgClosed_of_charZero (hC : LogCoordDescendsToLevel.{u}) {kk : Type u} [Field kk] [IsAlgClosed kk] [CharZero kk] (g : RankOneBase kk)
+    [CharZero g.Eb] : FormDescentProperties g where
+  coh := isCoherentAtChartsAndPoints_valuation g
+  complementOfOpenIsZeroLocus := complementOfOpenIsZeroLocus_valuation g
+  coefFG := coeffSpanFGOfFiniteLevel_valuation g
+  etRelLev := etaleFlatnessRelationOfFiniteLevel_of_rankOneBase g
+  kr := localizationHeightLeOneIsRankOne_valuation g
+  pit := principalIdealTheoremAtPoint_valuation g
+  ht1Inter := pointEqInterHeightOneLocalizations_of_rankOneBase g
+  domRk1 := dominatedByRankOneValuation_valuation g
+  dimV := dimensionFormulaVerticalPoint_valuation g
+  transLev := translationMapsFieldOfDefinitionToPowerSeries_valuation g
+  coefFGComb := coeffVectorsFiniteSpanOfCommonLevel_valuation g
+  contrFG := contractionFinitelyGenerated_valuation g
+  cuFG := closeUpSpanFG_valuation g
+  mLocal := localCondition_of_isAlgClosed_of_charZero hC isCoherentAtChartsAndPoints_atAllLevels g (NormalizedBlowupCharts.specLocalization_rankOneBase g)
+  levEx := fun hK => exists_isFieldOfDefinition_of_essFiniteType g hK
+  closure_horizontal := isCoherentClosureOfHorizontal_valuation g
+  resLev := residueMapPreservesLargeFieldOfDefinition_valuation g
+  contrFGle := contractionFGOfConstantMem_valuation g
+  etale_series_of_form := etaleSeriesHaveCoeffsInFieldOfDefinition_of_rankOneBase g
+  mBd := normBoundOfNonunitsAtLocalization_valuation g
+  yPrime := freeParameterPrime_of_rankOneBase g
+
+theorem conditions_of_coordinate_hypothesis (hC : LogCoordDescendsToLevel.{u}) : LevelExtensionExists.{u} :=
+  fun _ _ _ _ g _ _ => conditions_of_isAlgClosed_of_charZero hC g
+
+end Desingularization.SemistableReduction.LevelIdeals.GroundFieldDescent

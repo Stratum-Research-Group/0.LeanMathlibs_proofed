@@ -1,0 +1,52 @@
+name = "Desingularization"
+defaultTargets = ["Desingularization", "LargeCharacteristic", "Together", "WeakFactorizationAndEmbedded", "WeakFactorisation", "FunctorialOverPerfectFields", "FunctorialOverIntegers", "Foliation", "ResolutionCharZero"]
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+
+[[lean_lib]]
+name = "Desingularization"
+roots = ["Desingularization"]
+
+[[lean_lib]]
+name = "LargeCharacteristic"
+roots = ["LargeCharacteristic"]
+
+[[lean_lib]]
+name = "Together"
+roots = ["Together"]
+
+[[lean_lib]]
+name = "WeakFactorizationAndEmbedded"
+roots = ["Desingularization.WeakFactorizationAndEmbedded"]
+
+[[lean_lib]]
+name = "WeakFactorisation"
+globs = ["WeakFactorisation.+"]
+
+[[lean_lib]]
+name = "FunctorialOverPerfectFields"
+roots = ["Desingularization.FunctorialOverPerfectFields"]
+
+[[lean_lib]]
+name = "FunctorialOverIntegers"
+roots = ["Desingularization.FunctorialOverIntegers"]
+
+[[lean_lib]]
+name = "Foliation"
+globs = ["Foliation.+"]
+
+[[lean_lib]]
+name = "ResolutionCharZero"
+globs = ["ResolutionCharZero.+"]
+
+[[lean_lib]]
+name = "ResolutionComparator"
+globs = ["Comparator.Statements", "Comparator.Challenge", "Comparator.Solution", "Verification.FormalConjecturesResolution"]

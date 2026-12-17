@@ -1,0 +1,39 @@
+import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
+import Desingularization.LogResolution.FFiniteResolution.PBasis.GroundFieldChangeReductions
+import Desingularization.LogResolution.FFiniteResolution.PBasis.ResiduePBasis.ChangeOfGroundField
+import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.CompletionOfPBasis
+import Desingularization.LogResolution.FFiniteResolution.PBasis.NonarchimedeanNewtonMethod.SeparableDenseGenerator
+import Desingularization.LogResolution.FFiniteResolution.PBasis.NonarchimedeanNewtonMethod.SeparableDenseModel
+import Desingularization.LogResolution.FFiniteResolution.PBasis.NonarchimedeanNewtonMethod.SeparableApproximation
+import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisPropositions
+import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
+namespace Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.SeparableDenseModel
+
+universe u
+
+variable (p : ℕ) [Fact p.Prime]
+
+theorem monomialChartUniformizationDescends_of_completionOfPBasisLemmasAndResidueBasis (hA : CompletionOfPBasisLemmasAndResidueBasis.{u} p) : Desingularization.LogResolution.FFiniteRings.GroundFieldChange.MonomialChartUniformizationDescendsOfThickGroundChange.{u} p :=
+  hA (PBasisProperties.hasUniquePDegreeOfFrobeniusFinite p) (PBasisProperties.isPBasisFractionRing p) (PBasisProperties.injectiveOfPIndependentImage p) (PBasisProperties.existsFGPBasisSubalgebraBetween p)
+    (PBasisProperties.regularLocalizationOfPBasisSubalgebra p) (PBasisProperties.isPBasisOfUnitTransitionMatrix p) (PBasisProperties.isPBasisRegularParamsAppendResidueLift p) (PBasisProperties.existsLiftModPowOfPIndepConductor p)
+    (PBasisProperties.pBasisLiftUniqueOfAdicComplete p) (PBasisProperties.existsConductorPBasisLocalization p) (PBasisProperties.smallValuationMemPowOfRegularModel p) (PBasisProperties.pBasisNormedUniqueness p)
+
+theorem existsNormalizedGroundChangeThick_of_changeOfGroundFieldOfPBasisLemmas (hA : ChangeOfGroundFieldOfPBasisLemmas.{u} p) (hN : ExistsSeparableDenseGenerator.{u} p) :
+    Desingularization.LogResolution.FFiniteRings.GroundFieldChange.ExistsNormalizedGroundChangeThick.{u} p :=
+  hA (PBasisProperties.pBasisLiftUniqueOfAdicComplete p) (PBasisProperties.pBasisLiftUniqueOfNilpotent p) hN (PBasisProperties.pDegreeAddTrdeg p)
+    (PBasisProperties.hasUniquePDegreeOfFrobeniusFinite p) (PBasisProperties.frobeniusFiniteOfHasPDegree p) (PBasisProperties.pBasisNormedUniqueness p)
+
+theorem monomialChartUniformization_descends_of_thickGroundChange : Desingularization.LogResolution.FFiniteRings.GroundFieldChange.MonomialChartUniformizationDescendsOfThickGroundChange.{u} p :=
+  monomialChartUniformizationDescends_of_completionOfPBasisLemmasAndResidueBasis p (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.AdicApproximationCompletion.CompletionResidueBasis.completionOfPBasisLemmasAndResidueBasis p)
+
+theorem existsNormalizedGroundChangeThick : Desingularization.LogResolution.FFiniteRings.GroundFieldChange.ExistsNormalizedGroundChangeThick.{u} p :=
+  existsNormalizedGroundChangeThick_of_changeOfGroundFieldOfPBasisLemmas p (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.CoefficientFieldExchange.GroundFieldChangePBasis.changeOfGroundFieldOfPBasisLemmas p)
+    (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.SeparableApproximation.existsSeparableDenseGenerator p)
+
+theorem existsSeparableDenseModel_normed : Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.ExistsSeparableDenseModel.{u} p :=
+  Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.SeparableApproximation.existsSeparableDenseModel p
+
+theorem existsSeparableDenseGenerator : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.ExistsSeparableDenseGenerator.{u} p :=
+  Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.SeparableApproximation.existsSeparableDenseGenerator p
+
+end Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.SeparableDenseModel

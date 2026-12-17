@@ -1,0 +1,23 @@
+import Desingularization.WeakFactorization.Fans.Cobordism.ExistenceCriterion
+import Desingularization.WeakFactorization.Fans.Cobordism.Projectivity
+import Desingularization.WeakFactorization.Fans.Cobordism.AdmissibleCones
+import Desingularization.WeakFactorization.Fans.Cobordism.Restriction
+import Desingularization.StatementDefinitionsSupplement
+namespace Desingularization.WeakFactorization.Fans.Cobordism
+open Desingularization.WeakFactorization.Fans
+
+theorem cobordismCones_isProjective : CobordismConesIsProjective := by
+  exact cobordismCones_isProjective_of existsConvexHeightBase cobordismConesMeetInFaces
+    supportCharacterization
+    (extendsToMaximalCone_of_cover refinementCoversCones upperHeightIntegralOnRays)
+    conesOverAreAdmissible restrictsOverCones cobordismConesLinearIndependent
+    upperHeightConcave refinementCoversCones
+
+end Desingularization.WeakFactorization.Fans.Cobordism
+
+namespace Desingularization.WeakFactorization.Fans
+
+theorem exists_projective_cobordism : CobordismOfProjective := by
+  exact Cobordism.exists_projective_cobordism_of_isProjective Cobordism.cobordismCones_isProjective
+
+end Desingularization.WeakFactorization.Fans

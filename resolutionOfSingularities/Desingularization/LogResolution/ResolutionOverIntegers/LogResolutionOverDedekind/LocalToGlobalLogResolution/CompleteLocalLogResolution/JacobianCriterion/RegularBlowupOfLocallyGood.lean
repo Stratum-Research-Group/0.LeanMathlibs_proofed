@@ -1,0 +1,16 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.CompleteLocalLogResolution.JacobianCriterion.ResolutionByBlowupDefs
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.QuasiExcellentRings.NonRegularLocusBlowup
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.QuasiExcellentRings.BlowupComp
+import Desingularization.HironakaResolution.Blowup.BlowupCoproduct
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Desingularization.LogResolution.CharZeroEmbeddedResolution Desingularization.Blowup TopologicalSpace Desingularization.LogResolution.ExistenceOfResolution Desingularization.LogResolution.ExistenceOfResolution.BlowupFlatBaseChange Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CohenStructureAndGRings
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CohenStructureAndGRings.ResolvesByBlowupOfLocalResolution
+
+universe u
+
+namespace Desingularization.LogResolution.JacobianResolution.NonRegularLocusBlowup
+
+theorem quasiCompact_of_isOpenImmersion {U Y : Scheme.{u}} [IsNoetherian Y] (j : U ⟶ Y) [IsOpenImmersion j] : QuasiCompact j := by
+  haveI : NoetherianSpace U := j.isOpenEmbedding.isInducing.noetherianSpace
+  infer_instance
+
+end Desingularization.LogResolution.JacobianResolution.NonRegularLocusBlowup

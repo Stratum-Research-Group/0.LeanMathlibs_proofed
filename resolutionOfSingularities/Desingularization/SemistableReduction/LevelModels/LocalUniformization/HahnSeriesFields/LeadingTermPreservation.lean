@@ -1,0 +1,100 @@
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HahnSeriesFields.IsometricPoints
+open MvPolynomial
+open scoped NNReal
+
+namespace Desingularization.SemistableReduction.TerminalPresentations.AbsorbingWords.LetterComposition
+open Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.IsHenselianFunction
+
+universe u
+variable {k K : Type u} [Field k] [Field K] [Algebra k K] {v : Valuation K ℝ≥0}
+  {F : Type u} [NormedField F] [IsUltrametricDist F] [Algebra k F]
+
+def PreservesLeadingTerms {e : ℕ} (ℓ : EntireLetter k v F e) : Prop :=
+  ∀ P s, IsIsometricPoint v P → (∀ i, ‖s i‖ ≤ 1) → HasSameLeadingTerms P (ℓ.act P s)
+
+theorem rename_mem_extendedMaximalIdeal {a n : ℕ} (σ : Fin a → Fin n) (q : MvPolynomial (Fin a) v.integer)
+    (hq : q ∈ extendedMaximalIdeal v v.integer a) : rename σ q ∈ extendedMaximalIdeal v v.integer n := by
+  have hle : extendedMaximalIdeal v v.integer a ≤
+      (extendedMaximalIdeal v v.integer n).comap (rename σ : _ →ₐ[v.integer] _).toRingHom := by
+    refine Ideal.span_le.2 ?_
+    rintro _ ⟨r, hr, rfl⟩
+    show rename σ (C r) ∈ extendedMaximalIdeal v v.integer n
+    rw [rename_C]
+    exact Ideal.subset_span ⟨r, hr, rfl⟩
+  exact hle hq
+
+theorem evalPoint_comp_rename {R : Type u} [CommRing R] {a n : ℕ} (Q : R →+* F) (s : Fin n → F)
+    (σ : Fin a → Fin n) :
+    (evalPoint Q s).comp (rename σ : MvPolynomial (Fin a) R →ₐ[R] _).toRingHom = evalPoint Q (fun i => s (σ i)) := by
+  ext <;> simp [evalPoint]
+
+theorem isHenselianFunctionWithResidue_rename [CompleteSpace F] {a n : ℕ} (σ : Fin a → Fin n)
+    {g : (MvPolynomial (Fin a) v.integer →+* F) → F} {c : MvPolynomial (Fin a) v.integer}
+    (hg : IsHenselianFunctionWithResidue (extendedMaximalIdeal v v.integer a) g c) :
+    IsHenselianFunctionWithResidue (extendedMaximalIdeal v v.integer n)
+      (fun π => g (π.comp (rename σ : MvPolynomial (Fin a) v.integer →ₐ[v.integer] _).toRingHom))
+      (rename σ c) := by
+  let ρ := (rename σ : MvPolynomial (Fin a) v.integer →ₐ[v.integer] _).toRingHom
+  refine (henselianFunctionComp (A := MvPolynomial (Fin n) v.integer) (F := F) (I := extendedMaximalIdeal v v.integer n)
+    (MvPolynomial (Fin a) v.integer) (extendedMaximalIdeal v v.integer a) (fun π => π.comp ρ)
+    ((Ideal.Quotient.mk _).comp ρ) ?_ ?_).2 g c (rename σ c) hg rfl
+  · intro b a0 ha
+    exact isHenselianFunctionWithResidue_of_sub_mem (isHenselianFunctionWithResidue_apply (ρ b)) (Ideal.Quotient.eq.1 ha.symm)
+  · intro b hb
+    exact Ideal.Quotient.eq_zero_iff_mem.2 (rename_mem_extendedMaximalIdeal σ b hb)
+
+theorem isHenselianFunctionWithResidue_one [CompleteSpace F] {n : ℕ} :
+    IsHenselianFunctionWithResidue (extendedMaximalIdeal v v.integer n) (fun _ : MvPolynomial (Fin n) v.integer →+* F => (1 : F)) (C 1) := by
+  rw [C_1]
+  exact isHenselianFunctionWithResidue_congr (isHenselianFunctionWithResidue_apply (1 : MvPolynomial (Fin n) v.integer)) fun π _ => (map_one π).symm
+
+theorem isHenselianFunctionWithResidue_zero [CompleteSpace F] {n : ℕ} :
+    IsHenselianFunctionWithResidue (extendedMaximalIdeal v v.integer n) (fun _ : MvPolynomial (Fin n) v.integer →+* F => (0 : F)) (C 0) := by
+  rw [C_0]
+  exact isHenselianFunctionWithResidue_congr (isHenselianFunctionWithResidue_apply (0 : MvPolynomial (Fin n) v.integer)) fun π _ => (map_zero π).symm
+
+theorem exists_isHenselianFunctionWithResidue_act_const [CompleteSpace F] {a n : ℕ} (ℓA : EntireLetter k v F a) (hA : PreservesLeadingTerms ℓA) (P₀ : K →ₐ[k] F)
+    (hP₀ : IsIsometricPoint v P₀) (σA : Fin a → Fin n) (c : v.integer) :
+    ∃ h : (MvPolynomial (Fin n) v.integer →+* F) → F, IsHenselianFunctionWithResidue (extendedMaximalIdeal v v.integer n) h (C c) ∧
+      ∀ P s, IsIsometricPoint v P → (∀ i, ‖s i‖ ≤ 1) →
+        ℓA.act P (fun i => s (σA i)) c = h (evalPoint (restrictPoint P v.integer) s) := by
+  by_cases hc : (c : K) = 0
+  · have hc0 : c = 0 := Subtype.ext hc
+    subst hc0
+    exact ⟨_, isHenselianFunctionWithResidue_zero, fun P s _ _ => by simp⟩
+  obtain ⟨c', -, g, hg, hact⟩ := ℓA.hf c hc
+  have hc1 : v ((c' : K) - 1) < 1 := by
+    have hs0 : ∀ i : Fin a, ‖(0 : Fin a → F) i‖ ≤ 1 := fun i => by simp
+    have h1 := hA P₀ 0 hP₀ hs0 c hc
+    rw [hact P₀ 0 hP₀ hs0] at h1
+    have hPc : 0 < ‖P₀ c‖ := by
+      refine norm_pos_iff.2 fun h0 => hc ?_
+      exact (map_eq_zero_iff P₀ P₀.toRingHom.injective).1 h0
+    have h2 : ‖g (evalPoint (restrictPoint P₀ v.integer) 0) - 1‖ < 1 := by
+      have e : P₀ c * g (evalPoint (restrictPoint P₀ v.integer) 0) - P₀ c =
+          P₀ c * (g (evalPoint (restrictPoint P₀ v.integer) 0) - 1) := by ring
+      rw [e, norm_mul] at h1
+      exact (mul_lt_iff_lt_one_right hPc).1 h1
+    have h3 := (norm_sub_lt_one_and_norm_le_one hg _ (isAdmissiblePoint_evalPoint_restrictPoint hP₀ hs0)).1
+    have h4 : ‖P₀ ((c' : K) - 1)‖ < 1 := by
+      have e : evalPoint (restrictPoint P₀ v.integer) (0 : Fin a → F) (C c') = P₀ c' := by simp [evalPoint, restrictPoint]
+      rw [e] at h3
+      rw [map_sub, map_one]
+      exact SphericallyComplete.norm_sub_lt_of_lt_of_lt (by rw [norm_sub_rev]; exact h3) h2
+    have h5 : ‖P₀ ((c' : K) - 1)‖₊ < 1 := h4
+    rwa [hP₀ ((c' : K) - 1)] at h5
+  refine ⟨fun π => π (C c) *
+    g (π.comp (rename σA : MvPolynomial (Fin a) v.integer →ₐ[v.integer] _).toRingHom), ?_, ?_⟩
+  · refine isHenselianFunctionWithResidue_of_sub_mem (isHenselianFunctionWithResidue_mul (isHenselianFunctionWithResidue_apply (C c)) (isHenselianFunctionWithResidue_rename σA hg)) ?_
+    rw [rename_C, ← map_mul, ← map_sub]
+    refine Ideal.subset_span ⟨c * c' - c, ?_, rfl⟩
+    have e : ((c * c' - c : v.integer) : K) = (c : K) * ((c' : K) - 1) := by push_cast; ring
+    rw [e, map_mul]
+    exact mul_lt_one_of_nonneg_of_lt_one_right c.2 (zero_le) hc1
+  · intro P s hP hs
+    rw [hact P _ hP (fun i => hs (σA i))]
+    show _ = (evalPoint (restrictPoint P v.integer) s) (C c) * g ((evalPoint (restrictPoint P v.integer) s).comp _)
+    rw [evalPoint_comp_rename]
+    simp [evalPoint, restrictPoint]
+
+end Desingularization.SemistableReduction.TerminalPresentations.AbsorbingWords.LetterComposition

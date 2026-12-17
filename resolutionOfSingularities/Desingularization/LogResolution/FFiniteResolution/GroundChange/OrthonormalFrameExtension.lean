@@ -1,0 +1,44 @@
+import Desingularization.LogResolution.OrthonormalFrames.FrameExtensionOfIndependent
+import Desingularization.LogResolution.OrthonormalFrames.FlagInvariance
+import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalityOfLinearDisjoint
+import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorPointsDetermined
+import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasisPerfectField
+import Desingularization.LogResolution.PurelyInseparableApproximation.FiniteOverHull
+import Desingularization.LogResolution.PurelyInseparableApproximation.IntegralityConductor
+import Desingularization.LogResolution.PurelyInseparableApproximation.LinearDisjointFreeExtension
+import Desingularization.LogResolution.PurelyInseparableApproximation.KernelSquarePolynomialRelations
+import Desingularization.LogResolution.IsometricExtensions.UniqueTaylorMap
+import Desingularization.LogResolution.IsometricExtensions.UniversalIsometricExtension
+import Desingularization.LogResolution.IsometricExtensions.BigIsometricExtension
+import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation
+import Desingularization.LogResolution.UniformizationStates.TateSubmoduleGenerators
+import Desingularization.LogResolution.OrthonormalFrames.EtalePresentation
+import Desingularization.LogResolution.OrthonormalFrames.PBasisMonomialIndependence
+import Desingularization.LogResolution.FFiniteResolution.GroundChange.ValuationTrivialOnConstants
+universe u
+
+namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances
+
+theorem orthonormalFrameExtension_of_tateSpanOfFlagBasis (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p]
+    (hA : Desingularization.LogResolution.DeckTransformations.TateSpanOfFlagBasis.{u} k p) : Desingularization.LogResolution.DeckTransformations.OrthonormalFrameExtension.{u} k p :=
+  have hExistsUniqueTaylorMap : Desingularization.LogResolution.FiberSystems.ExistsUniqueTaylorMap.{u} p := Desingularization.LogResolution.FiberSystems.existsUniqueTaylorMap
+  have hUU : Desingularization.LogResolution.FiberSystems.RingHomUniqueAndDisplaced.{u} p := Desingularization.LogResolution.FiberSystems.ringHomUniqueAndDisplaced
+  have hU : Desingularization.LogResolution.FiberSystems.IsometryExtends.{u} := Desingularization.LogResolution.FiberSystems.isometryExtends
+  have hBE : Desingularization.LogResolution.FiberSystems.ExistsBigIsometricExtension.{u} k := Desingularization.LogResolution.FiberSystems.existsBigIsometricExtension_of_smallExtensionEmbeds (Desingularization.LogResolution.FiberSystems.smallExtensionEmbeds_of_existsIsometricCompleteAlgClosed Desingularization.LogResolution.AlgClosedValuedFields.existsIsometricCompleteAlgClosed)
+  have hRF := Desingularization.LogResolution.DeckTransformations.restrictionIsometricRingHom_of_existsUniqueTaylorMap hExistsUniqueTaylorMap
+  have hTaylorSubst := Desingularization.LogResolution.DeckTransformations.taylorFactorsThroughSubst_of_existsUniqueTaylorMap hExistsUniqueTaylorMap
+  Desingularization.LogResolution.DeckTransformations.orthonormalFrameExtension_of_frameExtendsIndependent
+    (Desingularization.LogResolution.DeckTransformations.forallOrthonormal_of_linearDisjoint Desingularization.LogResolution.DeckTransformations.linearDisjointOfPrimaryOfSeparable hTaylorSubst (Desingularization.LogResolution.DeckTransformations.taylorPointsDetermined_of_ringHomUniqueAndDisplaced hUU) hRF)
+    Desingularization.LogResolution.DeckTransformations.existsOrthonormalFlagBasis_of_perfectBaseField
+    (Desingularization.LogResolution.DeckTransformations.finiteOverHullOfLarge Desingularization.LogResolution.DeckTransformations.finiteOfUnipotentAction (Desingularization.LogResolution.DeckTransformations.flagInvariantUnderIso_of_taylorFactorsThroughSubst hTaylorSubst) hRF hU hBE)
+    hA
+    (Desingularization.LogResolution.DeckTransformations.frameExtendsIndependent_of_exists Desingularization.LogResolution.DeckTransformations.existsOrthonormalFlagBasis_of_perfectBaseField Desingularization.LogResolution.DeckTransformations.kernelInSqAddPolyRelations Desingularization.LogResolution.AlgClosedValuedFields.tateSubmoduleNormedGenerators
+      Desingularization.LogResolution.DeckTransformations.existsEtalePresentation Desingularization.LogResolution.DeckTransformations.pBasisMonomialsIndependent)
+    hRF
+
+theorem orthonormalFrameExtension_zmod_of_tateSpanOfFlagBasis (p : ℕ) [Fact p.Prime] (hA : Desingularization.LogResolution.DeckTransformations.TateSpanOfFlagBasis.{u} (ULift.{u} (ZMod p)) p) :
+    Desingularization.LogResolution.DeckTransformations.OrthonormalFrameExtension.{u} (ULift.{u} (ZMod p)) p :=
+  letI : Desingularization.PerfectBaseField (ULift.{u} (ZMod p)) := Desingularization.PerfectBaseField.of_perfectField _
+  orthonormalFrameExtension_of_tateSpanOfFlagBasis (ULift.{u} (ZMod p)) p hA
+
+end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances

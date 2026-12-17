@@ -1,0 +1,17 @@
+import Desingularization.FunctorialResolution.PositiveCharacteristic.NormalCrossingsUnderSmooth.NormalCrossingsUnderSmooth
+import Desingularization.FunctorialResolution.TowerRulesOverPerfectFields.LocalCenterChoices
+namespace Desingularization.FunctorialResolution.PositiveCharacteristic.NormalCrossingsSmoothPullback
+open AlgebraicGeometry
+
+universe u
+
+section
+
+theorem _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.normalCrossings_smooth_pullback_iff : _root_.Desingularization.FunctorialResolution.TowerRulesOverPerfectFields.NormalCrossingsSmoothInvariant.{u} := by
+  intro X W f hf ι B I w
+  have := hf
+  exact ⟨_root_.Desingularization.FunctorialResolution.PositiveCharacteristic.NormalCrossingsUnderSmooth.isNormalCrossingsAt_of_comap f B I w, _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.NormalCrossingsUnderSmooth.isNormalCrossingsAt_comap f B I w⟩
+
+end
+
+end Desingularization.FunctorialResolution.PositiveCharacteristic.NormalCrossingsSmoothPullback

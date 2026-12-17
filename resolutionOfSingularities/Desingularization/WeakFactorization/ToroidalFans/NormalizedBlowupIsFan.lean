@@ -1,0 +1,29 @@
+import Desingularization.WeakFactorization.MonomialFans.NormalizedBlowup.FanOfUnimodular
+import Desingularization.WeakFactorization.MonomialFans.NormalizedBlowup.ExistenceOfUnimodularVertices
+import Desingularization.Statements
+import Desingularization.SemistableReduction.FunctionFieldModels.BirationalModelPropertiesSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.FunctionFieldModelSupplement
+import Desingularization.SemistableReduction.LocalMonomialization.MonomializationReductionsSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.CloseUpSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.DvrNonunitRadicalSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.GoodLocusPropertiesSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.IdealSheafBasicsSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.LocallyGeneratedIdealsSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.LogChartLocalPropertiesSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.SncOfEtaleLogChartSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.StratumOrdersSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.ToricResolutionSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.ValuativeBlowupPropertiesSupplement
+import Desingularization.StatementDefinitionsSupplement
+namespace Desingularization.WeakFactorization.ToroidalFans
+open Desingularization.SemistableReduction.BallPresentations Desingularization.WeakFactorization Desingularization.WeakFactorization
+
+universe u
+
+theorem normalizedBlowup_isFan (k : Type u) [Field k] [Desingularization.PerfectBaseField k] : NormalizedBlowupFan' k := by
+  exact Desingularization.WeakFactorization.MonomialFans.NormalizedBlowup.normalizedBlowup_isFan_of_unimodular k
+    (fun _ _ _ _ _ _ _ _ hS hC hM hN _ hR _ hg hP =>
+      Desingularization.WeakFactorization.MonomialFans.NormalizedBlowup.exists_isUnimodularVertex
+        hS hC hM hN hR hg hP)
+
+end Desingularization.WeakFactorization.ToroidalFans

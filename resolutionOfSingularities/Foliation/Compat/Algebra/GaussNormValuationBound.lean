@@ -1,0 +1,9 @@
+import Foliation.Compat.Resolution.PerfectBaseField
+import Foliation.Compat.Algebra.UnitPartLogTranslation
+import Desingularization.SemistableReduction.LogChartAlgebra.GaussNormValuationBound
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

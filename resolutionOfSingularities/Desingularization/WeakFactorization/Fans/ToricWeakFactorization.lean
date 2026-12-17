@@ -1,0 +1,10 @@
+import Desingularization.WeakFactorization.Fans.FromProjectionDesingularization
+import Desingularization.WeakFactorization.Fans.ProjectionDesingularization
+import Desingularization.StatementDefinitionsSupplement
+namespace Desingularization.WeakFactorization.Fans
+open Desingularization.WeakFactorization
+
+theorem toric_weak_factorization : ToricWeakFactorization := by
+  exact toric_weak_factorization_of_projection_desingularization projection_desingularization
+
+end Desingularization.WeakFactorization.Fans

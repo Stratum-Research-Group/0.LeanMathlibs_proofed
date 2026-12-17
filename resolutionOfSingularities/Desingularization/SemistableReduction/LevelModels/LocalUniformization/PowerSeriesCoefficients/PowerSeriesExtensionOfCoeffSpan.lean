@@ -1,0 +1,15 @@
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.EmbeddedLocalUniformization.PerfectBaseField
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.GroupLawTranslation
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.FormalInverseFunction
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.FieldOfDefinition
+noncomputable section
+namespace Desingularization.SemistableReduction.TerminalPresentations.BallFamilies
+open Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra
+universe u
+variable {k : Type u} [Field k] (vk : Valuation k NNReal) [Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield vk] [Desingularization.SemistableReduction.TerminalPresentations.PerfectBaseField k]
+
+theorem powerSeriesExtensionProperties_of_coeffSpanProperties (hA : CoeffSpanProperties vk) : PowerSeriesExtensionProperties vk :=
+  ⟨TranslationGroupLaw.algHom_ext_of_isSeparablyGenerated vk, TranslationGroupLaw.exists_isDeformationMap_of_algebraicIndependent vk, TranslationGroupLaw.algHom_ext_of_isDomain (k := k), VanishesBelowDegree.exists_subst_leftInverse_of_isUnitIn_det vk, VanishesBelowDegree.algebraicIndependent_of_det_linearCoeff_ne_zero, VanishesBelowDegree.exists_algEquiv_eq_linearExtension vk, TranslationGroupLaw.eq_subst_of_isTranslationBy vk,
+    TranslationGroupLaw.hasGroupLaw_of_isTranslationBy vk hA⟩
+
+end Desingularization.SemistableReduction.TerminalPresentations.BallFamilies

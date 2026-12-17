@@ -1,0 +1,16 @@
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizationOverInt.CanonicalBlowupOfRegularLocus
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizationOverInt.FiniteNormalization
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizationOverInt.NormalizationWithRegularLocus
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerStageOverIntegers.StageConditions
+namespace Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.CanonicalNormalizedBlowup
+universe u
+
+section
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.exists_canonical_normalized_blowup (p : ℕ) [Fact p.Prime] : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerStageOverIntegers.CanonicalNormalizedBlowupExists.{u} p :=
+  _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizationOverInt.canonical_normalized_blowup_of_regular_locus_normalization
+    (fun B _ _ s hs => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizationOverInt.exists_finite_normalization_with_regular_locus (fun g hg ν hN => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizationOverInt.isFinite_normalization_of_finiteType_int g hg ν hN) B s hs) p
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.CanonicalNormalizedBlowup

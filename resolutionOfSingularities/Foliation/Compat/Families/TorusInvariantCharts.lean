@@ -1,0 +1,9 @@
+import Foliation.Compat.Families.MultiplicativeFormalGroupLaw
+import Desingularization.SemistableReduction.SeriesFamilies.CarrierDefs
+import Desingularization.SemistableReduction.SeriesFamilies.TorusInvariantCharts
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

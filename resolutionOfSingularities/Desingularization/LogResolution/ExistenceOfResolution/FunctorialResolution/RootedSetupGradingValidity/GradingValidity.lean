@@ -1,0 +1,13 @@
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.RootedSetupGrading.RootedGrading
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WeightGrading.GradingConditions
+namespace Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.RootedSetupGradingValidity.GradingValidity
+section
+
+universe u
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.RootedSetupGradingValidity.rootedGrading_valid (p : ℕ) [Fact p.Prime] : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WeightGrading.GradingIsValid.{u} p :=
+  _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.RootedSetupGrading.rootedGrading_valid.{u} p
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.RootedSetupGradingValidity.GradingValidity

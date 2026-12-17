@@ -1,0 +1,20 @@
+import Desingularization.SemistableReduction.ResidueCharP.SemistableBlowups.ValuationTowerLemmas
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.NormalizedBlowupCharts.NoMonomialPoint
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.NormalizedBlowupCharts.LocalCubeRefinement
+import Desingularization.SemistableReduction.FormDescent.Toroidalization.LocalChartInputs
+import Mathlib
+import Desingularization.SemistableReduction.FormDescent.Toroidalization.RelativeResolutionInduction
+import Desingularization.SemistableReduction.FormDescent.Toroidalization.SemistableReductionPropositions
+import Desingularization.SemistableReduction.FormDescent.Toroidalization.LocalToroidalization
+universe u
+
+namespace Desingularization.SemistableReduction.LevelIdeals.ResidueCharP
+
+theorem coordinateGluingOfCells : CoordinateGluingOfCells.{u} :=
+  fun _ _ _ _ _ _ g _ S0 hMonomialCellComponentCases n th => Desingularization.SemistableReduction.TerminalPresentations.CoordinateShiftsOnBalls.localConclusionOfNoMonomialPoint_of_existsThetaCube g.vE n hMonomialCellComponentCases.cells hMonomialCellComponentCases.homComp th hMonomialCellComponentCases.axFin S0.gext
+
+theorem cubeSystemConditionOfInputs : CubeSystemConditionOfInputs.{u} :=
+  fun _ _ _ _ _ _ g _ L S0 S2 hMonomialCellComponentCases n ax =>
+    Desingularization.SemistableReduction.TerminalPresentations.CoordinateShiftsOnBalls.localCubeRefinementOfDimLe_of_localConclusions g.vE n hMonomialCellComponentCases.lcMon ax L.tower_basic L.famL L.famC L.calcu S0.gaussCube S2.rhoF L.existsUniqueGaussPoint L.gaussPointSeparation
+
+end Desingularization.SemistableReduction.LevelIdeals.ResidueCharP

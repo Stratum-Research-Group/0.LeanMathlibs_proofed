@@ -1,0 +1,11 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.CompletePowerSeriesResolution
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.ReductionToDominant
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.DominantOverBases
+universe u
+
+namespace Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic
+
+theorem componentLogResolutionMixedChar_of_existsLogResolutionDominant (h : ExistsLogResolutionDominantOverBases.{u}) : ComponentLogResolutionMixedChar.{u} :=
+  completeLogResolutionOfPowerSeries fun p _ κ _ _ hF m => logResolutionReductionToDominant p κ (existsLogResolutionDominantPowerSeries_of_overBases h p κ hF) m
+
+end Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic

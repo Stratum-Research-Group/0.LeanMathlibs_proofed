@@ -1,0 +1,10 @@
+import Foliation.Compat.Resolution.PerfectBaseField
+import Foliation.Compat.Families.ExtendingDeformations
+import Foliation.Compat.Families.FormalInverseFunction
+import Desingularization.SemistableReduction.SeriesFamilies.DeformationExtension
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

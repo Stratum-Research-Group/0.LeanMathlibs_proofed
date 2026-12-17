@@ -1,0 +1,10 @@
+import Foliation.Compat.Patching.MonomialSubmodule
+import Desingularization.SemistableReduction.Patching.NormalizedBlowupCenter
+import Batteries.Tactic.Alias
+import Desingularization.SemistableReduction.Patching.BoundsSameQIdeals
+import Desingularization.SemistableReduction.Patching.GlueIdealsAcrossOverlap
+
+set_option autoImplicit false
+noncomputable section
+
+end

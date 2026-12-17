@@ -1,0 +1,14 @@
+import Foliation.Compat.Resolution.PerfectBaseField
+import Foliation.Compat.Families.CoeffSpan
+import Foliation.Compat.Families.DeformationExtension
+import Foliation.Compat.Families.GaussNormProperties
+import Foliation.Compat.Families.TranslationBallCommutes
+import Foliation.Compat.Families.DenominatorsAlongUnitSection
+import Desingularization.SemistableReduction.SeriesFamilies.Properties
+import Desingularization.Statements
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

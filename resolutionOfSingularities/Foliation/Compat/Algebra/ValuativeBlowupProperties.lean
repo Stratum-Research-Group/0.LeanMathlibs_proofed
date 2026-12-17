@@ -1,0 +1,59 @@
+import Foliation.Compat.Resolution.PerfectBaseField
+import Foliation.Compat.Algebra.SubalgebraSpectrum
+import Foliation.Compat.Algebra.GradingProperties
+import Foliation.Compat.Algebra.NormalVariety
+import Foliation.Compat.Algebra.NormalizationFinite
+import Foliation.Compat.Algebra.NormalizationInvariant
+import Foliation.Compat.Algebra.CoherentIdeals
+import Foliation.Compat.Algebra.IntegralClosure
+import Foliation.Compat.Algebra.IntegralClosureInvariance
+import Foliation.Compat.Algebra.ValuativeCriterion
+import Foliation.Compat.Algebra.KrullDomain
+import Foliation.Compat.Algebra.NormalizedBlowupChartDescription
+import Foliation.Compat.Algebra.NormalizedBlowupProperties
+import Foliation.Compat.Algebra.ClosureExtension
+import Foliation.Compat.Algebra.NormalizedBlowupComposition
+import Foliation.Compat.Algebra.SeminormPoints
+import Foliation.Compat.Algebra.NormalizedBlowupModels
+import Foliation.Compat.Algebra.NormalizedBlowupOfIdealNormEq
+import Foliation.Compat.Algebra.TubePointSeparation
+import Foliation.Compat.Algebra.CompactCenteredOnChart
+import Foliation.Compat.Algebra.TubeTopology
+import Foliation.Compat.Algebra.GradingTranscendenceDegree
+import Foliation.Compat.Algebra.BlowupCompositionStability
+import Foliation.Compat.Patching.NormalizedBlowupIntegrallyClosed
+import Foliation.Compat.Families.SeriesFamilyProperties
+import Foliation.Compat.Families.CoeffPreservation
+import Desingularization.SemistableReduction.LogChartAlgebra.ValuativeBlowupProperties
+import Desingularization.Statements
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end
+
+noncomputable section
+namespace Foliation.Compat.Algebra
+open Desingularization.SemistableReduction.BallPresentations Torification Desingularization.SemistableReduction.GermFamilies.ResolutionHypotheses Patching
+universe u
+variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
+theorem closureExtendsIdeal : ClosureExtendsIdeal k :=
+  Desingularization.SemistableReduction.BirationalAlgebra.NormalizedBlowupModelProperties.closureExtendsIdeal_of_closureExtensionProperties
+    (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties k)
+    (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalVarietyProperties k)
+    (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.idealSheafAxioms k)
+    (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalizedBlowupChartDescription k)
+    (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalizedBlowupProperties k)
+    (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.closureExtensionProperties k)
+theorem isVarietyOfIsOpen : IsVarietyOfIsOpen k := by
+  exact Desingularization.SemistableReduction.BirationalAlgebra.NormalVarietyProperties.isVarietyOfIsOpen
+    (Desingularization.SemistableReduction.BirationalAlgebra.subalgebraSpectrumProperties k)
+theorem existsPowIdealLe : ExistsPowIdealLe k := by
+  exact Desingularization.SemistableReduction.BirationalAlgebra.NormalizedBlowupModelProperties.existsPowIdealLe_of_coherentIdealProperties (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.idealSheafAxioms k)
+theorem pullbackIsQuasiCoherent : PullbackIsQuasiCoherent k := by
+  exact Desingularization.SemistableReduction.BirationalAlgebra.NormalizedBlowupModelProperties.pullbackIsQuasiCoherent_of_normalizedBlowupProperties
+    (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalVarietyProperties k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.idealSheafAxioms k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalizedBlowupChartDescription k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalizedBlowupProperties k)
+theorem normalizedBlowupIntegrallyClosed : NormalizedBlowupIntegrallyClosed k := by
+  exact Desingularization.SemistableReduction.GermFamilies.ResolutionHypotheses.normalizedBlowupIntegrallyClosed (k := k)
+end Foliation.Compat.Algebra

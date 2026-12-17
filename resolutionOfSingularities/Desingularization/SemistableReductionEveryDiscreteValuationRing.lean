@@ -1,0 +1,15 @@
+import Desingularization.Main
+import Desingularization.SemistableReduction.SemistableReductionOfStrictLogResolution
+import Desingularization.LogResolution.QuasiExcellence.QuasiExcellenceOverDVRResidueCharZero
+
+universe u
+
+namespace Desingularization
+
+theorem semistableReductionResidueCharZero : SemistableReductionResidueCharZero.{u} :=
+  Desingularization.SemistableReduction.LevelIdeals.ResidueCharZero.semistableReductionResidueCharZero_of_strictLogResolution Desingularization.LogResolution.ModelsOverDVR.ResidueCharZero.QuasiExcellence.isNoetherian_isQuasiExcellent_of_residueCharZero strictLogResolutionTheorem
+
+theorem semistableReductionTheorem : SemistableReductionTheorem.{u} :=
+  semistableReductionTheorem_of semistableReductionResidueCharP semistableReductionResidueCharZero
+
+end Desingularization

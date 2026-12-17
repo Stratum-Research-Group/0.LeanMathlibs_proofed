@@ -1,0 +1,10 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.TiltCorrespondence.TiltPairChartBasis
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.UntiltSeminorms.InvertibleBoundaryVariety
+import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.QuasiProjectiveSections
+namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence
+
+universe u
+
+abbrev QuasiProjectiveSections := @Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.QuasiProjectiveSections.{u}
+
+end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence

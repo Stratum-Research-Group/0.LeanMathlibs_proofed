@@ -1,0 +1,12 @@
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
+import Desingularization.LocalUniformization.PerfectBaseField
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.PowerSeriesMapProperties
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.PowerSeriesHomExtensionLaws
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.GaussNormPropertiesProof
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.BallCommutation
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PowerSeriesMaps
+universe u
+variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
+theorem powerSeriesMapProperties : PowerSeriesMapProperties k := Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.powerSeriesMapProperties k
+theorem powerSeriesHomExtensionLaws : PowerSeriesHomExtensionLaws k := powerSeriesHomExtensionLaws_of_powerSeriesMapProperties k (powerSeriesMapProperties k)
+end Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PowerSeriesMaps

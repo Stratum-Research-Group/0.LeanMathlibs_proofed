@@ -1,0 +1,9 @@
+import Desingularization.SemistableReduction.EquivariantFamilies.ChartShift
+import Desingularization.SemistableReduction.EquivariantFamilies.GoodRadius
+namespace Desingularization.SemistableReduction.EquivariantActions
+
+universe u
+
+theorem exists_start_family_gauss_over_field : FormalFlows.ExistsStartFamilyGaussOverField.{u} := existsStartFamilyGaussOverField_of_existsGoodRadius existsGoodRadius exists_chart_shift_fixing_adjoined_tuple
+
+end Desingularization.SemistableReduction.EquivariantActions

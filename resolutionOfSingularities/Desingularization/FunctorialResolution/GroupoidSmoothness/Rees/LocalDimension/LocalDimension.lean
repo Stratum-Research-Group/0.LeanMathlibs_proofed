@@ -1,0 +1,83 @@
+import Desingularization.FunctorialResolution.LocalCanonicalChainsFromDimensionData
+import Desingularization.FunctorialResolution.TowerSetupHypotheses
+import Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.DimensionDecomposition.DimensionDecomposition
+import Desingularization.CommutativeAlgebra.FarkasWeyl
+import Desingularization.HironakaResolution.Schemes.IdealSheafDataSupplement
+import Desingularization.LogResolution.FunctionFieldModels.CotangentRankSupplement
+import Desingularization.LogResolution.PresentationChains.PresentationFamiliesSupplement
+import Desingularization.SemistableReduction.ChartsOfValuations.LocalUniformizationReductionsSupplement
+import Desingularization.SemistableReduction.ChartsOfValuations.ProductChartsSupplement
+import Desingularization.SemistableReduction.ChartsOfValuations.RankTrdegHenselizationSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.BirationalModelPropertiesSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.BirationalModelSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.BlowupDominationSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.FunctionFieldModelSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.IntegrallyClosedStalkSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.NormalizationFiniteSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.NormalizationModelSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.NormalizationMorphismSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.NormalizeIntegralSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.NormalizedBlowupNormalizationSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.PrincipalBlowupDominationSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.ProjectiveModelSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.RealValuationCenterSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.RegularParametersSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.SectionsSubalgebraChartSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.SpecSubalgebraMorphismSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.StalkSubalgebraFractionFieldSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.StalkSubalgebraLocalRingSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.StalkSubalgebraSpecializationSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.ValuativeSeparatednessSupplement
+import Desingularization.SemistableReduction.LocalDominatingModels.NormCalculus
+import Desingularization.SemistableReduction.LocalMonomialization.MonomializationReductionsSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.CloseUpSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.DvrNonunitRadicalSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.GoodLocusPropertiesSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.IdealSheafBasicsSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.LocallyGeneratedIdealsSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.LogChartLocalPropertiesSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.SncOfEtaleLogChartSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.StratumOrdersSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.ToricResolutionSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.ValuativeBlowupPropertiesSupplement
+import Desingularization.SemistableReduction.OrthonormalFrames.FramedDatumSupplement
+import Desingularization.SemistableReduction.PositiveCharacteristicResolution.LogChartsAndTaylorMapsSupplement
+import Desingularization.SemistableReduction.SeriesFamilies.DeformationDefs
+import Desingularization.SemistableReduction.SeriesFamilies.GaussPointSeparationSupplement
+import Desingularization.StatementDefinitionsSupplement
+universe u
+
+namespace Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.LocalDimension
+
+open AlgebraicGeometry Desingularization.FunctorialResolution Desingularization.Functorial Desingularization.FunctorialResolution Desingularization.FunctorialResolution.GroupoidSmoothness Desingularization.FunctorialResolution.GroupoidSmoothness.Rees
+
+attribute [local instance] Desingularization.FunctorialResolution.globalSectionsAlgebra
+
+theorem finiteType_globalSections_of_isAffine {k : Type u} [Field k] (W : Desingularization.Functorial.Variety k) (hW : IsAffine W.scheme) :
+    Algebra.FiniteType k Γ(W.scheme, ⊤) := by
+  rw [globalSectionsAlgebra.eq_1]
+  haveI : LocallyOfFiniteType W.structureMap := W.5
+  refine RingHom.FiniteType.comp ?_ ?_
+  · exact HasRingHomProperty.appTop @LocallyOfFiniteType W.structureMap inferInstance
+  · exact RingHom.FiniteType.of_surjective _
+      (Scheme.ΓSpecIso (CommRingCat.of k)).commRingCatIsoToRingEquiv.symm.surjective
+
+end Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.LocalDimension
+
+namespace Desingularization.FunctorialResolution.GroupoidSmoothness.Rees
+
+open AlgebraicGeometry Desingularization.FunctorialResolution Desingularization.Functorial Desingularization.FunctorialResolution Desingularization.FunctorialResolution.GroupoidSmoothness Desingularization.FunctorialResolution.GroupoidSmoothness.Rees
+
+attribute [local instance] Desingularization.FunctorialResolution.globalSectionsAlgebra
+
+theorem local_dimension_of_tower : Desingularization.FunctorialResolution.TowerSetupHypotheses.{u} → Desingularization.FunctorialResolution.DimensionDataExists.{u} := by
+  intro h k _ _ p _ _ j R W w G
+  haveI : IsAffine W.scheme := G.1
+  haveI : Algebra.FiniteType k Γ(W.scheme, ⊤) :=
+    LocalDimension.finiteType_globalSections_of_isAffine W G.1
+  haveI : AlgebraicGeometry.IsReduced W.scheme := W.3
+  exact relativeDimensionDecomposition_and_unique.1 k Γ(W.scheme, ⊤) (FractionRing Γ(W.scheme, ⊤))
+    G.towerIdeal (singularLocusIdeal R W) G.idealExponent G.singularExponent G.8 G.9
+    (h k p j R W w G).1 G.reesData G.11
+
+end Desingularization.FunctorialResolution.GroupoidSmoothness.Rees

@@ -1,0 +1,12 @@
+import Desingularization.WeakFactorization.Fans.ProjectionDesingularizationOfCircuitStep
+import Desingularization.WeakFactorization.Fans.ProjectionDesingularization.CircuitStep
+import Desingularization.StatementDefinitionsSupplement
+namespace Desingularization.WeakFactorization.Fans
+open Desingularization.WeakFactorization
+
+theorem projection_desingularization : HasProjectionDesingularization := by
+  exact hasProjectionDesingularization_of_circuitStep
+    ProjectionDesingularization.circuit_step
+    ProjectionDesingularization.circuit_exchange_property
+
+end Desingularization.WeakFactorization.Fans

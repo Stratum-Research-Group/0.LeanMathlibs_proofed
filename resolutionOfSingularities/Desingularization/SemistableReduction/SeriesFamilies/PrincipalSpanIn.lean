@@ -1,0 +1,116 @@
+import Desingularization.LocalUniformization.PerfectBaseField
+import Desingularization.SemistableReduction.SeriesFamilies.CoeffAlgEquiv
+import Desingularization.SemistableReduction.SeriesFamilies.CarrierDefs
+open scoped BigOperators
+open MvPowerSeries
+namespace Desingularization.SemistableReduction.BallFamilies.PrincipalSpans
+open Desingularization.SemistableReduction.BallPresentations Desingularization.LogRegularModels Desingularization.SemistableReduction.BirationalAlgebra Desingularization.SemistableReduction.BallFamilies
+universe u
+variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
+
+theorem forall_subset_of_spanIn_subset (hB : SubalgebraSpectrumProperties k) (hS : DeformationExtensionProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {σ : Type} [Finite σ] (τ : SeriesAlgHom k K σ)
+    {z ξ : Subalgebra k K} {I I' : Set K}, IsDeformation τ → IsPoint z →
+    PreservesCoeffs τ z → IsGenericTranslate τ z ξ → I ⊆ z → I' ⊆ z → Desingularization.LogRegularModels.spanIn z I = I → Desingularization.LogRegularModels.spanIn z I' = I' → PreservesCoeffs τ I → PreservesCoeffs τ I' →
+    Desingularization.LogRegularModels.spanIn ξ I' ⊆ Desingularization.LogRegularModels.spanIn ξ I → I' ⊆ I := by
+  intro K _ _ σ _ τ z ξ I I' hm hz _hzk hg _hIz hI'z hIs hI's hIk hI'k hsub
+  have hzn : IsNoetherianRing z := (hB.pt hz).2.2.2.1
+  obtain ⟨b, hbz, hbU, hb⟩ := exists_isUnitIn_mul_mem_spanIn hB hg.1 hzn hI'z hI's (fun x hx => hsub (subset_spanIn hx))
+  obtain ⟨θ, hθC, hθ⟩ := exists_algEquiv_C_eq_hasCoeffsIn_iff hS τ hm
+  obtain ⟨d0, hd0⟩ := (hg.2 b hbz).mp hbU
+  intro f hf
+  have hH := hasCoeffsIn_symm_C τ θ hθ hI's hI'k hf
+  have h1 : HasCoeffsIn I (C b * θ.symm (C f)) := fun d => by
+    rw [coeff_C_mul, ← hIs]
+    exact hb _ (hH d)
+  have h2 := (hθ I (exists_addSubgroup_coe_eq_of_spanIn_eq hIs) hIk _).mpr h1
+  rw [map_mul, hθC, θ.apply_symm_apply] at h2
+  have h3 := h2 d0
+  rw [coeff_mul_C] at h3
+  obtain ⟨_, hu0, huinv⟩ := hd0
+  have hfe : f = (coeff d0 (τ b))⁻¹ * (coeff d0 (τ b) * f) := by
+    rw [← mul_assoc, inv_mul_cancel₀ hu0, one_mul]
+  rw [hfe, ← hIs]
+  exact mul_mem_spanIn huinv (by rw [hIs]; exact h3)
+
+theorem exists_eq_spanIn_singleton_of_subset (hB : SubalgebraSpectrumProperties k) (hS : DeformationExtensionProperties k) {K : Type u} [Field K] [Algebra k K] {σ : Type} [Finite σ]
+    (τ : SeriesAlgHom k K σ) {z ξ : Subalgebra k K} {I : Set K} {g : K} (hm : IsDeformation τ) (hz : IsPoint z) (hzk : PreservesCoeffs τ z)
+    (hg : IsGenericTranslate τ z ξ) (hIz : I ⊆ z) (hIs : Desingularization.LogRegularModels.spanIn z I = I) (hIk : PreservesCoeffs τ I) (hgI : g ∈ I) (hg0 : g ≠ 0)
+    (hsub : I ⊆ Desingularization.LogRegularModels.spanIn ξ {g}) : ∃ g' ∈ I, I = Desingularization.LogRegularModels.spanIn z {g'} := by
+  classical
+  obtain ⟨hzl, -, -, hzn, -⟩ := hB.pt hz
+  obtain ⟨T, hTsubI, hTf, hTs⟩ := hB.fin_span hzn hIz
+  have hTf' : (hTf.toFinset : Set K) = T := hTf.coe_toFinset
+  have hTfI : ∀ t ∈ hTf.toFinset, t ∈ I := fun t ht => hTsubI (hTf.mem_toFinset.mp ht)
+  obtain ⟨b, hbz, hbU, hb⟩ := exists_isUnitIn_mul_mem_spanIn hB hg.1 hzn hIz hIs hsub
+  obtain ⟨θ, hθC, hθ⟩ := exists_algEquiv_C_eq_hasCoeffsIn_iff hS τ hm
+  have hF : ∀ f ∈ I, ∃ F, HasCoeffsIn (z : Set K) F ∧ τ b * C f = τ g * F :=
+    fun f hf => exists_hasCoeffsIn_apply_mul_C_eq τ θ hθC hθ hzk hIs hIk hb hf
+  choose! F hFz hFe using hF
+  obtain ⟨G, hGz, hG⟩ := exists_eq_sum_C_mul (R := z) hTf.toFinset (τ g) (by rw [hTf', hTs, hIs]; exact hIk g hgI)
+  have hu := isUnit_apply_of_ne_zero τ hm hg0
+  have key : τ b = ∑ t ∈ hTf.toFinset, F t * G t := by
+    apply hu.mul_left_cancel
+    calc τ g * τ b = τ b * ∑ t ∈ hTf.toFinset, C t * G t := by rw [mul_comm, ← hG]
+      _ = ∑ t ∈ hTf.toFinset, (τ b * C t) * G t := by
+          rw [Finset.mul_sum]
+          exact Finset.sum_congr rfl fun t _ => by ring
+      _ = ∑ t ∈ hTf.toFinset, (τ g * F t) * G t :=
+          Finset.sum_congr rfl fun t ht => by rw [hFe t (hTfI t ht)]
+      _ = τ g * ∑ t ∈ hTf.toFinset, F t * G t := by
+          rw [Finset.mul_sum]
+          exact Finset.sum_congr rfl fun t _ => by ring
+  obtain ⟨d0, hd0⟩ := (hg.2 b hbz).mp hbU
+  have hex : ∃ t ∈ hTf.toFinset, ∃ e, Desingularization.LogRegularModels.IsUnitIn z (coeff e (F t)) := by
+    by_contra hcon
+    push Not at hcon
+    have hnon : HasCoeffsIn (Desingularization.LogRegularModels.spanIn z (Desingularization.LogRegularModels.nonUnits z)) (∑ t ∈ hTf.toFinset, F t * G t) :=
+      hasCoeffsIn_spanIn_sum _ _ fun t ht =>
+        hasCoeffsIn_spanIn_mul (fun e => subset_spanIn ⟨hFz t (hTfI t ht) e, hcon t ht e⟩) (hGz t)
+    have h1 := hnon d0
+    rw [← key, hB.nonU_add hzl] at h1
+    simp only [Desingularization.LogRegularModels.nonUnits, Set.mem_ofPred_eq] at h1
+    exact h1.2 hd0
+  obtain ⟨t, ht, e, he⟩ := hex
+  have htI := hTfI t ht
+  refine ⟨t, htI, Set.Subset.antisymm ?_ ?_⟩
+  · intro f hf
+    have hcross : F f * C t = F t * C f := by
+      apply hu.mul_left_cancel
+      calc τ g * (F f * C t) = (τ b * C f) * C t := by rw [hFe f hf]; ring
+        _ = (τ b * C t) * C f := by ring
+        _ = τ g * (F t * C f) := by rw [hFe t htI]; ring
+    have hc := congrArg (coeff e) hcross
+    rw [coeff_mul_C, coeff_mul_C] at hc
+    obtain ⟨_, he0, heinv⟩ := he
+    have hfe : f = (coeff e (F t))⁻¹ * (coeff e (F f) * t) := by
+      rw [hc, ← mul_assoc, inv_mul_cancel₀ he0, one_mul]
+    rw [hfe]
+    exact mul_mem_spanIn heinv (mul_mem_spanIn (hFz f hf e) (subset_spanIn (Set.mem_singleton t)))
+  · intro x hx
+    rw [← hIs]
+    exact Submodule.span_mono (Set.singleton_subset_iff.mpr htI) hx
+
+theorem forall_exists_eq_spanIn_singleton (hB : SubalgebraSpectrumProperties k) (hS : DeformationExtensionProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {σ : Type} [Finite σ] (τ : SeriesAlgHom k K σ)
+    {z ξ : Subalgebra k K} {I : Set K} {g : K}, IsDeformation τ →
+    IsPoint z → PreservesCoeffs τ z → IsGenericTranslate τ z ξ → I ⊆ z → Desingularization.LogRegularModels.spanIn z I = I → PreservesCoeffs τ I → Desingularization.LogRegularModels.spanIn ξ I = Desingularization.LogRegularModels.spanIn ξ {g} →
+    ∃ g' ∈ I, I = Desingularization.LogRegularModels.spanIn z {g'} := by
+  intro K _ _ σ _ τ z ξ I g hm hz hzk hg hIz hIs hIk hspan
+  by_cases hg0 : g = 0
+  · subst hg0
+    have h0 : ∀ x ∈ I, x = 0 := fun x hx => by
+      have hx' : x ∈ Desingularization.LogRegularModels.spanIn ξ I := subset_spanIn hx
+      rw [hspan] at hx'
+      simpa [Desingularization.LogRegularModels.spanIn, Submodule.span_zero_singleton] using hx'
+    refine ⟨0, by rw [← hIs]; exact zero_mem_spanIn,
+      Set.Subset.antisymm (fun x hx => ?_) (fun x hx => ?_)⟩
+    · rw [h0 x hx]
+      exact zero_mem_spanIn
+    · have hx0 : x = 0 := by simpa [Desingularization.LogRegularModels.spanIn, Submodule.span_zero_singleton] using hx
+      rw [hx0, ← hIs]
+      exact zero_mem_spanIn
+  · have hξl : IsLocalSubalgebra ξ := (hB.spec_iff.mp hg.1).1
+    obtain ⟨t, htI, ht0, hts⟩ := hB.gen_of_princ hξl hg0 hspan
+    exact exists_eq_spanIn_singleton_of_subset k hB hS τ hm hz hzk hg hIz hIs hIk htI ht0
+      (fun x hx => by rw [← hts]; exact subset_spanIn hx)
+
+end Desingularization.SemistableReduction.BallFamilies.PrincipalSpans

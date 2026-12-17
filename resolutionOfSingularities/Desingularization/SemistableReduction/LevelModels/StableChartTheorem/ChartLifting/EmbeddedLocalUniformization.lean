@@ -1,0 +1,9 @@
+import Desingularization.SemistableReduction.LevelModels.StableChartTheorem.ChartLifting.LocalUniformizationOfResidueSeparable
+import Desingularization.SemistableReduction.LevelModels.StableChartTheorem.ChartLifting.ChartResidueSeparable
+universe u
+namespace Desingularization.SemistableReduction.LevelSubrings
+
+theorem embeddedLocalUniformizationOfResolution : EmbeddedLocalUniformizationOfResolution.{u} :=
+  embeddedLocalUniformizationOfResolution_of_residueSeparable (fun k Ω _ _ _ w => chartResidueSeparable k Ω w)
+
+end Desingularization.SemistableReduction.LevelSubrings

@@ -1,0 +1,16 @@
+import Foliation.Curves.GlobalStep.DerivPowerGluing
+import Foliation.Curves.GlobalStep.BlowupLowersDelta
+import Foliation.Curves.GlobalStep.DivisorValuationExtension
+import Foliation.Curves.GlobalStep.KummerCoverDerivation
+import Foliation.Curves.GlobalStep.RootChartExistence
+import Foliation.Curves.GlobalStep.SpreadingOfDeltaEquation
+
+namespace Foliation.Curves.GlobalStep
+
+universe u
+
+theorem derivationBracketIdealsExist : DerivationBracketIdealsExist.{u} := derivationBracketIdealsExist_of_rootScaledDerivationPreservesKummerNormalisation rootScaledDerivationPreservesKummerNormalisation kummerChartExists chartsWithGeneratorCover
+
+theorem principalisationByDescentBlowup : PrincipalisationByDescentBlowup.{u} := principalisationByDescentBlowup_of_rootScaledDerivationPreservesKummerNormalisation rootScaledDerivationPreservesKummerNormalisation kummerChartExists chartsWithGeneratorCover divisorValuationExtendsToChart
+
+end Foliation.Curves.GlobalStep

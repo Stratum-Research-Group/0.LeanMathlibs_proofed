@@ -1,0 +1,12 @@
+import Desingularization.SemistableReduction.ValuedFields.MixedCharacteristic.SemistableReductionMixedChar.WildInertia.HenselianTowerReduction
+import Desingularization.SemistableReduction.ValuedFields.MixedCharacteristic.SemistableReductionMixedChar.HenselIntegralCoefficients.HenselSimpleRoot
+import Desingularization.SemistableReduction.ValuedFields.MixedCharacteristic.SemistableReductionMixedChar.KummerExtensions.Estimate
+open IntermediateField Polynomial
+open scoped NNReal
+universe u
+namespace Desingularization.SemistableReduction.RegularModels.MixedCharacteristic.MixedCharacteristic.FieldTowers
+
+theorem forall_tower : SemistableReductionAlongAllTowers.{u} :=
+  forall_of_tower fun _ _ _ _ _ _ _ _ _ _ hG _ => HenselRoots.exists_root_hensel_simple hG
+
+end Desingularization.SemistableReduction.RegularModels.MixedCharacteristic.MixedCharacteristic.FieldTowers

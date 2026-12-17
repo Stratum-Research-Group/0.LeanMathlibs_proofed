@@ -1,0 +1,15 @@
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.JetPsiPositivity.DistinguishedPrimes
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.JetPsiPositivity.IndependenceConditions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.JetExponents
+namespace Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.StrictJetPsiPositivity
+universe u
+
+section
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.jet_psi_pos_strict {p : ℕ} [Fact p.Prime] (h1 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.JetPsiPositivity.JetMatrixIndependent.{u} p) (h2 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.JetPsiPositivity.ExistsIndependentGenerators.{u} p) :
+    _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.LinearJetMinorNormPosOnStrictCharts.{u} p :=
+  _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.linearJetMinorNormPos_on_strict_charts (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.jet_psi_pos h1 h2)
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.StrictJetPsiPositivity

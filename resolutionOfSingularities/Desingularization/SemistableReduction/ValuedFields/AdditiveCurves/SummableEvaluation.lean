@@ -1,0 +1,67 @@
+import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.ArcBoundedNull
+open scoped NNReal
+open Filter Set
+
+universe u
+namespace Desingularization.SemistableReduction.RegularModels.AdditiveCurves.Arcs
+
+theorem complete_of_sphericallyComplete {F : Type*} [PseudoMetricSpace F] (h : Desingularization.SemistableReduction.RegularModels.GeometricFields.IsSphericallyComplete F) :
+    CompleteSpace F := by
+  refine Metric.complete_of_cauchySeq_tendsto fun u hu => ?_
+  choose M hM using fun n : ℕ => Metric.cauchySeq_iff'.1 hu (1 / ((n : ℝ) + 1)) (by positivity)
+  obtain ⟨z, hz⟩ := h (range fun n : ℕ => (u (M n), 1 / ((n : ℝ) + 1))) (range_nonempty _) (by
+    rintro _ ⟨n, rfl⟩ _ ⟨m, rfl⟩
+    exact ⟨u (max (M n) (M m)), (hM n _ (le_max_left _ _)).le, (hM m _ (le_max_right _ _)).le⟩)
+  refine ⟨z, Metric.tendsto_atTop.2 fun ε hε => ?_⟩
+  obtain ⟨n, hn⟩ := exists_nat_one_div_lt (half_pos hε)
+  refine ⟨M n, fun m hm => ?_⟩
+  have h1 := hM n m hm
+  have h2 : dist z (u (M n)) ≤ 1 / ((n : ℝ) + 1) := mem_iInter₂.1 hz _ ⟨n, rfl⟩
+  have h3 := dist_triangle_right (u m) z (u (M n))
+  linarith
+
+section
+variable {P : Type u} [NormedField P] [IsUltrametricDist P]
+
+noncomputable def eval (f : PowerSeries P) (b : P) : P := ∑' m, PowerSeries.coeff m f * b ^ m
+
+theorem term_le {Λ : ℝ} (hΛ : 0 ≤ Λ) (f : PowerSeries P) {b : P} (hb : ‖b‖ ≤ Λ) (m : ℕ) :
+    ‖PowerSeries.coeff m f * b ^ m‖ ≤ ‖PowerSeries.coeff m f‖ * Λ ^ m := by
+  rw [norm_mul, norm_pow]
+  exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) hb m) (norm_nonneg _)
+
+theorem summable_eval [CompleteSpace P] {Λ : ℝ} (hΛ : 0 ≤ Λ) {f : PowerSeries P} (hf : NullRelation Λ f)
+    {b : P} (hb : ‖b‖ ≤ Λ) : Summable fun m => PowerSeries.coeff m f * b ^ m := by
+  apply NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero
+  rw [Nat.cofinite_eq_atTop, Metric.tendsto_atTop]
+  intro ε hε
+  obtain ⟨N, hN⟩ := hf (ε / 2) (half_pos hε)
+  refine ⟨N, fun m hm => ?_⟩
+  rw [dist_zero_right]
+  exact ((term_le hΛ f hb m).trans (hN m hm)).trans_lt (half_lt_self hε)
+
+theorem norm_eval_le {Λ : ℝ} (hΛ : 0 ≤ Λ) {f : PowerSeries P} {B : ℝ} (hB : 0 ≤ B) (hf : arcGenerators Λ f B)
+    {b : P} (hb : ‖b‖ ≤ Λ) : ‖eval f b‖ ≤ B :=
+  IsUltrametricDist.norm_tsum_le_of_forall_le_of_nonneg hB fun m => (term_le hΛ f hb m).trans (hf m)
+
+theorem eval_sub [CompleteSpace P] {Λ : ℝ} (hΛ : 0 ≤ Λ) {f g : PowerSeries P} (hf : NullRelation Λ f)
+    (hg : NullRelation Λ g) {b : P} (hb : ‖b‖ ≤ Λ) : eval (f - g) b = eval f b - eval g b := by
+  rw [eval, eval, eval, ← (summable_eval hΛ hf hb).tsum_sub (summable_eval hΛ hg hb)]
+  congr 1
+  ext m
+  rw [map_sub, sub_mul]
+
+theorem eval_C (a : P) (b : P) : eval (PowerSeries.C a) b = a := by
+  rw [eval, tsum_eq_single 0]
+  · simp
+  · intro m hm
+    rw [PowerSeries.coeff_C, if_neg hm, zero_mul]
+
+theorem isNull_C {Λ : ℝ} (a : P) : NullRelation Λ (PowerSeries.C a) := by
+  intro ε hε
+  refine ⟨1, fun m hm => ?_⟩
+  rw [PowerSeries.coeff_C, if_neg (by omega)]
+  simp [hε.le]
+
+end
+end Desingularization.SemistableReduction.RegularModels.AdditiveCurves.Arcs

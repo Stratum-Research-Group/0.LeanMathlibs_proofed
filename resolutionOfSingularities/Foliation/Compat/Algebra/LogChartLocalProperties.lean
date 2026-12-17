@@ -1,0 +1,25 @@
+import Foliation.Compat.Resolution.PerfectBaseField
+import Foliation.Compat.Algebra.LogChartProperties
+import Foliation.Compat.Families.SeriesFamilyProperties
+import Foliation.Compat.Algebra.SaturatedMonoidAlgebraNormal
+import Foliation.Compat.Algebra.LogChartNearPoint
+import Foliation.Compat.Algebra.SeparatingTranscendenceBasis
+import Foliation.Compat.Algebra.TaylorMapAtPoint
+import Foliation.Compat.Algebra.TaylorMapUniqueness
+import Foliation.Compat.Algebra.TaylorStableIdealMonomial
+import Foliation.Compat.Algebra.MonomialDivisorUnitTimesMonomial
+import Foliation.Compat.Algebra.GaussNormValuationBound
+import Foliation.Compat.Algebra.MonomialIdealBoundsTaylor
+import Foliation.Compat.Algebra.MonomialUnitExponentZero
+import Foliation.Compat.Algebra.StrictNormalCrossingsIffMonoidFree
+import Foliation.Compat.Algebra.UnitFace
+import Foliation.Compat.Algebra.NoFreeParametersOnStratum
+import Foliation.Compat.Algebra.SaturatedExtension
+import Desingularization.SemistableReduction.LogChartAlgebra.LogChartLocalProperties
+import Desingularization.Statements
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

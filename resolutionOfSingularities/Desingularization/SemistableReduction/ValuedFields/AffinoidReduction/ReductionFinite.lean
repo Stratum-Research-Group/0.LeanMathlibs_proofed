@@ -1,0 +1,35 @@
+import Desingularization.SemistableReduction.ValuedFields.SemistableModel.InfinitePerfectField
+import Desingularization.SemistableReduction.ValuedFields.AffinoidReduction.FrameExistence
+import Desingularization.SemistableReduction.ValuedFields.AffinoidReduction.AffinoidReduction
+import Desingularization.SemistableReduction.ValuedFields.AffinoidReduction.SubstitutionInverse
+import Desingularization.SemistableReduction.ValuedFields.AffinoidReduction.ReductionConstants
+import Desingularization.SemistableReduction.ValuedFields.AffinoidReduction.EtaleGenerator
+import Desingularization.SemistableReduction.ValuedFields.AffinoidReduction.PIndependence
+import Desingularization.SemistableReduction.ValuedFields.TateAlgebra.RestrictedPowerSeriesReduction
+import Desingularization.SemistableReduction.ValuedFields.TateAlgebra.FormalModel
+import Desingularization.SemistableReduction.ValuedFields.TateAlgebra.LinearDisjointness
+import Desingularization.SemistableReduction.ValuedFields.TateAlgebra.IdempotentRelation
+import Desingularization.SemistableReduction.ValuedFields.TateAlgebra.FGOfIntegral
+import Desingularization.SemistableReduction.ValuedFields.TateAlgebra.MinimalTateAlgebra
+import Desingularization.SemistableReduction.ValuedFields.TateAlgebra.IntegralityCriterion
+import Desingularization.SemistableReduction.ValuedFields.TateAlgebra.NormalizationFinite
+import Desingularization.SemistableReduction.ValuedFields.TateAlgebra.StableTensorProduct
+import Desingularization.SemistableReduction.ValuedFields.TateAlgebra.WeightFrameExistence
+import Desingularization.SemistableReduction.ValuedFields.TateAlgebra.MaximalStabilizer
+import Desingularization.SemistableReduction.ValuedFields.TateAlgebra.TaylorExpansion
+import Desingularization.SemistableReduction.ValuedFields.TateAlgebra.AffineReduction
+import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.TateAlgebra
+universe u
+namespace Desingularization.SemistableReduction.RegularModels.AffineSemistableModels
+open Desingularization.SemistableReduction.RegularModels.AdditiveCurves
+variable {k : Type u} [Field k] [Desingularization.SemistableReduction.RegularModels.InfinitePerfectField k] {p : ℕ} [Fact p.Prime] [CharP k p]
+
+theorem affinoid_reduction_finite (hTaylorExpansion : HullDynamics.taylorExpansion.{u} p) (hU : HullDynamics.universalExtension.{u}) (hG : stabilizer.{u} p) (hP : HullDynamics.cubicPolynomial.{u}) :
+    AffineSemistableReduction k p :=
+  reduction_finiteType_of_affinoid (fg_of_isIntegral free_linearlyDisjoint module_finite_integralClosure) (isMaximal_stabilizer hG) (tateAlgebra_isMinimal hP)
+    (integrality_criterion hU exists_retraction) affineReduction (residueField_extension_finite hTaylorExpansion)
+
+theorem reduction_constants_separable (hTaylorExpansion : HullDynamics.taylorExpansion.{u} p) : ConstantExtension k p :=
+  reduction_constants_eq (residueField_extension_finite hTaylorExpansion) separable_frobenius
+
+end Desingularization.SemistableReduction.RegularModels.AffineSemistableModels

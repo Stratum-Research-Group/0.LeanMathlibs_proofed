@@ -1,0 +1,13 @@
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.SncOfPrincipalBoundary.RadicalSpans
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TubeExistence.TubeRelations
+namespace Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.SncOfNormalCrossings.SncOfNormalCrossings
+universe u
+
+section
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.SncOfNormalCrossings.snc_of_normal_crossings (k : Type u) [CommRing k] [IsNoetherianRing k] : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TubeExistence.SncOfPrincipalBoundary.{u} k :=
+  _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.SncOfPrincipalBoundary.snc_of_good_principal_boundary k
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.SncOfNormalCrossings.SncOfNormalCrossings

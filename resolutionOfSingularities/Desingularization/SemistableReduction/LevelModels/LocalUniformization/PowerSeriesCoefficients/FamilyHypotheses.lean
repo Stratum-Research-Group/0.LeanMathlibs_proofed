@@ -1,0 +1,17 @@
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.FieldOfDefinitionPreservation
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.ContractionFiniteness
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.DimensionFormula.CoefficientVectorSpans
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.FieldOfDefinition
+namespace Desingularization.SemistableReduction.TerminalPresentations.BallFamilies
+
+universe u
+
+variable {k : Type u} [Field k] (vk : Valuation k NNReal) [Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield vk] [Desingularization.SemistableReduction.TerminalPresentations.PerfectBaseField k]
+
+structure FamilyHypotheses : Prop where
+  extLev : ExtensionMapsFieldOfDefinitionToPowerSeries vk
+  transLev : TranslationMapsFieldOfDefinitionToPowerSeries vk
+  coefFGComb : CommutativeAlgebra.CoeffVectorsFiniteSpanOfCommonLevel vk
+  contrFG : GoodnessDescendsFromGenericTranslate.ContractionFinitelyGenerated vk
+
+end Desingularization.SemistableReduction.TerminalPresentations.BallFamilies

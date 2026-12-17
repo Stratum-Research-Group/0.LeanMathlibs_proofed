@@ -1,0 +1,10 @@
+import Desingularization.LogResolution.StableChartRefinement.StableTranslationChart
+import Desingularization.LogResolution.StableChartRefinement.StableTranslationChartInduction
+universe u
+
+namespace Desingularization.LogResolution.PushedBall
+
+theorem existsStableTranslationChart_of_corankSucc (hStep : StabilizingChartTheoremCorankSuccHahn.{u}) : Desingularization.LogResolution.StableCharts.ExistsStableTranslationChartOverAllGrounds.{u} :=
+  existsStableTranslationChart_of_corankSucc_of_induction hStep stableTranslationChart_of_induction
+
+end Desingularization.LogResolution.PushedBall

@@ -1,0 +1,22 @@
+import Desingularization.LocalUniformization.PerfectBaseField
+import Desingularization.SemistableReduction.TaylorPolydiscs.TateExpansionHulls
+import Desingularization.SemistableReduction.ImmediateRadicialExtensions.UniqueFiberPointOverMaximal
+import Desingularization.SemistableReduction.ImmediateRadicialExtensions.RestrictionOpenness
+import Desingularization.SemistableReduction.ImmediateRadicialExtensions.UniquePointOverMaximal
+import Desingularization.SemistableReduction.ImmediateRadicialExtensions.ConnectedTensorSpectrum
+import Desingularization.SemistableReduction.ImmediateRadicialExtensions.MaximalImmediateExtension
+import Desingularization.SemistableReduction.ImmediateRadicialExtensions.ClopenSeparableLocus
+universe u
+namespace Desingularization.SemistableReduction.UniversalPolydiscs.FlatLevelCriteria
+open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
+variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p]
+
+theorem connectedTensorSpectrum : ConnectedTensorSpectrum.{u} p :=
+  connectedTensorSpectrum_of_connAtOfSimpleAlgebraic amalgamationProperty exists_algClosed_extension_valuedField exists_ambient_algClosed_valuedField
+    (connAtOfSimpleAlgebraic_of_uniquePointOverMax restrictionOpenOfSeparable (uniquePointOverMax_of_tensorNormMultiplicative tensorNormMultiplicative)) existsMaximalImmediateExtension
+
+include k in
+theorem clopenContainsSeparableLocus : SeparableLocus.ClopenContainsSeparableLocus.{u} p :=
+  SeparableLocus.clopenContainsSeparableLocus_of_connected (k := k) (connectedTensorSpectrum p) exists_ambient_algClosed_valuedField amalgamationProperty
+
+end Desingularization.SemistableReduction.UniversalPolydiscs.FlatLevelCriteria

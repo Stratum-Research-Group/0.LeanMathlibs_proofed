@@ -1,0 +1,12 @@
+import Foliation.Curves.GaloisCharts.OrbitSaturationGenerator
+import Foliation.Curves.GaloisCharts.LocalSaturationPrincipal
+import Foliation.Curves.GaloisCharts.BasicOpenSaturation
+
+universe u
+
+namespace Foliation.Curves.GaloisCharts
+
+theorem existsLogCanonicalSaturationCover : ExistsLogCanonicalSaturationCover.{u} :=
+  existsLogCanonicalSaturationCover_of_local_generators saturationLocallyPrincipal saturationGeneratorOnOrbit saturationGeneratorOnBasicOpen
+
+end Foliation.Curves.GaloisCharts

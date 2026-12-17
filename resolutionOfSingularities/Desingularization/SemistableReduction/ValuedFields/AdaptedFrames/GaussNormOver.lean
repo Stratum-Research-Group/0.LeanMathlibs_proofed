@@ -1,0 +1,90 @@
+import Desingularization.SemistableReduction.ValuedFields.AdaptedFrames.NearResidues
+open scoped Topology
+open Filter
+
+universe u
+namespace Desingularization.SemistableReduction.RegularModels.AnalyticFrame.GaussNormEstimates
+open Desingularization.SemistableReduction.RegularModels.AdditiveCurves
+
+section
+variable (k : Type u) [Field k] {P : Type u} [NormedField P] [IsUltrametricDist P] [Algebra k P]
+
+def gaussNormOver (S : Set P) (z : P) : Prop :=
+  ‖z‖ = 1 ∧ ∀ G : Polynomial P, (∀ i, G.coeff i ∈ IntermediateField.adjoin k S) →
+    ∀ i, ‖G.coeff i‖ ≤ ‖G.eval z‖
+
+variable {k}
+
+lemma gaussNormOver_of_large_index {N : Set P} (hN : IsLargeBound k N) {S : Set P}
+    (hS : Cardinal.mk S ≤ Cardinal.mk N + Cardinal.aleph0) : ∃ z, gaussNormOver k S z :=
+  (hN S hS).2
+
+lemma card_union_le {N S : Set P} (hS : Cardinal.mk S ≤ Cardinal.mk N + Cardinal.aleph0) :
+    Cardinal.mk (N ∪ S : Set P) ≤ Cardinal.mk N + Cardinal.aleph0 := by
+  refine (Cardinal.mk_union_le _ _).trans ?_
+  rcases lt_or_ge (Cardinal.mk N) Cardinal.aleph0 with h | h
+  · calc Cardinal.mk N + Cardinal.mk S ≤ Cardinal.aleph0 + (Cardinal.mk N + Cardinal.aleph0) :=
+          add_le_add h.le hS
+      _ = Cardinal.mk N + Cardinal.aleph0 := by
+          rw [← add_assoc, add_comm Cardinal.aleph0, add_assoc, Cardinal.aleph0_add_aleph0]
+  · calc Cardinal.mk N + Cardinal.mk S ≤ Cardinal.mk N + (Cardinal.mk N + Cardinal.aleph0) :=
+          add_le_add le_rfl hS
+      _ = Cardinal.mk N + Cardinal.aleph0 := by
+          rw [← add_assoc, Cardinal.add_eq_self h]
+
+lemma card_self_le (N : Set P) : Cardinal.mk N ≤ Cardinal.mk N + Cardinal.aleph0 :=
+  le_self_add
+
+lemma card_image_le (N : Set P) (f : P → P) :
+    Cardinal.mk (f '' N) ≤ Cardinal.mk N + Cardinal.aleph0 :=
+  Cardinal.mk_image_le.trans le_self_add
+
+lemma card_singleton_le (N : Set P) (t : P) :
+    Cardinal.mk ({t} : Set P) ≤ Cardinal.mk N + Cardinal.aleph0 := by
+  rw [Cardinal.mk_singleton]
+  exact (Cardinal.one_le_aleph0).trans le_add_self
+
+variable [CompleteSpace P]
+
+lemma coeff_le_eval {S : Set P} {z : P} (hz : gaussNormOver k S z) {f : PowerSeries P} (hf : restriction f)
+    (hS : ∀ m, PowerSeries.coeff m f ∈ IntermediateField.adjoin k S) (i : ℕ) :
+    ‖PowerSeries.coeff i f‖ ≤ ‖eval f z‖ := by
+  classical
+  set A := ‖PowerSeries.coeff i f‖ with hA
+  rcases (norm_nonneg (PowerSeries.coeff i f)).eq_or_lt with h0 | hpos
+  · rw [hA, ← h0]; exact norm_nonneg _
+  obtain ⟨M₀, hM₀⟩ := (Metric.tendsto_atTop.1 hf) (A / 2) (by linarith)
+  set M := max M₀ (i + 1)
+  let G : Polynomial P := ∑ m ∈ Finset.range M, Polynomial.monomial m (PowerSeries.coeff m f)
+  have hGc : ∀ j, G.coeff j = if j < M then PowerSeries.coeff j f else 0 := by
+    intro j
+    simp only [G, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply]
+    split_ifs with hj
+    · rw [Finset.sum_eq_single j (fun b _ hb => if_neg hb) (fun h => absurd (Finset.mem_range.2 hj) h),
+        if_pos rfl]
+    · refine Finset.sum_eq_zero fun b hb => if_neg fun e => hj ?_
+      rw [← e]; exact Finset.mem_range.1 hb
+  have hGe : G.eval z = ∑ m ∈ Finset.range M, PowerSeries.coeff m f * z ^ m := by
+    simp [G, Polynomial.eval_finsetSum]
+  have hzn : ‖z‖ ≤ 1 := hz.1.le
+  have hGi : A ≤ ‖G.eval z‖ := by
+    have := hz.2 G (fun j => by rw [hGc]; split_ifs; exacts [hS j, zero_mem _]) i
+    rwa [hGc, if_pos (by omega)] at this
+  have hs := summable_eval hf hzn
+  have hsplit : eval f z = G.eval z + ∑' j, PowerSeries.coeff (j + M) f * z ^ (j + M) := by
+    rw [hGe, eval, ← hs.sum_add_tsum_nat_add M]
+  have htail : ‖∑' j, PowerSeries.coeff (j + M) f * z ^ (j + M)‖ ≤ A / 2 := by
+    refine SeriesComposition.norm_tsum_le_of_le (by linarith) fun j => (norm_term_le hzn _).trans ?_
+    have := hM₀ (j + M) (by omega)
+    rw [Real.dist_eq, sub_zero, abs_of_nonneg (norm_nonneg _)] at this
+    exact this.le
+  by_contra hlt
+  push Not at hlt
+  have : G.eval z = eval f z - ∑' j, PowerSeries.coeff (j + M) f * z ^ (j + M) := by
+    rw [hsplit]; ring
+  have h2 : ‖G.eval z‖ < A := by
+    rw [this]; exact norm_sub_lt hlt (by linarith)
+  linarith
+
+end
+end Desingularization.SemistableReduction.RegularModels.AnalyticFrame.GaussNormEstimates

@@ -1,0 +1,73 @@
+import Desingularization.SemistableReduction.PushedTowers.CenterSubalgebraEmbedding
+open IntermediateField
+open scoped NNReal
+universe u
+namespace Desingularization.SemistableReduction.FormalFlows.PushedInductionDatum
+open Desingularization.SemistableReduction.LocalMonomialization Desingularization.SemistableReduction.FormalFlows Desingularization.HenselianFunctions
+namespace UnitBallNormLemmas
+variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
+
+theorem ne_zero_of_isMonomial {L : IntermediateField k Ω} (C : MonomialChart (normValuation Ω) L) {f : Ω} (hf : C.IsMonomial f) : f ≠ 0 := by
+  obtain ⟨e, he, he1, c, rfl⟩ := hf
+  have hx0 : ∀ i, C.x i ≠ 0 := C.valIndep.1
+  have hE1 : ‖(e : Ω)‖ = 1 := by
+    have : ‖e‖₊ = 1 := he1
+    rw [← coe_nnnorm, this, NNReal.coe_one]
+  have he0 : e ≠ 0 := by
+    intro h
+    rw [h, norm_zero] at hE1
+    exact zero_ne_one hE1
+  exact mul_ne_zero he0 (Finset.prod_ne_zero_iff.2 (fun i _ => zpow_ne_zero _ (hx0 i)))
+
+theorem nnnorm_mul_div_le {c'' a b pa pb : Ω} (ρ : ℝ≥0) (hc : ‖c''‖ ≤ 1) (ha : ‖pa‖ = ‖a‖) (hb : ‖pb‖ = ‖b‖) (hb0 : b ≠ 0)
+    (h : ‖a‖₊ ≤ ‖b‖₊ * ρ) : ‖c'' * pa / pb‖₊ ≤ ρ := by
+  have hb' : 0 < ‖b‖ := norm_pos_iff.2 hb0
+  have h' : ‖a‖ ≤ ‖b‖ * ρ := by exact_mod_cast h
+  rw [← NNReal.coe_le_coe, coe_nnnorm, norm_div, norm_mul, ha, hb, div_le_iff₀ hb']
+  calc ‖c''‖ * ‖a‖ ≤ 1 * ‖a‖ := mul_le_mul_of_nonneg_right hc (norm_nonneg _)
+    _ = ‖a‖ := one_mul _
+    _ ≤ ‖b‖ * ρ := h'
+    _ = (ρ : ℝ) * ‖b‖ := mul_comm _ _
+
+theorem norm_mul_div_eq_of_norm_eq {c'' pq pz : Ω} (h : ‖pq‖ = ‖pz‖) (hz : pz ≠ 0) : ‖c'' * pq / pz‖ = ‖c''‖ := by
+  rw [norm_div, norm_mul, h, mul_div_assoc, div_self (norm_ne_zero_iff.2 hz), mul_one]
+
+theorem norm_div_sub_div_lt_one {z q pz pq : Ω} (hz : z ≠ 0) (hq : ‖q‖ = ‖z‖) (h0 : ‖pz - z‖ < ‖z‖) (h1 : ‖pq - q‖ < ‖q‖) :
+    ‖pq / pz - q / z‖ < 1 := by
+  have hq0 : q ≠ 0 := by
+    intro h
+    rw [h, norm_zero] at hq
+    exact hz (norm_eq_zero.1 hq.symm)
+  have hr0 := norm_div_sub_one_lt_one_of_norm_sub_lt hz h0
+  have hr1 := norm_div_sub_one_lt_one_of_norm_sub_lt hq0 h1
+  have hpz : pz ≠ 0 := by
+    intro h
+    rw [h, zero_sub, norm_neg] at h0
+    exact lt_irrefl _ h0
+  have e : pq / pz - q / z = (q / z) * ((pq / q) * (pz / z)⁻¹ - 1) := by field_simp
+  rw [e, norm_mul, norm_div, hq, div_self (norm_ne_zero_iff.2 hz), one_mul]
+  exact norm_mul_sub_one_lt_one hr1 (norm_inv_sub_one_lt_one hr0)
+
+theorem norm_mul_div_sub_eq_one {c'' s z q pz pq : Ω} (hz : z ≠ 0) (hq : ‖q‖ = ‖z‖) (h0 : ‖pz - z‖ < ‖z‖) (h1 : ‖pq - q‖ < ‖q‖)
+    (hc : ‖c''‖ = 1) (hs : ‖c'' - s * z / q‖ = 1) : ‖c'' * pq / pz - s‖ = 1 := by
+  have hq0 : q ≠ 0 := by
+    intro h
+    rw [h, norm_zero] at hq
+    exact hz (norm_eq_zero.1 hq.symm)
+  have hd := norm_div_sub_div_lt_one hz hq h0 h1
+  have e : c'' * pq / pz - s = (q / z) * (c'' - s * z / q) + c'' * (pq / pz - q / z) := by
+    field_simp
+    ring
+  have n1 : ‖(q / z) * (c'' - s * z / q)‖ = 1 := by
+    rw [norm_mul, norm_div, hq, div_self (norm_ne_zero_iff.2 hz), one_mul, hs]
+  have n2 : ‖c'' * (pq / pz - q / z)‖ < 1 := by
+    rw [norm_mul, hc, one_mul]
+    exact hd
+  rw [e, IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm (by rw [n1]; exact (ne_of_lt n2).symm), n1]
+  exact max_eq_left n2.le
+
+theorem norm_mul_div_eq_of_norm_eq_symm {s z q : Ω} (hz : z ≠ 0) (hq : ‖q‖ = ‖z‖) : ‖s * z / q‖ = ‖s‖ := by
+  rw [norm_div, norm_mul, hq, mul_div_assoc, div_self (norm_ne_zero_iff.2 hz), mul_one]
+
+end UnitBallNormLemmas
+end Desingularization.SemistableReduction.FormalFlows.PushedInductionDatum

@@ -1,0 +1,11 @@
+import Foliation.AllRanks.Local.GoodLocus.RegularClosedPointOnModel
+import Foliation.AllRanks.Local.GoodLocus.StronglyGoodOfCoefficientBound
+
+universe u
+
+namespace Foliation.AllRanks.Local.GoodLocus
+
+theorem preservingDerivationsInValuationSpan_iff_isStronglyGood_of_closedPoint_isOpen (h3 : StronglyGoodImpliesValuationSpan.{u}) (h8a : StronglyGoodLocusOpen.{u}) : ValuationSpanIffStronglyGoodAtClosedPoints.{u} :=
+  preservingDerivationsInValuationSpan_iff_isStronglyGood_of_closedPoints_of_isOpen h3 isStronglyGood_localizeDerivationModule_closedPoint_of_preservingDerivationsInValuationSpan h8a
+
+end Foliation.AllRanks.Local.GoodLocus

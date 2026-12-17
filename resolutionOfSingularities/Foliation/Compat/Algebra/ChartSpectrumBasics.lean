@@ -1,0 +1,8 @@
+import Foliation.Compat.Algebra.ValuationSubalgebras
+import Desingularization.SemistableReduction.LogChartAlgebra.ChartSpectrumBasics
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

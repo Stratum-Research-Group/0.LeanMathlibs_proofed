@@ -1,0 +1,29 @@
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentDataPullback.ClosedSubschemeSquare
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentModel.Defs
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullback.DescentMapUniqueness
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullback.PullbackConditions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullback.PullbackOfComponents
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullback.RunPullback
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullback.SaturationFlatPullback
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.JetConstructions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.JetExponents
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.TowerPullbackCondition
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.RootTorsorDimensionPullback.PullbackConditions
+namespace Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullback.PullbackOfWeights
+universe u
+
+section
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullback.fiber_pullback_of_saturation {p : ℕ} [Fact p.Prime] (hTP : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.WindowTowerBaseChangeExistsUnique.{u} p) (hKU : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.JetInvariantIdealPairExistsUnique.{u} p) (hK : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.RootTorsorDimensionPullback.IdealPairConditionComap.{u} p)
+    (hCM : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.RootTorsorDimensionPullback.CodimEqOfRootedSetupHom.{u} p) (hFD : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.RootTorsorDimensionPullback.FlatLocalEqualityDescends.{u} p) (hSF : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullback.SaturationCommutesWithFlatPullback.{u}) (hP : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullback.DescentMapUnique.{u} p)
+    (hW : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullback.WeightIdealsCommuteWithPullback.{u} p) : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullback.FiberIdealsCommuteWithPullback.{u} p :=
+  _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullback.fiber_pullback_of_components (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullback.run_pullback hTP hKU hK hCM hFD hSF) hP hW
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullback.fiber_pullback_of_weight_pullback {p : ℕ} [Fact p.Prime] (hTP : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.WindowTowerBaseChangeExistsUnique.{u} p) (hKU : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.JetInvariantIdealPairExistsUnique.{u} p) (hK : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.RootTorsorDimensionPullback.IdealPairConditionComap.{u} p)
+    (hCM : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.RootTorsorDimensionPullback.CodimEqOfRootedSetupHom.{u} p) (hFD : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.RootTorsorDimensionPullback.FlatLocalEqualityDescends.{u} p) (hRS : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.TwoTowerStrictTransformRegularProperViaJets.{u} p) (hFl : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentModel.IsFlatAlongDescent.{u} p)
+    (hW : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullback.WeightIdealsCommuteWithPullback.{u} p) : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullback.FiberIdealsCommuteWithPullback.{u} p :=
+  _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullback.fiber_pullback_of_saturation hTP hKU hK hCM hFD _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullback.saturation_commutes_with_flat_pullback (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullback.descent_map_unique hRS hFl) hW
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullback.PullbackOfWeights

@@ -1,0 +1,10 @@
+import Foliation.AllRanks.Resolution.StabilityOfStagesNearPrime
+import Foliation.AllRanks.Resolution.NontrivialityOfStages
+
+universe u
+
+namespace Foliation.AllRanks.Resolution
+
+theorem ContactIndependence.invariantIndependentOfContacts : AnyUniverse.InvariantIndependentOfContacts.{u} := invariantIndependentOfContacts_of_reesClosureIsLeastStable StageStability.reesClosureIsLeastStable
+
+end Foliation.AllRanks.Resolution

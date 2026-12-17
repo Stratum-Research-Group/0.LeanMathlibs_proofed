@@ -1,0 +1,13 @@
+import Foliation.Compat.Families.CarrierDefs
+import Foliation.Compat.SlicingLemmas.JacobianCriterionDefs
+import Desingularization.SemistableReduction.SeriesFamilies.PresentationChains
+import Batteries.Tactic.Alias
+import Desingularization.SemistableReduction.SeriesFamilies.PresentationWords
+import Desingularization.SemistableReduction.SeriesFamilies.PresentationsAt
+import Desingularization.SemistableReduction.SeriesFamilies.RadicalSpan
+import Desingularization.SemistableReduction.SeriesFamilies.StableNormalizedBlowup
+
+set_option autoImplicit false
+noncomputable section
+
+end

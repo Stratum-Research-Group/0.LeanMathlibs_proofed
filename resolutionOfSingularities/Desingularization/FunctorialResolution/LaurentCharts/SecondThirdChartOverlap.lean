@@ -1,0 +1,12 @@
+import Desingularization.FunctorialResolution.LaurentCharts.ChainSettings
+import Desingularization.FunctorialResolution.LaurentCharts.ChartOverlaps.ThirdChartDirection
+namespace Desingularization.FunctorialResolution.LaurentCharts.SecondThirdChartOverlap
+universe u
+
+section
+
+theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.overlap_second_third_charts : _root_.Desingularization.FunctorialResolution.LaurentCharts.PinnedListsSpanOverlap.{u} := _root_.Desingularization.FunctorialResolution.LaurentCharts.ChartOverlaps.overlap_second_third_charts_of_pairs
+
+end
+
+end Desingularization.FunctorialResolution.LaurentCharts.SecondThirdChartOverlap

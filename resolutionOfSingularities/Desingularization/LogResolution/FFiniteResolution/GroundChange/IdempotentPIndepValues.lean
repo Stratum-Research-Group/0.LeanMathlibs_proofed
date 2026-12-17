@@ -1,0 +1,10 @@
+import Desingularization.LogResolution.FFiniteResolution.GroundChange.WeightedBounded
+import Desingularization.LogResolution.FFiniteResolution.GroundChange.RescaledRestrictedSeries
+import Desingularization.LogResolution.FFiniteResolution.GroundChange.WeightedTateMembership
+namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis
+
+theorem existsIdempotentPIndepValues (p : ℕ) : ExistsIdempotentPIndepValues p := existsIdempotentPIndepValues_of_existsPthPowerComponents p (existsPthPowerComponentsModRelationsAndUnit p)
+
+theorem existsTransferRadiusPIndepValues (p : ℕ) : ExistsTransferRadiusPIndepValues p := existsTransferRadiusPIndepValues_of_existsIdempotent p (existsIdempotentPIndepValues p)
+
+end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis

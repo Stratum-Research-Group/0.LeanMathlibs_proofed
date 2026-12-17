@@ -1,0 +1,14 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.UntiltPropositions
+import Desingularization.LogResolution.ResolutionOverIntegers.TorusQuotients.BoundaryChartBalls
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.LogChartHom
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.IdentityPrincipleProperties
+import Mathlib.RingTheory.GradedAlgebra.Basic
+namespace Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart
+
+namespace TrivialChart
+
+instance instFactPrimeTwo : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+
+end TrivialChart
+
+end Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart

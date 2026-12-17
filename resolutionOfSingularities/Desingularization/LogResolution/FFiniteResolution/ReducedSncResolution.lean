@@ -1,0 +1,24 @@
+import Desingularization.LogResolution.FFiniteResolution.LocalUniformizationAllDegrees
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ToricRefinement
+import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.FramesReturnOverFFiniteGround
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ValuationChartsOfStableTranslationChart
+import Desingularization.LogResolution.HahnFieldEmbeddings.LargeHahnField
+import Desingularization.LogResolution.AdjoinedVariables.StableTranslationChartAllGrounds
+import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.ValuationChartsOverFFinite
+import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.ToricResolutionOfFFinite
+universe u
+
+namespace Desingularization.LogResolution.FFiniteRings.LocalUniformizationToResolution
+
+open Desingularization.LogResolution.FFiniteRings
+
+theorem reducedSncResolutionByOneBlowup_of_existsRegularChartInClosure
+    (hMC : ∀ (p : ℕ) [Fact p.Prime], ThickLocalUniformization.ForAllCompleteAlgClosed.{u} p fun Ω _ _ w => ApproximatingSubalgebraRegularModel.ExistsRegularChartInClosureWithMultiplier p Ω w) :
+    QuasiExcellentResolution.ReducedSncResolutionByOneBlowupOverFFiniteField.{u} :=
+  NullAdmissibleCubes.reducedSncResolutionOverFFinite_of_toricRefinement
+    (localUniformizationThickAllDegrees_of_existsRegularChartInClosure hMC)
+    (fun p _ => Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.GaussExtensionTransfer.valuationChartsOverFFinite_of_stableTranslationChart Desingularization.LogResolution.AdditiveWords.hahnFieldIsLargeComplete Desingularization.LogResolution.PushedBall.existsStableTranslationChartOverAllGrounds p)
+    (fun k _ _ => Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.ToricRefinement.toricRefinement k)
+    NullAdmissibleCubes.framesReturnOverFFiniteGround
+
+end Desingularization.LogResolution.FFiniteRings.LocalUniformizationToResolution

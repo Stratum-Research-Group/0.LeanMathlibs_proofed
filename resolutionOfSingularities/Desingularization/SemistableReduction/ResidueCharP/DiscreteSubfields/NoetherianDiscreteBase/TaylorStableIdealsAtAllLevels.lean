@@ -1,0 +1,26 @@
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.VerticalStableIdeals
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.HorizontalStableIdeals
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.UnitMonomialExpansionExistence
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.LogHasseCombinations
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.InverseYRescaling
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.MaximalIdealMonomialSpan
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.ApproxConstantLifts
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.CommutativeAlgebraAtLevels
+
+open scoped NNReal
+
+universe u
+namespace Desingularization.SemistableReduction.LevelIdeals
+
+theorem taylorStableIdealEqSpanTerms_of_discretelyValuedBaseSubfield {k : Type u} [Field k] (vk : Valuation k ℝ≥0) [Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield vk] [Desingularization.SemistableReduction.TerminalPresentations.PerfectBaseField k] (hD : IsDiscreteBase vk)
+    (hB : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.SpecLocalizationProperties vk) : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.LogCharts.TaylorStableIdealEqSpanTerms vk := by
+  refine taylorStableIdealEqSpanTerms_of_isMonomial vk (stableIdealIsMonomialHorizontal_of_specLocalization vk hB) ?_
+  exact MonomialHasseExpansion.stableIdealIsMonomialVertical_of_stableIdealSpannedByMonomials MonomialHasseExpansion.monomialsInSubalgebra MonomialHasseExpansion.logHasseMonomialFormula MonomialHasseExpansion.maximalIdealSpanByMonomials MonomialHasseExpansion.exponentMonoidFG
+    MonomialHasseExpansion.existsApproxConstantLift (MonomialHasseExpansion.stableIdealSpannedByMonomials_of_unitMonomialExpansionExists MonomialHasseExpansion.unitMonomialExpansionExists) vk hD hB
+
+theorem taylorStableIdealEqSpanTerms_atAllLevels (hcoh : IsTrueOnDiscreteSubfieldsOver.{u} fun _ _ vk _ => Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.LocalSubalgebras.IsCoherentAtChartsAndPoints vk) :
+    IsTrueOnDiscreteSubfieldsAlgClosedCharZero.{u} fun _ _ vk _ _ => Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.LogCharts.TaylorStableIdealEqSpanTerms vk := by
+  intro kk _ _ g _ L
+  exact taylorStableIdealEqSpanTerms_of_discretelyValuedBaseSubfield L.valuation (isDiscreteBase_discreteSubfieldOver L) (Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.specLocalizationProperties_of_isCoherentAtChartsAndPoints L.E (hcoh kk g _ L))
+
+end Desingularization.SemistableReduction.LevelIdeals

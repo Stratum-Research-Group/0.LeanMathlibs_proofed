@@ -1,0 +1,22 @@
+import Foliation.Curves.GaloisCharts.ReductionFromPartialResolution
+import Foliation.Curves.GlobalStep.NormalModelFromOpenClaims
+import Foliation.Curves.LocalToGlobal.ModelAtCentreAssembly
+import Foliation.Curves.Local.Uniformization.LocalUniformization
+
+universe u
+
+namespace Foliation.Main.Conditional
+
+theorem localUniformizationAfterFiniteGaloisExtension_rankOne : Statement.RankOne.LocalUniformizationAfterFiniteGaloisExtension.{u} := Curves.Local.Uniformization.localUniformizationAfterFiniteGaloisExtension
+
+theorem existsLogCanonicalModificationPrincipalizing_of_kummerVeryGoodDataUnderUnitMultiples_of_veryGoodCentreClaim (hVU : Curves.LocalToGlobal.KummerVeryGoodDataUnderUnitMultiples.{u}) (hB4 : Curves.LocalToGlobal.VeryGoodCentreClaim.{u}) : Statement.CompleteModels.ExistsLogCanonicalModificationPrincipalizing.{u} :=
+  Curves.GlobalStep.exists_normalModel_phi_le_delta_piInvertible_of_existsFrameModelVeryGoodAtCentre (Curves.LocalToGlobal.existsFrameModelVeryGoodAtCentre_of_kummerVeryGoodDataUnderUnitMultiples_of_veryGoodCentreClaim hVU hB4)
+
+theorem existsLogCanonicalModification_of_kummerVeryGoodDataUnderUnitMultiples_of_veryGoodCentreClaim (hVU : Curves.LocalToGlobal.KummerVeryGoodDataUnderUnitMultiples.{u}) (hB4 : Curves.LocalToGlobal.VeryGoodCentreClaim.{u}) : Statement.CompleteModels.ExistsLogCanonicalModification.{u} :=
+  Curves.GlobalStep.exists_normalModel_phi_le_delta_of_existsFrameModelVeryGoodAtCentre (Curves.LocalToGlobal.existsFrameModelVeryGoodAtCentre_of_kummerVeryGoodDataUnderUnitMultiples_of_veryGoodCentreClaim hVU hB4)
+
+theorem foliationByCurvesReduction_of_kummerVeryGoodDataUnderUnitMultiples_of_veryGoodCentreClaim (hVU : Curves.LocalToGlobal.KummerVeryGoodDataUnderUnitMultiples.{u}) (hB4 : Curves.LocalToGlobal.VeryGoodCentreClaim.{u}) :
+    Statement.FoliationByCurvesReduction.{u} :=
+  Curves.GaloisCharts.foliationByCurvesReduction_of_existsLogCanonicalModification (existsLogCanonicalModification_of_kummerVeryGoodDataUnderUnitMultiples_of_veryGoodCentreClaim hVU hB4)
+
+end Foliation.Main.Conditional

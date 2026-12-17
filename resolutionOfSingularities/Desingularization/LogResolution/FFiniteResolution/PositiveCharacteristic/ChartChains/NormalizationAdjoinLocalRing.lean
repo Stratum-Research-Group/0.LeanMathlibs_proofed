@@ -1,0 +1,101 @@
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.NormalizationAdjoinConditions
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.NormalizationIntegrality
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.SubalgebraSpecProperties
+open scoped BigOperators
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.ValuativeNormalization
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.ChartFromBlowup
+universe u
+
+section
+variable {k K : Type u} [Field k] [Field K] [Algebra k K]
+
+theorem exists_mul_mem_of_mem_adjoin {P : K → Prop} (hP1 : P 1) (hPm : ∀ a b, P a → P b → P (a * b))
+    {B' : Subalgebra k K} (hPB : ∀ a, P a → a ∈ B') {T : Set K}
+    (hT : ∀ t ∈ T, ∃ H, P H ∧ H * t ∈ B') :
+    ∀ c ∈ Algebra.adjoin k T, ∃ H, P H ∧ H * c ∈ B' := by
+  intro c hc
+  induction hc using Algebra.adjoin_induction with
+  | mem x hx => exact hT x hx
+  | algebraMap r => exact ⟨1, hP1, by rw [one_mul]; exact B'.algebraMap_mem r⟩
+  | add x y _ _ hx hy =>
+    obtain ⟨H, hP, hH⟩ := hx
+    obtain ⟨H', hP', hH'⟩ := hy
+    refine ⟨H * H', hPm _ _ hP hP', ?_⟩
+    have e : H * H' * (x + y) = H' * (H * x) + H * (H' * y) := by ring
+    rw [e]
+    exact B'.add_mem (B'.mul_mem (hPB _ hP') hH) (B'.mul_mem (hPB _ hP) hH')
+  | mul x y _ _ hx hy =>
+    obtain ⟨H, hP, hH⟩ := hx
+    obtain ⟨H', hP', hH'⟩ := hy
+    refine ⟨H * H', hPm _ _ hP hP', ?_⟩
+    have e : H * H' * (x * y) = (H * x) * (H' * y) := by ring
+    rw [e]
+    exact B'.mul_mem hH hH'
+
+theorem normalization_le_of_isValuationSubalgebra (hB : ∀ {A : Subalgebra k K} {x : K},
+    IsIntegral A x ↔ ∀ O, IsValuationSubalgebra O → A ≤ O → x ∈ O)
+    {A O : Subalgebra k K} (hO : IsValuationSubalgebra O) (hAO : A ≤ O) : GlobalPresentations.normalization A ≤ O :=
+  Algebra.adjoin_le fun _ hx => hB.1 hx O hO hAO
+
+end
+
+section
+variable (k : Type u) [Field k]
+
+theorem localRingOfNormalizationAdjoinTrans_of_subalgebraSpecProperties (hB : SubalgebraSpecProperties k) : LocalRingOfNormalizationAdjoinTrans k := by
+  intro K _ _ S₁ S₂ y R₂ hy hR
+  set N₁ := GlobalPresentations.normalization (Algebra.adjoin k S₁) with hN₁
+  set N := GlobalPresentations.normalization (Algebra.adjoin k (S₁ ∪ S₂)) with hN
+  set B := Algebra.adjoin k ((y : Set K) ∪ S₂) with hBdef
+  set B' := Algebra.adjoin k ((N₁ : Set K) ∪ S₂) with hB'def
+  obtain ⟨-, hN₁y⟩ := hB.spec_iff.1 hy
+  obtain ⟨hRL, hN₂R⟩ := hB.spec_iff.1 hR
+  have hint : ∀ x, IsIntegral B' x → x ∈ N := by
+    intro x hx
+    refine mem_normalization_of_isIntegral (hB.normal_val.2 fun O hO hAO => ?_)
+    have hB'O : B' ≤ O := by
+      refine Algebra.adjoin_le (Set.union_subset ?_ ?_)
+      · exact normalization_le_of_isValuationSubalgebra hB.normal_val hO
+          ((Algebra.adjoin_mono Set.subset_union_left).trans hAO)
+      · exact fun s hs => hAO (Algebra.subset_adjoin (Or.inr hs))
+    exact hB.normal_val.1 hx O hO hB'O
+  have hN₁N : N₁ ≤ N := normalization_mono (Algebra.adjoin_mono Set.subset_union_left)
+  have hyR : y ≤ R₂ := fun z hz => hN₂R.1 (le_normalization _ (Algebra.subset_adjoin (Or.inl hz)))
+  have hNN₂ : N ≤ GlobalPresentations.normalization B := by
+    refine normalization_mono (Algebra.adjoin_le (Set.union_subset ?_ ?_))
+    · exact fun s hs => Algebra.subset_adjoin
+        (Or.inl (hN₁y.1 (le_normalization _ (Algebra.subset_adjoin hs))))
+    · exact fun s hs => Algebra.subset_adjoin (Or.inr hs)
+  have hden : ∀ z ∈ GlobalPresentations.normalization B, ∃ H, (H ∈ N₁ ∧ IsUnitIn y H) ∧ H * z ∈ N := by
+    intro z hz
+    obtain ⟨H, hP, hH⟩ := exists_isIntegral_mul_of_mul_mem (P := fun H => H ∈ N₁ ∧ IsUnitIn y H) (B := B) (B' := B')
+      ⟨N₁.one_mem, isUnitIn_one y⟩ (fun a b ha hb => ⟨N₁.mul_mem ha.1 hb.1, isUnitIn_mul ha.2 hb.2⟩)
+      (fun a ha => Algebra.subset_adjoin (Or.inl ha.1))
+      (exists_mul_mem_of_mem_adjoin (P := fun H => H ∈ N₁ ∧ IsUnitIn y H) ⟨N₁.one_mem, isUnitIn_one y⟩
+        (fun a b ha hb => ⟨N₁.mul_mem ha.1 hb.1, isUnitIn_mul ha.2 hb.2⟩)
+        (fun a ha => Algebra.subset_adjoin (Or.inl ha.1)) (fun t ht => by
+          rcases ht with ht | ht
+          · obtain ⟨a, ha, b, hb, hbu, rfl⟩ := hN₁y.2 t ht
+            refine ⟨b, ⟨hb, hbu⟩, ?_⟩
+            rw [mul_div_cancel₀ a hbu.2.1]
+            exact Algebra.subset_adjoin (Or.inl ha)
+          · exact ⟨1, ⟨N₁.one_mem, isUnitIn_one y⟩, by
+              rw [one_mul]; exact Algebra.subset_adjoin (Or.inr ht)⟩))
+      (isIntegral_of_mem_normalization hz)
+    exact ⟨H, hP, hint _ hH⟩
+  refine hB.spec_iff.2 ⟨hRL, ?_, ?_⟩
+  · exact hNN₂.trans hN₂R.1
+  · intro x hx
+    obtain ⟨a, ha, b, hb, hbu, rfl⟩ := hN₂R.2 x hx
+    obtain ⟨H, ⟨hH₁, hHu⟩, hHa⟩ := hden a ha
+    obtain ⟨H', ⟨hH₁', hHu'⟩, hHb⟩ := hden b hb
+    refine ⟨H' * (H * a), N.mul_mem (hN₁N hH₁') hHa, H * (H' * b),
+      N.mul_mem (hN₁N hH₁) hHb,
+      isUnitIn_mul (isUnitIn_mono hyR hHu) (isUnitIn_mul (isUnitIn_mono hyR hHu') hbu), ?_⟩
+    have h1 : H ≠ 0 := hHu.2.1
+    have h2 : H' ≠ 0 := hHu'.2.1
+    have h3 : b ≠ 0 := hbu.2.1
+    field_simp
+
+end
+end Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.ValuativeNormalization

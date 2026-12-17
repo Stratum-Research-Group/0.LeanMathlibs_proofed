@@ -1,0 +1,11 @@
+import Foliation.Compat.Blowups.BlowupUniversalProperty
+import Foliation.Compat.Blowups.AffineBlowup
+import Foliation.Compat.Blowups.BlowupBasic
+import Foliation.Compat.Blowups.AffineBlowupUniversal
+import Foliation.Compat.Blowups.AffineBlowupCartier
+import Foliation.Compat.Blowups.BlowupExistence
+import Foliation.Compat.Blowups.BlowupIntegral
+import Foliation.Compat.Blowups.BlowupIsoOffCenter
+import Foliation.Compat.Blowups.BlowupOpenCover
+import Foliation.Compat.Blowups.BlowupProper
+import Foliation.Compat.Blowups.BlowupProperties

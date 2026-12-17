@@ -1,0 +1,10 @@
+import Desingularization.FunctorialResolution.Ingredients.NormalizedBlowupProperties
+import Desingularization.FunctorialResolution.IntegralClosureSmoothBaseChange.IntegralClosureIdeal
+import Desingularization.StatementDefinitionsSupplement
+namespace Desingularization.FunctorialResolution
+
+theorem integral_closure_ideal_smooth_base_change : Desingularization.FunctorialResolution.Ingredients.IntegralClosureIdealSmoothBaseChange := by
+  intro A B _ _ _ _ _ I
+  exact IntegralClosureSmoothBaseChange.span_map_integralClosureSet_eq I
+
+end Desingularization.FunctorialResolution

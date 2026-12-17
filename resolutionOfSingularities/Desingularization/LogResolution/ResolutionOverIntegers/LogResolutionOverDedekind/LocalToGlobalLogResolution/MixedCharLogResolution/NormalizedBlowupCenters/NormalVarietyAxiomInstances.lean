@@ -1,0 +1,75 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.NormalizedBlowupCenters.SpecAxiomsOfNoetherian
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.NormalizedBlowupCenters.TorusGrading
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.NormalizedBlowupCenters.NormalVarietyAxioms
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.NormalizedBlowupCenters.NormalizationHomogeneity
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.NormalizedBlowupCenters.IdealSheafAxioms
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.NormalizedBlowupCenters.IntegralClosureAxiomsOfSpec
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.NormalizedBlowupCenters.IntegralClosureHomogeneity
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.NormalizedBlowupCenters.ValuativeCriterion
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.NormalizedBlowupCenters.KrullDomain
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.NormalizedBlowupCenters.NormalizedBlowup
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.NormalizedBlowupCenters.NormalizedBlowupUniversalProperty
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.NormalizedBlowupCenters.LocalSeminormProperties
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.NormalizedBlowupCenters.ExtensionByClosureIsCoherent
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.NormalizedBlowupCenters.NormalizedBlowupOfNormalizedBlowup
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.NormalizedBlowupCenters.BlowupModelProperties
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.NormalizedBlowupCenters.NormalizedBlowupBlowupModel
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.NormalizedBlowupCenters.MaximalIdealGenerators
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.NormalizedBlowupCenters.MonomialIdealIntersection
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.FiniteNormalization.FiniteNormalization
+namespace Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.NormalVarietyAxioms
+universe u
+variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [IsDomain Λ]
+
+theorem specAxioms : SpecAxioms Λ := specAxioms_of_isNoetherianRing Λ
+
+theorem torusGradingAxioms : TorusGradingAxioms Λ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.torusGradingAxioms Λ (specAxioms Λ)
+
+theorem normalVarietyAxioms : NormalVarietyAxioms Λ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.normalVarietyAxioms Λ (specAxioms Λ) (torusGradingAxioms Λ)
+
+theorem normalizationIsFiniteChart (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) : NormalizationIsFiniteChart Λ :=
+  fun hA hF => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization.normalization_isNormalAffineChart_and_finite_of_finiteNormalization Λ hFN hA hF
+
+theorem normalizationIsHomogeneous (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) : NormalizationIsHomogeneous Λ :=
+  normalizationIsHomogeneous_of_isNoetherianRing Λ (normalizationIsFiniteChart Λ hFN)
+
+theorem idealSheafAxioms : IdealSheafAxioms Λ := idealSheafAxioms_of_axioms (specAxioms Λ) (torusGradingAxioms Λ) (normalVarietyAxioms Λ)
+
+theorem integralClosureAxioms : IntegralClosureAxioms Λ := integralClosureAxioms_of_specAxioms Λ (specAxioms Λ)
+
+theorem normalizedBlowupProperties (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) : NormalizedBlowupProperties Λ :=
+  normalizedBlowupProperties_of_torusGradingAxioms Λ (specAxioms Λ) (torusGradingAxioms Λ) (idealSheafAxioms Λ) (normalizationIsFiniteChart Λ hFN) (normalizationIsHomogeneous Λ hFN)
+
+theorem integralClosureIdealIsHomogeneous (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) : IntegralClosureIdealIsHomogeneous Λ :=
+  integralClosureIdealIsHomogeneous_of_axioms Λ (specAxioms Λ) (torusGradingAxioms Λ) (idealSheafAxioms Λ) (normalizedBlowupProperties Λ hFN)
+
+theorem valuativeCriterion : ValuativeCriterion Λ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.valuativeCriterion Λ (specAxioms Λ) (integralClosureAxioms Λ)
+
+theorem krullDomainProperties : KrullDomainProperties Λ := krullDomainProperties_of_specAxioms Λ (specAxioms Λ)
+
+theorem localSeminormProperties : LocalSeminormProperties Λ := localSeminormProperties_of_integralClosureAxioms Λ (integralClosureAxioms Λ)
+
+theorem normalizedBlowupUniversalProperties (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) : NormalizedBlowupUniversalProperties Λ :=
+  normalizedBlowupUniversalProperties_of_normalizedBlowupProperties Λ (specAxioms Λ) (normalVarietyAxioms Λ) (idealSheafAxioms Λ) (integralClosureAxioms Λ) (normalizedBlowupProperties Λ hFN) (localSeminormProperties Λ)
+
+theorem extendByClosureIsCoherent : ExtendByClosureIsCoherent Λ := extendByClosureIsCoherent_of_axioms Λ (specAxioms Λ) (torusGradingAxioms Λ) (normalVarietyAxioms Λ)
+
+theorem normalizedBlowupOfNormalizedBlowup (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) : NormalizedBlowupOfNormalizedBlowup Λ :=
+  normalizedBlowupOfNormalizedBlowup_of_axioms Λ (specAxioms Λ) (normalVarietyAxioms Λ) (idealSheafAxioms Λ) (integralClosureAxioms Λ) (normalizedBlowupProperties Λ hFN) (normalizedBlowupUniversalProperties Λ hFN) (extendByClosureIsCoherent Λ)
+
+theorem blowupModelProperties (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) : BlowupModelProperties Λ :=
+  blowupModelProperties_of_specAxioms Λ (specAxioms Λ) (normalVarietyAxioms Λ) (idealSheafAxioms Λ) (integralClosureAxioms Λ) (integralClosureIdealIsHomogeneous Λ hFN) (valuativeCriterion Λ) (normalizedBlowupProperties Λ hFN)
+    (normalizedBlowupUniversalProperties Λ hFN) (localSeminormProperties Λ) (extendByClosureIsCoherent Λ) (normalizedBlowupOfNormalizedBlowup Λ hFN)
+
+theorem pullbackToOpenIsAdmissibleIdeal (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) : PullbackToOpenIsAdmissibleIdeal Λ := (blowupModelProperties Λ hFN).pullbackIdealQuasiCoherent
+
+theorem normalizedBlowupIsNormalVariety (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) : NormalizedBlowupIsNormalVariety Λ := (normalizedBlowupUniversalProperties Λ hFN).normalizedBlowup_isNormalVariety
+
+theorem spaceIsBlowupModel (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) : SpaceIsBlowupModel Λ :=
+  spaceIsBlowupModel_of_normalizedBlowup (normalizedBlowupIsNormalVariety Λ hFN)
+
+theorem openSubspaceIsNormalVariety : OpenSubspaceIsNormalVariety Λ := (normalVarietyAxioms Λ).openVar
+
+theorem isRegularLocalRingOfSnc : IsRegularLocalRingOfSnc Λ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.MonomialPowerIdeal.isRegularLocalRingOfSnc Λ
+
+end Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.NormalVarietyAxioms

@@ -1,0 +1,10 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.MoveLifts.WindowDictionary.MonomialNormOfLift
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.MoveLifts.WindowDictionary.AdmissibilityOfMonomialIdeal
+namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer
+
+universe u
+
+theorem tiltMonomialIdealLiftsPrincipalOfRefinedTilt : TiltMonomialIdealLiftsPrincipalOfRefinedTilt.{u} :=
+  tiltMonomialIdealLiftsPrincipal_of_monomialNormEqLiftValue monomialNormEqLiftValue
+
+end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer

@@ -1,0 +1,8 @@
+import Desingularization.SemistableReduction.PolydiscInvariance.RegularLocalCharts
+import Desingularization.SemistableReduction.StableCharts.GaussExtensionCriteria
+import Desingularization.SemistableReduction.StableCharts.ChartDescentAndHenselRoots
+import Desingularization.SemistableReduction.EquivariantFamilies.ThetaActions
+namespace Desingularization.SemistableReduction.CubeTranslations
+universe u
+def ExistsStableChartAdaptedToAxesInAllAmbients : Prop := Desingularization.SemistableReduction.EquivariantActions.UnderStandingHypotheses.{u} fun k κ _ _ _ _ => ExistsStableChartAdaptedToAxes k (Desingularization.AbsorbingWords.RealHahnSeries κ)
+end Desingularization.SemistableReduction.CubeTranslations

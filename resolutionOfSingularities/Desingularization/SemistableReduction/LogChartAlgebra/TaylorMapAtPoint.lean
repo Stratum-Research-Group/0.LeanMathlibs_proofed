@@ -1,0 +1,121 @@
+import Desingularization.LocalUniformization.PerfectBaseField
+import Desingularization.SemistableReduction.LogChartAlgebra.LogChartLocalStructure
+open scoped BigOperators
+open MvPowerSeries
+namespace Desingularization.SemistableReduction.BirationalAlgebra.LogCharts
+open Desingularization.SemistableReduction.BallPresentations Desingularization.LogRegularModels Desingularization.SemistableReduction.BirationalAlgebra
+universe u
+
+namespace RescaledTaylorMaps
+variable {k K : Type u} [Field k] [Field K] [Algebra k K]
+
+theorem rad_spanIn (R : Subalgebra k K) (S : Set K) : Desingularization.LogRegularModels.radical R (Desingularization.LogRegularModels.spanIn R S) = Desingularization.LogRegularModels.radical R S := by
+  ext x
+  simp only [Desingularization.LogRegularModels.radical, Desingularization.LogRegularModels.spanIn, Submodule.span_eq]
+
+theorem hasCoeffsIn_of_mul_eq {σ : Type} (R : Subalgebra k K) (F G H : MvPowerSeries σ K) (hG : HasCoeffsIn R G)
+    (hH : HasCoeffsIn R H) (hu : Desingularization.LogRegularModels.IsUnitIn R (constantCoeff G)) (hFG : F * G = H) : HasCoeffsIn (R : Set K) F := by
+  let G' : MvPowerSeries σ R := fun d => ⟨coeff d G, hG d⟩
+  let H' : MvPowerSeries σ R := fun d => ⟨coeff d H, hH d⟩
+  have hg0 : constantCoeff G ≠ 0 := hu.2.1
+  let u : Rˣ := ⟨⟨constantCoeff G, hu.1⟩, ⟨(constantCoeff G)⁻¹, hu.2.2⟩,
+    Subtype.ext (by simp [mul_inv_cancel₀ hg0]), Subtype.ext (by simp [inv_mul_cancel₀ hg0])⟩
+  have hGc : constantCoeff G' = u := by
+    apply Subtype.ext
+    rw [← coeff_zero_eq_constantCoeff_apply]
+    show coeff 0 G = constantCoeff G
+    rw [coeff_zero_eq_constantCoeff_apply]
+  have hmG : map R.val.toRingHom G' = G := by
+    ext d; rw [coeff_map]; rfl
+  have hmH : map R.val.toRingHom H' = H := by
+    ext d; rw [coeff_map]; rfl
+  have hF : F = map R.val.toRingHom (H' * invOfUnit G' u) := by
+    have h1 : G * map R.val.toRingHom (invOfUnit G' u) = 1 := by
+      rw [← hmG, ← map_mul, mul_invOfUnit G' u hGc, map_one]
+    rw [map_mul, hmH, ← hFG, mul_assoc, h1, mul_one]
+  intro d
+  rw [hF, coeff_map]
+  exact (coeff d (H' * invOfUnit G' u)).2
+
+noncomputable def rescaleTaylorMap {σ : Type} (T : K) (τ : K →ₐ[k] MvPowerSeries σ K) : K →ₐ[k] MvPowerSeries σ K :=
+  ((rescaleAlgHom (fun _ : σ => T)).restrictScalars k).comp τ
+
+theorem rescaleTaylorMap_apply {σ : Type} (T : K) (τ : K →ₐ[k] MvPowerSeries σ K) (f : K) :
+    rescaleTaylorMap T τ f = rescale (fun _ : σ => T) (τ f) := by
+  simp [rescaleTaylorMap, rescaleAlgHom_apply]
+
+theorem rescale_C {σ : Type} (a : σ → K) (x : K) : rescale a (C x) = C x := by
+  classical
+  ext n
+  rw [coeff_rescale, coeff_C]
+  split_ifs with h
+  · subst h; simp
+  · simp
+
+theorem rescale_X {σ : Type} (a : σ → K) (i : σ) : rescale a (X i) = C (a i) * X i := by
+  classical
+  ext n
+  rw [coeff_rescale, coeff_C_mul, coeff_X]
+  split_ifs with h
+  · subst h; simp [Finsupp.prod_single_index]
+  · simp
+
+theorem constantCoeff_rescale {σ : Type} (a : σ → K) (F : MvPowerSeries σ K) :
+    constantCoeff (rescale a F) = constantCoeff F := by
+  rw [← coeff_zero_eq_constantCoeff_apply, coeff_rescale, ← coeff_zero_eq_constantCoeff_apply]
+  simp
+
+theorem hasCoeffsIn_rescale {σ : Type} (R : Subalgebra k K) (T : K) (hT : T ∈ R) (F : MvPowerSeries σ K)
+    (hF : HasCoeffsIn (R : Set K) F) : HasCoeffsIn (R : Set K) (rescale (fun _ : σ => T) F) := by
+  intro d
+  rw [coeff_rescale]
+  exact R.mul_mem (prod_mem fun s _ => pow_mem hT _) (hF d)
+
+end RescaledTaylorMaps
+
+open Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.RescaledTaylorMaps in
+theorem existsUniqueTaylorMapAtPoint_of_logChart (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (hB : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) (hG : ExistsLogChartNearPoint k)
+    (hT : LogChartTaylorExistsUnique k) : ExistsUniqueTaylorMapAtPoint k := by
+  intro K _ _ π R hR C
+  obtain ⟨A, hA, hRA⟩ := hR
+  obtain ⟨a₀, ha₀Q, hord, hrad⟩ := C.bdry
+  set m : K := ((∏ i, C.e i ^ a₀ i : Kˣ) : K) with hm
+  have hmR : m ∈ R := by
+    by_cases h0 : a₀ = 0
+    · simp [hm, h0, R.one_mem]
+    · have : m ∈ Desingularization.LogRegularModels.nonUnits R := by
+        rw [C.maxl]
+        exact Submodule.subset_span (Set.mem_union_left _ ⟨a₀, ha₀Q, h0, rfl⟩)
+      exact this.1
+  obtain ⟨f, hfA, hfU, hsub⟩ := hB.spread hRA (Set.finite_singleton m) (Set.singleton_subset_iff.mpr hmR)
+  obtain ⟨hA'c, hA'spec⟩ := hB.away_chart hA hfA hfU.2.1
+  have hRA' : R ∈ Desingularization.LogRegularModels.spec (away A f) := by rw [hA'spec]; exact ⟨hRA, hfU⟩
+  let π' : Desingularization.LogRegularModels.IdealSheaf k K := fun R' => Desingularization.LogRegularModels.spanIn R' {m}
+  let C' : Desingularization.LogRegularModels.LogCoordinates R (π' R) := { C with bdry := ⟨a₀, ha₀Q, hord, rad_spanIn R {m}⟩ }
+  obtain ⟨s, hsA, hsU, a₀', hLC⟩ :=
+    hG K π' (away A f) R hA'c hRA' ⟨{m}, Set.finite_singleton m, hsub, fun _ _ => rfl⟩ C'
+  obtain ⟨hBc, hBspec⟩ := hB.away_chart hA'c hsA hsU.2.1
+  have hRB : R ∈ Desingularization.LogRegularModels.spec (away (away A f) s) := by rw [hBspec]; exact ⟨hRA', hsU⟩
+  obtain ⟨hex, huniq⟩ := hT K π' (away (away A f) s) _ _ _ C.e C.Q C.y C.W a₀' hLC
+  obtain ⟨τ1, ⟨hτc, hτe, hτy, hτW⟩, hτB⟩ := hex 1
+  have hloc := (hB.spec_iff.mp hRB).2
+  refine ⟨fun T => ⟨rescaleTaylorMap T τ1, ?_, ⟨?_, ?_, ?_⟩, ?_⟩, ?_⟩
+  · intro g; rw [rescaleTaylorMap_apply, constantCoeff_rescale, hτc]
+  · intro i; rw [rescaleTaylorMap_apply, hτe]; simp [rescale_C, rescale_X]
+  · intro i; rw [rescaleTaylorMap_apply, hτy]; simp [rescale_C, rescale_X]
+  · intro i; rw [rescaleTaylorMap_apply, hτW]; simp [rescale_C, rescale_X]
+  · intro hTR g hg
+    obtain ⟨a, haB, b, hbB, hbU, rfl⟩ := hloc.2 g hg
+    have hB1 : (1 : K) ∈ away (away A f) s := Subalgebra.one_mem _
+    have ha := hτB hB1 a haB
+    have hb := hτB hB1 b hbB
+    have hcoef : HasCoeffsIn (R : Set K) (τ1 (a / b)) := by
+      refine hasCoeffsIn_of_mul_eq R _ (τ1 b) (τ1 a) (fun d => hloc.1 (hb d)) (fun d => hloc.1 (ha d)) ?_ ?_
+      · rw [hτc]; exact hbU
+      · rw [← map_mul, div_mul_cancel₀ _ hbU.2.1]
+    rw [rescaleTaylorMap_apply]
+    exact hasCoeffsIn_rescale R T hTR _ hcoef
+  · intro σ _ τ τ' h0 h0' he hy hW
+    exact huniq τ τ' h0 h0' he hy hW
+
+end Desingularization.SemistableReduction.BirationalAlgebra.LogCharts

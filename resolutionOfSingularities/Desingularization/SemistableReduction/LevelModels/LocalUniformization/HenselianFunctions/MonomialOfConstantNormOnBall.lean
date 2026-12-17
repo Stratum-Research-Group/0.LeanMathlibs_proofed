@@ -1,0 +1,23 @@
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.EmbeddedLocalUniformization.PerfectBaseField
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.UnitBallPoints
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.GoodOpenLocus.UnitBallPoints
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.ValuationCharts.ImmediateExtensions
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.CoprimeFactorOfSimpleRoot
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.LaurentMonomialDecomposition
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.MonomialIdeal
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.Charts.GroundFieldGaussExtension
+noncomputable section
+open scoped NNReal
+open MvPolynomial Desingularization.SemistableReduction.TerminalPresentations.ValuationChartsAndHenselization Desingularization.SemistableReduction.TerminalPresentations.ValuationCharts
+universe u
+namespace Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases
+
+theorem monomialOfConstantNormOnBall_of_existsToricRefinement {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0} [IsAlgClosed Ω]
+    (hT : ExistsToricRefinement k Ω w) (hS : ChartHasStandardPresentation k Ω w) (hP : ExistsUniquePointWithCoordinates k Ω w) : MonomialOfConstantNormOnBall k Ω w :=
+  Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.ResidueMonomialDecomposition.monomialOfConstantNormOnBall_of_existsToricRefinement hT (ResidueMonomialDecomposition.existsMonomialDecompositionBoundedBySup_of_existsResidueRepresentative hS hP ResidueMonomialDecomposition.existsMonomialDecompositionOfBaseRing ResidueMonomialDecomposition.existsResidueRepresentative (ResidueMonomialDecomposition.existsUnitMultipleWithBoundedCoefficients_of_existsCoprimeFactorOfSimpleRoot ResidueMonomialDecomposition.existsCoprimeFactorOfSimpleRoot))
+
+theorem monomialOfConstantNormOnBall_of_isGround {k Ω : Type u} [Field k] [Desingularization.SemistableReduction.TerminalPresentations.PerfectBaseField k] [Field Ω] [Algebra k Ω] [IsAlgClosed Ω] {w : Valuation Ω ℝ≥0}
+    (hg : Desingularization.SemistableReduction.PositiveCharUniformization.IsAlgClosedNontrivialCountableValued (w.comap (algebraMap k Ω))) : MonomialOfConstantNormOnBall k Ω w :=
+  monomialOfConstantNormOnBall_of_existsToricRefinement (ValuationCharts.GroundFields.existsToricRefinement hg) (ValuationCharts.GroundFields.chartHasStandardPresentation hg) (ValuationCharts.GroundFields.existsUniquePointWithCoordinates_of_isGround hg)
+
+end Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases

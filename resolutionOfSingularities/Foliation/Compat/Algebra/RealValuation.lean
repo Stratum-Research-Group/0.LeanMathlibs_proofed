@@ -1,0 +1,10 @@
+import Foliation.Compat.Algebra.KrullAkizuki
+import Foliation.Compat.Algebra.LocalizationAndDomination
+import Desingularization.SemistableReduction.LogChartAlgebra.IntegralClosureAndIdealSheaves
+import Desingularization.SemistableReduction.LogChartAlgebra.RealValuation
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

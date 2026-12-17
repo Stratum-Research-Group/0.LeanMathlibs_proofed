@@ -1,0 +1,5 @@
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalPrincipalization.RelativeExtensionInductionOfFilling
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalPrincipalization.CubeFilling
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.FrameFamily
+theorem relativeExtensionInductionPrinciple (Ω : FrameFamily) : Ω.RelativeExtensionInductionPrinciple := relativeExtensionInductionPrinciple_of_fillsCubeNearClass Ω fun X D => PointwiseTower.fillsCubeNearClass_of_rationalRankLe (Ω.G X) D
+end Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.FrameFamily

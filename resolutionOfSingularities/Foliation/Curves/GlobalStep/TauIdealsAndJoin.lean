@@ -1,0 +1,21 @@
+import Foliation.Curves.GlobalStep.ColonOfJoinIdeal
+import Foliation.Curves.GlobalStep.ComparisonConstants
+import Foliation.Curves.GlobalStep.TauIdealsDefinition
+import Foliation.Curves.GlobalStep.JoinOverNonnegLocus
+import Foliation.Curves.GlobalStep.ValueInequalitiesFromInclusion
+import Foliation.Curves.GlobalStep.IntegralClosureInclusion
+import Foliation.Curves.GlobalStep.DerivPowerGluing
+import Foliation.Curves.GlobalStep.RootChartExistence
+import Foliation.Curves.GlobalStep.SpreadingOfDeltaEquation
+import Foliation.Curves.GlobalStep.KummerCoverDerivation
+import Foliation.Curves.GlobalStep.JoinTheorem
+
+namespace Foliation.Curves.GlobalStep
+
+universe u
+
+theorem joinBlowupMinDeltaPreGood : JoinBlowupMinDeltaPreGood.{u} := joinBlowupMinDeltaPreGood_of_joinOfPreGoodOpensPreGood joinOfPreGoodOpensPreGood
+
+theorem truncatedFunctionBracketIdealsExist : TruncatedFunctionBracketIdealsExist.{u} := truncatedFunctionBracketIdealsExist_of_derivationBracketIdealsExist (derivationBracketIdealsExist_of_rootScaledDerivationPreservesKummerNormalisation rootScaledDerivationPreservesKummerNormalisation kummerChartExists chartsWithGeneratorCover)
+
+end Foliation.Curves.GlobalStep

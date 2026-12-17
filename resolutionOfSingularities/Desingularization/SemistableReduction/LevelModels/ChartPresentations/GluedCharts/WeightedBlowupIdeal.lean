@@ -1,0 +1,41 @@
+import Desingularization.SemistableReduction.SncBlowups.StarredIdeal
+import Desingularization.LocalUniformization.PerfectBaseField
+import Desingularization.SemistableReduction.SncBlowups.CutOutByBoundary
+import Desingularization.SemistableReduction.LevelModels.ChartPresentations.PresentationChains.ChartFamily
+import Desingularization.SemistableReduction.LevelModels.ChartPresentations.PresentationChains.ChainLifting
+import Desingularization.SemistableReduction.LevelModels.ChartPresentations.GluedCharts.Restriction
+import Desingularization.SemistableReduction.LevelModels.ChartPresentations.GluedCharts.ClosureAndGluingProperties
+import Desingularization.SemistableReduction.SncBlowups.CutStratumFrameDefs
+import Desingularization.SemistableReduction.SncBlowups.StableSncModelDefs
+import Desingularization.SemistableReduction.Patching.SncChartsAndGluing
+import Desingularization.SemistableReduction.GlobalPresentations.LogBlowupsAndTaylorIdeals
+import Desingularization.SemistableReduction.LevelModels.ChartPresentations.CentersOnNormalizedBlowups.SemistableReductionHypotheses
+import Desingularization.SemistableReduction.LevelModels.ChartPresentations.UniformizerFrames.LocalizedFrameCompatibility
+import Desingularization.SemistableReduction.LevelModels.ChartPresentations.UniformizerFrames.UniformizerFrame
+import Desingularization.SemistableReduction.LocalDominatingModels.LocalDominatingModels
+import Desingularization.SemistableReduction.LocalDominatingModels.LocalizedFrames
+import Desingularization.CubePatching.PointwiseToGerm
+import Desingularization.SemistableReduction.ProjectiveResolution.ProjectiveResolutionPrimeChar
+open scoped BigOperators
+namespace Desingularization.SemistableReduction.BlowupFamilies.StableClosureSnc.ExistsStableBlowupSncAlongClosure
+open Desingularization.SemistableReduction Desingularization
+open Desingularization.SemistableReduction.SingularLocusIdeals
+open Desingularization.SemistableReduction.SingularLocusIdeals.ExistsStableIdealSncNearClosure
+open Desingularization.SemistableReduction.BallPresentations Desingularization.LogRegularModels
+open Desingularization.SemistableReduction.BlowupFamilies.PresentationChain
+open Desingularization.SemistableReduction.BirationalAlgebra
+open Desingularization.SemistableReduction.Cubes hiding LocalizedFrame LocalizedFrame.ExistsIdealSeeingOnRegion LocalizedFrame.BoundsMutually LocalizedFrame.ExistsIdealSeeingOfLowerCodim LocalizedFrame.Point LocalizedFrame.ExistsIdealSeeingOfSmaller LocalizedFrame.IsStable LocalizedFrame.space LocalizedFrame.levelSet LocalizedFrame.CodimLE LocalizedFrame.effectiveDim LocalizedFrame.idealNorm LocalizedFrame.unitIdeal LocalizedFrame.rank LocalizedFrame.uniformizerIdeal IsFrameLocalization LocalizationProperties
+open Desingularization.SemistableReduction.BlowupFamilies.LocalizedFrame
+open Desingularization.SemistableReduction.GermFamilies.ResolutionHypotheses
+open Desingularization.SemistableReduction.BlowupFamilies.SemistableCenters.PrincipalizingMonomialBlowup
+open Desingularization.SemistableReduction.BlowupFamilies.StableClosureSnc
+universe u
+
+theorem isStable_oneIdeal {k : Type u} [Field k] [Desingularization.PerfectBaseField k] (hV : NormalVarietyProperties k) (hI : CoherentIdealProperties k) (hStrictStability : StrictStabilityProperties k) (A : UniformizerFrame k) :
+    A.IsStableIdeal oneIdeal := by
+  refine (hStrictStability A).1 oneIdeal (hI.ops A.F.idl A.F.idl).2.2.2.2 ?_ (hStrictStability A).2.2.2.1
+  intro R hR f hf
+  have h := subset_of_isCoherentIdeal hV hI A.F.var A.F.idl hR hf
+  exact mem_radical_of_mem h h
+
+end Desingularization.SemistableReduction.BlowupFamilies.StableClosureSnc.ExistsStableBlowupSncAlongClosure

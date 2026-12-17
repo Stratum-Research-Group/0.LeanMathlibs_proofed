@@ -1,0 +1,38 @@
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.FamilyCast
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.TeichmullerCoefficients
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.HahnEmbeddings.UniversalHahnDomain
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.FormalFlows
+import Desingularization.SemistableReduction.ResidueCharP.AmbientFields.CorankInductionReduction
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.CorankInduction.HahnInductionDefs
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.CorankInduction.StartOverField
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.CorankInduction.BackwardStabilityDefs
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.CorankInduction.PushedEmbeddingDefs
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.UniformizationReduction.ChartDescent
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.HenselizationInvariance.AdmissibleBaseHenselization
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.HenselizationInvariance.HenselizationImmediate
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.HenselizationInvariance.ConjugateInvariantSeparable
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.HenselizationInvariance.ConjugateInvariantHenselization
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.GradedEmbeddings.PointClass
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.GradedEmbeddings.MoveSystem
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.GradedEmbeddings.EntireAdditiveLetter
+open Desingularization.SemistableReduction.LevelIdeals.TeichmullerExpansion
+open IntermediateField
+open scoped NNReal
+universe u
+namespace Desingularization.SemistableReduction.MixedCharacteristicReduction.PushedValuation
+open Desingularization.SemistableReduction.TerminalPresentations hiding AbsorbingWords.RealHahnSeriesField AbsorbingWords.StartingFamilyData
+open Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases hiding StabilizingGaussExtensionCorankSucc
+open Desingularization.SemistableReduction.TerminalPresentations.ValuationChartsAndHenselization
+namespace InductionStep
+open Desingularization.SemistableReduction.TerminalPresentations hiding AbsorbingWords.RealHahnSeriesField AbsorbingWords.StartingFamilyData
+open Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases hiding StabilizingGaussExtensionCorankSucc
+open Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.StabilizingGaussExtensionCorankSucc hiding nonempty_startingFamilyData_cast
+variable {k κ : Type u} [Field k] [Field κ] [TeichmullerSeries.Parameters κ] [Algebra k (OfResidueField κ)]
+
+theorem nonempty_entireAdditiveLetterData_familyCast {K K' : IntermediateField k (OfResidueField κ)} (h : K = K') {N : ℕ} {a : Fin N → OfResidueField κ}
+    (Φ : ParameterFamily K a) {j₀ : Fin N} (sd : LetterWord.EntireAdditiveLetterData Φ j₀) : Nonempty (LetterWord.EntireAdditiveLetterData (familyCast h Φ) j₀) := by
+  subst h
+  exact ⟨sd⟩
+
+end InductionStep
+end Desingularization.SemistableReduction.MixedCharacteristicReduction.PushedValuation

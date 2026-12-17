@@ -1,0 +1,10 @@
+import Foliation.Compat.Algebra.AddSubmonoidClosureEqTop
+import Foliation.Compat.Algebra.IntegrallyClosedLaurentPolynomial
+import Desingularization.SemistableReduction.LogChartAlgebra.MonoidAlgebraSupportedIn
+import Desingularization.Statements
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

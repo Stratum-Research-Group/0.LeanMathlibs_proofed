@@ -1,0 +1,13 @@
+import Foliation.Curves.GaloisCharts.SeparatedModelGlues
+import Foliation.Curves.GaloisCharts.MorphismFromGluedModel
+import Foliation.Curves.GaloisCharts.GluedSchemeUniversallyClosed
+import Foliation.Curves.GaloisCharts.IsomorphismLocus
+
+universe u
+
+namespace Foliation.Curves.GaloisCharts
+
+theorem existsSchemeOfCompleteModel : ExistsSchemeOfCompleteModel.{u} :=
+  existsSchemeOfCompleteModel_of_gluing modelGluesToScheme exists_hom_of_isGluedSchemeOfModel_of_modelDominates gluedCompleteModelUniversallyClosed properBirationalIsoNearEqualStalks
+
+end Foliation.Curves.GaloisCharts

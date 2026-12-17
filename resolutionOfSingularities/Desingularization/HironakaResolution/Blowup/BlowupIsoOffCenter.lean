@@ -1,0 +1,25 @@
+import Mathlib
+import Desingularization.HironakaResolution.Blowup.BlowupBasic
+import Desingularization.HironakaResolution.Blowup.BlowupCoproduct
+import Desingularization.HironakaResolution.Blowup.BlowupOpenCover
+import Desingularization.HironakaResolution.Blowup.BlowupProperties
+
+universe u
+
+open CategoryTheory AlgebraicGeometry TopologicalSpace
+
+namespace Desingularization.Blowup
+
+theorem comap_ι_support_compl_eq_top {X : Scheme.{u}} (Z : X.IdealSheafData) :
+    Z.comap (Scheme.Opens.ι Z.support.compl) = ⊤ := by
+  refine comap_eq_top_of_notMem_support _ Z fun x => ?_
+  show x.1 ∉ Z.support
+  exact x.2
+
+theorem blowupIsIsoOffCenter : BlowupIsIsoOffCenter.{u} := by
+  intro X X' π Z h
+  have h1 := h.restrict Z.support.compl
+  rw [comap_ι_support_compl_eq_top Z] at h1
+  exact h1.isIso_of_top
+
+end Desingularization.Blowup

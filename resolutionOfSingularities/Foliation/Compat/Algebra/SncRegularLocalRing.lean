@@ -1,0 +1,8 @@
+import Foliation.Compat.Algebra.SncRegularityResidue
+import Desingularization.SemistableReduction.LogChartAlgebra.SncRegularLocalRing
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

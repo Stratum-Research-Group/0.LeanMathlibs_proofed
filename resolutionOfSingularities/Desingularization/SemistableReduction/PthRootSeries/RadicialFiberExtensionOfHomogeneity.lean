@@ -1,0 +1,18 @@
+import Desingularization.LocalUniformization.PerfectBaseField
+import Desingularization.SemistableReduction.PthRootSeries.SeparatedFibers
+import Desingularization.SemistableReduction.PthRootSeries.RadicialFiberExtension
+import Desingularization.SemistableReduction.PthRootSeries.RadicialFiberExtensionOfPthRootChart
+import Desingularization.SemistableReduction.PthRootSeries.SeparatingBasisOfIntermediateField
+import Desingularization.SemistableReduction.PthRootSeries.PthRootCharts
+universe u
+namespace Desingularization.SemistableReduction.ArtinSchreierDiscs
+open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.SemistableReduction.UniversalPolydiscs
+variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {p : ℕ} [Fact p.Prime] [CharP k p]
+
+theorem existsRadicialFiberExtension_of_fiberSystemHomogeneous (hVol : UniversalPolydiscFiberBaseChangeAndVolume k p) (hFH : UniversalPolydiscFiberIsHomogeneous k) : FiberSystemExtendsAlongPurelyInseparable k p :=
+  existsRadicialFiberExtension_of_pthRoot (existsRadicialFiberExtensionOfPthRoot_of_pthRootChart existsPthRootChart hFH) hVol
+
+theorem fiberPolydiscInModels_of_tangentSystemIsFiberSystem (hVC : VirtualCoordinatesAreUniversalPolydiscFibers k p) (hVol : UniversalPolydiscFiberBaseChangeAndVolume k p) (hFH : UniversalPolydiscFiberIsHomogeneous k) : AffinoidFrames.FiberIsUniversalPolydisc k p :=
+  fiberPolydiscInModels existsSeparatingBasisOfIntermediate_of_perfectBaseField hVC (existsRadicialFiberExtension_of_fiberSystemHomogeneous hVol hFH) contractionCoeffNormLt hFH
+
+end Desingularization.SemistableReduction.ArtinSchreierDiscs

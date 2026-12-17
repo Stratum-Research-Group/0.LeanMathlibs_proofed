@@ -1,0 +1,104 @@
+import Desingularization.LogResolution.OrthonormalFrames.AnchorData
+import Desingularization.LogResolution.OrthonormalFrames.FieldData
+import Desingularization.LogResolution.OrthonormalFrames.TaylorData
+import Desingularization.LogResolution.OrthonormalFrames.LayerCenterDataPerfectBase
+import Desingularization.LogResolution.OrthonormalFrames.TaylorDataTransport
+import Desingularization.LogResolution.OrthonormalFrames.LayerTangentSurjective
+import Desingularization.LogResolution.OrthonormalFrames.AdmissibleLayerAction
+import Desingularization.LogResolution.OrthonormalFrames.LayerExpansions
+import Desingularization.LogResolution.OrthonormalFrames.HullAtLevel
+import Desingularization.LogResolution.OrthonormalFrames.HullAtZero
+import Desingularization.LogResolution.OrthonormalFrames.OriginHullIndependence
+import Desingularization.LogResolution.OrthonormalFrames.TowerInvariantFactors
+import Desingularization.LogResolution.OrthonormalFrames.BaseChangeOfNormOneRetraction
+import Desingularization.LogResolution.OrthonormalFrames.BlockNormEqCoeffNorm
+import Desingularization.LogResolution.OrthonormalFrames.SameFiberPoints
+import Desingularization.LogResolution.OrthonormalFrames.AmalgamationOrthonormalBasis
+import Desingularization.LogResolution.OrthonormalFrames.CompletedBoundedSeriesField
+import Desingularization.LogResolution.OrthonormalFrames.OrthonormalTaylorExpansion
+import Desingularization.LogResolution.OrthonormalFrames.TaylorExpansionTower
+import Desingularization.LogResolution.OrthonormalFrames.BlockNormTranslationInvariance
+import Desingularization.LogResolution.OrthonormalFrames.HullTransport
+import Desingularization.LogResolution.FFiniteResolution.GroundChange.RadiusFiberCoeffApprox
+import Desingularization.LogResolution.AdditivePolynomials.BlockTransitivitySeparatingBasis
+import Desingularization.LogResolution.AdditivePolynomials.FiberPermutation
+import Desingularization.LogResolution.AdditivePolynomials.TangentModelComparison
+import Desingularization.LogResolution.IsometricExtensions.VirtualCoordinatesFiberSystem
+import Desingularization.LogResolution.IsometricExtensions.FiberSystemHomogeneity
+import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierTowerStructure
+import Desingularization.LogResolution.IsometricExtensions.TowerFieldMap
+import Desingularization.LogResolution.IsometricExtensions.HullFiberProperties
+import Desingularization.LogResolution.IsometricExtensions.HullExistenceTriviallyValued
+import Desingularization.LogResolution.IsometricExtensions.BigIsometricExtension
+import Desingularization.LogResolution.IsometricExtensions.UniversalIsometricExtension
+import Desingularization.LogResolution.IsometricExtensions.UniqueTaylorMap
+import Desingularization.LogResolution.ContractionFlows.NormDetectingFiberDescent
+import Desingularization.LogResolution.ContractionFlows.RadicialExtensionFibration
+import Desingularization.LogResolution.ContractionFlows.PthRootChart
+import Desingularization.LogResolution.UniformizationStates.VirtualCoordinatePolydisc
+import Desingularization.LogResolution.UniformizationStates.AlgClosedValuedFieldReduction
+import Desingularization.LogResolution.UniformizationStates.GaussFieldExistence
+import Desingularization.LogResolution.UniformizationStates.MaximalImmediateExtension
+import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation
+import Desingularization.LogResolution.OrthonormalPBasis.OrthonormalPBasis
+import Desingularization.LogResolution.PurelyInseparableApproximation.IntegralityConductor
+import Desingularization.HahnEmbedding.LeadingTermGraph
+import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.PerfectPrimeField
+universe u
+namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.NormalFormExistence
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.DeckTransformations Desingularization.FiniteGeneration
+
+section
+variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p]
+
+theorem tangentSystemIsFiberSystem : Desingularization.LogResolution.FiberSystems.VirtualCoordinatesIsFiberSystem k p := Desingularization.LogResolution.FiberSystems.virtualCoordinatesIsFiberSystem
+theorem fiberSystemBaseChangeAndVolume : Desingularization.LogResolution.FiberSystems.FiberSystemBaseChangeAndVolume k p := Desingularization.LogResolution.FiberSystems.fiberSystemBaseChangeAndVolume
+theorem fiberSystemHomogeneous (p : ℕ) [Fact p.Prime] [CharP k p] : Desingularization.LogResolution.FiberSystems.FiberSystemHomogeneous k :=
+  Desingularization.LogResolution.FiberSystems.fiberSystemHomogeneous_of_baseChangeAndVolume (fiberSystemBaseChangeAndVolume k p) Desingularization.AbsorbingWords.smallEmbeddingExtendsToRingEquiv
+theorem towerProperties : Desingularization.LogResolution.FiberSystems.TowerProperties.{u} p := Desingularization.LogResolution.FiberSystems.towerProperties
+theorem existsBigIsometricExtension : Desingularization.LogResolution.FiberSystems.ExistsBigIsometricExtension k := Desingularization.LogResolution.FiberSystems.existsBigIsometricExtension_of_smallExtensionEmbeds (Desingularization.LogResolution.FiberSystems.smallExtensionEmbeds_of_existsIsometricCompleteAlgClosed Desingularization.LogResolution.AlgClosedValuedFields.existsIsometricCompleteAlgClosed)
+theorem existsVirtualCoordinatesPolydisc : AlgClosedValuedFields.ExistsVirtualCoordinatesPolydisc k p := Desingularization.LogResolution.AlgClosedValuedFields.existsVirtualCoordinatesPolydisc (AlgClosedValuedFields.AlgClosedValuedFields.existsOrthoPBasisOfThick p) (AlgClosedValuedFields.AlgClosedValuedFields.taylorMapBound p)
+
+theorem existsHull_of_hullExistsOfTriviallyValuedPBasis (hHTF : Desingularization.LogResolution.FiberSystems.HullExistsOfTriviallyValuedPBasis.{u} k p) : DeckTransformations.ExistsHull.{u} k p :=
+  Desingularization.LogResolution.FiberSystems.HullFromTriviallyValuedPBasis.existsHull_of_hullExistsOfTriviallyValuedPBasis hHTF (Desingularization.LogResolution.FiberSystems.hullFiberProperties_of_smallEmbeddingExtendsToRingEquiv Desingularization.AbsorbingWords.smallEmbeddingExtendsToRingEquiv (fiberSystemBaseChangeAndVolume k p)) (fiberSystemBaseChangeAndVolume k p) (existsBigIsometricExtension k)
+
+theorem existsAnchor_of_intermediateFieldHasRelativePBasis (hSep : Desingularization.LogResolution.ArtinSchreierFlows.IntermediateFieldHasRelativePBasis k p) : AnchorData.ExistsAnchor k p := by
+  have hTC : Desingularization.LogResolution.AnalyticFrames.TangentModelsDifferByTriangularAut k p := Desingularization.LogResolution.AnalyticFrames.tangentModelsDifferByTriangularAut (tangentSystemIsFiberSystem k p) (fiberSystemBaseChangeAndVolume k p) (fiberSystemHomogeneous k p)
+  have hIsometriesPermuteFibers : Desingularization.LogResolution.AnalyticFrames.IsometriesPermuteFibersOfSeparatingBasis k p := Desingularization.LogResolution.AnalyticFrames.isometriesPermuteFibersOfSeparatingBasis_of_tangentModels hTC (existsVirtualCoordinatesPolydisc k p)
+    (Desingularization.LogResolution.ArtinSchreierFlows.thickOfPowMem_of_existsOrthoPBasisOfThick (AlgClosedValuedFields.AlgClosedValuedFields.existsOrthoPBasisOfThick p))
+  have hIsometriesTransitive : Desingularization.LogResolution.AnalyticFrames.IsometriesTransitiveOnBlocksOfSeparatingBasis k p := Desingularization.LogResolution.AnalyticFrames.isometriesTransitiveOnBlocksOfSeparatingBasis (tangentSystemIsFiberSystem k p) (fiberSystemHomogeneous k p) hTC hIsometriesPermuteFibers
+  exact Desingularization.LogResolution.FFiniteRings.GroundFieldChange.GroundFrameCorrespondence.existsAnchor_of_transitive_of_blockNormInvariant k p hIsometriesTransitive (blockNormTranslationInvariant_of_relativePBasis hSep (tangentSystemIsFiberSystem k p) (fiberSystemBaseChangeAndVolume k p) (fiberSystemHomogeneous k p))
+
+theorem radicialExtensionFibration_of_simple (hRS : Desingularization.LogResolution.ArtinSchreierFlows.SimpleRadicialExtensionFibration k p) : Desingularization.LogResolution.ArtinSchreierFlows.RadicialExtensionFibration k p := Desingularization.LogResolution.ArtinSchreierFlows.radicialExtensionFibration_of_simple hRS (fiberSystemBaseChangeAndVolume k p)
+
+theorem fiberIsPolydisc_of_simpleRadicialExtensionFibration (hSep : Desingularization.LogResolution.ArtinSchreierFlows.IntermediateFieldHasRelativePBasis k p) (hRS : Desingularization.LogResolution.ArtinSchreierFlows.SimpleRadicialExtensionFibration k p) : DeckTransformations.FiberIsPolydisc k p :=
+  Desingularization.LogResolution.ArtinSchreierFlows.fiberIsPolydisc_of_contractionHigherCoeffNormLt hSep (tangentSystemIsFiberSystem k p) (radicialExtensionFibration_of_simple k p hRS) Desingularization.LogResolution.ArtinSchreierFlows.contractionHigherCoeffNormLt_of_charP (fiberSystemHomogeneous k p)
+
+theorem normalFormExists_of_hullsExistAfterExtension (hSep : Desingularization.LogResolution.ArtinSchreierFlows.IntermediateFieldHasRelativePBasis k p) (hRS : Desingularization.LogResolution.ArtinSchreierFlows.SimpleRadicialExtensionFibration k p) (hStateConjTriangular : StateConjugateTriangular k p)
+    (hHE : HullsExistAfterExtension k p) : NormalFormExists k p := by
+  have hTL := towerProperties p
+  have hU : Desingularization.LogResolution.FiberSystems.IsometryExtends.{u} := Desingularization.LogResolution.FiberSystems.isometryExtends
+  have hRadicialFibration := radicialExtensionFibration_of_simple k p hRS
+  have hRP := fiberIsPolydisc_of_simpleRadicialExtensionFibration k p hSep hRS
+  have hLC : TaylorDataConjugate k p := taylorDataConjugate hU
+  have hBC : StateBaseChangeExists k p := stateBaseChangeExists_of_existsNormOneRetraction existsNormOneRetraction
+  have hF : FieldDataExists k p := fieldDataExists LinearCompactness.gaussFieldExists_of_perfectBaseField (Desingularization.LogResolution.FiberSystems.existsTowerFieldMap_of_towerProperties hTL) hTL existsMaximalImmediate
+    Desingularization.LogResolution.AdditivePolynomials.orthonormalPBasis_properties (amalgamationOrthonormalBasis_of_orthonormalPBasis Desingularization.LogResolution.AdditivePolynomials.orthonormalPBasis_properties) completedBoundedSeriesFieldExists amalgamationProperty (existsBigIsometricExtension k)
+  have hL : TaylorDataExists k p := taylorDataExists (layerCenterDataExists_of_perfectBaseField (tangentSystemIsFiberSystem k p) (fiberSystemBaseChangeAndVolume k p) hRadicialFibration hSep (existsVirtualCoordinatesPolydisc k p))
+    (nonemptyLayerOfCenterData Desingularization.LogResolution.FiberSystems.existsUniqueTaylorMap (Desingularization.LogResolution.FiberSystems.genericTaylorFiberSystem_of_baseChangeAndVolume (fiberSystemBaseChangeAndVolume k p) Desingularization.AbsorbingWords.smallEmbeddingExtendsToRingEquiv) (fiberSystemBaseChangeAndVolume k p) (tangentSystemIsFiberSystem k p) hU hSep hRadicialFibration
+      taylorExpansionIsTower)
+  have hT : TaylorDataTransportsState k p := taylorDataTransportsState hStateConjTriangular hBC hLC hTL hU (blockNormEqCoeffNorm_of_orthonormalTaylorExpansion orthonormalTaylorExpansion) (sameFiberPointsDifferByDeck_of_towerProperties hTL)
+  have hA : EveryAdmissibleLayerActs k p := everyAdmissibleLayerActs_of_towerInvariantFactors (towerInvariantFactors_of_towerProperties hTL) hTL hBC hStateConjTriangular (tangentSystemIsFiberSystem k p) (fiberSystemBaseChangeAndVolume k p)
+  exact normalFormExists_of_existsAnchor hHE hF hL hT (everyLayerTangentSurjective_of_towerProperties hTL) hA everyLayerHasExpansion (hullAtLevelExists_of_taylorDataConjugate hLC hRP orthonormalTaylorExpansion)
+    (hullAtZeroExists (existsVirtualCoordinatesPolydisc k p) hSep hLC hRP (tangentSystemIsFiberSystem k p) (fiberSystemHomogeneous k p)) everyOriginHullIndependent (existsAnchor_of_intermediateFieldHasRelativePBasis k p hSep)
+
+theorem hullsExistAfterExtension_of_hullExistsOfTriviallyValuedPBasis (hHTF : Desingularization.LogResolution.FiberSystems.HullExistsOfTriviallyValuedPBasis.{u} k p) (hSep : Desingularization.LogResolution.ArtinSchreierFlows.IntermediateFieldHasRelativePBasis k p) (hRS : Desingularization.LogResolution.ArtinSchreierFlows.SimpleRadicialExtensionFibration k p) :
+    HullsExistAfterExtension k p :=
+  hullsExistAfterExtension (existsHull_of_hullExistsOfTriviallyValuedPBasis k p hHTF) (fiberIsPolydisc_of_simpleRadicialExtensionFibration k p hSep hRS) amalgamationProperty (existsBigIsometricExtension k)
+
+theorem normalFormExists_of_hullExistsOfTriviallyValuedPBasis (hHTF : Desingularization.LogResolution.FiberSystems.HullExistsOfTriviallyValuedPBasis.{u} k p) (hSep : Desingularization.LogResolution.ArtinSchreierFlows.IntermediateFieldHasRelativePBasis k p) (hRS : Desingularization.LogResolution.ArtinSchreierFlows.SimpleRadicialExtensionFibration k p)
+    (hStateConjTriangular : StateConjugateTriangular k p) : NormalFormExists k p :=
+  normalFormExists_of_hullsExistAfterExtension k p hSep hRS hStateConjTriangular (hullsExistAfterExtension_of_hullExistsOfTriviallyValuedPBasis k p hHTF hSep hRS)
+end
+
+end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.NormalFormExistence

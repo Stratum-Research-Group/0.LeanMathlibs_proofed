@@ -1,0 +1,10 @@
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.StableIdeals.LevelChartLifting
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.SpreadingOut.RankOneValuationsAndDescent.LevelChart
+namespace Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings
+universe u
+
+theorem strictSemistableOfAlgClosed_of_existsCommonLevel (hLA : Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.ExistsCommonLevel.{u}) (hs : Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.IntegralModelHypothesesForAllGrounds.{u}) (hc : Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.TowerPropertiesAndLogTaylorCalculusForAllGrounds.{u}) (h2 : Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.FamilyHypothesesForAllGrounds.{u}) (h3 : Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.LogChartHypothesesForAllGrounds.{u}) :
+    Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.StrictSemistableOfAlgClosed.{u} :=
+  Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.strictSemistableOfAlgClosed_of_levelChartsLift hLA (fun _ _ _ _ _ _ g => Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.existsLevelChartOfChart g) hs hc h2 h3
+
+end Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings

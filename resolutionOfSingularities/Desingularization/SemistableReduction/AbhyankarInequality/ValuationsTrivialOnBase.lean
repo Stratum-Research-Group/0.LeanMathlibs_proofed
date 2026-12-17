@@ -1,0 +1,45 @@
+import Desingularization.LocalUniformization.PerfectBaseField
+import Desingularization.SemistableReduction.AbhyankarInequality.NewtonHenselSquareSystem
+import Desingularization.SemistableReduction.AbhyankarInequality.HenselizationSeparableDescent
+import Desingularization.SemistableReduction.AbhyankarInequality.SemilinearFieldMaps
+import Desingularization.SemistableReduction.LocalMonomialization.LocalMonomializationInduction
+import Desingularization.SemistableReduction.AbhyankarInequality.PerfectClosureField
+import Desingularization.SemistableReduction.AbhyankarInequality.RationalRankResidueTrdeg
+import Desingularization.SemistableReduction.AbhyankarInequality.AbhyankarInequality
+import Desingularization.SemistableReduction.AbhyankarInequality.LocalMonomializationProperties
+import Desingularization.SemistableReduction.AbhyankarInequality.ArtinSchreierSubextension
+import Desingularization.SemistableReduction.AbhyankarInequality.GaussBoundedPolynomial
+import Desingularization.SemistableReduction.LocalMonomialization.LocalMonomializationProperties
+import Desingularization.SemistableReduction.ChartsOfValuations.LocalUniformizationReductions
+import Desingularization.SemistableReduction.ChartsOfValuations.MonomialDomination
+import Desingularization.SemistableReduction.AbhyankarInequality.AbhyankarLocalMonomialization
+import Desingularization.SemistableReduction.AbhyankarInequality.NoImmediateSeparableExtension
+import Desingularization.SemistableReduction.AbhyankarInequality.CorankZeroCoeffField
+import Desingularization.SemistableReduction.AbhyankarInequality.ImmediateExtensionCriteria
+import Desingularization.SemistableReduction.AbhyankarInequality.TermSpansTrivialOnBase
+import Desingularization.SemistableReduction.ChartsOfValuations.TrivialOnBaseHenselization
+import Desingularization.SemistableReduction.ChartsOfValuations.TrivialOnBaseProductCharts
+open scoped NNReal
+
+universe u
+namespace Desingularization.SemistableReduction.ImmediateExtensions.HenselizationPropositions
+
+variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {Ω : Type u} [Field Ω] [Algebra k Ω] [IsAlgClosed Ω]
+  {w : Valuation Ω ℝ≥0}
+
+theorem bestApproxInTermSpan_of_isTrivialOnBase (hw : IsTrivialOnBase k Ω w) : BestApproxInTermSpan k Ω w := Desingularization.SemistableReduction.ImmediateExtensions.bestApproxInTermSpan_of_isTrivialOnBase hw
+theorem termSumsDense_of_isTrivialOnBase (hw : IsTrivialOnBase k Ω w) : TermSumsDense k Ω w := Desingularization.SemistableReduction.ImmediateExtensions.termSumsDense_of_isTrivialOnBase hw
+
+variable (p : ℕ) [Fact p.Prime] [CharP k p]
+include p
+
+theorem artinSchreierSubextensionExists_of_isTrivialOnBase (hw : IsTrivialOnBase k Ω w) : LocalMonomialization.ArtinSchreierSubextensionExists k Ω w p := Desingularization.SemistableReduction.ImmediateExtensions.artinSchreierSubextensionExists_of_isTrivialOnBase hw
+
+theorem abhyankarLocalMonomialization_of_isTrivialOnBase (hw : IsTrivialOnBase k Ω w) : LocalMonomialization.AbhyankarLocalMonomialization k Ω w :=
+  Desingularization.SemistableReduction.ImmediateExtensions.abhyankarLocalMonomialization_of_isTrivialOnBase (p := p) hw (henselizationIsImmediateIdempotent hw) (corankZeroCoeffFieldValueBasis_of_newtonHenselPolynomial hw (newtonHenselPolynomial p hw))
+    (noImmediateSeparableExt_of_noImmediateArtinSchreierExt (p := p) hw (henselizationIsConjugateIsometric p hw) (conjugateIsometricHenselianAndGoesUp hw) (bestApproxInTermSpan_of_isTrivialOnBase hw)
+      (noImmediateArtinSchreierExt_of_termSumsDense hw (newtonHenselPolynomial p hw) (termSumsDense_of_isTrivialOnBase hw)) (artinSchreierSubextensionExists_of_isTrivialOnBase p hw))
+    (noImmediatePurelyInseparableExt_of_bestApproxInTermSpan hw (bestApproxInTermSpan_of_isTrivialOnBase hw)) (Charts.TrivialOnBase.localUniformizationOfTrivial_of_isTrivialOnBase hw) (Charts.TrivialOnBase.localMonomializationGaussExtension_of_isTrivialOnBase hw)
+    (Charts.TrivialOnBase.localUniformizationOfHenselizationEq_of_isTrivialOnBase p hw)
+
+end Desingularization.SemistableReduction.ImmediateExtensions.HenselizationPropositions

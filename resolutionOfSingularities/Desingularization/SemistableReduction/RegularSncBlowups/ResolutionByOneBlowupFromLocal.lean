@@ -1,0 +1,73 @@
+import Desingularization.SemistableReduction.FamilyLocalUniformization.ComponentBlowups.SpecBlowupChart
+import Desingularization.SemistableReduction.ComponentBlowups.ConductorSupplement
+import Desingularization.SemistableReduction.FamilyLocalUniformization.ComponentBlowups.Conductor
+import Desingularization.SemistableReduction.FamilyLocalUniformization.ComponentBlowups.BlowupChartLocalToGlobal
+import Desingularization.SemistableReduction.RegularSncBlowups.IdealOfAffineSections
+import Desingularization.SemistableReduction.RegularSncBlowups.PushforwardIdeals
+import Desingularization.SemistableReduction.RegularSncBlowups.GlobalNormalizedBlowups.NormalizationIdealRegularSnc
+import Desingularization.SemistableReduction.ComponentBlowups.NormalizationGeneratorsSupplement
+import Desingularization.SemistableReduction.FamilyLocalUniformization.ComponentBlowups.NormalizationGenerators
+import Desingularization.SemistableReduction.SchemeModels.TrivialChainsFromLocalRefinement
+import Desingularization.SemistableReduction.LocalRefinement.DimensionBounds.KrullDimensionOfProjectiveVarieties
+import Desingularization.SemistableReduction.ComponentBlowups.ConductorSupplement
+import Desingularization.SemistableReduction.ComponentBlowups.NormalizationGeneratorsSupplement
+import Desingularization.SemistableReduction.FamilyLocalUniformization.ComponentBlowups.BlowupChartLocalToGlobal
+import Desingularization.SemistableReduction.FamilyLocalUniformization.ComponentBlowups.SpecBlowupChart
+import Desingularization.StatementDefinitionsSupplement
+import Desingularization.Statements
+import Desingularization.HironakaResolution.Schemes.IdealSheafDataSupplement
+import Desingularization.LogResolution.FunctionFieldModels.CotangentRankSupplement
+import Desingularization.SemistableReduction.ComponentBlowups.NormalizationIdealConditionsSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.BirationalModelPropertiesSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.BirationalModelSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.BlowupDominationSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.FunctionFieldModelSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.IntegrallyClosedStalkSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.NormalizationFiniteSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.NormalizationModelSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.NormalizationMorphismSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.NormalizeIntegralSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.NormalizedBlowupNormalizationSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.PrincipalBlowupDominationSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.ProjectiveModelSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.RealValuationCenterSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.RegularParametersSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.SectionsSubalgebraChartSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.SpecSubalgebraMorphismSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.StalkSubalgebraFractionFieldSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.StalkSubalgebraLocalRingSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.StalkSubalgebraSpecializationSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.ValuativeSeparatednessSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.CloseUpSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.IdealSheafBasicsSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.LocallyGeneratedIdealsSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.ValuativeBlowupPropertiesSupplement
+open AlgebraicGeometry CategoryTheory
+
+namespace Desingularization.SemistableReduction.RegularSncBlowups
+
+universe u
+
+theorem existsRegularBlowupOfIntegral_of_localRefinement (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (n : ℕ) (hE : Desingularization.SemistableReduction.Cubes.LocalRefinementUpToDim k n)
+    (hTR : Desingularization.SemistableReduction.BallPresentations.ToricResolution k) : Desingularization.SemistableReduction.RegularSncBlowups.ExistsRegularBlowupOfIntegral k n := by
+  have hIA : IdealOfIdealSheafEqSpanSections k := ideal_eq_span_affineSections k
+  refine existsRegularBlowupOfIntegral_of_existsNormalizationIdeal k n
+    (existsNormalizationIdealRegularSnc_of_localRefinement k n
+      (SchemeModels.initialFrameTrivialChainProperty_of_localRefinementUpToDim k n hE) hTR)
+    (FamilyLocalUniformization.RegularSncBlowups.specBlowupChartMemNormalizedChart k)
+    (conductorContainsPow k)
+    (FamilyLocalUniformization.RegularSncBlowups.blowupChartLocalToGlobal k)
+    (FamilyLocalUniformization.RegularSncBlowups.powMulIntegralClosurePowEqSpan k)
+    (pushforwardIdealEqSpan_of_idealEqSpan k hIA) hIA
+
+theorem resolutionByOneBlowup_of_forall_exists_regular_blowup (h : ∀ (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p] (n : ℕ),
+    Desingularization.SemistableReduction.RegularSncBlowups.ExistsRegularBlowupOfIntegral k n) : _root_.Desingularization.SingleBlowup.BlowupResolutions.ResolutionByOneBlowup.{u} := by
+  intro k _ _ p _ _ X f _ _ _ _
+  haveI : Desingularization.PerfectBaseField k := ⟨inferInstance⟩
+  obtain ⟨n, hn⟩ :=
+    Desingularization.SemistableReduction.LocalRefinement.DimensionBounds.exists_topologicalKrullDim_le f
+  obtain ⟨a, W, π, U, hπ, hsupp, hrest⟩ :=
+    h k p n X f inferInstance inferInstance inferInstance inferInstance hn
+  exact ⟨a, W, π, U, hπ, hsupp, hrest⟩
+
+end Desingularization.SemistableReduction.RegularSncBlowups

@@ -1,0 +1,19 @@
+import Desingularization.WeakFactorization.Fans.StarCobordism
+import Desingularization.WeakFactorization.Fans.PreservesProjectivity
+import Desingularization.WeakFactorization.Fans.DescentGlue
+import Desingularization.WeakFactorization.Fans.MultiplicityOneStep
+import Desingularization.WeakFactorization.Fans.LatticeMultiplicity
+import Desingularization.WeakFactorization.Fans.ProjectionDesingularization.Codefiniteness
+import Desingularization.WeakFactorization.Fans.MidpointStep
+import Desingularization.StatementDefinitionsSupplement
+namespace Desingularization.WeakFactorization.Fans
+open Desingularization.WeakFactorization
+
+theorem hasProjectionDesingularization_of_circuitStep (h7 : CircuitStep) (h59 : ProjectionDesingularization.CircuitExchangeProperty) : HasProjectionDesingularization := by
+  exact hasProjectionDesingularization_of_steps starSubdivision_preserves_cobordism
+    starSubdivision_preserves_projectiveCobordism multiplicity_one_step descent_glue
+    multiplicity_monotone lattice_parallel mid_point starSubdivision_exists
+    starSubdivision_preserves_convexProjection h7
+    (ProjectionDesingularization.isCodefinite_step_of_circuit_exchange h59) midpoint_step
+
+end Desingularization.WeakFactorization.Fans

@@ -1,0 +1,19 @@
+import Desingularization.FunctorialResolution.GoodSetups.Conditions
+import Desingularization.FunctorialResolution.GoodSetups.Definitions
+import Desingularization.FunctorialResolution.GoodSetups.FiniteColumns
+import Desingularization.FunctorialResolution.GoodSetups.PushedIdeals
+import Desingularization.FunctorialResolution.GoodSetups.Reduction
+import Desingularization.FunctorialResolution.GoodSetups.SecondCentre
+import Desingularization.FunctorialResolution.GoodSetups.Shrinking
+namespace Desingularization.FunctorialResolution.GoodSetups.FromGoodnessAndTrace
+universe u
+
+section
+
+theorem _root_.Desingularization.FunctorialResolution.GoodSetups.exists_base_of_goodOff (hGB : _root_.Desingularization.FunctorialResolution.GoodSetups.GoodOffCenterOfPushed.{u}) (hGT : _root_.Desingularization.FunctorialResolution.GoodSetups.GoodOffCenterMulPrincipal.{u}) (hT : _root_.Desingularization.FunctorialResolution.GoodSetups.BaseTraceCentre.{u}) :
+    _root_.Desingularization.FunctorialResolution.GoodSetups.GoodBaseExistsNearGeneralPoint.{u} :=
+  _root_.Desingularization.FunctorialResolution.GoodSetups.exists_base_of_steps _root_.Desingularization.FunctorialResolution.GoodSetups.exists_affine_domain_shrinking _root_.Desingularization.FunctorialResolution.GoodSetups.boundary_components_finite _root_.Desingularization.FunctorialResolution.GoodSetups.exists_pushed_divisor_ideals (_root_.Desingularization.FunctorialResolution.GoodSetups.basePolynomialIdealExists_of_goodOff hGB hGT hT)
+
+end
+
+end Desingularization.FunctorialResolution.GoodSetups.FromGoodnessAndTrace

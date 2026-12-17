@@ -1,0 +1,14 @@
+import Desingularization.SemistableReduction.StableCharts.JacobianBound
+import Desingularization.SemistableReduction.StableCharts.JacobianDerivationsOfMonomialization
+import Desingularization.SemistableReduction.StableCharts.BallLemmaAcrossValuations
+import Desingularization.SemistableReduction.StableCharts.PushedValuationOfEmbedding
+import Desingularization.SemistableReduction.StableCharts.PushedEmbeddingExistence
+universe u
+
+namespace Desingularization.SemistableReduction.FormalFlows.PushedValuationExistence
+
+theorem jacobianBound : JacobianBound.{u} := JacobianBound.jacobianBound_of_existsJacobianDerivationsHahn existsJacobianDerivationsHahn
+
+theorem ballLiftingToGaussExtension : LaterBallLifting.{u} := laterBallLifting_of_jacobianBound jacobianBound BallLemma.ballLemmaAcrossValuations.{u}
+
+end Desingularization.SemistableReduction.FormalFlows.PushedValuationExistence

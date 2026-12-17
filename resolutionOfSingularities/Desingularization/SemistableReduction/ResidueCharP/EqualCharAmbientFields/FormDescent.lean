@@ -1,0 +1,9 @@
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharAmbientFields.EqualCharAmbientFields
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharInduction.HahnFields.CorankInductionAtHahnField
+universe u
+namespace Desingularization.SemistableReduction.LevelIdeals
+
+theorem resolutionImpliesGroundChartTheorem_of_formDescent (hLvM : HasFormDescentProperties.{u}) (hLv : EqualCharacteristicGroundProperty.{u}) : ResidueCharResolutionImpliesGroundChartTheorem.{u} :=
+  EqualCharHahnEmbedding.residueCharResolutionImpliesGroundChartTheorem_of_induction Desingularization.SemistableReduction.EqualCharHahnFields.inductionAtCharPOpenGrounds hLvM hLv
+
+end Desingularization.SemistableReduction.LevelIdeals

@@ -1,0 +1,33 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.RegularLocusAndIndependence
+import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionOverPerfectFields.Basic
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.WittVector.Basic
+import Mathlib.Algebra.MonoidAlgebra.Defs
+import Mathlib.RingTheory.Localization.AtPrime.Basic
+import Mathlib.RingTheory.Ideal.Cotangent
+import Mathlib.Algebra.MvPolynomial.PDeriv
+import Mathlib.Algebra.MvPolynomial.Expand
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.RingTheory.WittVector.Complete
+import Mathlib.RingTheory.WittVector.Frobenius
+import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.SeminormPointProperties
+import Desingularization.LogResolution.ResolutionOverIntegers.BlowupFlatBaseChange.DvrValuationOfNotIntegralOverIdeal
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.RelativeChartDistance
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.UntiltPropositions
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.LaurentPolynomialRegularity
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.LogLiftBalls.RegularLocalizationCompletion
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.LogLiftBalls.GaussNormLaurentOpenPolydisc
+namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints
+
+open Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance
+
+universe u
+
+variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
+  (V : PerfectCompleteValuation p O) (n : ℕ)
+
+theorem gaussNormLaurentOpenPolydisc : GaussNormLaurentOpenPolydisc V n :=
+  gaussNormLaurentOpenPolydisc_of_supEqGaussNorm V n (supEqGaussNorm V n) (untiltNormIsValuation V) (isDistinguishedSubTeichmuller V)
+
+end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints

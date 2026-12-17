@@ -1,0 +1,18 @@
+import Desingularization.SemistableReduction.StableCharts.BallLiftingGaussExtension
+import Desingularization.SemistableReduction.StableCharts.PushedValuation
+import Desingularization.SemistableReduction.StableCharts.ThetaPushAdditiveInHahnField
+import Desingularization.SemistableReduction.StableCharts.TorusInvariantMonomialization
+import Desingularization.SemistableReduction.EquivariantFamilies.AutomorphismAction
+import Desingularization.SemistableReduction.EquivariantFamilies.LargeCompleteField
+universe u
+namespace Desingularization.SemistableReduction.FormalFlows.PushedValuationExistence
+theorem torusInvariantGaussAndLocalMonomialization_underStandingHypotheses : Desingularization.SemistableReduction.EquivariantActions.UnderStandingHypotheses.{u} fun k κ _ _ _ _ => TorusInvariantGaussAndLocalMonomialization k (Desingularization.AbsorbingWords.RealHahnSeries κ) := by
+  intro k κ _ _ _ _ _ p _ _ hrk
+  obtain ⟨hB, hC⟩ := Desingularization.SemistableReduction.EquivariantActions.largeAndComplete k κ p hrk
+  have := hC
+  have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+  exact torusInvariantGaussAndLocalMonomialization_of_perfectBaseField (Desingularization.SemistableReduction.EquivariantActions.ActionExtension.isTrivialOnBase_of_largeField hB)
+theorem existsPushedValuation_of_thetaPushAdditiveInHahnField (hN2 : ProductChartPushforward.ThetaPushAdditiveInHahnField.{u}) : ExistsPushedValuation.{u} :=
+  existsPushedValuation_of_existsPushedEmbedding torusInvariantGaussAndLocalMonomialization_underStandingHypotheses existsPushedEmbedding (ProductChartPushforward.extendsPushedEmbeddingToFamilies_of_thetaPushAdditiveInHahnField hN2)
+theorem existsPushedValuation : ExistsPushedValuation.{u} := existsPushedValuation_of_thetaPushAdditiveInHahnField ProductChartPushforward.UniformNearness.thetaPushAdditiveInHahnField
+end Desingularization.SemistableReduction.FormalFlows.PushedValuationExistence

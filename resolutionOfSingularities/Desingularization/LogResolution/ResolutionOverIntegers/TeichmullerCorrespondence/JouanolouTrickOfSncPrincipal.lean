@@ -1,0 +1,16 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.JouanolouTrickOfPolynomialExtension
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ChartAxiomsOfNoetherian
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.GradingProperties
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.VarietyProperties
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.IdealSheafProperties
+namespace Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc
+open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
+universe u
+
+theorem jouanolouTrickNoetherian_of_sncPrincipal (Λ : Type u) [CommRing Λ] [IsNoetherianRing Λ] (hSncPrincipalOfPolyExt : SncPrincipalOfPolynomialExtension Λ) : JouanolouTrickNoetherian Λ :=
+  have hB := chartAxioms_of_isNoetherianRing Λ
+  have hG := gradingProperties_of_chartAxioms Λ hB
+  have hV := varietyProperties_of_gradingProperties Λ hB hG
+  jouanolouTrickNoetherian_of_sncPrincipalOfPolynomialExtension Λ hB hG hV (idealSheafProperties_of_varietyProperties hB hG hV) hSncPrincipalOfPolyExt
+
+end Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc

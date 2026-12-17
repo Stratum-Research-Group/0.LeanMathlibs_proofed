@@ -1,0 +1,40 @@
+import Desingularization.FunctorialResolution.FormalTubes.EtaleCoordinateChart.FamilyData
+import Desingularization.FunctorialResolution.FormalTubes.ArcConditions
+import Desingularization.FunctorialResolution.FormalTubes.Dilatation
+import Desingularization.FunctorialResolution.FormalTubes.RegularityConditions
+import Desingularization.FunctorialResolution.GroupoidSmoothness.FrameGroupoidRing
+import Desingularization.FunctorialResolution.GroupoidSmoothness.EtaleChartConditions
+import Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.FrobeniusTruncationAndPresentation
+import Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.FittingValueAtArcs
+import Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ReesData
+import Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.JetsAfterLocalization
+import Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.EtaleFrobeniusLiftCondition
+import Desingularization.FunctorialResolution.GroupoidQuotient.QuotientConditions
+import Desingularization.FunctorialResolution.EquivariantResolution.Defs
+import Desingularization.FunctorialResolution.FunctorialBlowupTower.Defs
+import Desingularization.FunctorialResolution.Ingredients.NormalizedBlowupProperties
+import Desingularization.FunctorialResolution.Ingredients.FlatBaseChangeProperties
+import Desingularization.FunctorialResolution.Ingredients.FlatDescentAndRegularity
+import Desingularization.FunctorialResolution.LocalCanonicalChains
+import Desingularization.LogResolution.PresentationChains.PresentationFamiliesSupplement
+import Desingularization.StatementDefinitionsSupplement
+universe u
+
+namespace Desingularization.FunctorialResolution.ProofSteps
+
+def LocalChainIngredients : Prop :=
+  Desingularization.FunctorialResolution.FormalTubes.TubeTheorem.{u} ∧ Desingularization.FunctorialResolution.FormalTubes.ValuativeCriterionIntegralClosure.{u} ∧ Desingularization.FunctorialResolution.FormalTubes.IntegrallyClosedIdealsEqOfNorms.{u} ∧ Desingularization.FunctorialResolution.FormalTubes.HahnArcLiftExists.{u} ∧
+  Desingularization.FunctorialResolution.FormalTubes.DilatationUniversalProperty.{u} ∧ Desingularization.FunctorialResolution.FormalTubes.DilatationFlatBaseChange.{u} ∧ Desingularization.FunctorialResolution.FormalTubes.DilatationSmooth.{u} ∧ Desingularization.FunctorialResolution.FormalTubes.SmoothLiftingModPow.{u} ∧
+  Desingularization.FunctorialResolution.FormalTubes.RegularityTransferModSquare.{u} ∧
+  Desingularization.FunctorialResolution.GroupoidSmoothness.GenericSmoothnessOfSubgroupoids.{u} ∧ Desingularization.FunctorialResolution.GroupoidSmoothness.SeparablePointsCriterion.{u} ∧ Desingularization.FunctorialResolution.GroupoidSmoothness.FrobeniusTwistedEtaleCharts.{u} ∧ Desingularization.FunctorialResolution.GroupoidSmoothness.AdicLiftOfPoints.{u} ∧ Desingularization.FunctorialResolution.GroupoidSmoothness.ExistsCommonEtaleCoordinates.{u} ∧
+  Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ReesPointUniqueExceptionalValue.{u} ∧ Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ExistsFrobeniusTruncation.{u} ∧ Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ReesAlgebraEventuallyPresented.{u} ∧ Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.FiniteLevelPointsEquivJetHoms.{u} ∧
+  Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.JetFrameTransitionUnique.{u} ∧ Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.FittingValueInvariantUnderJetBasisChange.{u} ∧ Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ReesDataExists.{u} ∧ Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ReesFiniteType.{u} ∧
+  Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ReesNormality.{u} ∧ Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ChartParameterRegular.{u} ∧ Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ReesCommutesWithBaseChange.{u} ∧ Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ReesSmoothAwayFromParameter.{u} ∧
+  Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ExistsJetAfterLocalization.{u} ∧ Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ExistsEtaleFrobeniusLift.{u} ∧
+  Desingularization.FunctorialResolution.GroupoidQuotient.GroupQuotientExists.{u} ∧ Desingularization.FunctorialResolution.EquivariantResolution.ExistsEquivariantResolution.{u} ∧
+  Desingularization.FunctorialResolution.Ingredients.NormalSmoothAscent.{u} ∧ Desingularization.FunctorialResolution.Ingredients.IntegralClosureIdealSmoothBaseChange.{u} ∧ Desingularization.FunctorialResolution.Ingredients.NormalizedBlowupSmoothBaseChange.{u} ∧
+  Desingularization.FunctorialResolution.Ingredients.RegularIffRegularUnderSmooth.{u} ∧ Desingularization.FunctorialResolution.Ingredients.BlowupFlatBaseChange.{u} ∧ Desingularization.FunctorialResolution.Ingredients.FaithfullyFlatIdealDescent.{u} ∧ Desingularization.FunctorialResolution.Ingredients.RegularIffOfFlatWithRegularClosedFiber.{u}
+
+def LocalCanonicalChainsOfIngredients : Prop := LocalChainIngredients.{u} → Desingularization.FunctorialResolution.LocalCanonicalChainsExist.{u}
+
+end Desingularization.FunctorialResolution.ProofSteps

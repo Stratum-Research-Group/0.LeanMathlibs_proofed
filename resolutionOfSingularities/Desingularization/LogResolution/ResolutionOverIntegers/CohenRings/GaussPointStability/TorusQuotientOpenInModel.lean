@@ -1,0 +1,24 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.CubeTorusQuotient
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.LogRegularBlowup
+import Desingularization.LogResolution.ResolutionOverIntegers.TorusQuotients.StableBlowup
+namespace Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent end Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent
+namespace Desingularization.LogResolution.ExistenceOfResolution.ToricExtension end Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
+namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase
+namespace Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart end Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart
+namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance
+namespace Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.EquivariantDescent end Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.EquivariantDescent
+open scoped BigOperators
+namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity
+open Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent
+open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension  Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart 
+universe u
+
+namespace BaseRestriction
+open Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent 
+variable {k K : Type u} [CommRing k] [Field K] [Algebra k K]
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.BaseRestriction.isOpenSubspace_trans {A B C : PointSpace k K} (h₁ : IsOpenSubspace A B) (h₂ : IsOpenSubspace B C) : IsOpenSubspace A C :=
+  ⟨h₁.1.trans h₂.1, h₁.2⟩
+end BaseRestriction
+
+end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity

@@ -1,0 +1,52 @@
+import Desingularization.SemistableReduction.ResidueCharP.NormalizedBlowups.SeparatedModels.PullbackIdealSheaf
+import Desingularization.SemistableReduction.ResidueCharP.NormalizedBlowups.SeparatedModels.SeparatedModel
+import Desingularization.SemistableReduction.ResidueCharP.NormalizedBlowups.SeparatedModels.BlowupStalkSpace
+import Desingularization.SemistableReduction.ResidueCharP.NormalizedBlowups.SeparatedModels.ModelOfSeparatedScheme
+import Desingularization.SemistableReduction.ResidueCharP.NormalizedBlowups.Normalization.NormalizationIntegrallyClosed
+import Desingularization.LocalUniformization.PerfectBaseField
+import Desingularization.SemistableReduction.FunctionFieldModels.BirationalModelProperties
+import Desingularization.SemistableReduction.FunctionFieldModels.ProjectiveModel
+import Mathlib
+import Desingularization.SemistableReduction.LocalDominatingModels.LocalDominatingModels
+import Desingularization.SemistableReduction.LogChartAlgebra.LogCharts
+import Desingularization.SemistableReduction.FunctionFieldModels.StalkRegularIntegrallyClosed
+import Desingularization.SemistableReduction.FunctionFieldModels.IntegrallyClosedVarietySpace
+import Desingularization.SemistableReduction.FunctionFieldModels.ValuativeSeparatedness
+import Desingularization.SemistableReduction.LogChartAlgebra.LocalizationAndDomination
+import Desingularization.SemistableReduction.FunctionFieldModels.RegularParameters
+import Desingularization.SemistableReduction.FunctionFieldModels.RealValuationCenter
+import Desingularization.SemistableReduction.FunctionFieldModels.CenterOfTrivialGrading
+import Desingularization.SemistableReduction.FunctionFieldModels.IntegrallyClosedOfRegular
+import Desingularization.SemistableReduction.FunctionFieldModels.StalkSubalgebraLocalRing
+import Desingularization.SemistableReduction.FunctionFieldModels.SectionsSubalgebraChart
+import Desingularization.HironakaResolution.Schemes.IdealSheafData
+import Desingularization.SemistableReduction.LogChartAlgebra.DimensionFormula
+import Desingularization.SemistableReduction.LogChartAlgebra.ValuativeBlowupProperties
+import Desingularization.SemistableReduction.LogChartAlgebra.LogChartProperties
+import Desingularization.SemistableReduction.FunctionFieldModels.StalkSubalgebraSpecialization
+import Desingularization.SemistableReduction.FunctionFieldModels.SpecSubalgebraMorphism
+import Desingularization.SemistableReduction.FunctionFieldModels.NormalizationModel
+import Desingularization.SemistableReduction.FunctionFieldModels.IsoOfAffineOpens
+import Desingularization.HironakaResolution.BlowupUniversalProperty
+import Desingularization.HironakaResolution.Blowup.AffineBlowup
+import Desingularization.HironakaResolution.Blowup.BlowupBasic
+import Desingularization.HironakaResolution.Blowup.AffineBlowupUniversal
+import Desingularization.HironakaResolution.Blowup.AffineBlowupCartier
+import Desingularization.HironakaResolution.Blowup.BlowupExistence
+import Desingularization.HironakaResolution.Blowup.BlowupIntegral
+import Desingularization.HironakaResolution.Blowup.BlowupIsoOffCenter
+import Desingularization.HironakaResolution.Blowup.BlowupOpenCover
+import Desingularization.HironakaResolution.Blowup.BlowupProper
+import Desingularization.HironakaResolution.Blowup.BlowupProperties
+import Desingularization.ResolutionByOneBlowup.ResolutionByOneBlowup
+open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
+namespace Desingularization.SemistableReduction.BlowupModels.NormalizedBlowupChart
+open Desingularization.SemistableReduction.RegularSncBlowups Desingularization.SingleBlowup Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra Desingularization.SemistableReduction.SchemeModels Desingularization.RegularLocalRings Desingularization.SemistableReduction.LevelIdeals Desingularization.SemistableReduction.BlowupModels Desingularization.SemistableReduction.NormalizedBlowups.NormalizationModel
+universe u
+variable {k : Type u} [Field k] (vk : Valuation k NNReal) [Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield vk]
+
+def IdealEqSpanAffineSections : Prop := ∀ {K : Type u} [Field K] [Algebra k K] (S : Scheme.{u}) [IsIntegral S] (M : SeparatedModel S vk K)
+  (I : S.IdealSheafData) (U : S.affineOpens) (hη : genericPoint S ∈ (U : S.Opens)) (x : S), x ∈ (U : S.Opens) →
+  M.idealOfIdealSheaf I (M.stalkSubalgebra x) = span (M.stalkSubalgebra x) (SectionsImage.sectionsToField M (U : S.Opens) hη '' (I.ideal U : Set Γ(S, (U : S.Opens))))
+
+end Desingularization.SemistableReduction.BlowupModels.NormalizedBlowupChart

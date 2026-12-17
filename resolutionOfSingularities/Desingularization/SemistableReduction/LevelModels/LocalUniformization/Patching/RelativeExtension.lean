@@ -1,0 +1,5 @@
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.Patching.RelativeExtensionCriteria
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.Patching.GermFilling
+namespace Desingularization.SemistableReduction.TerminalPresentations.ValuationSpaceFamilies.FamilyOfValuationSpaces
+theorem relativeExtensionOfInduction (Ω : FamilyOfValuationSpaces) : Ω.RelativeExtensionOfInduction := relativeExtensionOfInduction_of_fillsCubeNearClass Ω fun X D => PointwiseModelSystem.toGerm_fill_of_rankLe (Ω.G X) D
+end Desingularization.SemistableReduction.TerminalPresentations.ValuationSpaceFamilies.FamilyOfValuationSpaces

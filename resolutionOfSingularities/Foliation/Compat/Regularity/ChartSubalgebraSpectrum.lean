@@ -1,0 +1,8 @@
+import Foliation.Compat.Regularity.ChartSubalgebra
+import Desingularization.SemistableReduction.FunctionFieldModels.ChartSubalgebraSpectrum
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

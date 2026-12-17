@@ -1,0 +1,8 @@
+import Foliation.Compat.Families.CoeffSpanGroupLaw
+import Desingularization.SemistableReduction.SeriesFamilies.CoeffSpanComposeList
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

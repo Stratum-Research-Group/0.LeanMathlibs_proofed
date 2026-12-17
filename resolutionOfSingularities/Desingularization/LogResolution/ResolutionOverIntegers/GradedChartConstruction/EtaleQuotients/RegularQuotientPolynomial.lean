@@ -1,0 +1,19 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.MoveLifts.TransitionMatrices.GradedNaturalPresentation
+import Desingularization.LogResolution.ResolutionOverIntegers.MoveLifts.TransitionMatrices.ZeroSectionQuotient
+import Desingularization.LogResolution.ResolutionOverIntegers.BlowupFlatBaseChange.SmoothIsRegular
+import Desingularization.LogResolution.ResolutionOverIntegers.GradedChartConstruction.BoundaryCharts.QuotientRegularity
+import Desingularization.AlgebraicIndependence.RegularLocalRingQuotient
+import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.AlgebraicPreliminaries.RegularLocalRing
+namespace Desingularization.LogResolution.ExistenceOfResolution.Denominators.RegularQuotients
+
+namespace RegularQuotientByPrime
+
+universe u
+
+variable {kb : Type u} [Field kb]
+
+instance instIsRegularRingOfField : IsRegularRing kb := inferInstance
+
+end RegularQuotientByPrime
+
+end Desingularization.LogResolution.ExistenceOfResolution.Denominators.RegularQuotients

@@ -1,0 +1,10 @@
+import Foliation.AllRanks.Resolution.InvariantOrderWellFounded
+import Foliation.AllRanks.Resolution.RunExistenceAndFreeBasis
+
+universe u
+
+namespace Foliation.AllRanks.Resolution
+
+theorem exists_wellFoundedOn_inv_mem : AnyUniverse.InvariantValuesWellOrdered.{u} := InvariantOrder.invariantValuesWellOrdered_of_contactsLeRankAndRunExists ContactStages.contactsLeRankAndRunExists
+
+end Foliation.AllRanks.Resolution

@@ -1,0 +1,25 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.RegularityOfSncCharts
+import Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.RegularStalkImage
+import Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.SchemeComparisonDefs
+import Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.StrictNormalCrossingsRegularity
+import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionOverPerfectFields.ResolutionOverBases
+namespace Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.StrictNormalCrossingsRegularitySupplement
+open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
+section
+universe u
+
+section
+
+end
+
+section
+variable (p : ℕ) [Fact p.Prime]
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.StrictNormalCrossings.isNoetherianRing_intLocalizationAtPrime : IsNoetherianRing (_root_.Desingularization.LogResolution.ExistenceOfResolution.intLocalizationAtPrime.{u} p) :=
+  IsLocalization.isNoetherianRing (_root_.Desingularization.LogResolution.ExistenceOfResolution.intPrimeToSubmonoid.{u} p) (_root_.Desingularization.LogResolution.ExistenceOfResolution.intLocalizationAtPrime.{u} p)
+    (isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm)
+
+end
+end
+
+end Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.StrictNormalCrossingsRegularitySupplement

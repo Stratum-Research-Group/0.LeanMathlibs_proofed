@@ -1,0 +1,9 @@
+import Desingularization.SemistableReduction.GoodModels.GoodModelOfToricLogResolution
+import Desingularization.SemistableReduction.GoodModels.LogSmoothCoordinates.LogCoordinatesOfToricModel
+
+universe u
+namespace Desingularization.SemistableReduction.LevelIdeals.ResidueCharZero
+
+theorem goodModel : GoodNormalizedBlowupOfLocallyToricModel.{u} := goodModel_of_toricLogResolution exists_logCoordinates_of_toricModel
+
+end Desingularization.SemistableReduction.LevelIdeals.ResidueCharZero

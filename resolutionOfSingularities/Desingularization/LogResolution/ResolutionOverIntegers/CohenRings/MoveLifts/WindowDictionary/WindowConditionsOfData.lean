@@ -1,0 +1,14 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.MoveLifts.WindowDictionary.WindowPropositionOfConditions
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.MoveLifts.WindowDictionary.PowerWindowSupremumBound
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.MoveLifts.WindowDictionary.WindowWeakPrincipalization
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.MoveLifts.WindowDictionary.WindowPrincipalization
+namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer
+
+open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames
+
+universe u
+
+theorem windowConditionsOfWindowData (Λ : Type u) [CommRing Λ] (κ : Type u) [Field κ] [Desingularization.LogResolution.FFiniteCharPos κ] : WindowConditionsOfWindowData Λ κ :=
+  windowConditionsOfWindowData_of_powerDictionary Λ κ (windowSupBoundOfPowerDictionary Λ) (windowWeakPrincipalizationOfPowerDictionary Λ) (windowPrincipalizationOfPowerDictionary Λ)
+
+end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer

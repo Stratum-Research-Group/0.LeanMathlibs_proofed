@@ -1,0 +1,23 @@
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.LocalUniformization.HenselianFunctions.UniformlyCloseTheta
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.ThetaAdditivityOfNear
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.ThetaAdditiveNearOfUniformCloseness
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HahnSeriesFields.LargeCompleteHahnField
+open IntermediateField
+open scoped NNReal
+universe u
+namespace Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.ValuationAtlases.CompatibleFamilies.UniformlyCloseInHahnField
+open Desingularization.SemistableReduction.TerminalPresentations.ValuationChartsAndHenselization
+
+theorem thetaAdditivityUnderHypotheses_of_uniformlyClose (hHahnFieldIsLargeAndComplete : Desingularization.SemistableReduction.TerminalPresentations.AbsorbingWords.HahnFieldIsLargeAndComplete.{u})
+    (hDv : Desingularization.SemistableReduction.LevelSubrings.ForallHahnGround.{u} fun _ _ gr κ _ _ _ _ => Desingularization.SemistableReduction.TerminalPresentations.ValuationCharts.DivisorOfMonomialIsMonomial gr.Eb (Desingularization.SemistableReduction.TerminalPresentations.AbsorbingWords.RealHahnSeriesField κ) (Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.normValuation _))
+    (hUniformlyCloseInHahnField : Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.CompatibleFamilies.UniformlyCloseInHahnField.UniformlyCloseInHahnField.{u}) : Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.CompatibleFamilies.ThetaAdditivityUnderHypotheses.{u} := by
+  intro kk _ _ gr κ _ _ _ _ p _ _ hrk hH K₀ j T N n nA a FF ℓA X Y H
+  obtain ⟨hBig, hCS⟩ := hHahnFieldIsLargeAndComplete kk gr κ p hrk hH
+  haveI : IsAlgClosed gr.Eb := gr.ground.1
+  have := hCS
+  have : IsAlgClosed (Desingularization.SemistableReduction.TerminalPresentations.AbsorbingWords.RealHahnSeriesField κ) := Desingularization.SemistableReduction.TerminalPresentations.AbsorbingWords.hahnField_isAlgClosed κ
+  have hC := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.ValuationAtlases.CompatibleFamilies.UniformlyCloseInHahnField.forallHahnGround_nearPointUniformlyClose hHahnFieldIsLargeAndComplete hDv hUniformlyCloseInHahnField (Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.ValuationAtlases.CompatibleFamilies.UniformlyCloseInHahnField.hasMonomialLocalUniformizationImage_of_largeAndComplete hHahnFieldIsLargeAndComplete hDv) kk gr κ p hrk hH K₀ j T N n nA a FF ℓA X Y H
+  exact Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.CompatibleFamilies.UniformlyCloseInHahnField.thetaAdditivity_of_thetaAdditiveNear hBig Y H.preserves_center_lowers_corank H.moves_points_over_valuation H.ga (Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.CompatibleFamilies.UniformlyCloseInHahnField.thetaNearPushedPoint_of_nearPointUniformlyClose hBig Y H.preserves_center_lowers_corank H.ga hC)
+    (Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.CompatibleFamilies.UniformlyCloseInHahnField.thetaAdditiveNear_of_nearPointUniformlyClose hBig Y H.preserves_center_lowers_corank H.moves_points_over_valuation H.ga hC)
+
+end Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.ValuationAtlases.CompatibleFamilies.UniformlyCloseInHahnField

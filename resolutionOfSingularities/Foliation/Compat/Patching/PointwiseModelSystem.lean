@@ -1,0 +1,11 @@
+import Foliation.Compat.Patching.UniformizationGerms
+import Desingularization.CubePatching.PointwiseModelSystem
+import Batteries.Tactic.Alias
+import Desingularization.CubePatching.PointwiseToGerm
+import Desingularization.SemistableReduction.Patching.CubeFilling
+import Desingularization.SemistableReduction.Patching.EquivalenceLocus
+
+set_option autoImplicit false
+noncomputable section
+
+end

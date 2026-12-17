@@ -1,0 +1,58 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.RelativeChartDistance
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.JacobianDeterminantSubstitution
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.LaurentGenericPoint
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.OpenBallLogCoordinates
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.IntegralClosureLifts
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.PowerSeriesLiftOfQuotient
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.RegularQuotient
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.UntiltPropositions
+import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionOverPerfectFields.Basic
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.WittVector.Basic
+import Mathlib.Algebra.MonoidAlgebra.Defs
+import Mathlib.RingTheory.Localization.AtPrime.Basic
+import Mathlib.RingTheory.Ideal.Cotangent
+import Mathlib.Algebra.MvPolynomial.PDeriv
+import Mathlib.Algebra.MvPolynomial.Expand
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Desingularization.LogResolution.ResolutionOverIntegers.BlowupFlatBaseChange.JacobianCotangentIndependence
+import Mathlib
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.DerivationCriterionCharP
+import Mathlib.FieldTheory.Finite.Polynomial
+import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
+import Mathlib.RingTheory.Polynomial.Basic
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.RegularLocusOpen
+import Desingularization.LogResolution.ResolutionOverIntegers.BlowupFlatBaseChange.SmoothLocusRegularStalk
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.BallTransportProperties
+import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
+import Mathlib.RingTheory.Localization.FractionRing
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.JacobianBallPoint
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.BallPointTheorems
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.GaussNormLaurent
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.SeminormPointProperties
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.PolynomialGaussNormSup
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.RelativeLogChart
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.UntiltFieldRing
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.AugmentationIdealQuotient
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.UntiltNormTheorems
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.JacobianCriterionCharZero
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.JacobianCriterionCharP
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.JacobianIdealOpenLocus
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.RegularLocusOpenFiniteType
+namespace Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties
+
+open Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart
+
+theorem regularLocusIsOpen_ring_of_badClosure (hb : PDerivationMinorsVanishOfSpecialization) : RegularLocusOpenOfFiniteTypeInt :=
+  regularLocus_isOpen_of_regularQuotient isRegularLocalRing_quotient_iff (independentLocusOpen_of_charZero_of_charP jacobianCriterion_of_charZero jacobianCriterion_of_charP hb)
+
+universe u v' w
+
+variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
+  (V : PerfectCompleteValuation p O) (n : ℕ)
+
+theorem jacDetSubstEqMul : JacDetSubstEqMul (p := p) (O := O) n := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.jacDetSubstEqMul n
+
+theorem integralClosureLiftsToQuotient : IntegralClosureLiftsToQuotient V n := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.integralClosureLiftsToQuotient V n
+
+end Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties

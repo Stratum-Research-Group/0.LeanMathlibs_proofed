@@ -1,0 +1,19 @@
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.StrictChartExistence.Assembly
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.StrictChartExistence.GermCharts
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.StrictChartExistence.GermChartsFromRingCharts
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.StrictChartExistence.GermRingCharts
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.StrictCharts.ChartExistenceCondition
+namespace Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.StrictChartExistence.ChartsFromGermShrinking
+universe u
+
+section
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.StrictChartExistence.germ_charts_exist (p : ℕ) [Fact p.Prime] : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.StrictChartExistence.GermCharts.{u} p := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.StrictChartExistence.germ_charts_of_germ_ring_charts p (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.StrictChartExistence.germ_ring_charts p)
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.StrictChartExistence.strict_charts_of_local_charts_of_germ_shrinking (p : ℕ) [Fact p.Prime] (ha : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.StrictChartExistence.LocalizedCharts.{u} p) (hb : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.StrictChartExistence.GermShrinking.{u} p) :
+    _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.StrictCharts.StrictChartCoresExist.{u} p :=
+  _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.StrictChartExistence.strict_charts_of_parts p ha hb (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.StrictChartExistence.germ_charts_exist p)
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.StrictChartExistence.ChartsFromGermShrinking

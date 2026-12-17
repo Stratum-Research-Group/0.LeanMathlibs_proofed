@@ -1,0 +1,79 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
+import Desingularization.LogResolution.StableChartRefinement.AdditiveSystemClosure
+open Set MvPolynomial IntermediateField
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.PushedBall.PushedFamilies.GenericSolutions.GaussBound
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.PushedBall Desingularization.HenselianFunctions
+
+section
+variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] {k : Type u} [Field k] [Algebra k Ω]
+variable {κg : Subfield Ω}
+variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
+  {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA}
+
+theorem gaussBound_normalizedParameter_topologicalClosure [CompleteSpace Ω] (Y : PushedValuation X) (P : MvPolynomial (Fin X.e) (DerivationExtension.topologicalClosure (adjoinTuple K a)))
+    (d : Fin X.e →₀ ℕ) :
+    ‖((DerivationExtension.topologicalClosure (adjoinTuple K a)).val : DerivationExtension.topologicalClosure (adjoinTuple K a) →+* Ω) (P.coeff d)‖ * ∏ i, ((Y.ru⁻¹ : ℝ≥0) : ℝ) ^ d i ≤
+      ‖eval₂ ((DerivationExtension.topologicalClosure (adjoinTuple K a)).val : DerivationExtension.topologicalClosure (adjoinTuple K a) →+* Ω) (normalizedParameter Y) P‖ := by
+  have hG := isGaussTuple_normalizedParameter Y
+  have h := Desingularization.LogResolution.AdditiveWords.SurfaceSubstitution.norm_coeff_mul_prod_pow_le_norm_eval_of_mem_closure hG (fun _ => inv_pos.2 Y.ru_pos)
+    (map ((DerivationExtension.topologicalClosure (adjoinTuple K a)).val : DerivationExtension.topologicalClosure (adjoinTuple K a) →+* Ω) P) (fun d => by rw [coeff_map]; exact (P.coeff d).2) d
+  rw [coeff_map, eval_map] at h
+  have hn : ∀ i, ‖normalizedParameter Y i‖ = ((Y.ru⁻¹ : ℝ≥0) : ℝ) := fun i => by rw [← coe_nnnorm, nnnorm_normalizedParameter_eq]
+  rw [norm_prod] at h
+  simpa [norm_pow, hn] using h
+
+theorem isGaussTuple_of_gaussBound {L E : IntermediateField k Ω} (ρ : L →ₐ[k] Ω) (hρ : ∀ x, ρ x ∈ E) {e : ℕ}
+    {s : Fin e → Ω} {R : ℝ≥0} (hs : ∀ i, ‖s i‖ ≤ R)
+    (hG : ∀ (P : MvPolynomial (Fin e) E) d,
+      ‖(E.val : E →+* Ω) (P.coeff d)‖ * ∏ i, (R : ℝ) ^ d i ≤ ‖eval₂ (E.val : E →+* Ω) s P‖) :
+    IsGaussTuple (normValuation Ω) ρ s (fun _ => R) := by
+  have hsn : ∀ i, ‖s i‖ = R := fun i => by
+    refine le_antisymm (hs i) ?_
+    have h := hG (X i) (Finsupp.single i 1)
+    have e1 : ∏ j, (R : ℝ) ^ (Finsupp.single i 1 : Fin e →₀ ℕ) j = R := by
+      rw [Finset.prod_eq_single i (fun j _ hj => by simp [Finsupp.single_apply, Ne.symm hj])
+        (by simp)]
+      simp
+    rw [e1, coeff_X, if_pos rfl, eval₂_X, map_one, norm_one, one_mul] at h
+    exact h
+  refine Desingularization.LogResolution.AdditiveWords.GaussTupleEvaluation.isGaussTuple_of_norm hsn fun P d => ?_
+  obtain ⟨P', hP'⟩ := PushedPoint.exists_map_eq_of_coeff_mem (K := E) (map (ρ : L →+* Ω) P) (fun d => by rw [coeff_map]; exact hρ _)
+  have h := hG P' d
+  have e1 : (E.val : E →+* Ω) (P'.coeff d) = ρ (P.coeff d) := by
+    have := congrArg (coeff d) hP'; rw [coeff_map, coeff_map] at this; exact this
+  have e2 : eval₂ (E.val : E →+* Ω) s P' = eval₂ (ρ : L →+* Ω) s P := by
+    rw [← eval_map, hP', eval_map]
+  rw [e1, e2] at h
+  rw [norm_prod]
+  simpa [norm_pow, hsn] using h
+
+theorem additiveSystemValue_eq_leading_add_lower (p D : ℕ) {e : ℕ} (ψ : Fin e ⊕ Fin e → Polynomial Ω) (hdeg : ∀ j, (ψ j).natDegree ≤ D)
+    (c : Ω → Ω) (hc0 : c 0 = 0) (s s' : Fin e → Ω) :
+    additiveSystemValue p ψ c s s' = ∑ j, c ((ψ (Sum.inl j)).coeff D) * s j ^ p ^ D +
+      ∑ j, c ((ψ (Sum.inr j)).coeff D) * s' j ^ p ^ D +
+      ∑ j, ∑ i ∈ Finset.range D, c ((ψ j).coeff i) * Sum.elim s s' j ^ p ^ i := by
+  unfold additiveSystemValue
+  have h : ∀ j, (ψ j).sum (fun i z => c z * Sum.elim s s' j ^ p ^ i) =
+      ∑ i ∈ Finset.range (D + 1), c ((ψ j).coeff i) * Sum.elim s s' j ^ p ^ i := fun j =>
+    Polynomial.sum_over_range' _ (fun n => by simp [hc0]) (D + 1) (Nat.lt_succ_of_le (hdeg j))
+  simp_rw [h, Finset.sum_range_succ, Finset.sum_add_distrib, Fintype.sum_sum_type]
+  simp only [Sum.elim_inl, Sum.elim_inr]
+  ring
+
+theorem norm_sum_range_lower_terms_lt_pow {p D e : ℕ} (hp : 1 < p) {R : ℝ} (hR : 1 < R) (ψ : Fin e ⊕ Fin e → Polynomial Ω) (c : Ω → Ω)
+    (hc : ∀ j i, ‖c ((ψ j).coeff i)‖ ≤ 1) (x : Fin e ⊕ Fin e → Ω) (hx : ∀ j, ‖x j‖ ≤ R) :
+    ‖∑ j, ∑ i ∈ Finset.range D, c ((ψ j).coeff i) * x j ^ p ^ i‖ < R ^ p ^ D := by
+  have hpos : 0 < R ^ p ^ D := pow_pos (by linarith) _
+  refine norm_sum_lt_of_forall_norm_lt _ _ hpos fun j _ => norm_sum_lt_of_forall_norm_lt _ _ hpos fun i hi => ?_
+  rw [norm_mul, norm_pow]
+  have h1 : ‖x j‖ ^ p ^ i ≤ R ^ p ^ i := pow_le_pow_left₀ (norm_nonneg _) (hx j) _
+  have h2 : R ^ p ^ i < R ^ p ^ D :=
+    pow_lt_pow_right₀ hR (Nat.pow_lt_pow_right hp (Finset.mem_range.1 hi))
+  calc ‖c ((ψ j).coeff i)‖ * ‖x j‖ ^ p ^ i ≤ 1 * R ^ p ^ i :=
+        mul_le_mul (hc j i) h1 (by positivity) zero_le_one
+    _ < R ^ p ^ D := by rw [one_mul]; exact h2
+
+end
+end Desingularization.LogResolution.PushedBall.PushedFamilies.GenericSolutions.GaussBound

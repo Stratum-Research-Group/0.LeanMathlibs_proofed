@@ -1,0 +1,28 @@
+import Desingularization.WeakFactorization.ToricTowers.TwistIdeals
+import Desingularization.WeakFactorization.DegreeIdealCoherence.CoherenceOfDegreeIdeals
+import Desingularization.WeakFactorization.WallCharts.ToricLogCharts.BasisMonomials
+import Desingularization.WeakFactorization.WallCharts.LocalWallIdeals
+import Desingularization.WeakFactorization.TorusChart.WeightedMonomialStage
+import Desingularization.SemistableReduction.FunctionFieldModels.BirationalModelPropertiesSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.FunctionFieldModelSupplement
+import Desingularization.SemistableReduction.LocalMonomialization.MonomializationReductionsSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.CloseUpSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.GoodLocusPropertiesSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.IdealSheafBasicsSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.LocallyGeneratedIdealsSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.LogChartLocalPropertiesSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.SncOfEtaleLogChartSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.ValuativeBlowupPropertiesSupplement
+import Desingularization.StatementDefinitionsSupplement
+namespace Desingularization.WeakFactorization.ToricTowers
+
+universe u
+
+theorem graded_ideal_is_ideal_sheaf (k : Type u) [Field k] [PerfectField k] : Desingularization.WeakFactorization.ToricTowers.GradedIdealIsIdealSheaf k := by
+  exact graded_ideal_is_ideal_sheaf_of k (degreeIdeals_coherent k) (WallCharts.wall_ideal_local_toric k)
+
+theorem twist_ideal_is_local (k : Type u) [Field k] [PerfectField k] : Desingularization.WeakFactorization.ToricTowers.WeightedIdealLocallyPrincipal k := by
+  exact twist_ideal_is_local_of k (degreeIdeals_coherent k) (WallCharts.wall_ideal_local_toric k)
+    (WallCharts.ToricLogCharts.toric_chart_of_isChartAt k) (TorusChart.weighted_monomial_stage k)
+
+end Desingularization.WeakFactorization.ToricTowers

@@ -1,0 +1,13 @@
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ComparisonAmpleness.Birationality
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ComparisonAmpleness.Defs
+namespace Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ComparisonBirationality.Basic
+universe u
+
+section
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ComparisonBirationality.comparisonMapBirational (p : ℕ) [Fact p.Prime] : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ComparisonAmpleness.ComparisonMapBirational.{u} p :=
+  _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ComparisonAmpleness.comparisonMapBirational p
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ComparisonBirationality.Basic

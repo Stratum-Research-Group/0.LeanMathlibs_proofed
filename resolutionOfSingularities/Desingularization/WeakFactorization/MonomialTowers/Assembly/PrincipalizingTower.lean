@@ -1,0 +1,98 @@
+import Desingularization.WeakFactorization.MonomialTowers.InvariantRounds.NonemptyResidualRound
+import Desingularization.WeakFactorization.MonomialTowers.InvariantRounds.ResidualRound.Stages
+import Desingularization.WeakFactorization.MonomialTowers.InvariantRounds.ResidualRound.GloballyMonomial
+import Desingularization.WeakFactorization.MonomialTowers.InvariantRounds.FromIntrinsicExponents
+import Desingularization.WeakFactorization.MonomialTowers.InvariantRounds.OpenRhoLocus
+import Desingularization.WeakFactorization.Principalization.OrderReduction.CenterBlowup.CenterConditions
+import Desingularization.WeakFactorization.Principalization.OrderReduction.CenterBlowup.GenericPointExistence
+import Desingularization.WeakFactorization.MonomialTowers.TowerComposition.PrincipalizingFamilies
+import Desingularization.WeakFactorization.MonomialTowers.TowerComposition.LinksToPrincipalization
+import Desingularization.WeakFactorization.MonomialTowers.MonomialIdealSums.MonomialIdealSums
+import Desingularization.WeakFactorization.MonomialTowers.ZigzagOfPermissibleTower
+import Desingularization.WeakFactorization.MonomialTowers.RhoLowerBound
+import Desingularization.WeakFactorization.MonomialTowers.TowerAppend
+import Desingularization.WeakFactorization.MonomialTowers.LogMonomialPersistence
+import Desingularization.WeakFactorization.LogChartChanges.AfterCoordinateBlowup
+import Desingularization.WeakFactorization.LogChartChanges.PermissibleBlowupSnc
+import Desingularization.WeakFactorization.MonomialTowers.TowerComposition.MonomialHullPresentation
+import Desingularization.WeakFactorization.MonomialTowers.InvariantRounds.IntrinsicResidualExponents
+import Desingularization.WeakFactorization.MonomialTowers.MonomialIdealPairs.PairPrincipalization
+import Desingularization.WeakFactorization.MonomialTowers.GlobalMonomials.AffineChartGenerators
+import Desingularization.WeakFactorization.MonomialTowers.GlobalMonomials.FromLocalGenerators
+import Desingularization.WeakFactorization.MonomialTowers.InvariantRounds.ResidualPrincipal
+import Desingularization.WeakFactorization.Principalization.OrderReduction.CenterBlowup.RoundFromInvariantDrop
+import Desingularization.WeakFactorization.Principalization.OrderReduction.CenterBlowup.Transform.PreservedHypotheses
+import Desingularization.WeakFactorization.MonomialTowers.InvariantRounds.ResidualStep
+import Desingularization.HironakaResolution.Schemes.IdealSheafDataSupplement
+import Desingularization.LogResolution.FunctionFieldModels.CotangentRankSupplement
+import Desingularization.LogResolution.NormalizedBlowupResolution.ChartIdealBoundsSupplement
+import Desingularization.SemistableReduction.ComponentBlowups.ComponentDecompositionSupplement
+import Desingularization.SemistableReduction.ComponentBlowups.ConductorSupplement
+import Desingularization.SemistableReduction.ComponentBlowups.NormalizationGeneratorsSupplement
+import Desingularization.SemistableReduction.ComponentBlowups.NormalizationIdealConditionsSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.BirationalModelPropertiesSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.BirationalModelSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.BlowupDominationSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.FunctionFieldModelSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.IntegrallyClosedStalkSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.NormalizationFiniteSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.NormalizationModelSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.NormalizationMorphismSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.NormalizeIntegralSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.NormalizedBlowupNormalizationSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.PrincipalBlowupDominationSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.ProjectiveModelSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.RealValuationCenterSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.RegularParametersSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.SectionsSubalgebraChartSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.SpecSubalgebraMorphismSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.StalkSubalgebraFractionFieldSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.StalkSubalgebraLocalRingSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.StalkSubalgebraSpecializationSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.ValuativeSeparatednessSupplement
+import Desingularization.SemistableReduction.LocalMonomialization.MonomializationReductionsSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.CloseUpSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.DvrNonunitRadicalSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.GoodLocusPropertiesSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.IdealSheafBasicsSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.LocallyGeneratedIdealsSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.LogChartLocalPropertiesSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.SncOfEtaleLogChartSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.StratumOrdersSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.ValuativeBlowupPropertiesSupplement
+import Desingularization.StatementDefinitionsSupplement
+namespace Desingularization.WeakFactorization.MonomialTowers.Assembly
+open Desingularization.WeakFactorization.MonomialTowers Desingularization.WeakFactorization.MonomialTowers.InvariantRounds
+
+universe u
+
+variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
+
+theorem exists_principalizing_tower_of_multiplicity_drop (hRM : _root_.Desingularization.WeakFactorization.Principalization.OrderReduction.CenterBlowup.InvariantDropsAfterBlowup k) : MonomializationTower' k := by
+  have hNS : ResidualSpansUnderBlowup k := residual_step k
+  have hRU : _root_.Desingularization.WeakFactorization.Principalization.OrderReduction.CenterBlowup.HypothesesPreservedByBlowup k := _root_.Desingularization.WeakFactorization.Principalization.OrderReduction.CenterBlowup.Transform.hypotheses_preserved_by_blowup k
+  have hN : ResidualExponentsIntrinsic k := residual_exponents_intrinsic
+  have hP : PermissibleBlowup k := Desingularization.WeakFactorization.LogChartChanges.snc_normalizedBlowup_of_permissible k
+  have hCC : CoordinateChart' k := Desingularization.WeakFactorization.LogChartChanges.exists_log_coordinates_after_coordinate_blowup k
+  have hM2 : MonomialPairPrincipalizable k := monomial_pair_principalization_of_charts k hP hCC
+  have hMGI : MonomialIdealDecomposition k := GlobalMonomials.exists_principal_monomial_families_of_isMonomialIdeal k
+  have hL : LogMonomialPersists k := logMonomial_persists_of_charts k hCC hP
+  have hT : TowerConcatenation k := exists_blowupTower_append k
+  have hMS : MonomialSum k := MonomialIdealSums.monomial_sum_of_pair k hP hT hM2
+  have hLP : LogPrincipalMonomial k := TowerComposition.exists_tower_principalizing_monomialHull hMGI hP hCC hMS hL hT
+  have hE : MonomialHullEq k := TowerComposition.monomialHull_eq_span_presentation
+  have hRB : OrderBound k := rhoLowerBound_le_trdeg k
+  have hC0 : RoundMakingResidualNonempty k := roundMakingResidualNonempty_of_intrinsic k hN
+  have hNNb : RoundMakingResidualPrincipal k := roundMakingResidualPrincipal_of_persistence hMS hL hNS
+  have hMu : ResidualMeasureFinite k := round_invariant_of_intrinsic_exponents k hN
+  have hCb : RoundDecreasingResidualMeasure k := _root_.Desingularization.WeakFactorization.Principalization.OrderReduction.CenterBlowup.round_of_transform_invariant_drop k hRU hRM
+  have hR' : LogMonomialRound' k := logPrincipalizationRound_of_rounds hT hC0 hNNb hMu hCb
+  exact TowerComposition.principalization_lemma_of_links k hE hP hL hCC hMS hLP hR' hRB hT
+
+theorem zigzag_of_tower : ∀ (K : Type u) [Field K] [Algebra k K] (Y : Desingularization.LogRegularModels.Model k K) (I : Desingularization.LogRegularModels.IdealSheaf k K)
+    (X : Desingularization.LogRegularModels.Model k K) (π : Desingularization.LogRegularModels.IdealSheaf k K) (T : BlowupTower X π), Desingularization.LogRegularModels.IsNormalVariety Y → Desingularization.LogRegularModels.IsCoherentIdeal Y I →
+    Desingularization.WeakFactorization.IsModel Y I X → SncSpace X π →
+    (∀ i : Fin T.length, Desingularization.LogResolution.RegularSystemMonomials.OneMemOfOneMem (T.spaces i.castSucc) (Desingularization.LogRegularModels.pullback Y I) (T.centers i)) → Desingularization.WeakFactorization.Zigzag Y I X T.last :=
+  zigzag_of_permissible_tower k (Desingularization.WeakFactorization.LogChartChanges.snc_normalizedBlowup_of_permissible k)
+
+end Desingularization.WeakFactorization.MonomialTowers.Assembly

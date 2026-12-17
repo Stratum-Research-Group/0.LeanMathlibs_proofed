@@ -1,0 +1,35 @@
+import Desingularization.WeakFactorization.Fans.Cobordism.ConeProperties
+import Desingularization.WeakFactorization.Fans.Cobordism.UpperHeight
+import Desingularization.WeakFactorization.Fans.Cobordism.Faces
+import Desingularization.WeakFactorization.Fans.Cobordism.Primitivity
+import Desingularization.WeakFactorization.Fans.Cobordism.LinearIndependence
+import Desingularization.WeakFactorization.Fans.Cobordism.MaximalConeExtension
+import Desingularization.WeakFactorization.Fans.Cobordism.FaceIntersections
+import Desingularization.WeakFactorization.Fans.Cobordism.ConvexHeightBase
+import Desingularization.WeakFactorization.Fans.Cobordism.SupportCharacterization
+import Desingularization.WeakFactorization.Fans.Cobordism.LowerFaces
+import Desingularization.WeakFactorization.Fans.Cobordism.UpperFaces
+import Desingularization.WeakFactorization.Fans.Cobordism.IsToricCobordism
+import Desingularization.StatementDefinitionsSupplement
+namespace Desingularization.WeakFactorization.Fans.Cobordism
+
+theorem cobordismConesMeetInFaces : CobordismConesMeetInFaces := by
+  exact cobordismConesMeetInFaces_of existsConvexHeightBase cobordismConesLinearIndependent
+    (extendsToMaximalCone_of_cover refinementCoversCones upperHeightIntegralOnRays)
+
+theorem supportCharacterization : SupportCharacterization := by
+  exact supportCharacterization_of refinementCoversCones upperHeightIntegralOnRays upperHeightConcave
+
+theorem cobordismCones_isToricCobordism : CobordismConesIsToricCobordism := by
+  exact cobordismCones_isToricCobordism_of supportCharacterization
+    (lowerFacesCharacterization_of supportCharacterization upperHeightIntegralOnRays)
+    (upperFacesCharacterization_of supportCharacterization upperHeightIntegralOnRays
+      upperHeightConcave refinementCoversCones)
+    upperHeightIntegralOnRays upperHeightConcave refinementCoversCones
+
+theorem exists_projective_cobordism_of_isProjective (hpc : CobordismConesIsProjective) : CobordismOfProjective := by
+  exact exists_projective_cobordism_of_cone_properties cobordismConesClosedUnderFaces
+    cobordismConesLinearIndependent cobordismConesPrimitive cobordismConesMeetInFaces
+    cobordismCones_isToricCobordism hpc
+
+end Desingularization.WeakFactorization.Fans.Cobordism

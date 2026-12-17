@@ -1,0 +1,8 @@
+import Foliation.Compat.Families.SeriesOverSubalgebra
+import Desingularization.SemistableReduction.SeriesFamilies.FlatSeriesOfEtale
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

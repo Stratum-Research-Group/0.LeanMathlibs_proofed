@@ -1,0 +1,8 @@
+import Foliation.Curves.GlobalStep.DerivationPowersAndDescent
+import Foliation.Curves.GlobalStep.ChartRingPreserved
+
+namespace Foliation.Curves.GlobalStep
+
+theorem rootScaledDerivationIteratePowMem_descent_smallestIdealStableUnderScaledDerivation_quotientChartScaledDerivationStable : RootScaledDerivationIteratePowMem ∧ IteratedDerivationIdealChainStabilizes ∧ SmallestIdealStableUnderScaledDerivation ∧ QuotientChartScaledDerivationStable := ⟨rootScaledDerivationIteratePowMem, derivationIdealChain_stabilises, smallestIdealStableUnderScaledDerivation, quotientChartScaledDerivationStable⟩
+
+end Foliation.Curves.GlobalStep

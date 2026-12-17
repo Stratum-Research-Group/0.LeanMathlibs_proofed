@@ -1,0 +1,146 @@
+import Desingularization.SemistableReduction.ValuedFields.ClosedLoci.NormalizedData
+open MvPowerSeries Desingularization.SemistableReduction.RegularModels.AdditiveCurves Desingularization.SemistableReduction.RegularModels.AdditiveCurves.SeriesComposition Filter Topology
+
+universe u
+namespace Desingularization.SemistableReduction.RegularModels.HullDynamics.HullEndomorphisms
+
+variable {P : Type u} [NormedField P] [IsUltrametricDist P] {m : ℕ}
+
+lemma exists_restrict_of_approximation [CompleteSpace P] {hv : Fin m → MvPowerSeries (Fin m) P} (h : NormalizedData hv)
+    (hc : cellwiseInduction hv) {x : MvPowerSeries (Fin m) P} (hx : Desingularization.SemistableReduction.RegularModels.AdditiveCurves.IsBounded x)
+    (ha : ∀ ε : ℝ, 0 < ε → ∃ G : MvPolynomial (Fin m) P, supNorm (x - MvPolynomial.aeval hv G) < ε) :
+    ∃ f : MvPowerSeries (Fin m) P, Desingularization.SemistableReduction.RegularModels.AdditiveCurves.IsRestricted f ∧ subst hv f = x := by
+  classical
+  choose G hG using fun n : ℕ => ha (1 / ((n : ℝ) + 1)) Nat.one_div_pos_of_nat
+  have bA : ∀ n, Desingularization.SemistableReduction.RegularModels.AdditiveCurves.IsBounded (MvPolynomial.aeval hv (G n)) := fun n => by
+    rw [← subst_coe]; exact h.isBounded_subst (isBounded_of_restrict (restrict_coe _))
+  have hcd : ∀ n k I, n ≤ k → ‖(G k).coeff I - (G n).coeff I‖ ≤ 1 / ((n : ℝ) + 1) := by
+    intro n k I hnk
+    have e1 := gaussNorm_polynomial h hc (G k - G n) I
+    rw [MvPolynomial.coeff_sub] at e1
+    refine e1.trans ?_
+    rw [subst_coe, map_sub]
+    have : MvPolynomial.aeval hv (G k) - MvPolynomial.aeval hv (G n) =
+        (x - MvPolynomial.aeval hv (G n)) - (x - MvPolynomial.aeval hv (G k)) := by ring
+    rw [this]
+    exact (supNorm_sub_le (hasBoundedCoeffs_sub hx (bA n)) (hasBoundedCoeffs_sub hx (bA k))).trans
+      (max_le (hG n).le ((hG k).le.trans (Nat.one_div_le_one_div hnk)))
+  have hcs : ∀ I, CauchySeq fun n => (G n).coeff I := by
+    intro I
+    rw [Metric.cauchySeq_iff']
+    intro ε hε
+    obtain ⟨N, hN⟩ := exists_nat_one_div_lt hε
+    exact ⟨N, fun n hn => by rw [dist_eq_norm]; exact (hcd N n I hn).trans_lt hN⟩
+  choose c hc' using fun I => cauchySeq_tendsto_of_complete (hcs I)
+  let f : MvPowerSeries (Fin m) P := fun I => c I
+  have hfc : ∀ I, coeff I f = c I := fun I => rfl
+  have hfn : ∀ n I, ‖c I - (G n).coeff I‖ ≤ 1 / ((n : ℝ) + 1) := by
+    intro n I
+    have ht : Tendsto (fun k => ‖(G k).coeff I - (G n).coeff I‖) atTop (𝓝 ‖c I - (G n).coeff I‖) :=
+      ((hc' I).sub_const _).norm
+    exact le_of_tendsto ht (Filter.eventually_atTop.2 ⟨n, fun k hk => hcd n k I hk⟩)
+  have hfr : Desingularization.SemistableReduction.RegularModels.AdditiveCurves.IsRestricted f := fun ε hε => by
+    obtain ⟨N, hN⟩ := exists_nat_one_div_lt hε
+    refine (G N).support.finite_toSet.subset fun I hI => ?_
+    simp only [Set.mem_ofPred_eq, hfc] at hI
+    rw [Finset.mem_coe, MvPolynomial.mem_support_iff]
+    intro h0
+    have := hfn N I
+    rw [h0, sub_zero] at this
+    linarith
+  refine ⟨f, hfr, ?_⟩
+  ext J
+  have key : ∀ n : ℕ, ‖coeff J (subst hv f - x)‖ ≤ 1 / ((n : ℝ) + 1) := by
+    intro n
+    have hd : ∀ I, ‖coeff I (f - (G n : MvPowerSeries (Fin m) P))‖ ≤ 1 / ((n : ℝ) + 1) := fun I => by
+      rw [map_sub, MvPolynomial.coeff_coe, hfc]; exact hfn n I
+    have bd : Desingularization.SemistableReduction.RegularModels.AdditiveCurves.IsBounded (f - (G n : MvPowerSeries (Fin m) P)) := hasBoundedCoeffs_of_le hd
+    have e : subst hv f - x = subst hv (f - (G n : MvPowerSeries (Fin m) P)) -
+        (x - MvPolynomial.aeval hv (G n)) := by
+      rw [subst_sub h.isStandard, subst_coe]; ring
+    rw [e]
+    refine (norm_coeff_le_supNorm (hasBoundedCoeffs_sub (h.isBounded_subst bd) (hasBoundedCoeffs_sub hx (bA n))) J).trans ?_
+    refine (supNorm_sub_le (h.isBounded_subst bd) (hasBoundedCoeffs_sub hx (bA n))).trans (max_le ?_ (hG n).le)
+    exact (h.supNorm_subst_le bd).trans (supNorm_le (by positivity) hd)
+  have h0 : coeff J (subst hv f - x) = 0 := by
+    by_contra hne
+    obtain ⟨N, hN⟩ := exists_nat_one_div_lt (norm_pos_iff.2 hne)
+    linarith [key N]
+  rwa [map_sub, sub_eq_zero] at h0
+
+section
+variable {τ : Fin m → MvPowerSeries (Fin m) P}
+
+lemma constantCoeff_subst (h0 : ∀ l, constantCoeff (τ l) = 0) (f : MvPowerSeries (Fin m) P) :
+    constantCoeff (subst τ f) = constantCoeff f := by
+  classical
+  rw [← comp_eq_subst h0, ← coeff_zero_eq_constantCoeff_apply, coeff_comp,
+    tsum_eq_single 0 (fun I hI => ?_)]
+  · rw [monomialSum_zero, coeff_one, if_pos rfl, mul_one, coeff_zero_eq_constantCoeff_apply]
+  · have hd : (0 : Fin m →₀ ℕ).degree < I.degree := by
+      rw [map_zero]; exact Nat.pos_of_ne_zero (by rwa [Ne, Finsupp.degree_eq_zero_iff])
+    rw [support_monomial h0 I 0 hd, mul_zero]
+
+lemma eq_single_of_degree_one {I : Fin m →₀ ℕ} (hI : I.degree = 1) : ∃ c, I = Finsupp.single c 1 := by
+  classical
+  have hne : I ≠ 0 := by rintro rfl; simp at hI
+  obtain ⟨c, hc⟩ := Finsupp.support_nonempty_iff.2 hne
+  have h1 : I c ≤ 1 := hI ▸ Finsupp.le_degree c I
+  have h2 : I c = 1 := by have := Finsupp.mem_support_iff.1 hc; omega
+  refine ⟨c, ?_⟩
+  have hle : Finsupp.single c 1 ≤ I := by
+    rw [Finsupp.single_le_iff]; omega
+  have hdeg : (I - Finsupp.single c 1).degree = 0 := by
+    have := congrArg Finsupp.degree (tsub_add_cancel_of_le hle)
+    rw [map_add, hI, Finsupp.degree_single] at this
+    omega
+  rw [Finsupp.degree_eq_zero_iff, tsub_eq_zero_iff_le] at hdeg
+  exact le_antisymm hdeg hle
+
+lemma monomialSubst_single (c : Fin m) : monomialSet τ (Finsupp.single c 1) = τ c := by
+  simp [monomialSet, Finsupp.prod_single_index]
+
+lemma coeff_single_subst (h0 : ∀ l, constantCoeff (τ l) = 0) (f : MvPowerSeries (Fin m) P)
+    (b : Fin m) : coeff (Finsupp.single b 1) (subst τ f) =
+      ∑ c, coeff (Finsupp.single c 1) f * coeff (Finsupp.single b 1) (τ c) := by
+  classical
+  have hinj : Function.Injective fun c : Fin m => Finsupp.single c (1 : ℕ) :=
+    Finsupp.single_left_injective one_ne_zero
+  rw [← comp_eq_subst h0, coeff_comp, tsum_eq_sum (s := Finset.univ.image fun c => Finsupp.single c 1)]
+  · rw [Finset.sum_image (fun c _ d _ hcd => hinj hcd)]
+    exact Finset.sum_congr rfl fun c _ => by rw [monomialSubst_single]
+  · intro I hI
+    rcases eq_or_ne I 0 with rfl | hI0
+    · rw [monomialSum_zero, coeff_one, if_neg (by simp), mul_zero]
+    · have hdeg : 1 < I.degree := by
+        rcases Nat.lt_or_ge 1 I.degree with h | h
+        · exact h
+        · exfalso
+          have : I.degree ≠ 0 := by rwa [Ne, Finsupp.degree_eq_zero_iff]
+          obtain ⟨c, rfl⟩ := eq_single_of_degree_one (by omega : I.degree = 1)
+          exact hI (Finset.mem_image.2 ⟨c, Finset.mem_univ _, rfl⟩)
+      rw [support_monomial h0 I _ (by rw [Finsupp.degree_single]; exact hdeg), mul_zero]
+
+lemma subst_linear (h0 : ∀ l, constantCoeff (τ l) = 0) (F : Fin m → MvPowerSeries (Fin m) P) :
+    linearPart (fun a => subst τ (F a)) = linearPart F * linearPart τ := by
+  unfold linearPart
+  rw [← Matrix.det_mul]
+  congr 1
+  ext a b
+  simp only [Matrix.of_apply, Matrix.mul_apply, coeff_single_subst h0]
+
+lemma norm_linear_le (hτ : ∀ l, IntegralityCondition (τ l)) : ‖linearPart τ‖ ≤ 1 := by
+  unfold linearPart
+  rw [Matrix.det_apply']
+  refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun σ _ => ?_
+  rw [norm_mul, norm_prod]
+  have h1 : ‖((Equiv.Perm.sign σ : ℤ) : P)‖ ≤ 1 := by
+    rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> simp [h]
+  have h2 : ∏ i, ‖(Matrix.of fun a b => coeff (Finsupp.single b 1) (τ a)) (σ i) i‖ ≤ 1 :=
+    Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by simpa using hτ (σ i) _
+  calc _ ≤ 1 * 1 := mul_le_mul h1 h2 (Finset.prod_nonneg fun _ _ => norm_nonneg _) zero_le_one
+    _ = 1 := one_mul 1
+
+end
+
+end Desingularization.SemistableReduction.RegularModels.HullDynamics.HullEndomorphisms

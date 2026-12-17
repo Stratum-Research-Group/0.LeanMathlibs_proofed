@@ -1,0 +1,12 @@
+import Desingularization.SemistableReduction.Patching.CentersAndPrincipality
+import Desingularization.FunctorialResolution.BlockChains.Patching.ModelCenter
+import Desingularization.FunctorialResolution.BlockChains.Patching.OpenLoci
+namespace Desingularization.SemistableReduction.Cubes
+universe u
+variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
+
+theorem _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.centerPrincipalityOpennessProperties (L : _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.LocalAlgebraInputs k) : CenterPrincipalityOpennessProperties k :=
+  ⟨_root_.Desingularization.FunctorialResolution.BlockChains.Cubes.existsUnique_isModelCenter L, _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.dominates_iff_isPrincipalAt_of_isModelCenter L, _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.isPrincipalAt_mulIdeal_iff L, _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.isPrincipalAt_of_dominates L, _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.exists_monomial_generator_of_isPrincipalAt L, _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.modelBoundsTaylorNorm_of_isPrincipalAtCenter L, _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.isPrincipalAt_of_idealNorm_pow_mul_eq L, _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.pullback_eq_of_idealNorm_le_of_eq L,
+    _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.pullback_subset_iff_idealNorm_le L, _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.isOpenSubspace_and_top_mem_loci L, _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.isOpenSubspace_inter_and_union L, _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.isOpenSubspace_setOf_dominates L⟩
+
+end Desingularization.SemistableReduction.Cubes

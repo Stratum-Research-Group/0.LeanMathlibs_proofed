@@ -1,0 +1,250 @@
+import Desingularization.LogResolution.StableChartRefinement.ChartDynamics
+import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionIdentityPrinciple
+import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
+import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
+import Desingularization.LogResolution.StableChartRefinement.ChartAtlasPoints
+open IntermediateField
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.PushedBall
+open Desingularization.LogResolution.LocalMonomialization
+namespace StableToricRefinement
+namespace AutomorphismAction
+noncomputable section
+variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
+variable {κg : Subfield Ω}
+variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
+  {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
+
+def mapPointByAut (Z : GaussExtension Y) (j : Ω ≃ₐ[k] Ω) (P : ChartDynamics.Point Z) : ChartDynamics.Point Z :=
+  ((j : Ω →ₐ[k] Ω).comp P.1, fun i => j (P.2 i))
+
+def ExtendsToLargerChartRing (X : ChartTower p K a FF ℓA) (Q : centerSubalgebraSupAdjoin X.C₁ a →ₐ[k] Ω) : Prop :=
+  ∃ (h : centerSubalgebraSupAdjoin X.C₁ a ≤ centerSubalgebraSupAdjoin X.C₂ a) (π : centerSubalgebraSupAdjoin X.C₂ a →ₐ[k] Ω), IsCentredPoint (centerSubalgebraSupAdjoin X.C₂ a) X.C₂.x π ∧
+    Q = π.comp (Subalgebra.inclusion h)
+
+theorem mapPointByAut_symm_mapPointByAut (Z : GaussExtension Y) (j : Ω ≃ₐ[k] Ω) (P : ChartDynamics.Point Z) : mapPointByAut Z j.symm (mapPointByAut Z j P) = P := by
+  ext <;> simp [mapPointByAut]
+
+theorem mapPointByAut_mapPointByAut_symm (Z : GaussExtension Y) (j : Ω ≃ₐ[k] Ω) (P : ChartDynamics.Point Z) : mapPointByAut Z j (mapPointByAut Z j.symm P) = P := by
+  ext <;> simp [mapPointByAut]
+
+theorem isCentredPoint_comp {B : Subalgebra k Ω} {r : ℕ} {x : Fin r → Ω} (j : Ω ≃ₐ[k] Ω) (hj : ∀ z, ‖j z‖ = ‖z‖)
+    (π : B →ₐ[k] Ω) (h : IsCentredPoint B x π) : IsCentredPoint B x ((j : Ω →ₐ[k] Ω).comp π) := by
+  have hj' : ∀ z, ‖(j : Ω →ₐ[k] Ω) z‖ = ‖z‖ := hj
+  refine ⟨fun f => ?_, fun i f hf => ?_⟩
+  · simp only [AlgHom.comp_apply, hj']; exact h.1 f
+  · simp only [AlgHom.comp_apply, hj']; exact h.2 i f hf
+
+theorem isInUnitBallOf_comp {B : Subalgebra k Ω} {r : ℕ} {x : Fin r → Ω} (j : Ω ≃ₐ[k] Ω) (hj : ∀ z, ‖j z‖ = ‖z‖)
+    (π π' : B →ₐ[k] Ω) (h : IsInUnitBallOf x π π') :
+    IsInUnitBallOf x ((j : Ω →ₐ[k] Ω).comp π) ((j : Ω →ₐ[k] Ω).comp π') := by
+  have hj' : ∀ z, ‖(j : Ω →ₐ[k] Ω) z‖ = ‖z‖ := hj
+  obtain ⟨⟨θ, hθ, h1⟩, h2⟩ := h
+  refine ⟨⟨θ, hθ, fun f => ?_⟩, fun i f hf => ?_⟩
+  · simp only [AlgHom.comp_apply, ← map_sub, hj']; exact h1 f
+  · simp only [AlgHom.comp_apply, ← map_sub, hj']; exact h2 i f hf
+
+theorem liesOver_comp (Z : GaussExtension Y) (j : Ω ≃ₐ[k] Ω) (π : centerSubalgebraSupAdjoin Z.R₁ a →ₐ[k] Ω) (P : ChartDynamics.Point Z)
+    (h : ChartDynamics.LiesOver Z π P) : ChartDynamics.LiesOver Z ((j : Ω →ₐ[k] Ω).comp π) (mapPointByAut Z j P) := by
+  obtain ⟨⟨h1, h2⟩, h3⟩ := h
+  refine ⟨⟨fun f f₀ f₁ hf e0 e1 => ?_, fun i f₀ f₁ e0 e1 => ?_⟩, fun i f hf => ?_⟩
+  · exact congrArg j (h1 f f₀ f₁ hf e0 e1)
+  · exact congrArg j (h2 i f₀ f₁ e0 e1)
+  · exact congrArg j (h3 i f hf)
+
+theorem sameChartBall_mapPointByAut (Z : GaussExtension Y) (j : Ω ≃ₐ[k] Ω) (hj : ∀ z, ‖j z‖ = ‖z‖)
+    (P P' : ChartDynamics.Point Z) (h : ChartDynamics.SameChartBall Z P P') : ChartDynamics.SameChartBall Z (mapPointByAut Z j P) (mapPointByAut Z j P') := by
+  rcases h with rfl | ⟨π, π', hπ, ho, ho', hs⟩
+  · exact Or.inl rfl
+  · exact Or.inr ⟨_, _, isCentredPoint_comp j hj π hπ, liesOver_comp Z j π P ho, liesOver_comp Z j π' P' ho',
+      isInUnitBallOf_comp j hj π π' hs⟩
+
+theorem isConjugateOverChartPoint_mapPointByAut (Z : GaussExtension Y) (j : Ω ≃ₐ[k] Ω) (hj : ∀ z, ‖j z‖ = ‖z‖) (ha : ∀ i, j (a i) = a i)
+    (P : ChartDynamics.Point Z) (h : ChartDynamics.IsConjugateOverChartPoint Z P) : ChartDynamics.IsConjugateOverChartPoint Z (mapPointByAut Z j P) := by
+  obtain ⟨j', hj', ha', ho⟩ := h
+  refine ⟨j'.trans j, fun z => by simp [hj, hj'], fun i => by simp [ha', ha], ?_⟩
+  have := liesOver_comp Z j _ P ho
+  convert this using 1
+  ext; simp
+
+theorem le_centerSubalgebra (B : Subalgebra k Ω) : B ≤ centerSubalgebra (normValuation Ω) B := fun b hb =>
+  ⟨b, hb, 1, one_mem _, map_one _, (div_one b).symm⟩
+
+theorem centerSubalgebraAdjoin_ext {K' : IntermediateField k Ω} (C : ValuationChart (normValuation Ω) K') (φ ψ : centerSubalgebraSupAdjoin C a →ₐ[k] Ω)
+    (hR : ∀ f (hf : f ∈ C.R), φ ⟨f, le_centerSubalgebra _ (le_sup_left (a := C.R) hf)⟩ = ψ ⟨f, le_centerSubalgebra _ (le_sup_left (a := C.R) hf)⟩)
+    (ha : ∀ i, φ ⟨a i, le_centerSubalgebra _ (le_sup_right (b := Algebra.adjoin k (Set.range a)) (Algebra.subset_adjoin ⟨i, rfl⟩))⟩ =
+      ψ ⟨a i, le_centerSubalgebra _ (le_sup_right (b := Algebra.adjoin k (Set.range a)) (Algebra.subset_adjoin ⟨i, rfl⟩))⟩) :
+    φ = ψ := by
+  set B := C.R ⊔ Algebra.adjoin k (Set.range a)
+  have hB : B ≤ centerSubalgebraSupAdjoin C a := le_centerSubalgebra B
+  let φB := φ.comp (Subalgebra.inclusion hB)
+  let ψB := ψ.comp (Subalgebra.inclusion hB)
+  have key : B ≤ (AlgHom.equalizer φB ψB).map B.val := by
+    refine sup_le (fun x hx => ⟨⟨x, le_sup_left (a := C.R) hx⟩, hR x hx, rfl⟩) (Algebra.adjoin_le ?_)
+    rintro _ ⟨i, rfl⟩
+    exact ⟨⟨a i, le_sup_right (b := Algebra.adjoin k (Set.range a)) (Algebra.subset_adjoin ⟨i, rfl⟩)⟩, ha i, rfl⟩
+  have hB' : ∀ y : B, φB y = ψB y := fun y => by
+    obtain ⟨z, hz, hzy⟩ := key y.2
+    have : z = y := Subtype.ext hzy
+    rw [← this]; exact hz
+  ext ⟨x, hx⟩
+  obtain ⟨g, hg, h, hh, h1, rfl⟩ := hx
+  have h0 : h ≠ 0 := by rintro rfl; simp at h1
+  let G : centerSubalgebraSupAdjoin C a := ⟨g, hB hg⟩
+  let H : centerSubalgebraSupAdjoin C a := ⟨h, hB hh⟩
+  let Hi : centerSubalgebraSupAdjoin C a := ⟨h⁻¹, ⟨1, one_mem _, h, hh, h1, by rw [one_div]⟩⟩
+  have hX : (⟨g / h, ⟨g, hg, h, hh, h1, rfl⟩⟩ : centerSubalgebraSupAdjoin C a) = G * Hi := Subtype.ext (by simp [G, Hi, div_eq_mul_inv])
+  have hG : φ G = ψ G := hB' ⟨g, hg⟩
+  have hH1 : H * Hi = 1 := Subtype.ext (by simp [H, Hi, mul_inv_cancel₀ h0])
+  have hHφψ : φ H = ψ H := hB' ⟨h, hh⟩
+  have hHi : φ Hi = ψ Hi := by
+    have e1 : φ H * φ Hi = 1 := by rw [← map_mul, hH1, map_one]
+    have e2 : ψ H * ψ Hi = 1 := by rw [← map_mul, hH1, map_one]
+    have hne : φ H ≠ 0 := fun h0' => by rw [h0', zero_mul] at e1; exact zero_ne_one e1
+    rw [← hHφψ] at e2
+    exact mul_left_cancel₀ hne (e1.trans e2.symm)
+  rw [hX, map_mul, map_mul, hG, hHi]
+
+theorem apply_comp_eq_of_isPresentedFunctionWithResidue [CompleteSpace Ω] [IsAlgClosed Ω] {A : Type u} [CommRing A] {gA : Subring A} {I : Ideal A}
+    {f : (A →+* Ω) → Ω} {a₀ : A} (hf : IsPresentedFunctionWithResidue gA I f a₀) (j : Ω ≃ₐ[k] Ω) (hj : ∀ z, ‖j z‖ = ‖z‖)
+    (π : A →+* Ω) (hπ : Desingularization.HenselianFunctions.IsAdmissible I π) : f ((j : Ω →+* Ω).comp π) = j (f π) := by
+  exact IsPresentedFunction.apply_comp_isometry hf π hπ (j : Ω →+* Ω) hj
+
+theorem norm_apply_eq_of_isMonomial {K' : IntermediateField k Ω} (C : ValuationChart (normValuation Ω) K') (B : Subalgebra k Ω) (hB : C.R ≤ B)
+    (hinv : ∀ e ∈ C.R, normValuation Ω e = 1 → e⁻¹ ∈ B) (π : B →ₐ[k] Ω) (hπ : IsCentredPoint B C.x π) (μ : B)
+    (hμ : C.IsMonomial (μ : Ω)) : ‖π μ‖ = ‖(μ : Ω)‖ := by
+  obtain ⟨e, he, we, c, hc⟩ := hμ
+  have hx0 : ∀ i, C.x i ≠ 0 := C.valIndep.1
+  let xs : Fin C.r → B := fun i => ⟨C.x i, hB (C.x_mem i).1⟩
+  let es : B := ⟨e, hB he⟩
+  let esi : B := ⟨e⁻¹, hinv e he we⟩
+  let pos : B := ∏ i, xs i ^ (c i).toNat
+  let neg : B := ∏ i, xs i ^ (-c i).toNat
+  have hpos : (pos : Ω) = ∏ i, C.x i ^ (c i).toNat := by simp [pos, xs]
+  have hneg : (neg : Ω) = ∏ i, C.x i ^ (-c i).toNat := by simp [neg, xs]
+  have key : ∀ i, C.x i ^ c i * C.x i ^ (-c i).toNat = C.x i ^ (c i).toNat := by
+    intro i
+    rw [← zpow_natCast, ← zpow_natCast, ← zpow_add₀ (hx0 i)]
+    congr 1; omega
+  have iden : μ * neg = es * pos := by
+    apply Subtype.ext
+    simp only [Subalgebra.coe_mul]
+    rw [hc, hneg, hpos, mul_assoc, ← Finset.prod_mul_distrib]
+    simp only [key]; rfl
+  have e0 : e ≠ 0 := by rintro rfl; simp at we
+  have vx : ∀ i, ‖π (xs i)‖ = ‖C.x i‖ := fun i => hπ.2 i (xs i) rfl
+  have vpos : ‖π pos‖ = ‖(pos : Ω)‖ := by rw [hpos]; simp only [pos, map_prod, map_pow, norm_prod, norm_pow, vx]
+  have vneg : ‖π neg‖ = ‖(neg : Ω)‖ := by rw [hneg]; simp only [neg, map_prod, map_pow, norm_prod, norm_pow, vx]
+  have vneg0 : ‖(neg : Ω)‖ ≠ 0 := by
+    rw [hneg, norm_prod]; exact Finset.prod_ne_zero_iff.mpr fun i _ => by simp [hx0 i]
+  have hes1 : es * esi = 1 := Subtype.ext (by simp [es, esi, mul_inv_cancel₀ e0])
+  have ve : ‖π es‖ = 1 := by
+    have h1 : ‖π es‖ * ‖π esi‖ = 1 := by rw [← norm_mul, ← map_mul, hes1, map_one, norm_one]
+    have a1 := (hπ.1 es).1
+    have a2 := (hπ.1 esi).1
+    by_contra hne
+    have : ‖π es‖ * ‖π esi‖ < 1 := by
+      calc ‖π es‖ * ‖π esi‖ ≤ ‖π es‖ * 1 := mul_le_mul_of_nonneg_left a2 (norm_nonneg _)
+        _ < 1 := by rw [mul_one]; exact lt_of_le_of_ne a1 hne
+    linarith
+  have we' : ‖e‖ = 1 := by have := we; rw [show normValuation Ω e = ‖e‖₊ from rfl] at this; exact congrArg NNReal.toReal this
+  have i1 : ‖π μ‖ * ‖(neg : Ω)‖ = ‖(pos : Ω)‖ := by
+    rw [← vneg, ← norm_mul, ← map_mul, iden, map_mul, norm_mul, ve, one_mul, vpos]
+  have i2 : ‖(μ : Ω)‖ * ‖(neg : Ω)‖ = ‖(pos : Ω)‖ := by
+    rw [← norm_mul, ← Subalgebra.coe_mul, iden, Subalgebra.coe_mul, norm_mul]
+    change ‖e‖ * _ = _; rw [we', one_mul]
+  exact mul_right_cancel₀ vneg0 (i1.trans i2.symm)
+
+theorem mem_field_of_mem_centerRing {K' : IntermediateField k Ω} (C : ValuationChart (normValuation Ω) K') : ∀ f ∈ C.R, f ∈ K' := by
+  obtain ⟨_, B, hB, hRB⟩ := C.aff
+  intro f hf
+  have hf' : f ∈ centerLocalization (normValuation Ω) B := by rw [← hRB]; exact hf
+  obtain ⟨g, hg, h, hh, -, rfl⟩ := hf'
+  exact (hB.2.2 _).2 ⟨g, hg, h, hh, rfl⟩
+
+theorem pointLevel_subset_pointLevel_of_le (X : ChartTower p K a FF ℓA) {l l' : ℕ} (hl : l ≤ l') : X.Lev l' ⊆ X.Lev l := by
+  induction hl with
+  | refl => exact le_rfl
+  | step _ ih => exact (X.lev_anti _).trans ih
+
+theorem firstChart_centerRing_le_secondChart (X : ChartTower p K a FF ℓA) : X.C₁.R ≤ X.C₂.R := ((X.h₂ true).le).1.1
+
+theorem centerSubalgebraAdjoin_first_le_second (X : ChartTower p K a FF ℓA) : centerSubalgebraSupAdjoin X.C₁ a ≤ centerSubalgebraSupAdjoin X.C₂ a := by
+  rintro _ ⟨g, hg, h, hh, h1, rfl⟩
+  have hle : X.C₁.R ⊔ Algebra.adjoin k (Set.range a) ≤ X.C₂.R ⊔ Algebra.adjoin k (Set.range a) :=
+    sup_le_sup_right (firstChart_centerRing_le_secondChart X) _
+  exact ⟨g, hle hg, h, hle hh, h1, rfl⟩
+
+theorem mem_pointLevel_six_of_extendsToLargerChartRing (X : ChartTower p K a FF ℓA) (Q : centerSubalgebraSupAdjoin X.C₁ a →ₐ[k] Ω) (hQ : ExtendsToLargerChartRing X Q) : Q ∈ X.Lev 6 := by
+  obtain ⟨h, π, hπ, rfl⟩ := hQ; exact X.lev_top h π hπ
+
+theorem extendsToLargerChartRing_comp (X : ChartTower p K a FF ℓA) (j : Ω ≃ₐ[k] Ω) (hj : ∀ z, ‖j z‖ = ‖z‖) (Q : centerSubalgebraSupAdjoin X.C₁ a →ₐ[k] Ω)
+    (hQ : ExtendsToLargerChartRing X Q) : ExtendsToLargerChartRing X ((j : Ω →ₐ[k] Ω).comp Q) := by
+  obtain ⟨h, π, hπ, rfl⟩ := hQ; exact ⟨h, _, isCentredPoint_comp j hj π hπ, rfl⟩
+
+theorem comp_letterMove [CompleteSpace Ω] [IsAlgClosed Ω] (j : Ω ≃ₐ[k] Ω) (hj : ∀ z, ‖j z‖ = ‖z‖)
+    (Q : centerSubalgebraSupAdjoin X.C₁ a →ₐ[k] Ω) (hQ : ExtendsToLargerChartRing X Q) (b : Bool) (s : Fin X.e → Ω)
+    (hs : ∀ i, ‖s i‖₊ ≤ X.ρ) :
+    (j : Ω →ₐ[k] Ω).comp (X.mΘ b s Q) = X.mΘ b (fun i => j (s i)) ((j : Ω →ₐ[k] Ω).comp Q) := by
+  have hL1 : Q ∈ X.Lev 1 := pointLevel_subset_pointLevel_of_le X (by norm_num) (mem_pointLevel_six_of_extendsToLargerChartRing X Q hQ)
+  have hL1' : (j : Ω →ₐ[k] Ω).comp Q ∈ X.Lev 1 := pointLevel_subset_pointLevel_of_le X (by norm_num) (mem_pointLevel_six_of_extendsToLargerChartRing X _ (extendsToLargerChartRing_comp X j hj Q hQ))
+  have hs' : ∀ i, ‖j (s i)‖₊ ≤ X.ρ := fun i => by
+    have : ‖j (s i)‖₊ = ‖s i‖₊ := NNReal.eq (hj _)
+    rw [this]; exact hs i
+  obtain ⟨h, π, hπ, rfl⟩ := hQ
+  have h₁ : X.C₁.R ≤ centerSubalgebraSupAdjoin X.C₁ a := le_sup_left.trans (le_centerSubalgebra _)
+  have h₂ : X.C₂.R ≤ centerSubalgebraSupAdjoin X.C₂ a := le_sup_left.trans (le_centerSubalgebra _)
+  have hjπ := isCentredPoint_comp j hj π hπ
+  have e1 := (X.mΘ_eq h h₁ h₂ π hπ).1 b s hs
+  have e2 := (X.mΘ_eq h h₁ h₂ _ hjπ).1 b _ hs'
+  apply centerSubalgebraAdjoin_ext X.C₁
+  · intro f hf
+    let r : centerSubring X.C₁ := ⟨⟨f, mem_field_of_mem_centerRing X.C₁ f hf⟩, hf⟩
+    let r₂ : centerSubring X.C₂ := ⟨⟨f, mem_field_of_mem_centerRing X.C₁ f hf⟩, firstChart_centerRing_le_secondChart X hf⟩
+    have t1 := RingHom.congr_fun e1 r
+    have t2 := RingHom.congr_fun e2 r
+    set ρ := restrictToCenterSubring X.C₂ h₂ π
+    set t : Fin X.e → Ω := fun i => ρ X.ν₂ * s i
+    have hρ' : restrictToCenterSubring X.C₂ h₂ ((j : Ω →ₐ[k] Ω).comp π) = (j : Ω →+* Ω).comp ρ := rfl
+    have hpt : Desingularization.HenselianFunctions.evalPoint (restrictToCenterSubring X.C₂ h₂ ((j : Ω →ₐ[k] Ω).comp π)) (fun i => restrictToCenterSubring X.C₂ h₂ ((j : Ω →ₐ[k] Ω).comp π) X.ν₂ * j (s i))
+        = (j : Ω →+* Ω).comp (Desingularization.HenselianFunctions.evalPoint ρ t) := by
+      rw [hρ', Desingularization.HenselianFunctions.evalPoint, Desingularization.HenselianFunctions.evalPoint, MvPolynomial.comp_eval₂Hom]
+      congr 1; funext i; simp [t, map_mul]
+    rw [hpt] at t2
+    have hρ1 : ∀ r' : centerSubring X.C₂, ‖ρ r'‖ ≤ 1 ∧ (Desingularization.restrict (normValuation Ω) K (r' : K) < 1 → ‖ρ r'‖ < 1) := fun r' =>
+      ⟨(hπ.1 _).1, fun hlt => (hπ.1 _).2 hlt⟩
+    have hinv : ∀ e ∈ X.C₂.R, normValuation Ω e = 1 → e⁻¹ ∈ centerSubalgebraSupAdjoin X.C₂ a := fun e he we =>
+      ⟨1, one_mem _, e, le_sup_left (a := X.C₂.R) he, we, by rw [one_div]⟩
+    have hν : ‖ρ X.ν₂‖ = ‖((X.ν₂ : K) : Ω)‖ :=
+      norm_apply_eq_of_isMonomial X.C₂ (centerSubalgebraSupAdjoin X.C₂ a) h₂ hinv π hπ ⟨_, h₂ X.ν₂.2⟩ (X.h₂ true).mono
+    have ht : ∀ i, ‖t i‖ ≤ 1 := fun i => by
+      have hν2 := X.ν_le.1
+      have hsi := hs i
+      show ‖ρ X.ν₂ * s i‖ ≤ 1
+      rw [norm_mul, hν]
+      have : ‖((X.ν₂ : K) : Ω)‖₊ * ‖s i‖₊ ≤ 1 :=
+        (mul_le_mul_of_nonneg_left hsi (by positivity)).trans (by rw [mul_comm]; exact hν2)
+      exact_mod_cast this
+    have hadm := PointExtension.isAdmissible_evalPoint_of_norm_le_one (v := Desingularization.restrict (normValuation Ω) K) (centerSubring X.C₂) ρ hρ1 t ht
+    have hq := apply_comp_eq_of_isPresentedFunctionWithResidue ((X.h₂ b).hf r r₂ rfl) j hj (Desingularization.HenselianFunctions.evalPoint ρ t) hadm
+    change j (X.mΘ b s (π.comp (Subalgebra.inclusion h)) _) = X.mΘ b _ _ _
+    have l1 : X.mΘ b s (π.comp (Subalgebra.inclusion h)) ⟨f, le_centerSubalgebra _ (le_sup_left (a := X.C₁.R) hf)⟩ =
+      restrictToCenterSubring X.C₁ h₁ (X.mΘ b s (π.comp (Subalgebra.inclusion h))) r := rfl
+    have l2 : X.mΘ b (fun i => j (s i)) (((j : Ω →ₐ[k] Ω).comp π).comp (Subalgebra.inclusion h))
+        ⟨f, le_centerSubalgebra _ (le_sup_left (a := X.C₁.R) hf)⟩ =
+      restrictToCenterSubring X.C₁ h₁ (X.mΘ b (fun i => j (s i)) (((j : Ω →ₐ[k] Ω).comp π).comp (Subalgebra.inclusion h))) r := rfl
+    rw [l1, t1, ← hq, ← t2, ← l2]
+    rfl
+  · intro i
+    let fa : centerSubalgebraSupAdjoin X.C₁ a := ⟨a i, le_centerSubalgebra _ (le_sup_right (b := Algebra.adjoin k (Set.range a)) (Algebra.subset_adjoin ⟨i, rfl⟩))⟩
+    have m1 := (X.moves_apply_eq_of_mem_pointLevel_one _ hL1 i fa rfl).1 b s hs
+    have m2 := (X.moves_apply_eq_of_mem_pointLevel_one _ hL1' i fa rfl).1 b _ hs'
+    change j (X.mΘ b s (π.comp (Subalgebra.inclusion h)) _) = _
+    rw [m1]
+    exact m2.symm
+
+end
+end AutomorphismAction
+end StableToricRefinement
+end Desingularization.LogResolution.PushedBall

@@ -1,0 +1,12 @@
+import Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.NormalizedBlowupChartMembership
+import Desingularization.FunctorialResolution.NormalizationBaseChange.NormalizationUnderSmoothBaseChange
+import Desingularization.StatementDefinitionsSupplement
+universe u
+
+namespace Desingularization.FunctorialResolution.GroupoidSmoothness.Rees
+
+theorem normalizedBlowupChart_smooth_base_change : Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.NormalizedBlowupChartSmoothBaseChange.{u} := by
+  exact normalizedBlowupChart_smooth_base_change_of_normal
+    Desingularization.FunctorialResolution.NormalizationBaseChange.normalization_smooth_base_change
+
+end Desingularization.FunctorialResolution.GroupoidSmoothness.Rees

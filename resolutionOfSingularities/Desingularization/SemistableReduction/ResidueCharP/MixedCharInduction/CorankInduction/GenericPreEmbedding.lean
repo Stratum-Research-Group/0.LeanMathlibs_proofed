@@ -1,0 +1,42 @@
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.GaussPushPoint
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.TeichmullerCoefficients
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.HahnEmbeddings.UniversalHahnDomain
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.CorankInduction.BackwardStabilityDefs
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.CorankInduction.PushedEmbeddingDefs
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.UniformizationReduction.ChartDescent
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.HenselizationInvariance.AdmissibleBaseHenselization
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.HenselizationInvariance.HenselizationImmediate
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.HenselizationInvariance.ConjugateInvariantSeparable
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.HenselizationInvariance.ConjugateInvariantHenselization
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.GradedEmbeddings.PointClass
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.GradedEmbeddings.LargeAndComplete
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.GradedEmbeddings.SpecializationLetter
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.GradedEmbeddings.MoveSystem
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.GradedEmbeddings.EntireAdditiveLetter
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.GradedEmbeddings.GradedClass
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.GradedEmbeddings.Move
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.GradedEmbeddings.ConstantCoefficient
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.GradedEmbeddings.Twist
+import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.GradedEmbeddings.LeastMissingCoefficient
+open Desingularization.SemistableReduction.LevelIdeals.TeichmullerExpansion
+open IntermediateField
+open MvPolynomial
+open Set
+open scoped NNReal
+universe u
+namespace Desingularization.SemistableReduction.MixedCharacteristicReduction.PushedValuation
+open Desingularization.SemistableReduction.TerminalPresentations hiding AbsorbingWords.RealHahnSeriesField
+open Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases
+open Desingularization.SemistableReduction.TerminalPresentations.ValuationChartsAndHenselization
+
+theorem existsGenericPreEmbedding_of_henselian_of_gaussNorm (hLargeAndComplete : Desingularization.SemistableReduction.MixedCharacteristicReduction.LetterWord.IsLargeAndComplete.{u}) (hT : HenselianIsRestrictedPowerSeries.{u}) (hG : GaussNormOfRestrictedSeries.{u}) : ExistsGenericPreEmbedding.{u} := by
+  intro kk _ _ gr _ κ _ _ _ _ _ p _ _ hrk hH K N a n FF nA ℓA X hK _ _ _ M hM
+  obtain ⟨hBig, hC⟩ := hLargeAndComplete kk gr κ p hrk hH
+  haveI : IsAlgClosed gr.Eb := hBig.ground.1
+  have : IsAlgClosed (OfResidueField κ) := Desingularization.SemistableReduction.MixedCharacteristicReduction.LetterWord.ofResidueFieldIsAlgClosed κ
+  exact PushedEmbedding.exists_pushedEmbedding_isGaussTuple hBig hT hG X hK M hM
+
+theorem existsGenericPreEmbedding_of_isLargeAndComplete (hLargeAndComplete : Desingularization.SemistableReduction.MixedCharacteristicReduction.LetterWord.IsLargeAndComplete.{u}) : ExistsGenericPreEmbedding.{u} :=
+  Desingularization.SemistableReduction.MixedCharacteristicReduction.PushedValuation.existsGenericPreEmbedding_of_henselian_of_gaussNorm hLargeAndComplete henselianIsRestrictedPowerSeries gaussNormOfRestrictedSeries
+
+end Desingularization.SemistableReduction.MixedCharacteristicReduction.PushedValuation

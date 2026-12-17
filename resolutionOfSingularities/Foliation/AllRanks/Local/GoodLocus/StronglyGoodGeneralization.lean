@@ -1,0 +1,19 @@
+import Mathlib
+import Foliation.AllRanks.Local.GoodLocus.StronglyGoodGeneralizationStatements
+import Foliation.AllRanks.Local.GoodLocus.StronglyGoodAlongCurve
+import Foliation.AllRanks.Local.GoodLocus.ArcThroughPoint
+import Foliation.AllRanks.Local.GoodLocus.StronglyGoodClosedPoints
+import Foliation.AllRanks.Local.GoodLocus.CurveSelectionProof
+import Foliation.AllRanks.Local.GoodLocus.StronglyGoodLocusOpenReduction
+
+universe u
+
+namespace Foliation.AllRanks.Local.GoodLocus
+
+theorem isStronglyGood_generization : StronglyGoodStableUnderGeneralization.{u} :=
+  stronglyGoodStableUnderGeneralization_of_curveSelection stronglyGoodConstantOnDenseOpen Foliation.AllRanks.Local.GoodLocus.curveSelection (isStronglyGood_curveGenericPoint_of_existsArcAlongCurve existsArcAlongCurve)
+
+theorem sgLocus_isOpen : StronglyGoodLocusOpen.{u} :=
+  isOpen_isStronglyGood_locus_of_generalization_spreads isStronglyGood_generization stronglyGoodSpreadsAlongClosure
+
+end Foliation.AllRanks.Local.GoodLocus

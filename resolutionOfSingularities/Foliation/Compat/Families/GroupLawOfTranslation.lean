@@ -1,0 +1,8 @@
+import Foliation.Compat.Families.SumExponentEquiv
+import Desingularization.SemistableReduction.SeriesFamilies.GroupLawOfTranslation
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

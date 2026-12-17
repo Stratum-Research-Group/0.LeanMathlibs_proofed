@@ -1,0 +1,38 @@
+import Mathlib
+import Desingularization.HironakaResolution.Blowup.BlowupProperties
+import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IteratedBlowups.ClopenRestriction
+import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IdealPrincipalization.DimensionRecursion
+import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IdealPrincipalization.DivisorReduction.DivisorReductionHypotheses
+import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IdealPrincipalization.DivisorReduction.CanonicalDivisorReduction
+import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IdealPrincipalization.CanonicalPrincipalization
+import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IdealPrincipalization.MarkedOrderReduction.GeometryHypotheses
+import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IdealPrincipalization.MarkedOrderReduction.GeometricPrincipalization
+import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IdealPrincipalization.MarkedOrderReduction.MaxOrderReduction
+import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IdealPrincipalization.OrderReduction.OrderReductionCompatibility
+import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IdealPrincipalization.MarkedBlowupSequence.IsoInvariance
+import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IdealPrincipalization.MarkedBlowupSequence.MarkedSequenceOfBlowups
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+namespace Desingularization.LogResolution.CharZeroEmbeddedResolution
+
+theorem isCorrect_canonicalAlgorithmRules_of_hypotheses
+    (hres : Desingularization.Blowup.StrictTransformIsBlowupOfClosedSubscheme.{u})
+    (hdiv : DivisorReduction.DivisorReductionHypotheses hres)
+    (hG : PrincipalizationGeometryHypotheses.{u}) :
+    (canonicalAlgorithmRules hres).ReducesInductivelyOnDimension where
+  divisorSpec := isBoundaryDivisorReduction_divisorFamily_canonicalAlgorithmRules hres hdiv
+  divisorShift := isBoundaryPositionInvariant_divisorFamily_canonicalAlgorithmRules hres hdiv
+  maxOrderSpec := fun n A L hspec =>
+    MaxOrderReduction.isMaxOrderReduction_canonicalAlgorithmRules hG hres n A L hspec
+  orderSpec := OrderReductionProperties.isOrderReduction_orderFamily_of_strictTransformIsBlowup hres
+
+theorem isCorrect_canonicalAlgorithmRules
+    (hres : Desingularization.Blowup.StrictTransformIsBlowupOfClosedSubscheme.{u}) :
+    (canonicalAlgorithmRules hres).ReducesInductivelyOnDimension :=
+  isCorrect_canonicalAlgorithmRules_of_hypotheses hres
+    (divisorReductionHypotheses_of_strictTransformIsBlowup hres)
+    principalizationGeometryHypotheses.{u}
+
+end Desingularization.LogResolution.CharZeroEmbeddedResolution

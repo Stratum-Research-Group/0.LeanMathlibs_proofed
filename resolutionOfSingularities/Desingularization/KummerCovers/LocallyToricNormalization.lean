@@ -1,0 +1,11 @@
+import Desingularization.KummerCovers.NormalityGluing
+import Desingularization.KummerCovers.NormalizationBaseChange.NormalizationAffineSections
+
+universe u
+
+namespace Desingularization.SemistableModelConstruction.ToricModels.KummerCovers
+
+theorem existsKummerNormalizedBaseChange : ExistsKummerNormalizedBaseChange.{u} :=
+  Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.kummerNormal_of_normalityGluing NormalizationGluing.normalizationLocallyIntegralClosure
+
+end Desingularization.SemistableModelConstruction.ToricModels.KummerCovers

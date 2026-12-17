@@ -1,0 +1,25 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularLocusOpenness.KunzRegularity
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.QuasiExcellentRings.RegularityDescent
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularDescent.FlatRegularQuotientCoordinates
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularDescent.FiniteNormalizationOfAdicComplete
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.UntiltSeminorms.BlowupFoundationsOfFrobeniusLiftBase
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularDescent.RegularityOfLocalizations
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularDescent.KunzRegularity
+universe u w
+
+namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis
+
+namespace RegularLocalization
+
+section
+variable {p : ℕ} [Fact p.Prime] {n : ℕ} {S : Type w} [CommRing S]
+
+theorem localizationIsRegular : ChartDistance.LocalizationIsRegular p n S := localizationIsRegular_of_kunzRegularity (FlatnessAndRegularity.kunzRegularity p)
+
+theorem cotangentLinearIndependentOfCoordsMem : ChartDistance.CotangentLinearIndependentOfCoordsMem p n S := cotangentLinearIndependentOfCoordsMem_of_kunzRegularity (FlatnessAndRegularity.kunzRegularity p)
+
+end
+
+end RegularLocalization
+
+end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis

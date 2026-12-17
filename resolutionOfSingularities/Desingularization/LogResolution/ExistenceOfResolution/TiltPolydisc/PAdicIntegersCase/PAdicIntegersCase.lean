@@ -1,0 +1,70 @@
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.BoundaryValuationConditions
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ChartLiftConditions
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ChartLiftOfUntiltPoint
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.CorrespondenceExists.TeichmullerSpans
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.FractionFieldNormTransfer.TeichmullerCorrespondence
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.FractionFieldNormTransfer.ValuationOfLift
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.IntegersLocalizedAtPrime.IntegersLocalizedAtPrime
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.JacobianChartConditions
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.MatchedPolynomialConditions
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.MatchedSncLogCoordinatesOfTransfer
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.RigidityCondition
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.SncIffTiltSncAtCorrespondingCenters.SncFromLocalData
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.SncTransferAssembly.SncTransferAssembly
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TeichmullerLift.TeichmullerLift
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TiltBoundaryGenerator
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TiltChartAndSncConditions
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TiltJacobianChartHasSeparableResidue.LocalQuotientDescent
+import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.UntiltResidueSeparability
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.IdealSheafAxioms
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.RegularityOfSncCharts
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.SeminormPoint
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.UntiltPoints
+import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.BoundaryTube
+import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.CentredSeminorms.CenteredSeminormOnNormalizedBlowup
+import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.CoherentTiltPairs
+import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.FractionFieldNormTransfer
+import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.PrincipalSncIffRegularMonomial
+import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.TeichmullerCorrespondence
+import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.TiltPairsWithChartBasis
+import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.TiltPointOfChartTilt
+import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.TiltPointOverSeminorm
+import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.UntiltPointOfChartLift
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.BallPointTheorems
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.UntiltBasic
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.UntiltChartTheorems
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.UntiltNormTheorems
+namespace Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.PAdicIntegersCase.PAdicIntegersCase
+section
+universe u
+
+section
+
+variable (p : ℕ) [Fact p.Prime]
+
+instance _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.PAdicIntegersCase.liftedLocalization_isNoetherianRing : IsNoetherianRing (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.IntegersLocalizedAtPrime.LiftedLocalization.{u} p) := inferInstance
+instance _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.PAdicIntegersCase.liftedZMod_isNoetherianRing : IsNoetherianRing (ULift.{u} (ZMod p)) := inferInstance
+
+end
+
+variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
+
+section
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.PAdicIntegersCase.snc_transfers_to_tilt_of_localization (V : _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PerfectCompleteValuation p O) (Λ kb : Type u) [CommRing Λ] [CommRing kb] [Algebra Λ (WittVector p O)]
+    [Algebra kb O] (M : Submonoid ℤ) (hM : IsLocalization M Λ) (hU1 : _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltJacobianChart V Λ kb) (hU45 : _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TiltSncDataOfUntiltJacobianChart V Λ kb) :
+    _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.SncTransfersToTilt V Λ kb :=
+  haveI := hM
+  _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.SncTransferAssembly.snc_transfers_to_tilt_of_steps V _ _ hU1 (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.exists_untilt_jacobian_chart_with_monomial_generator V _ _ M) (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.untilt_jacobian_chart_has_separable_residue V _ _ M) hU45
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.PAdicIntegersCase.snc_transfers_to_untilt_of_localization (V : _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PerfectCompleteValuation p O) (Λ kb : Type u) [CommRing Λ] [CommRing kb] [Algebra Λ (WittVector p O)]
+    [Algebra kb O] (M : Submonoid ℤ) (hM : IsLocalization M Λ) (hD1 : _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsTiltJacobianChart V Λ kb) (hD3 : _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsTiltJacobianChartWithMonomialGenerator V Λ kb)
+    (hD45 : _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.UntiltSncDataOfTiltJacobianChart V Λ kb) (hDAF : _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TrdegPreservedAtBoundaryPrime.{u} p) : _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.SncTransfersToUntilt V Λ kb :=
+  haveI := hM
+  _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.SncTransferAssembly.snc_transfers_to_untilt_of_steps V _ _ hD1 hD3 (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.localQuotientDescent_of_transcendenceFacts V _ _ M hDAF) hD45
+
+end
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.PAdicIntegersCase.PAdicIntegersCase

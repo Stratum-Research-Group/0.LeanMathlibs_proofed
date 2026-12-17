@@ -1,0 +1,16 @@
+import Desingularization.LogResolution.FFiniteResolution.GroundChange.PivotBasis
+import Desingularization.LogResolution.FFiniteResolution.GroundChange.RestrictedWeighted
+import Desingularization.LogResolution.FFiniteResolution.GroundChange.CoeffNormBounded
+import Desingularization.LogResolution.FFiniteResolution.GroundChange.DiagonalTwist
+import Desingularization.LogResolution.OrthonormalPBasis.RescaledUltralimitExistence
+universe u
+
+namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis
+
+theorem movingWindowOfIsWoundCompleteTargets (p : ℕ) : MovingWindowOfIsWoundCompleteTargets.{u} p :=
+  movingWindowOfIsWoundCompleteTargets_of_rescaledUltralimitExists Desingularization.LogResolution.AdditivePolynomials.rescaledUltralimitExists unitriangularNormLeOneOfDiagonalTwist (existsLiftOfRelationsXZeroEqOne p) (residueNormSubstEqZeroXZeroEqOne p)
+
+theorem windowOfIsWoundCompleteTargets (p : ℕ) : WindowOfIsWoundCompleteTargets.{u} p :=
+  windowOfIsWoundCompleteTargets_of_movingWindow (movingWindowOfIsWoundCompleteTargets p)
+
+end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis

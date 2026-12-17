@@ -1,0 +1,110 @@
+import Desingularization.LocalUniformization.PerfectBaseField
+import Desingularization.LogResolution.IsometricExtensions.UniqueTaylorMap
+import Desingularization.LogResolution.IsometricExtensions.BigIsometricExtension
+import Desingularization.LogResolution.IsometricExtensions.UniversalIsometricExtension
+import Desingularization.LogResolution.IsometricExtensions.VirtualCoordinatesFiberSystem
+import Desingularization.LogResolution.IsometricExtensions.FiberSystemHomogeneity
+import Desingularization.LogResolution.IsometricExtensions.DigitExpansion
+import Desingularization.LogResolution.UniformizationStates.PolynomialActions
+import Desingularization.LogResolution.FFiniteResolution.PBasis.ResiduePBasis.PIndependentCardinality
+import Desingularization.LogResolution.IsometricExtensions.HullFiberProperties
+import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierTowerStructure
+import Desingularization.LogResolution.IsometricExtensions.ConstantDisplacement
+import Desingularization.LogResolution.IsometricExtensions.UltrametricInverseFunction
+import Desingularization.LogResolution.IsometricExtensions.LimitLattice
+import Desingularization.LogResolution.IsometricExtensions.GraphPointsFiniteSeparated
+import Desingularization.LogResolution.IsometricExtensions.GraphPointExistence
+import Desingularization.LogResolution.IsometricExtensions.GraphPointFamily
+import Desingularization.LogResolution.IsometricExtensions.ApproxByLeadingForms
+import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation
+import Desingularization.LogResolution.UniformizationStates.AlgClosedValuedFieldReduction
+import Desingularization.HahnEmbedding.LeadingTermGraph
+import Desingularization.LogResolution.IsometricExtensions.HasseDerivativeNorm
+import Desingularization.LogResolution.IsometricExtensions.InvariantsBaseChange
+import Desingularization.LogResolution.IsometricExtensions.TowerFieldMap
+import Desingularization.LogResolution.IsometricExtensions.QuotientHomogeneous
+import Desingularization.LogResolution.IsometricExtensions.QuotientIsTower
+import Desingularization.LogResolution.IsometricExtensions.FlatteningTower
+import Desingularization.LogResolution.IsometricExtensions.DescentLevels
+import Desingularization.LogResolution.IsometricExtensions.FiberFiniteOrTowerLevels
+import Desingularization.LogResolution.IsometricExtensions.DistanceGap
+import Desingularization.LogResolution.IsometricExtensions.FiberFiniteOfSeparated
+import Desingularization.LogResolution.IsometricExtensions.UnipotentDenseOrbit
+import Desingularization.LogResolution.IsometricExtensions.ImmediateAlgebraicClosure
+import Desingularization.LogResolution.UniformizationStates.GaussFieldExistence
+import Desingularization.LogResolution.IsometricExtensions.FibersUnderBaseChange
+import Desingularization.LogResolution.IsometricExtensions.TangentHomogeneousPolydisc
+import Desingularization.LogResolution.ContractionFlows.PthRootChart
+import Desingularization.CompleteValuedFields.FiniteSeparableZerosPerfect
+import Desingularization.LogResolution.UniformizationStates.OrderPAutomorphismTranslation
+import Desingularization.LogResolution.UniformizationStates.FiniteDeckGroup
+import Desingularization.LogResolution.UniformizationStates.DenseOrthonormalFamily
+import Desingularization.LogResolution.UniformizationStates.CoordinateDegreeBound
+import Desingularization.LogResolution.UniformizationStates.UniquePointOverMaximal
+import Desingularization.LogResolution.UniformizationStates.OpenRestrictionFiniteSeparable
+import Desingularization.LogResolution.UniformizationStates.UniquePointConnectedness
+import Desingularization.LogResolution.UniformizationStates.TensorSpectrumConnectedOfBase
+import Desingularization.LogResolution.UniformizationStates.MaximalImmediateExtension
+import Desingularization.LogResolution.UniformizationStates.DiagonalClopenNeighborhood
+import Desingularization.LogResolution.IsometricExtensions.PerfectGaussPointPBasis
+import Desingularization.LogResolution.UniformizationStates.UnitriangularOneParameterSubgroup
+import Desingularization.LogResolution.UniformizationStates.AdditiveCurve
+universe u
+namespace Desingularization.LogResolution.FiberSystems.FlatDescentAndHulls
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.FiberSystems Desingularization.Ultralimits
+
+variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p]
+
+theorem isometryExtends : IsometryExtends.{u} := Desingularization.LogResolution.FiberSystems.isometryExtends
+theorem smallExtensionEmbeds : SmallExtensionEmbeds.{u} := smallExtensionEmbeds_of_existsIsometricCompleteAlgClosed existsIsometricCompleteAlgClosed
+theorem tensorNormMultiplicative : TensorNormMultiplicative.{u} := Desingularization.LogResolution.FiberSystems.tensorNormMultiplicative
+theorem existsBigIsometricExtension : ExistsBigIsometricExtension k := existsBigIsometricExtension_of_smallExtensionEmbeds smallExtensionEmbeds
+theorem existsUniqueTaylorMap : ExistsUniqueTaylorMap.{u} p := Desingularization.LogResolution.FiberSystems.existsUniqueTaylorMap
+theorem tangentSystemIsFiberSystem : VirtualCoordinatesIsFiberSystem k p := virtualCoordinatesIsFiberSystem
+theorem fiberSystemBaseChangeAndVolume : FiberSystemBaseChangeAndVolume k p := Desingularization.LogResolution.FiberSystems.fiberSystemBaseChangeAndVolume
+include p in
+theorem fiberSystemHomogeneous : FiberSystemHomogeneous k := fiberSystemHomogeneous_of_baseChangeAndVolume (fiberSystemBaseChangeAndVolume k p) Desingularization.AbsorbingWords.smallEmbeddingExtendsToRingEquiv
+include p in
+theorem hullFiberProperties : HullFiberProperties k := hullFiberProperties_of_smallEmbeddingExtendsToRingEquiv (p := p) Desingularization.AbsorbingWords.smallEmbeddingExtendsToRingEquiv (fiberSystemBaseChangeAndVolume k p)
+theorem towerProperties : TowerProperties.{u} p := Desingularization.LogResolution.FiberSystems.towerProperties
+theorem constantDisplacementOnQuotient : ConstantDisplacementOnQuotient k p := constantDisplacementOnQuotient_of_towerProperties (towerProperties p)
+
+include p in
+theorem hasseDerivNormAtOriginEqSupNorm : HasseDerivNormAtOriginEqSupNorm k := hasseDerivNormAtOriginEqSupNorm_of_charP (p := p)
+theorem invariantsBaseChange : InvariantsBaseChange.{u} p := invariantsBaseChange_of_towerProperties (towerProperties p)
+theorem existsTowerFieldMap : ExistsTowerFieldMap k p := existsTowerFieldMap_of_towerProperties (towerProperties p)
+theorem quotientHomogeneous : QuotientHomogeneous k p := quotientHomogeneous_of_towerProperties (towerProperties p) (invariantsBaseChange p) (existsTowerFieldMap k p)
+theorem quotientIsTower_of_orderPAutIsTranslation (hC : OrderPAutIsTranslation.{u} p) : QuotientIsTower k p := quotientIsTower_of_towerProperties (towerProperties p) hC (constantDisplacementOnQuotient k p)
+theorem existsInvariantDescentLevel_of_orderPAutIsTranslation (hC : OrderPAutIsTranslation.{u} p) : DeckTransformations.ExistsInvariantDescentLevel k p :=
+  Desingularization.LogResolution.FiberSystems.existsInvariantDescentLevel (quotientIsTower_of_orderPAutIsTranslation k p hC) (invariantsBaseChange p) (towerProperties p)
+theorem flatteningTower_of_orderPAutIsTranslation (hC : OrderPAutIsTranslation.{u} p) (hB : Desingularization.NonarchimedeanAnalysis.Polydisc.FirstBreakFiniteDeckGroup k p) (hF : FibersUnderBaseChange k p) : FlatteningTower k p :=
+  flatteningTower_of_quotientIsTower hB (quotientIsTower_of_orderPAutIsTranslation k p hC) (quotientHomogeneous k p) hF (towerProperties p) (existsBigIsometricExtension k)
+theorem existsFlatDescentLevel_of_tangentIsHomogeneousPolydisc (hC : OrderPAutIsTranslation.{u} p) (hB : Desingularization.NonarchimedeanAnalysis.Polydisc.FirstBreakFiniteDeckGroup k p) (hF : FibersUnderBaseChange k p) (hS : TangentIsHomogeneousPolydisc k p) :
+    DeckTransformations.ExistsFlatDescentLevel k p := Desingularization.LogResolution.FiberSystems.existsFlatDescentLevel (flatteningTower_of_orderPAutIsTranslation k p hC hB hF) hS LinearCompactness.gaussFieldExists_of_perfectBaseField (towerProperties p)
+theorem unipotentDenseOrbitIsPolynomial_of_existsOneParameterSubgroup (hU : WoundFrames.ExistsOneParameterSubgroupOfInfiniteUnitriangular.{u} p) : UnipotentDenseOrbitIsPolynomial.{u} p := unipotentDenseOrbitIsPolynomial_of_existsCentralAdditiveGroup (existsCentralAdditiveGroup_of_existsOneParameterSubgroup hU)
+
+theorem fibersUnderBaseChange : FibersUnderBaseChange k p := fibersUnderBaseChange_of_finiteSeparableCommonZeros (Desingularization.NonarchimedeanAnalysis.finiteSeparableCommonZeros_of_perfectBaseField (k := k) (p := p))
+theorem tangentIsHomogeneousPolydisc : TangentIsHomogeneousPolydisc k p :=
+  tangentIsHomogeneousPolydisc_of_thickOfPowMem (tangentSystemIsFiberSystem k p) (fiberSystemBaseChangeAndVolume k p) (fiberSystemHomogeneous k p) isometryExtends (existsBigIsometricExtension k)
+    (ArtinSchreierFlows.thickOfPowMem_of_existsOrthoPBasisOfThick (AlgClosedValuedFields.AlgClosedValuedFields.existsOrthoPBasisOfThick p))
+theorem quotientIsTower : QuotientIsTower k p := quotientIsTower_of_orderPAutIsTranslation k p orderPAutIsTranslation
+theorem existsInvariantDescentLevel_via_quotientIsTower : DeckTransformations.ExistsInvariantDescentLevel k p := existsInvariantDescentLevel_of_orderPAutIsTranslation k p orderPAutIsTranslation
+theorem existsFlatDescentLevel_of_firstBreakFiniteDeckGroup (hB : Desingularization.NonarchimedeanAnalysis.Polydisc.FirstBreakFiniteDeckGroup k p) : DeckTransformations.ExistsFlatDescentLevel k p :=
+  existsFlatDescentLevel_of_tangentIsHomogeneousPolydisc k p orderPAutIsTranslation hB (fibersUnderBaseChange k p) (tangentIsHomogeneousPolydisc k p)
+
+theorem firstBreakFiniteDeckGroup : Desingularization.NonarchimedeanAnalysis.Polydisc.FirstBreakFiniteDeckGroup k p :=
+  firstBreakFiniteDeckGroup_of_finiteSeparableCommonZeros (Desingularization.NonarchimedeanAnalysis.finiteSeparableCommonZeros_of_perfectBaseField (k := k) (p := p)) Desingularization.NonarchimedeanAnalysis.orthoPBasisPreservedBySeparableAdjoin_of_prime (existsUniqueTaylorMap p) ultrametricInverseFunction (fibersUnderBaseChange k p)
+theorem existsFlatDescentLevel_via_flatteningTower : DeckTransformations.ExistsFlatDescentLevel k p := existsFlatDescentLevel_of_firstBreakFiniteDeckGroup k p (firstBreakFiniteDeckGroup k p)
+
+theorem existsDenseOrthonormalFamily : ExistsDenseOrthonormalFamily.{u} p := existsDenseOrthonormalFamily_of_existsIsometricCompleteAlgClosed existsIsometricCompleteAlgClosed coordinateDegreeBoundOfIntegral
+
+theorem tensorSpectrumConnectedOfBase : TensorSpectrumConnectedOfBase.{u} p :=
+  tensorSpectrumConnectedOfBase_of_tensorConnected amalgamationProperty isAlgClosedClosure existsIsometricCompleteAlgClosed
+    (tensorConnectedOfSimpleAdjoin_of_uniquePointOverMaximal openRestrictionOfFiniteSeparable (uniquePointOverMaximal_of_tensorNormMultiplicative tensorNormMultiplicative)) existsMaximalImmediate
+include k in
+theorem clopenNbhdDiagonalFinite : LinearCompactness.ClopenNbhdDiagonalFinite.{u} p :=
+  LinearCompactness.clopenNbhdDiagonalFinite_of_tensorSpectrumConnected (k := k) (tensorSpectrumConnectedOfBase p) existsIsometricCompleteAlgClosed amalgamationProperty
+
+theorem existsOneParameterSubgroupOfInfiniteUnitriangular : WoundFrames.ExistsOneParameterSubgroupOfInfiniteUnitriangular.{u} p := Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames.existsOneParameterSubgroupOfInfiniteUnitriangular zariskiClosureContainsAdditiveCurve
+
+end Desingularization.LogResolution.FiberSystems.FlatDescentAndHulls

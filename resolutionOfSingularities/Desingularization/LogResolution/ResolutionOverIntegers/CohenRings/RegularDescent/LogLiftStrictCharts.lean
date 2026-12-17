@@ -1,0 +1,16 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularDescent.AdicCompletionNoetherian
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularDescent.LogLiftAtBoundaryPoint
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularDescent.CompletionFrobeniusPair
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularDescent.CompletedChart
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularDescent.FrobeniusLiftBase
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.LogLiftBalls.StrictChart
+universe u
+
+namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis
+namespace FlatPAdicLiftCharts
+
+theorem existsLogLiftAtBoundaryPoint (Λ : Type u) [CommRing Λ] : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ExistsLogLiftAtBoundaryPoint Λ :=
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogLiftAtBoundaryPoint.existsLogLiftAtBoundaryPoint adicCompletionNoetherian Λ
+
+end FlatPAdicLiftCharts
+end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis

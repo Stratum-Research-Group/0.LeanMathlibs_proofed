@@ -1,0 +1,50 @@
+import Desingularization.LogResolution.FFiniteResolution.ReducedSncResolution
+import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.OneBlowupResolution
+import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.FrobeniusFiniteEquivalences
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.AffineCoverCharts
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.NormalizedBlowupResolutionConditions
+import Desingularization.LocalUniformization.PerfectBaseField
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.RegularParametersOfSnc
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.NormalizedBlowupResolution
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.NormalizedBlowupChartPoints
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.Conductor
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.IntegralClosurePowers
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.IdealOfPushforward
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.IdealSheafOnAffine
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.RelativeResolutionInitialFrame
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ToricResolution.TopologicalKrullDimBound
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ToricResolution.ToricResolution
+import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.RegularChartInClosure
+open AlgebraicGeometry CategoryTheory
+
+universe u
+
+namespace Desingularization.LogResolution.FFiniteRings.ResolutionByOneBlowup
+
+open Desingularization.LogResolution.FFiniteRings
+
+def ExistsRegularChartInClosureWithMultiplierForAllPrimes : Prop := ∀ (p : ℕ) [Fact p.Prime], ThickLocalUniformization.ForAllCompleteAlgClosed.{u} p fun Ω _ _ w => ApproximatingSubalgebraRegularModel.ExistsRegularChartInClosureWithMultiplier p Ω w
+
+theorem reducedSncResolutionByOneBlowup_of_existsRegularChartInClosure (hMC : ExistsRegularChartInClosureWithMultiplierForAllPrimes.{u}) : QuasiExcellentResolution.ReducedSncResolutionByOneBlowupOverFFiniteField.{u} :=
+  Desingularization.LogResolution.FFiniteRings.LocalUniformizationToResolution.reducedSncResolutionByOneBlowup_of_existsRegularChartInClosure hMC
+
+theorem reducedResolutionByOneBlowup_of_existsRegularChartInClosure (hMC : ExistsRegularChartInClosureWithMultiplierForAllPrimes.{u}) : QuasiExcellentResolution.ReducedResolutionByOneBlowupOverFFiniteField.{u} :=
+  NullAdmissibleCubes.reducedResolutionByOneBlowup_of_reducedSnc (reducedSncResolutionByOneBlowup_of_existsRegularChartInClosure hMC)
+
+theorem chartsAlongAxesAfterGaussExtension_of_existsRegularChartInClosure (hMC : ExistsRegularChartInClosureWithMultiplierForAllPrimes.{u}) : ∀ (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k] (n : ℕ), Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.ChartsAlongAxesAfterGaussExtension k n := by
+  intro k _ _ n
+  obtain ⟨p, hpp, _, -⟩ := Desingularization.LogResolution.FFiniteRings.FFiniteFrobeniusFinite.exists_isFFinite_of_fFiniteCharPos k
+  have hB : ThickLocalUniformization.LocalUniformizationThickAllDegrees.{u} p := LocalUniformizationToResolution.localUniformizationThickAllDegrees_of_existsRegularChartInClosure hMC p
+  have hF := Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.GaussExtensionTransfer.valuationChartsOverFFinite_of_stableTranslationChart Desingularization.LogResolution.AdditiveWords.hahnFieldIsLargeComplete Desingularization.LogResolution.PushedBall.existsStableTranslationChartOverAllGrounds p hB
+  apply hF k
+
+theorem existsRegularChartInClosureWithMultiplierForAllPrimes : ExistsRegularChartInClosureWithMultiplierForAllPrimes.{u} := fun _ _ Ω _ _ _ w hc => Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.existsRegularChartInClosureWithMultiplier Ω w hc
+
+theorem reducedResolutionByOneBlowupOverFFiniteField : QuasiExcellentResolution.ReducedResolutionByOneBlowupOverFFiniteField.{u} :=
+  reducedResolutionByOneBlowup_of_existsRegularChartInClosure existsRegularChartInClosureWithMultiplierForAllPrimes
+
+theorem chartsAlongAxesAfterGaussExtension : ∀ (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k] (n : ℕ), Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.ChartsAlongAxesAfterGaussExtension k n :=
+  chartsAlongAxesAfterGaussExtension_of_existsRegularChartInClosure existsRegularChartInClosureWithMultiplierForAllPrimes
+
+end Desingularization.LogResolution.FFiniteRings.ResolutionByOneBlowup

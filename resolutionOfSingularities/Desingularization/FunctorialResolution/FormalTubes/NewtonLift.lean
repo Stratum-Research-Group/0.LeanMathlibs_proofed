@@ -1,0 +1,19 @@
+import Desingularization.FunctorialResolution.FormalTubes.NewtonFamilies.NewtonLemma
+import Desingularization.FunctorialResolution.FormalTubes.NewtonFamilies.KaehlerExpansion
+import Desingularization.FunctorialResolution.FormalTubes.NewtonFamilies.DerivativeMinors.DifferentialExpansion
+import Desingularization.FunctorialResolution.FormalTubes.NewtonFamilies.SecondOrderVanishing
+import Desingularization.FunctorialResolution.FormalTubes.NewtonFamilies.KaehlerTorsion
+import Desingularization.FunctorialResolution.FormalTubes.NewtonFamilies.Factorization
+universe u
+
+namespace Desingularization.FunctorialResolution.FormalTubes
+
+theorem exists_unique_newton_lift : NewtonLemmaForFamilies.{u} := by
+  have hExp := NewtonFamilies.kaehler_expansion_in_coordinates.{u}
+  refine NewtonFamilies.newton_lemma_of_factorization ?_ NewtonFamilies.factors_through_of_adic_compatible
+  exact NewtonFamilies.pow_mul_minor_mem_of_derivative_bounds
+    (NewtonFamilies.derivative_minor_mem_of_differential_expansion hExp)
+    (NewtonFamilies.second_order_vanishing_of_expansions hExp
+      NewtonFamilies.formallySmooth_ambient NewtonFamilies.kaehler_torsion_bounded)
+
+end Desingularization.FunctorialResolution.FormalTubes

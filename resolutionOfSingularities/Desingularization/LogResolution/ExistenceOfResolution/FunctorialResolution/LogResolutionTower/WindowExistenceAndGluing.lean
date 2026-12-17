@@ -1,0 +1,77 @@
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartOverUntiltPointOfHom
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartsOverMorphisms.EtaleRefinement
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartsOverMorphisms.LogRefinement
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartsOverMorphisms.RefinementConditions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GluingAndIndependence
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GluingFromUntiltNorms
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GluingIdealSheaves.OverlapCondition
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IndependenceOfChart
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.BallsTubesAndWindowUniqueness
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.CentersLogLiftsAndTiltPairs
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.FlatOverBase
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltIdealChartIndependence.LiftConditions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerStageOverIntegers.EtaleInvarianceAtStages
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerStageOverIntegers.EtaleLocalInvariants
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerStageOverIntegers.SingularLocusPullbacks
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerStageOverIntegers.StageConditions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WindowBlowupGoodPoints.Definitions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WindowBlowupRegularity.TiltValuationsAndWindowDimension
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WindowColorCharts.AgreementWithChartColors
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WindowIdealExistence.Definitions
+import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.EmbeddedSetup
+import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.RootedSetups.EtaleLogChart
+import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.RootedSetups.EtaleLogChartSupplement
+import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.RootedSetups.WindowData
+import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.RootedSetups.WindowDataSupplement
+namespace Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.WindowExistenceAndGluing
+section
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltIdealChartIndependence.same_point_on_two_strict_charts (p : ℕ) [Fact p.Prime] : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltIdealChartIndependence.ChartOverSamePoints p := by
+  apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.chart_over_untilt_point_of_chart_hom_point <;>
+    first
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.chart_points_compatible_under_windowDataHoms _
+    | exact fun q _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.chart_points_compatible_under_windowDataHoms q
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WindowBlowupGoodPoints.windowColour_on_chart (p : ℕ) [Fact p.Prime] : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WindowBlowupGoodPoints.WindowColorsAgreeWithChartColors p := by
+  apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.window_colors_agree_with_chart_colors_of <;>
+    first
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltIdeal.tilt_colours_snc_input _
+    | exact fun q _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltIdeal.tilt_colours_snc_input q
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WindowIdealBaseChange.smooth_of_logLift_over_windowDataHom _
+    | exact fun q _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WindowIdealBaseChange.smooth_of_logLift_over_windowDataHom q
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltIdealChartIndependence.same_point_on_two_strict_charts _
+    | exact fun q _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltIdealChartIndependence.same_point_on_two_strict_charts q
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.glueIntegrallyClosedIdealsOnCharts (p : ℕ) [Fact p.Prime] : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.GlueIntegrallyClosedIdealsOnCharts p := by
+  apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.glue_integrally_closed_ideals_of_untilt_norm <;>
+    first
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.integrallyClosedIdealEqOfUntiltNormEq _
+    | exact fun q _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.integrallyClosedIdealEqOfUntiltNormEq q
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WindowIdealExistence.tilt_ideal_norm_chart_independent (p : ℕ) [Fact p.Prime] : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WindowIdealExistence.CenterNormChartIndependent p := by
+  apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.tilt_ideal_chart_independent <;>
+    first
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.towerNormsConstantOnBalls _
+    | exact fun q _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.towerNormsConstantOnBalls q
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltIdeal.tilt_colours_snc_input _
+    | exact fun q _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltIdeal.tilt_colours_snc_input q
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WindowIdealBaseChange.smooth_of_logLift_over_windowDataHom _
+    | exact fun q _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WindowIdealBaseChange.smooth_of_logLift_over_windowDataHom q
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltIdealChartIndependence.same_point_on_two_strict_charts _
+    | exact fun q _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltIdealChartIndependence.same_point_on_two_strict_charts q
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.windowIdealExists (p : ℕ) [Fact p.Prime] : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.WindowIdealExists p := by
+  apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.window_ideal_exists_of_glue_and_independence <;>
+    first
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.glueIntegrallyClosedIdealsOnCharts _
+    | exact fun q _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.glueIntegrallyClosedIdealsOnCharts q
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.untiltIdealNormChartIndependent _
+    | exact fun q _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.untiltIdealNormChartIndependent q
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WindowIdealExistence.tilt_ideal_norm_chart_independent _
+    | exact fun q _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WindowIdealExistence.tilt_ideal_norm_chart_independent q
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WindowIdealExistence.exists_boundary_point_same_on_all_charts _
+    | exact fun q _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WindowIdealExistence.exists_boundary_point_same_on_all_charts q
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.WindowExistenceAndGluing

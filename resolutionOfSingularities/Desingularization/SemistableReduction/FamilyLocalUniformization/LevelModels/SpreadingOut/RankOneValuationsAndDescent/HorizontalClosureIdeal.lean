@@ -1,0 +1,9 @@
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.SpreadingOut.RankOneValuationsAndDescent.ClosureIdealCoherence
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.StableIdeals.ConstantsAndJacobianCut.HorizontalClosureCoherence
+universe u
+namespace Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings
+
+theorem horizontalClosureIdealIsCoherent {kk : Type u} [Field kk] (g : Desingularization.SemistableReduction.LevelSubrings.ValuedGround kk) : Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.HorizontalClosureIdealIsCoherent g :=
+  fun _ _ _ W ξ hW hξ hne hc => Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.isCoherentIdealSheaf_closureIdeal_of_isUnitIn W ξ hW hξ hne hc
+
+end Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings

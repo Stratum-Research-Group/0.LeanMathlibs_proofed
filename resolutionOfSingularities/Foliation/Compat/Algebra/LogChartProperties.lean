@@ -1,0 +1,22 @@
+import Foliation.Compat.Resolution.PerfectBaseField
+import Foliation.Compat.Algebra.ValuativeBlowupProperties
+import Foliation.Compat.Algebra.NormalIntersectionHeightOne
+import Foliation.Compat.Algebra.DimensionFormula
+import Foliation.Compat.Algebra.DimensionFormulaAtPoint
+import Foliation.Compat.Algebra.SncIffRegularParameters
+import Foliation.Compat.Algebra.TorusAction
+import Foliation.Compat.Algebra.HomogeneousBasicOpen
+import Foliation.Compat.Algebra.InvariantIdealHomogeneous
+import Foliation.Compat.Algebra.TaylorMonomialDivisor
+import Foliation.Compat.Algebra.TaylorMapExistsUnique
+import Foliation.Compat.Algebra.MonoidMonomials
+import Foliation.Compat.Algebra.FaceGeneralization
+import Foliation.Compat.Algebra.EtaleOfFormallyUnramified
+import Desingularization.SemistableReduction.LogChartAlgebra.LogChartProperties
+import Desingularization.Statements
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

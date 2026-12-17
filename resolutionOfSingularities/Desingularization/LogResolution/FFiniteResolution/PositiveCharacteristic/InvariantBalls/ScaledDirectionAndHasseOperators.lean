@@ -1,0 +1,12 @@
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
+import Desingularization.LocalUniformization.PerfectBaseField
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ScalarLaurentMonomial
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ScaledDirectionTransfer
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts
+open Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies
+universe u
+
+theorem hasseOperatorsLowerWeight_of_regularChartLogCoord (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k] (hB : PowerSeriesHomExtensionLaws k) (hR : RegularChartLogCoord k) : HasseOperatorsLowerWeight k :=
+  ScaledDirectionTransfers.hasseOperatorsLowerWeight_of_powerSeriesHomExtensionLaws hB hR
+
+end Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts

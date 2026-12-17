@@ -1,0 +1,55 @@
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.ChartAlgebras.BlowupChartAgreement
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.ChartAlgebras.GeneratedAlgebraOverlaps
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.ChartAlgebras.JetValuationStep
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.ChartAlgebras.RefinedChartJacobians
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.ChartFractionRings.JacobianValueAttachment
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.DescentOfLifts
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.FibreRegularity.FibreRegularity
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.FibreRegularityGluing
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.FiniteGeneration.FiniteGeneration
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.FractionRings.FractionRings
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.GeneratorConditions
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.GluedIdealGenerators
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.IntegralClosureGenerators.ExtendedChartPointLifts
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.JetAttainment.DescendedAttainment
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.JetBoundGluing
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.JetBounds
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.JetOverlaps
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.NormalizedChartIsomorphisms
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.NormalizedChartRegularity
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.NormalizedChartRegularityFromParts
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.NormalizedIdealCompatibility.NormalizedIdealCompatibility
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.NormalizedIdealGluing.UnitChartCentre.NormalizedIdealGluing
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.NormalizedIdealInclusion.NormalizedIdealSpans
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.NormalizedIdealPowers.NormalizedIdealPowers
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.RefinedChartLocalization
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.RegularityDescent
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.ValuationBoundedSets
+import Desingularization.FunctorialResolution.ChainConstruction.GoodChainsFromChartRegularity
+namespace Desingularization.FunctorialResolution.ArtinianChainConstruction.RegularDescent.ValuationSteps
+set_option synthInstance.maxHeartbeats 400000
+set_option maxHeartbeats 800000
+
+universe u
+
+section
+
+theorem _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.RegularDescent.regular_descent_of_valuation_steps (h2 : _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.ValuationBoundedSetLocalizesOnChartAlgebra.{u}) (h1 : _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.LocalizedChartRegular.{u}) : _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.RegularityDescendsToLocalizedCharts.{u} := by
+  intro k _ _ _ p _ _ A K _ _ _ _ hft hred 𝔈 IS Q q m _ S T6 hρ F ι Λ _ _ Ach ci cj hh J k₀ d s e hR hU1 hU2 hDim hFF hP
+    mc cc hspan hu c c' hc hc' h𝔈 h𝔈' hu' ρ hXX g hg hgn x hx hxn
+  refine ⟨?_, ?_⟩
+  · exact h2 k p A K hft hred 𝔈 IS Q q m S T6 hρ F ι Λ Ach ci cj hh J k₀ d s e hR hU1 hU2 hDim hFF hP mc cc hspan
+      hu c c' hc hc' h𝔈 h𝔈' hu' ρ hXX g hg hgn x hx hxn
+  · exact h1 k p A K hft hred 𝔈 IS Q q m S T6 hρ F ι Λ Ach ci cj hh J k₀ d s e hR hU1 hU2 hDim hFF hP mc cc hspan
+      hu c c' hc hc' h𝔈 h𝔈' hu' ρ hXX g hg hgn x hx hxn
+
+theorem _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.RegularDescent.fibre_regularity : _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.ArcsRegularOverCharts.{u} := _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.fibre_regularity_of_local_and_gluing _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.fibre_regularity_local _root_.Desingularization.FunctorialResolution.ChainConstruction.valuative_bound_gluing
+
+theorem _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.RegularDescent.normalized_ideal_generators_exist : _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.CenterGeneratorsExist.{u} := _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.normalized_ideal_generators_of_steps _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.normalized_ideals_compatible _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.exists_pow_subset_normalizedIdeal _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.normalizedIdealSet_subset_span _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.normalizedSet_eq_and_ratioSet_eq _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.exists_glued_ideal_generators _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.integralClosure_fg_of_finiteType_perfectField
+
+theorem _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.RegularDescent.regular_descent_of_descent_of_finiteType (hDe : _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.JetIdealDescendsToChartAlgebra.{u}) (hXg : _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.LocalizedChartAlgebraFG.{u}) (hA1a : _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.NormalizedChartRegularOverCenter.{u}) : _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.RegularityDescendsToLocalizedCharts.{u} :=
+  _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.RegularDescent.regular_descent_of_valuation_steps (_root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.jacobianValueSet_localization_of_attachment (_root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.descended_attainment _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.RegularDescent.fibre_regularity hDe) _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.extendedChart_point_lift hXg) (_root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.jet_valuation_step_of_isomorphism _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.exists_ringEquiv_normalizedBlowupChart_extendedChart hA1a)
+
+end
+
+end Desingularization.FunctorialResolution.ArtinianChainConstruction.RegularDescent.ValuationSteps

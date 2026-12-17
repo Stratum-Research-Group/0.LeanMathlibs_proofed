@@ -1,0 +1,14 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.MixedCharResolutionPropositions
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.FrameLogResolution.PrincipalLogResolution
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.ToricAdicCharts.ToricAdicChartProperties
+universe u
+
+namespace Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic
+
+open Desingularization.LogResolution.ExistenceOfResolution Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution
+
+def HasToricAdicCharts (p : CohenPowerSeriesBase.{u}) : Prop := ToricAdicCharts.HasToricAdicChartProperties (PowerSeriesBaseRing.{u} p)
+
+def HasPrincipalLogResolutionExtendingAtZero (p : CohenPowerSeriesBase.{u}) [Fact (ToricAdicCharts.HasToricAdicChartProperties (PowerSeriesBaseRing.{u} p))] : Prop := Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.ExistsPrincipalLogResolutionExtendingOfPrincipal.{u} p 0
+
+end Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic

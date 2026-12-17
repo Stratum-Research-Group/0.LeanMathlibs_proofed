@@ -1,0 +1,15 @@
+import Desingularization.LocalUniformization.PerfectBaseField
+import Desingularization.SemistableReduction.TaylorPolydiscs.ConnectedTensorSpectrum
+import Desingularization.SemistableReduction.TaylorPolydiscs.IntegralInverseFunction
+import Desingularization.SemistableReduction.ImmediateRadicialExtensions.UnipotentCurve
+import Desingularization.SemistableReduction.ImmediateRadicialExtensions.AdditiveCurve
+universe u
+namespace Desingularization.SemistableReduction.UniversalPolydiscs.FlatLevelCriteria
+open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
+variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p]
+
+theorem existsOneParameterSubgroupInClosure : UnipotentFrames.ExistsOneParameterSubgroupInClosure.{u} p := UnipotentFrames.existsOneParameterSubgroupInClosure_of_additiveCurve additiveCurveInZariskiClosure
+
+theorem existsHullOver : AffinoidFrames.ExistsHullOver k p := existsHullOver_of_existsOneParameterSubgroupInClosure k p (existsOneParameterSubgroupInClosure p)
+
+end Desingularization.SemistableReduction.UniversalPolydiscs.FlatLevelCriteria

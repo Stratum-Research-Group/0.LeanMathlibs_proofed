@@ -1,0 +1,23 @@
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.LocalUniformization.HenselianFunctions.MonomialUniformizationImage
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.LocalUniformization.HenselianFunctions.AdmissibleTorus
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.LocalUniformization.HenselianFunctions.GaussNormPreservation
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.HenselizationPointExtension
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.ProductChartsResidueCoordinates
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HahnSeriesFields.LargeCompleteHahnField
+open IntermediateField
+open scoped NNReal
+universe u
+namespace Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.ValuationAtlases.CompatibleFamilies.UniformlyCloseInHahnField
+open Desingularization.SemistableReduction.TerminalPresentations.ValuationChartsAndHenselization
+
+theorem hasMonomialLocalUniformizationImage_of_largeAndComplete (hHahnFieldIsLargeAndComplete : Desingularization.SemistableReduction.TerminalPresentations.AbsorbingWords.HahnFieldIsLargeAndComplete.{u})
+    (hDv : Desingularization.SemistableReduction.LevelSubrings.ForallHahnGround.{u} fun _ _ gr κ _ _ _ _ => Desingularization.SemistableReduction.TerminalPresentations.ValuationCharts.DivisorOfMonomialIsMonomial gr.Eb (Desingularization.SemistableReduction.TerminalPresentations.AbsorbingWords.RealHahnSeriesField κ) (Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.normValuation _)) : Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.ValuationAtlases.CompatibleFamilies.UniformlyCloseInHahnField.HasMonomialLocalUniformizationImage.{u} := by
+  intro kk _ _ gr κ _ _ _ _ p _ _ hrk hH K₀ j T N n nA a FF ℓA X Y H
+  obtain ⟨hBig, hCS⟩ := hHahnFieldIsLargeAndComplete kk gr κ p hrk hH
+  haveI : IsAlgClosed gr.Eb := gr.ground.1
+  have := hCS
+  have : IsAlgClosed (Desingularization.SemistableReduction.TerminalPresentations.AbsorbingWords.RealHahnSeriesField κ) := Desingularization.SemistableReduction.TerminalPresentations.AbsorbingWords.hahnField_isAlgClosed κ
+  have hw : Desingularization.SemistableReduction.TerminalPresentations.ValuationCharts.GroundFields.IsGround gr.Eb (Desingularization.SemistableReduction.TerminalPresentations.AbsorbingWords.RealHahnSeriesField κ) (Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.normValuation _) := hBig.ground
+  exact Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.ValuationAtlases.CompatibleFamilies.hasMonomialLocalUniformization_fieldRange hHahnFieldIsLargeAndComplete hDv (Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.chartPointsExtendToHenselization_of_isGround hw) (Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.existsProductChart hw) Y H (Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.ValuationAtlases.CompatibleFamilies.familyPreservesGaussNorm_of_standingHypotheses hHahnFieldIsLargeAndComplete hDv Y H)
+
+end Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.ValuationAtlases.CompatibleFamilies.UniformlyCloseInHahnField

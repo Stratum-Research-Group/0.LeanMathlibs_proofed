@@ -1,0 +1,15 @@
+import Desingularization.LocalUniformization.PerfectBaseField
+import Desingularization.SemistableReduction.LevelSubgroups.DeckExtensionProperties
+import Desingularization.SemistableReduction.LevelSubgroups.UnitriangularGroupUnwinding
+import Desingularization.SemistableReduction.LevelSubgroups.DeckValuesSameFiber
+import Desingularization.SemistableReduction.LevelSubgroups.DeckGroupActionExistence
+universe u
+namespace Desingularization.SemistableReduction.AnalyticFrames.PolynomialActionCriteria
+open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
+
+variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p]
+
+theorem approxSubringWithCurveOfDeckGroupExhaustion : ApproxSubringWithCurveOfDeckGroupExhaustion k p :=
+  approxSubringWithCurveOfDeckGroupExhaustion_of_perfect (approxSubringNullArcsOfCountable k p) weightEchelonBasis_triangular_action (unwindingUnitriangularGroup_of_additiveUnwinding p additiveUnwinding) UniversalPolydiscs.taylorMapUniquenessDisplacement UniversalPolydiscs.existsUniqueTaylorMap
+
+end Desingularization.SemistableReduction.AnalyticFrames.PolynomialActionCriteria

@@ -1,0 +1,8 @@
+import Foliation.Compat.Algebra.MonoidAlgebraSupportedIn
+import Desingularization.SemistableReduction.LogChartAlgebra.IntegrallyClosedSupportedIn
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

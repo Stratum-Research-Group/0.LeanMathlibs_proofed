@@ -1,0 +1,250 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.FrobeniusLiftGaussPoint
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.PolydiscEvaluation.PolydiscEvaluation
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.PolydiscEvaluation.UnitTwist
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.PolydiscEvaluation.HomogeneousSupOverMoves
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.PolydiscEvaluation.UniformDenominators
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.PolydiscEvaluation.NormOneOnOpenPolydisc
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.PolydiscEvaluation.PolydiscPointClosedMove
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.PolydiscEvaluation.ClosedMoveIsPolydiscPoint
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.PolydiscEvaluation.OpenMovesPolydiscPoints
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.PolydiscEvaluation.GaussNormEqZero
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.PolydiscEvaluation.LaurentRepresentation
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.PolydiscEvaluation.ChartRingLaurentSubalgebra
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularLocusOpenness.KunzRegularity
+import Desingularization.LogResolution.ResolutionOverIntegers.TorusQuotients.BumpPrincipality
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.GaussPointIdealNorm
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.SupNormIdealNorm
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.SupNormStability
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.SupNormPowAdmissible
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.ClosedMoveSupremum
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.GeneratorsRegularOnClosedMoves
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.MonomialGeneratorsAway
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.ExistsToricChartStableNorm
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.ChartExtension
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.OpenMoveSeminorms
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.SameGeometricCenter
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.SupNormOnOpenMoves
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.OpenMoveBoundaryElement
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.MoveInvariantIdeal
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.PolydiscEvaluation.OpenMovesUnitBall
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.PolydiscEvaluation.MovesFormBallOverBase
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.PolydiscEvaluation.MovesFormBallWithoutBase
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.PolydiscEvaluation.ZariskiChartLift
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularDescent.ToricChartOfNormalizedBlowup
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularDescent.ToricChartOfKunzRegularity
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularDescent.FiniteNormalizationOfAdicComplete
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.UntiltSeminorms.ToricExtensionFoundations
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.LogLiftBalls.UntiltBallCharts
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.LogLiftBalls.StrictChartExistence
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.LogLiftBalls.KunzRegularityChartChange
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.AdmissibleEvaluation
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.PolydiscEvaluation.TubePointSetup
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.LocalizedToricChart
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.NormalMonomialAlgebra
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.ToricCharts.ToricChartMonomialProperties
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularDescent.ToricChartOfPBasisSpreading
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularDescent.PBasisOfRegularLocalRing
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularDescent.PBasisSpreadsOut
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularLocusOpenness.FlatPAdicLift
+namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPointStabilityAndDescent
+
+open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity
+
+universe u
+
+section
+
+variable (k : Type u) [CommRing k] [IsLocalRing k] {p : ℕ} [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p]
+  {red : k →+* κ} {e m : ℕ} {s : Fin e → k} {t : Fin m → k} {φ : k →+* k}
+
+theorem finiteNormalization_of_frobeniusLiftBase_gauss (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase k p κ red s t φ) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization k :=
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ConsOneMulXNormalization.finiteNormalization_of_frobeniusLiftBase p κ k red e m s t φ hB
+
+theorem existsStrictChartWithDimension_of_localTiltExists (hLocalTilt : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CompletedCoordinateChart.LocalTiltExists k) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ExistsStrictChartWithDimension k :=
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartDistanceBallPoints.existsStrictChartWithDimension_of_localTiltExists (fun p _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatnessAndRegularity.flatPAdicLiftExists p) hLocalTilt (fun p _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.pBasisOfRegularLocalRing p)
+    (fun p _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.pBasisSpreadsOut p)
+
+theorem near_and_dist_le_of_chartChange_anyBase : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.NearAndDistLeOfChartChangeAnyBase k :=
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.nearAndDistLeOfChartChangeAnyBase_of_kunzRegularity (fun p _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatnessAndRegularity.kunzRegularity p) k
+
+theorem existsUniqueFormalExpansionMap_of_perfectRing : ∀ (p : ℕ) [Fact p.Prime] (O : Type u) [CommRing O] [CharP O p] [PerfectRing O p] (n : ℕ) (S : Type u)
+    [CommRing S], Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ExistsUniqueFormalExpansionMap p O n S := fun _ _ _ _ _ _ n S => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartDistanceBallPoints.existsUniqueFormalExpansionMap n S
+
+theorem polydiscPointIsClosedMove : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.PolydiscPointIsClosedMove k :=
+  have hEv := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.existsEvalAtPolydiscPoint k
+  have hR := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.chartRing_le_laurentSubalgebra k
+  have hL := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.existsLaurentRepresentation hEv hR
+  have hF := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.normEqOneOnOpenPolydisc hEv hR hL
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.polydiscPointIsClosedMove_of_evalParameterNormLtOne hR hL hF (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.evaluationAdmissible k)
+
+theorem existsToricChartOfNormalizedBlowup_of_localTiltExists (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase k p κ red s t φ) (hLocalTilt : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CompletedCoordinateChart.LocalTiltExists k) :
+    Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.NormalizedBlowupToricChart.ExistsToricChartOfNormalizedBlowup k :=
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LaurentMonomialCharts.existsToricChartOfNormalizedBlowup_of_pBasisSpreadsOut k (finiteNormalization_of_frobeniusLiftBase_gauss k hB) (fun p _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatnessAndRegularity.flatPAdicLiftExists p) hLocalTilt
+    (fun p _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.pBasisOfRegularLocalRing p) (fun p _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.pBasisSpreadsOut p)
+
+theorem tubePointsHaveSetup_of_frobeniusLiftBase_of_localTiltExists (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase k p κ red s t φ) (hLocalTilt : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CompletedCoordinateChart.LocalTiltExists k) :
+    Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.TubePointsHaveSetup k :=
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.PolydiscDataExistence.tubePointsHaveSetup_of_existsLocalizedToricChart
+    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.StableNormOnToricChart.existsLocalizedToricChartOfBlowup_of_toricChart k (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.chartAxioms_of_frobeniusLiftBase k hB) (existsToricChartOfNormalizedBlowup_of_localTiltExists k hB hLocalTilt))
+
+theorem openMovesSameCenterMonomialNorm_of_frobeniusLiftBase_of_localTiltExists (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase k p κ red s t φ) (hLocalTilt : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CompletedCoordinateChart.LocalTiltExists k) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.OpenMovesHaveSameCenterAndMonomialNorm k :=
+  have hFN := finiteNormalization_of_frobeniusLiftBase_gauss k hB
+  have hBa := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.chartAxioms_of_frobeniusLiftBase k hB
+  have hTo : ∀ (mt : ℕ) (t : Fin mt → k), Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPointHasSeminorm k t := fun _ t => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.untiltPointHasSeminorm k t
+  have hBR := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ReductionsToLocalTilt.existsLiftNearOfMemBallOfSeparated_of_chartPointExtends k (near_and_dist_le_of_chartChange_anyBase k) Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.chartExtension
+  have hEv := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.existsEvalAtPolydiscPoint k
+  have hR := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.chartRing_le_laurentSubalgebra k
+  have hL := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.existsLaurentRepresentation hEv hR
+  have hOpenMovesArePolydiscPoints := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.openMovesArePolydiscPoints_of_formalExpansionMap hBR (existsUniqueFormalExpansionMap_of_perfectRing.{u})
+  have hMB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.OpenMovesEqUnitBallPoints k := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.openMovesEqUnitBallPoints_of_movesFormBall
+    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.ScaledEmbedding.movesFormBallOverBase_of_polydiscPointIsClosedMove (tubePointsHaveSetup_of_frobeniusLiftBase_of_localTiltExists k hB hLocalTilt) hEv hR hL hOpenMovesArePolydiscPoints (polydiscPointIsClosedMove k)) Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.movesFormBallWithoutBase
+  have hNP := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.existsPosNormOfCenter k hB hFN
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.openMovesSameCenterMonomialNorm_of_supNormMulOnOpenMoves (k := k) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.OpenUnitBallPoint.sameGeometricCenterOfOpenMove_of_openMovesEqUnitBallPoints k hMB hNP) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.OpenUnitBallPoint.supNormMulOnOpenMoves_of_openMovesEqUnitBallPoints k hMB hNP)
+    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ClosedUnitBallRing.existsBoundaryElementConstOnOpenMoves (k := k) hBa (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.varietyProperties k hB) hNP (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.modelProperties k hB hFN) hTo)
+    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ClosedUnitBallRing.existsMoveInvariantIdealOfStableOpen k hBa (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.varietyProperties k hB) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.valuativePointProperties k hB) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.modelProperties k hB hFN)
+      (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.normalizedBlowupProperties k hB hFN) hTo)
+
+structure GaussNormHypotheses (k : Type u) [CommRing k] [IsLocalRing k] : Prop where
+  ltRing : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CompletedCoordinateChart.LocalTiltExists k
+  tMono : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ToricChartMonomialProperties k
+
+theorem monomialChartIntegrallyClosed_of_gaussNormHypotheses (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase k p κ red s t φ) (G : GaussNormHypotheses k) :
+    Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SaturatedMonomialAlgebra.MonomialChartIntegrallyClosed k :=
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.MonomialAlgebraNormality.monomialChartIntegrallyClosed_of_toricChartMonomialProperties hB G.tMono
+
+theorem existsChartContainingClosedMoveCenters_of_gaussNormHypotheses (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase k p κ red s t φ) (G : GaussNormHypotheses k) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ClosedMoveCenterChart.ExistsChartContainingClosedMoveCenters k :=
+  have hFN := finiteNormalization_of_frobeniusLiftBase_gauss k hB
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SaturatedMonomialAlgebra.existsChartContainingClosedMoveCenters_of_existsToricChart k (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.chartDistanceIndependent k (near_and_dist_le_of_chartChange_anyBase k)) Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.chartExtension
+    (existsToricChartOfNormalizedBlowup_of_localTiltExists k hB G.ltRing) (monomialChartIntegrallyClosed_of_gaussNormHypotheses k hB G) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.chartAxioms_of_frobeniusLiftBase k hB) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.valuativePointProperties k hB)
+    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.modelProperties k hB hFN)
+
+theorem closedMoveOfLiftInBall_of_gaussNormHypotheses (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase k p κ red s t φ) (G : GaussNormHypotheses k) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartLocalization.ClosedMoveOfLiftInBall k :=
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.ZariskiChartLift.zariskiChartLiftIsClosedMove (tubePointsHaveSetup_of_frobeniusLiftBase_of_localTiltExists k hB G.ltRing) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.existsEvalAtPolydiscPoint k) (polydiscPointIsClosedMove k)
+    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ReductionsToLocalTilt.existsLiftNearOfMemBallOfSeparated_of_chartPointExtends k (near_and_dist_le_of_chartChange_anyBase k) Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.chartExtension) (existsUniqueFormalExpansionMap_of_perfectRing.{u})
+
+theorem stableNormEqClosedMoveSup_of_gaussNormHypotheses (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase k p κ red s t φ) (G : GaussNormHypotheses k) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ClosedOpenMoves.StableNormEqClosedMoveSup k :=
+  have hFN := finiteNormalization_of_frobeniusLiftBase_gauss k hB
+  have hBa := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.chartAxioms_of_frobeniusLiftBase k hB
+  have hPt := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.valuativePointProperties k hB
+  have hM := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.modelProperties k hB hFN
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ClosedMoveSupremum.stableNormEqClosedMoveSup_of_closedMoveSupLeOfSameImage (k := k)
+    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ReductionsToLocalTilt.openMoveRefl_of_frobeniusLiftBase k hB hFN (existsStrictChartWithDimension_of_localTiltExists k G.ltRing) Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.chartExtension)
+    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SaturatedMonomialAlgebra.closedMoveSupLeOfSameImage_of_existsToricChart k (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.chartDistanceIndependent k (near_and_dist_le_of_chartChange_anyBase k)) Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.chartExtension
+      (existsToricChartOfNormalizedBlowup_of_localTiltExists k hB G.ltRing) (monomialChartIntegrallyClosed_of_gaussNormHypotheses k hB G)
+      (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartBoundaryGenerator.admissibleIdealMonomialGeneratorsAway_of_modelProperties k hBa hPt hM (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.idealSheafProperties k hB)) (closedMoveOfLiftInBall_of_gaussNormHypotheses k hB G) hM hBa hPt)
+
+theorem chartRingClosedMovesArePolydiscPoints_of_gaussNormHypotheses (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase k p κ red s t φ) (G : GaussNormHypotheses k) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscPointEvaluation.ChartRingClosedMovesArePolydiscPoints k :=
+  have hBR := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ReductionsToLocalTilt.existsLiftNearOfMemBallOfSeparated_of_chartPointExtends k (near_and_dist_le_of_chartChange_anyBase k) Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.chartExtension
+  have hGaussNormNeZero : ∀ (p : ℕ) [Fact p.Prime] (O : Type u) [CommRing O] [CharP O p] [PerfectRing O p] (V : PerfectCompleteValuation p O) (n : ℕ)
+      (S : Type u) [CommRing S], Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormNeZeroOfLocal V n S := fun p _ _ _ _ _ V n S =>
+    Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartDistanceBallPoints.gaussNormNeZeroOfLocal V n S (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatnessAndRegularity.kunzRegularity p)
+  have hEv := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.existsEvalAtPolydiscPoint k
+  have hR := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.chartRing_le_laurentSubalgebra k
+  have hL := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.existsLaurentRepresentation hEv hR
+  have hM := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.closedMoveIsPolydiscPoint_of_formalExpansionMap hBR (existsUniqueFormalExpansionMap_of_perfectRing.{u})
+  have hP := polydiscPointIsClosedMove k
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.chartRingClosedMovesArePolydiscPoints ⟨tubePointsHaveSetup_of_frobeniusLiftBase_of_localTiltExists k hB G.ltRing, hEv, hR, hL,
+    Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.eq_zero_of_gaussNorm_eq_zero hEv hR hGaussNormNeZero (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.chartLocalizationInjective k), hM, hP,
+    Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.regularFunctionsHaveUniformDenominators hEv hR hL hM hP⟩
+
+theorem gaussPointAssumptions_of_gaussNormHypotheses (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase k p κ red s t φ) (G : GaussNormHypotheses k) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPoint.GaussPointAssumptions k :=
+  have hBR := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ReductionsToLocalTilt.existsLiftNearOfMemBallOfSeparated_of_chartPointExtends k (near_and_dist_le_of_chartChange_anyBase k) Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.chartExtension
+  have hTubePointsHaveSetup := tubePointsHaveSetup_of_frobeniusLiftBase_of_localTiltExists k hB G.ltRing
+  have hEv := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.existsEvalAtPolydiscPoint k
+  have hR := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.chartRing_le_laurentSubalgebra k
+  have hM := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.closedMoveIsPolydiscPoint_of_formalExpansionMap hBR (existsUniqueFormalExpansionMap_of_perfectRing.{u})
+  have hOpenMovesArePolydiscPoints := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.openMovesArePolydiscPoints_of_formalExpansionMap hBR (existsUniqueFormalExpansionMap_of_perfectRing.{u})
+  have hL := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.existsLaurentRepresentation hEv hR
+  have hF := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.normEqOneOnOpenPolydisc hEv hR hL
+  have hP := polydiscPointIsClosedMove k
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ReductionsToLocalTilt.gaussPointAssumptions_of_frobeniusLiftBase k hB (finiteNormalization_of_frobeniusLiftBase_gauss k hB) (existsStrictChartWithDimension_of_localTiltExists k G.ltRing) Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.chartExtension (near_and_dist_le_of_chartChange_anyBase k)
+    (openMovesSameCenterMonomialNorm_of_frobeniusLiftBase_of_localTiltExists k hB G.ltRing) (existsChartContainingClosedMoveCenters_of_gaussNormHypotheses k hB G) (stableNormEqClosedMoveSup_of_gaussNormHypotheses k hB G) (chartRingClosedMovesArePolydiscPoints_of_gaussNormHypotheses k hB G)
+    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.UnitTwist.existsUnitTwistOfClosedMove hTubePointsHaveSetup hEv hR hM hP hF) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.UnitTwist.summand_le_sup_over_moves_of_homogeneous hTubePointsHaveSetup hEv hR hOpenMovesArePolydiscPoints hP)
+
+theorem gammaPointRestrictsOfMemBoundaryTube_of_gaussNormHypotheses (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase k p κ red s t φ) (G : GaussNormHypotheses k) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GammaPointRestriction.GammaPointRestrictsOfMemBoundaryTube k :=
+  have hBR := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ReductionsToLocalTilt.existsLiftNearOfMemBallOfSeparated_of_chartPointExtends k (near_and_dist_le_of_chartChange_anyBase k) Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.chartExtension
+  have hTubePointsHaveSetup := tubePointsHaveSetup_of_frobeniusLiftBase_of_localTiltExists k hB G.ltRing
+  have hEv := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.existsEvalAtPolydiscPoint k
+  have hR := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.chartRing_le_laurentSubalgebra k
+  have hM := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.closedMoveIsPolydiscPoint_of_formalExpansionMap hBR (existsUniqueFormalExpansionMap_of_perfectRing.{u})
+  have hOpenMovesArePolydiscPoints := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.openMovesArePolydiscPoints_of_formalExpansionMap hBR (existsUniqueFormalExpansionMap_of_perfectRing.{u})
+  have hL := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.existsLaurentRepresentation hEv hR
+  have hF := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.normEqOneOnOpenPolydisc hEv hR hL
+  have hP := polydiscPointIsClosedMove k
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ReductionsToLocalTilt.gammaPointRestrictsOfMemBoundaryTube_of_frobeniusLiftBase k hB (finiteNormalization_of_frobeniusLiftBase_gauss k hB) (existsStrictChartWithDimension_of_localTiltExists k G.ltRing) Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.chartExtension
+    (near_and_dist_le_of_chartChange_anyBase k) (openMovesSameCenterMonomialNorm_of_frobeniusLiftBase_of_localTiltExists k hB G.ltRing) (existsChartContainingClosedMoveCenters_of_gaussNormHypotheses k hB G) (stableNormEqClosedMoveSup_of_gaussNormHypotheses k hB G) hTubePointsHaveSetup hP
+    (chartRingClosedMovesArePolydiscPoints_of_gaussNormHypotheses k hB G) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.UnitTwist.existsUnitTwistOfClosedMove hTubePointsHaveSetup hEv hR hM hP hF)
+    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.UnitTwist.summand_le_sup_over_moves_of_homogeneous hTubePointsHaveSetup hEv hR hOpenMovesArePolydiscPoints hP)
+
+theorem supClosedMovesLeSupOpenMoves_of_gaussNormHypotheses (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase k p κ red s t φ) (G : GaussNormHypotheses k) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPointExistence.SupClosedMovesLeSupOpenMoves k :=
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.LaurentGaussNorm.supClosedMovesLeSupOpenMoves (k := k)
+    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.LaurentGaussNorm.gaussLaurentHypotheses_of_closedMovesArePolydiscPoints (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscPointEvaluation.gaussPointEvaluation_of_restricted (chartRingClosedMovesArePolydiscPoints_of_gaussNormHypotheses k hB G)))
+
+theorem existsStableIdealOfSupIdealNorm_of_gaussNormHypotheses (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase k p κ red s t φ) (G : GaussNormHypotheses k) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ExistsStableIdealOfSupIdealNorm k :=
+  have hFN := finiteNormalization_of_frobeniusLiftBase_gauss k hB
+  have hBa := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.chartAxioms_of_frobeniusLiftBase k hB
+  have hPt := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.valuativePointProperties k hB
+  have hM := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.modelProperties k hB hFN
+  have hTo : ∀ (mt : ℕ) (t : Fin mt → k), Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPointHasSeminorm k t := fun _ t => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.untiltPointHasSeminorm k t
+  have hRefl := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ReductionsToLocalTilt.openMoveRefl_of_frobeniusLiftBase k hB hFN (existsStrictChartWithDimension_of_localTiltExists k G.ltRing) Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.chartExtension
+  have hLoc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ClosedOpenMoves.StableNormLocallyHomogeneousMax k := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SaturatedMonomialAlgebra.stableNormLocallyHomogeneousMax_of_existsToricChart k (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.chartDistanceIndependent k (near_and_dist_le_of_chartChange_anyBase k))
+    Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.chartExtension (existsToricChartOfNormalizedBlowup_of_localTiltExists k hB G.ltRing) (monomialChartIntegrallyClosed_of_gaussNormHypotheses k hB G)
+    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartBoundaryGenerator.admissibleIdealMonomialGeneratorsAway_of_modelProperties k hBa hPt hM (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.idealSheafProperties k hB)) (closedMoveOfLiftInBall_of_gaussNormHypotheses k hB G)
+    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartBoundaryGenerator.memAwayOfValuationLeOne_of_valuativeCriterion k hBa hPt (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.valuativeCriterion k hB)) hM hBa hPt
+  have H := gaussPointAssumptions_of_gaussNormHypotheses k hB G
+  have hG := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SeparatedLiftNearBall.existsGeneratorsRegularOnClosedMoves_of_existsChart (k := k) (existsChartContainingClosedMoveCenters_of_gaussNormHypotheses k hB G)
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SupNormGaussPoint.supNorm_stable_of_supNormOpenMoveInvariantOfCardLt k hTo (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SupNormOnBall.supNormPowIsAdmissibleIdealNorm_of_openMoveRefl k hM hRefl hLoc)
+    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SupNormGaussPoint.supNormOpenMoveInvariantOfCardLt_of_assumptions (k := k) H (supClosedMovesLeSupOpenMoves_of_gaussNormHypotheses k hB G) hG)
+    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SupNormGaussPoint.supNormEqIdealNormGaussPointOfCardLt_of_assumptions (k := k) H (supClosedMovesLeSupOpenMoves_of_gaussNormHypotheses k hB G) hG)
+
+theorem isPrincipalAtOfNormPowLe_of_frobeniusLiftBase (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase k p κ red s t φ) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.StableBump.IsPrincipalAtOfNormPowLe k :=
+  have hFN := finiteNormalization_of_frobeniusLiftBase_gauss k hB
+  Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.BumpFunction.isPrincipalOfNormPowBoundedByMonomial_of_valuativeCriterion (k := k) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.modelProperties k hB hFN) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.valuativeCriterion k hB)
+    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.valuativePointProperties k hB) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.idealSheafProperties k hB) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.varietyProperties k hB)
+
+theorem isPrincipalAtCenterOfStableIdeal_of_gaussNormHypotheses (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase k p κ red s t φ) (G : GaussNormHypotheses k) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PrincipalAtCenterOfStableIdeal k :=
+  have hPr := isPrincipalAtOfNormPowLe_of_frobeniusLiftBase k hB
+  have hFN := finiteNormalization_of_frobeniusLiftBase_gauss k hB
+  have hPt := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.valuativePointProperties k hB
+  have hTo : ∀ (mt : ℕ) (t : Fin mt → k), Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPointHasSeminorm k t := fun _ t => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.untiltPointHasSeminorm k t
+  have hRefl := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ReductionsToLocalTilt.openMoveRefl_of_frobeniusLiftBase k hB hFN (existsStrictChartWithDimension_of_localTiltExists k G.ltRing) Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.chartExtension
+  have H := gaussPointAssumptions_of_gaussNormHypotheses k hB G
+  have hG := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SeparatedLiftNearBall.existsGeneratorsRegularOnClosedMoves_of_existsChart (k := k) (existsChartContainingClosedMoveCenters_of_gaussNormHypotheses k hB G)
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SupNormGaussPoint.supNorm_stable_principal_of_idealNormLeSupNorm k (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.modelProperties k hB hFN) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPoint.gaussPoint_exists (k := k) H)
+    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPoint.gaussPoint_idempotent_and_openMove_invariant (k := k) H) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SupNormGaussPoint.supNormEqIdealNormGaussPointOfCardLt_of_assumptions (k := k) H (supClosedMovesLeSupOpenMoves_of_gaussNormHypotheses k hB G) hG)
+    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SupNormGaussPoint.idealNormLeSupNorm_of_openMoveRefl (k := k) hPt hTo hRefl) hPr
+
+theorem gaussNormHypotheses_of_localTiltExists (hLocalTilt : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CompletedCoordinateChart.LocalTiltExists k) (hL : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.FlatOfFlatModRegularElement.{u})
+    (hE : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.RegularOfFlatFormallyEtaleOverRegular.{0, u}) : GaussNormHypotheses k :=
+  ⟨hLocalTilt, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.toricChartMonomialProperties_of_flatCriterion_of_formallyEtale k hL hE⟩
+
+theorem gaussPointExistsUnique_of_localTiltExists (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase k p κ red s t φ) (hLocalTilt : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CompletedCoordinateChart.LocalTiltExists k)
+    (hL : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.FlatOfFlatModRegularElement.{u}) (hE : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.RegularOfFlatFormallyEtaleOverRegular.{0, u}) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPointExistsUnique k :=
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPoint.gaussPoint_exists (k := k) (gaussPointAssumptions_of_gaussNormHypotheses k hB (gaussNormHypotheses_of_localTiltExists k hLocalTilt hL hE))
+
+theorem gaussPointIsHomogeneousValuation_of_localTiltExists (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase k p κ red s t φ) (hLocalTilt : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CompletedCoordinateChart.LocalTiltExists k)
+    (hL : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.FlatOfFlatModRegularElement.{u}) (hE : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.RegularOfFlatFormallyEtaleOverRegular.{0, u}) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPointIsHomogeneousValuation k :=
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPoint.gam_mem_zTube (k := k) (gaussPointAssumptions_of_gaussNormHypotheses k hB (gaussNormHypotheses_of_localTiltExists k hLocalTilt hL hE))
+
+theorem gaussPointPreservesMonomialNorms_of_localTiltExists (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase k p κ red s t φ) (hLocalTilt : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CompletedCoordinateChart.LocalTiltExists k)
+    (hL : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.FlatOfFlatModRegularElement.{u}) (hE : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.RegularOfFlatFormallyEtaleOverRegular.{0, u}) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPointPreservesMonomialNorms k :=
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPoint.gam_le_of_move (k := k) (gaussPointAssumptions_of_gaussNormHypotheses k hB (gaussNormHypotheses_of_localTiltExists k hLocalTilt hL hE))
+
+theorem gammaResolution_of_flatEtaleCriteria (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase k p κ red s t φ) (hLocalTilt : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CompletedCoordinateChart.LocalTiltExists k)
+    (hL : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.FlatOfFlatModRegularElement.{u}) (hE : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.RegularOfFlatFormallyEtaleOverRegular.{0, u}) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GammaPointRestriction.GammaPointRestrictsOfMemBoundaryTube k :=
+  gammaPointRestrictsOfMemBoundaryTube_of_gaussNormHypotheses k hB (gaussNormHypotheses_of_localTiltExists k hLocalTilt hL hE)
+
+theorem existsStableIdealOfSupIdealNorm_of_localTiltExists (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase k p κ red s t φ) (hLocalTilt : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CompletedCoordinateChart.LocalTiltExists k)
+    (hL : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.FlatOfFlatModRegularElement.{u}) (hE : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.RegularOfFlatFormallyEtaleOverRegular.{0, u}) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ExistsStableIdealOfSupIdealNorm k :=
+  existsStableIdealOfSupIdealNorm_of_gaussNormHypotheses k hB (gaussNormHypotheses_of_localTiltExists k hLocalTilt hL hE)
+
+theorem isPrincipalAtCenterOfStableIdeal_of_localTiltExists (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase k p κ red s t φ) (hLocalTilt : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CompletedCoordinateChart.LocalTiltExists k)
+    (hL : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.FlatOfFlatModRegularElement.{u}) (hE : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.RegularOfFlatFormallyEtaleOverRegular.{0, u}) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PrincipalAtCenterOfStableIdeal k :=
+  isPrincipalAtCenterOfStableIdeal_of_gaussNormHypotheses k hB (gaussNormHypotheses_of_localTiltExists k hLocalTilt hL hE)
+
+theorem moveCondition_of_frobeniusLiftBase (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase k p κ red s t φ) (hLocalTilt : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CompletedCoordinateChart.LocalTiltExists k) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.OpenMovesHaveSameCenterAndMonomialNorm k :=
+  openMovesSameCenterMonomialNorm_of_frobeniusLiftBase_of_localTiltExists k hB hLocalTilt
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPointStabilityAndDescent

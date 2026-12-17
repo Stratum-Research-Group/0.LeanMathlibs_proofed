@@ -1,0 +1,14 @@
+import Mathlib
+import Foliation.Compat.Blowups.BlowupBasic
+import Foliation.Compat.Blowups.BlowupOpenCover
+import Foliation.Compat.Blowups.SchemeCoproduct
+import Foliation.Compat.Blowups.IdealSheafData
+import Foliation.Compat.Blowups.BlowupUniversalProperty
+import Desingularization.HironakaResolution.Blowup.BlowupCoproduct
+import Desingularization.HironakaResolution.BlowupUniversalProperty
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

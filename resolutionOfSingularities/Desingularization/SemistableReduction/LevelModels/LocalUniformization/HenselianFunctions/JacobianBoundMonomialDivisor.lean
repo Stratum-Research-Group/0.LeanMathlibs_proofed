@@ -1,0 +1,11 @@
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.JacobianBound
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.JacobianDerivationsExistence
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.BallLemmaAcrossValuations
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.PushedValuation
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.GaussPushPoint
+import Desingularization.SemistableReduction.LevelModels.StableChartTheorem.HahnEmbedding
+universe u
+namespace Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.PushedValuationExistence
+theorem jacobianBound_of_divisorOfMonomialIsMonomial (hDv : Desingularization.SemistableReduction.LevelSubrings.ForallHahnGround.{u} fun _ _ gr κ _ _ _ _ => Desingularization.SemistableReduction.TerminalPresentations.ValuationCharts.DivisorOfMonomialIsMonomial gr.Eb (AbsorbingWords.RealHahnSeriesField κ) (normValuation _)) :
+    JacobianBound.{u} := JacobianBound.jacobianBound_of_existsJacobianDerivations hDv (existsJacobianDerivations_of_forallHahnGround hDv)
+end Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.PushedValuationExistence

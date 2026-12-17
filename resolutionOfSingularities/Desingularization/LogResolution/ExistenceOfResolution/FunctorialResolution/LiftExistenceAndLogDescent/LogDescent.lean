@@ -1,0 +1,202 @@
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.AmpleBlowups.Definitions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.AmpleBlowups.DescentBlowups
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BallPointMoves.PointMoves
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BlowupConditionsExistence.Defs
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BlowupConditionsExistence.NowhereDenseBlowups
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BlowupConditionsExistence.ReplaceBlowup
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.CenterIdealPullback.TowerAndJetPullback
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartModels.ModelTiesAndLogLiftRefinement
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ClosedPointStalkEvaluation.MovesFromLifts
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.CoactionHomogeneity.CoactionConditions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ComparisonAmpleness.Defs
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentChartRings.Defs
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentChartRings.FiniteTypeWeightsSnc
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentDatumConstruction.WithBlowup
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentExistence.ExistenceConditions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentLift.DenseOpensCondition
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentNowhereDense.IdealSupport
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentPullback.PullbackOfDescent
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentStalks.Defs
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentStalks.FractionOfChartSections
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentStalks.StalkIsomorphism
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FaithfullyFlatDescent.Defs
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullback.PullbackConditions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullbackWeights.GradedHomConditions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullbackWeights.WeightIdealPullback
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FibreChartRings.FibreChartsAndDescentGradings
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GeneratorPullback.WeightIdealGeneration
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GradedQuotientCharts.QuotientIntegrality
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GradedSectionsGluing.Defs
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GradedSectionsGluing.QuotientMapOfHomogeneous
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.HomogeneousIdealSheaves.TowerCenterIdeals
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.HomogeneousIdealSheaves.TowerHomogeneityCondition
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.HomogeneousNeighborhoods.NeighborhoodsOfStablePoints
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntegralGradedCharts.Defs
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntegralGradedCharts.QuotientCharts
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntegralJacobianCharts.StrictRegularity
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.BoundedRegularizingBlowups
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.ExponentsAndJetIdealExistence
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.JetConstructions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.JetExponents
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.JetMovesAndBallTransport
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.LocalNormsAndImmersionAmpleness
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.TowerPullbackCondition
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MonoidalLogResolution.MonoidalRules
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MonoidalLogResolution.OrderRules
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MonomialRules.MonomialRulesAndConeCovers
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MovesOverBase.DescentFinitenessAndComponents
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.PointLiftUniqueness.Defs
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.PrincipalStalks.PrincipalStalksAndDescentBirationality
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.QuotientMapCartier.Defs
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.QuotientStalks.Defs
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.QuotientStalks.FromGradedQuotientCharts
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.RelativeAmpleness.AmpleDescentAndCoactionCharts
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.SpecialFiberToroidal.SpecialFiberInput
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.SpecialFiberToroidal.ToroidalCriterion
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.SquareZeroPointMaps.FirstOrderPointMaps
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltTubes.WindowBlowupLogRegularity
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ToroidalCharts.BarycentricAtlasesAndConeResolution
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ToroidalCharts.ToroidalRuleGeneration
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ToroidalLogResolution.DescentOfLogResolution
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ToroidalLogResolution.ToroidalPairs
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerCoactions.HomogeneityConditions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerCoactions.MultiplicativeActionsAndCoactions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerHomogeneity.HomogeneityFromCentres
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WeightGrading.GradingConditions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WeightedBlowupComparison.ChartRingComparison
+import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.RootedSetups.DescentDatumSupplement
+import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.RootedSetups.DescentDatumWithBlowupSupplement
+namespace Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LiftExistenceAndLogDescent.LogDescent
+universe u
+
+section
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LiftExistenceAndLogDescent.log_descent_of_lift_existence_of_quotient_integrality (p : ℕ) [Fact p.Prime] (hLift : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.PointLiftUniqueness.PointLiftExistence.{u} p)
+    (hQInt : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntegralGradedCharts.IntegralGradedChartsCover.{u} p) : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.ExistsEquivariantRegularizingBlowupCenterViaJets.{u} p := by
+  have h1 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.SquareZeroPointMaps.FirstOrderPointMoves.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ClosedPointStalkEvaluation.move_of_lift_existence <;> assumption
+  have h2 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.TwoTowerStrictTransformRegularProperViaJets.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntegralJacobianCharts.strictRegularity_of_firstOrderPointMoves <;> assumption
+  have h3 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentLift.DescentPreservesDenseOpens.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentDensity.dense_preimage_of_dense
+  have h4 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentExistence.DescentGradingExists.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentWeights.exists_descent_gradings
+  have h5 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentExistence.DescentWeightIdealsExist.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentWeights.exists_weight_ideal
+  have h6 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.ExponentDescent.DescentDatumWithBlowupExists.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentDatumConstruction.descent_datum_with_blowup_exists <;> assumption
+  have h7 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.WindowTowerBaseChangeExistsUnique.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.window_tower_pullback
+  have h8 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.JetInvariantIdealPairExistsUnique.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.jet_ideals_exist_unique
+  have h9 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.JetInvariantsRootedSetupPullback.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.jet_invariants_pullback
+  have h10 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WeightGrading.GradingIsValid.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.RootTorsorGrading.root_torsor_grading_valid
+  have h11 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullbackWeights.PullbackIsGradedHom.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.HomogeneousNeighborhoods.map_homogeneous <;> assumption
+  have h12 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullbackWeights.IdealsLeComapPullback.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GeneratorPullback.weight_ideal_le_comap
+  have h13 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullback.WeightIdealsCommuteWithPullback.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullbackWeights.weight_ideals_pullback <;> assumption
+  have h14 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullback.FiberIdealsCommuteWithPullback.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullbackWeights.fiber_pullback_of_weights <;> assumption
+  have h15 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FaithfullyFlatDescent.FiniteDescends.{u} := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FaithfullyFlatDescent.isFinite_of_flat_surjective_base_change
+  have h16 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.ExponentDescent.BlowupConditionsOfSurjective.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentPullback.descent_pullback <;> assumption
+  have h17 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ComparisonAmpleness.DescentLineBundleRelativelyAmple.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentBirationality.exists_ample_descent_ideal
+  have h18 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ComparisonAmpleness.ComparisonMapBirational.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentBirationality.descent_map_birational
+  have h19 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.AmpleBlowups.ProperBirationalAmpleIsBlowup.{u} := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.AmpleBlowup.exists_isBlowup_of_ampleOver
+  have h20 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BlowupConditionsExistence.DescentBlowupAtExponents.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.AmpleBlowups.descentBlowup_of_ample <;> assumption
+  have h21 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BlowupConditionsExistence.DescentSupportsNowhereDense.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentNowhereDense.descent_nowhere_dense <;> assumption
+  have h22 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BlowupConditionsExistence.NormalizedBlowupCompositionPushforward.{u} := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupPushforward.composite_isNormalizedBlowup
+  have h23 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BlowupConditionsExistence.ExistsBlowupConditions.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BlowupConditionsExistence.exists_blowup_conditions_of_blowup_of_nowhere_dense <;> assumption
+  have h24 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.ExponentDescent.ExistsExponentsBlowupConditions.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BlowupConditionsExistence.exists_blowup_exponents_of_pullback_of_single <;> assumption
+  have h25 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentChartRings.ChartFiniteType.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FibreChartRings.chart_ring_finite_type
+  have h26 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentChartRings.ChartParameterWeights.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FibreChartRings.chart_coordinates_weights
+  have h27 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentChartRings.ChartSncOnAffines.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FibreChartRings.snc_at_primes
+  have h28 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.SpecialFiberToroidal.ExistsGoodGradedChart.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentChartRings.chartRings_of_finiteType_weights_snc <;> assumption
+  have h29 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.SpecialFiberToroidal.GradedChartToroidal.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FibreCharts.exists_torus_set_embedding
+  have h30 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.SpecialFiberToroidal.NormalizedBlowupStalks.{u} := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FibreCharts.normalized_blowup_stalk_model
+  have h31 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.SpecialFiberToroidal.ToroidalAboveBoundary.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WeightedBlowupComparison.weighted_blowup_comparison_of_chart_ring <;> assumption
+  have h32 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerCoactions.TowerCentresAreHomogeneous.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerCoactions.tower_ideals_homogeneous
+  have h33 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.CoactionHomogeneity.RunIdealsHomogeneous.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.Coactions.jet_ideals_homogeneous
+  have h34 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.HomogeneousIdealSheaves.TowerIdealsHomogeneous.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerHomogeneity.tower_homogeneous_of_centres <;> assumption
+  have h35 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.QuotientMapCartier.CenterIdealHomogeneous.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.HomogeneousIdealSheaves.centerIdealHomogeneous_of_tower <;> assumption
+  have h36 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GradedSectionsGluing.WeightZeroSectionsDescend.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WeightZeroSections.weight_zero_descends
+  have h37 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.SpecialFiberToroidal.QuotientMapExists.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GradedSectionsGluing.quotientMap_of_homogeneous_of_weightZero <;> assumption
+  have h39 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.QuotientStalks.GradedQuotientChartsExist.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntegralGradedCharts.quotientCharts_of_integralGradedChartsCover <;> assumption
+  have h40 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.SpecialFiberToroidal.QuotientStalkMap.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.QuotientStalks.quotientStalks_of_gradedQuotientCharts <;> assumption
+  have h41 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentStalks.StalkIsFractionOfChartSections.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentStalks.stalkIsFractionOfChartSections_of_chartRings <;> assumption
+  have h42 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.SpecialFiberToroidal.DescentStalkIso.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentStalks.descentStalkIso_of_quotient_map_stalk_fraction <;> assumption
+  have h43 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.SpecialFiberToroidal.WeightedChartDescent.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FibreCharts.exists_toric_chart_below
+  have h44 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.SpecialFiberToroidal.SpecialFiberToroidal.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.SpecialFiberToroidal.specialFiberToroidal_of <;> assumption
+  have h45 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ToroidalLogResolution.ToroidalSpreads.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ToroidalCharts.good_point_spreads
+  have h46 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.SpecialFiberToroidal.SpecialFiberRegularOffBoundary.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FibreCharts.regular_off_boundary
+  have h47 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MonoidalLogResolution.AdmissibleMonoidalRuleExists.{u} := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MonomialRules.exists_monomial_rule
+  have h48 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MonoidalLogResolution.IdealSheafOfStalksProperties.{u} := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MonomialRules.ideal_of_stalks
+  have h49 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ToroidalLogResolution.RuleLocallyGenerated.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ToroidalCharts.rule_locally_generated
+  have h50 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ToroidalLogResolution.RuleBlowupRegular.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ToroidalCharts.exists_regular_blowup
+  have h51 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ToroidalLogResolution.RuleSmoothFunctorial.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ToroidalCharts.rule_smooth_comap
+  have h52 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ToroidalLogResolution.DescentCenterResolves.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ToroidalCharts.exists_resolution_output
+  have h53 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ToroidalLogResolution.DescentCenterPullback.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.CenterIdealPullback.center_ideal_pullback_of_tower_and_jet_pullback <;> assumption
+  have h54 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.ExponentDescent.ResolvingIdealComapIff.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.ExponentDescent.resolvingIdealComapIff
+  apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ToroidalLogResolution.descentLogResolution_of_components <;> assumption
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LiftExistenceAndLogDescent.log_descent_of_lift_existence (p : ℕ) [Fact p.Prime] (hLift : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.PointLiftUniqueness.PointLiftExistence.{u} p) :
+    _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.ExistsEquivariantRegularizingBlowupCenterViaJets.{u} p := by
+  have hM : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.SquareZeroPointMaps.FirstOrderPointMoves.{u} p :=
+    _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ClosedPointStalkEvaluation.move_of_lift_existence hLift
+  have hRS : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.TwoTowerStrictTransformRegularProperViaJets.{u} p :=
+    _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntegralJacobianCharts.strictRegularity_of_firstOrderPointMoves hM
+  have hK : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerCoactions.TowerCentresAreHomogeneous.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerCoactions.tower_ideals_homogeneous
+  have hK12 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.CoactionHomogeneity.RunIdealsHomogeneous.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.Coactions.jet_ideals_homogeneous
+  have hT : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.HomogeneousIdealSheaves.TowerIdealsHomogeneous.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerHomogeneity.tower_homogeneous_of_centres <;> assumption
+  have hJ : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.QuotientMapCartier.CenterIdealHomogeneous.{u} p := by
+    apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.HomogeneousIdealSheaves.centerIdealHomogeneous_of_tower <;> assumption
+  exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LiftExistenceAndLogDescent.log_descent_of_lift_existence_of_quotient_integrality p hLift (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GradedQuotientCharts.quotient_integrality hJ hRS)
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LiftExistenceAndLogDescent.LogDescent

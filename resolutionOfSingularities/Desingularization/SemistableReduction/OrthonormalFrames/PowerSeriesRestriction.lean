@@ -1,0 +1,111 @@
+import Desingularization.SemistableReduction.OrthonormalFrames.RestrictedPowerSeriesBounds
+open MvPowerSeries Desingularization.SemistableReduction.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.SemistableReduction.AlgClosedValuedFields.SeparableLocus Desingularization.NonarchimedeanAnalysis.Polydisc
+
+universe u
+
+namespace Desingularization.SemistableReduction.AffinoidFrames.RestrictedSeries
+
+variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
+  [Algebra k P] {p : ℕ} {η : K →ₐ[k] P} {n n' j m : ℕ}
+
+lemma hasSubst_originLift (T : HullSetting p η n n' j m) : HasSubst T.lift :=
+  hasSubst_of_constantCoeff_zero (fun a => (T.lift_int a).2)
+
+lemma restriction_add (T : HullSetting p η n n' j m) (x y : T.KK) : T.restriction (x + y) = T.restriction x + T.restriction y := by
+  simp only [HullSetting.restriction, map_add, subst_add (hasSubst_originLift T)]
+
+lemma restriction_mul (T : HullSetting p η n n' j m) (x y : T.KK) : T.restriction (x * y) = T.restriction x * T.restriction y := by
+  simp only [HullSetting.restriction, map_mul, subst_mul (hasSubst_originLift T)]
+
+lemma restriction_sub (T : HullSetting p η n n' j m) (x y : T.KK) : T.restriction (x - y) = T.restriction x - T.restriction y := by
+  simp only [HullSetting.restriction, map_sub, subst_sub (hasSubst_originLift T)]
+
+lemma restriction_neg (T : HullSetting p η n n' j m) (x : T.KK) : T.restriction (-x) = -T.restriction x := by
+  have h := restriction_sub T 0 x
+  simp only [zero_sub] at h
+  rw [h, HullSetting.restriction, map_zero, ← coe_substAlgHom (hasSubst_originLift T), map_zero, zero_sub]
+
+lemma norm_coeff_restriction_le (T : HullSetting p η n n' j m) (x : T.KK) (I : Fin m →₀ ℕ) :
+    ‖coeff I (T.restriction x)‖ ≤ ‖x‖ :=
+  norm_coeff_subst_le (fun a => (T.lift_int a).1) (fun a => (T.lift_int a).2) (T.norm_coeff_taylor_le x) I
+
+lemma constantCoeff_restriction (T : HullSetting p η n n' j m) (x : T.KK) : constantCoeff (T.restriction x) = x := by
+  rw [HullSetting.restriction, constantCoeff_subst_of_constantCoeff_eq_zero (fun a => (T.lift_int a).2), T.constantCoeff_taylor]
+
+lemma restriction_of_mem_coeffField [Fact p.Prime] [CharP P p] (hExistsUniqueTaylorMap : UniversalPolydiscs.ExistsUniqueTaylorMap.{u} p) (T : HullSetting p η n n' j m) (x : T.KK)
+    (hx : x.1 ∈ T.K') : T.restriction x = C x.1 := by
+  obtain ⟨tay', hc, -, -, hfac⟩ := exists_ringHom_coeffField_taylor_eq_subst hExistsUniqueTaylorMap T.toTangentSetting
+  have h1 : T.taylor x = subst T.st (tay' ⟨x.1, hx⟩) := hfac ⟨x.1, hx⟩
+  show subst T.lift (T.taylor x) = _
+  rw [h1, subst_comp_subst_apply (hasSubst_toDisc _) (hasSubst_originLift T)]
+  have h0 : (fun s => subst T.lift (T.st s)) = 0 := funext T.lift_st
+  rw [h0, subst_zero_eq_C_constantCoeff, hc]
+  simp
+
+lemma mem_ambientField_of_mem_adjoinClosure (T : TangentSetting p η n n' j) : ∀ x ∈ T.adjoinClosure, x ∈ T.KK := by
+  intro x hx
+  have hsub : (Subring.closure ((T.K' : Set P) ∪ Set.range η) : Set P) ⊆ T.KK := by
+    intro y hy
+    have hle : Subring.closure ((T.K' : Set P) ∪ Set.range η) ≤ T.KK.toSubring :=
+      Subring.closure_le.mpr (Set.union_subset (fun z hz => T.le₂ hz)
+        (by rintro _ ⟨h, rfl⟩; exact T.L_le h))
+    exact hle hy
+  exact closure_minimal hsub T.closed hx
+
+lemma isRestricted_restriction_of_mem_adjoinClosure [Fact p.Prime] [CharP P p] (hExistsUniqueTaylorMap : UniversalPolydiscs.ExistsUniqueTaylorMap.{u} p) (T : HullSetting p η n n' j m)
+    (x : T.KK) (hx : x.1 ∈ T.toTangentSetting.adjoinClosure) : Desingularization.NonarchimedeanAnalysis.IsRestricted (T.restriction x) := by
+  have hcl : ∀ y ∈ Subring.closure ((T.K' : Set P) ∪ Set.range η),
+      ∃ hy : y ∈ T.KK, Desingularization.NonarchimedeanAnalysis.IsRestricted (T.restriction ⟨y, hy⟩) := by
+    intro y hy
+    induction hy using Subring.closure_induction with
+    | mem z hz =>
+      rcases hz with hz | ⟨h, rfl⟩
+      · exact ⟨T.le₂ hz, by rw [restriction_of_mem_coeffField hExistsUniqueTaylorMap T _ hz]; exact isRestr_C _⟩
+      · refine ⟨T.L_le h, ?_⟩
+        show Desingularization.NonarchimedeanAnalysis.IsRestricted (subst T.lift (T.taylor ⟨η h, T.L_le h⟩))
+        rw [T.lift_L]
+        exact T.H.restr _
+    | zero => exact ⟨T.KK.zero_mem, by rw [restriction_of_mem_coeffField hExistsUniqueTaylorMap T _ T.K'.zero_mem]; exact isRestr_C _⟩
+    | one => exact ⟨T.KK.one_mem, by rw [restriction_of_mem_coeffField hExistsUniqueTaylorMap T _ T.K'.one_mem]; exact isRestr_C _⟩
+    | add y z _ _ hy hz =>
+      obtain ⟨hy1, hy2⟩ := hy
+      obtain ⟨hz1, hz2⟩ := hz
+      refine ⟨T.KK.add_mem hy1 hz1, ?_⟩
+      have hh := restriction_add T ⟨y, hy1⟩ ⟨z, hz1⟩
+      rw [show (⟨y + z, T.KK.add_mem hy1 hz1⟩ : T.KK) = ⟨y, hy1⟩ + ⟨z, hz1⟩ from rfl, hh]
+      exact IsRestricted.add hy2 hz2
+    | neg y _ hy =>
+      obtain ⟨hy1, hy2⟩ := hy
+      refine ⟨T.KK.neg_mem hy1, ?_⟩
+      rw [show (⟨-y, T.KK.neg_mem hy1⟩ : T.KK) = -⟨y, hy1⟩ from rfl, restriction_neg]
+      exact IsRestricted.neg hy2
+    | mul y z _ _ hy hz =>
+      obtain ⟨hy1, hy2⟩ := hy
+      obtain ⟨hz1, hz2⟩ := hz
+      refine ⟨T.KK.mul_mem hy1 hz1, ?_⟩
+      rw [show (⟨y * z, T.KK.mul_mem hy1 hz1⟩ : T.KK) = ⟨y, hy1⟩ * ⟨z, hz1⟩ from rfl, restriction_mul]
+      exact IsRestricted.mul hy2 hz2
+  apply isRestr_of_uniform_approx
+  intro ε hε
+  obtain ⟨y, hyS, hxy⟩ := Metric.mem_closure_iff.mp hx ε hε
+  obtain ⟨hyK, hyR⟩ := hcl y hyS
+  refine ⟨T.restriction ⟨y, hyK⟩, hyR, fun I => ?_⟩
+  rw [← map_sub, ← restriction_sub]
+  refine lt_of_le_of_lt (norm_coeff_restriction_le T _ I) ?_
+  rw [dist_eq_norm] at hxy
+  exact hxy
+
+theorem restriction_ringHom_isometric_isRestr [Fact p.Prime] [CharP P p] (hExistsUniqueTaylorMap : UniversalPolydiscs.ExistsUniqueTaylorMap.{u} p) (T : HullSetting p η n n' j m) :
+    (∀ x y, T.restriction (x + y) = T.restriction x + T.restriction y ∧ T.restriction (x * y) = T.restriction x * T.restriction y) ∧
+    (∀ x, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (T.restriction x) ∧ constantCoeff (T.restriction x) = x ∧ Desingularization.NonarchimedeanAnalysis.supNorm (T.restriction x) = ‖x‖) ∧
+    (∀ x : T.KK, x.1 ∈ T.K' → T.restriction x = C x.1) ∧ (∀ x ∈ T.toTangentSetting.adjoinClosure, x ∈ T.KK) ∧
+    ∀ x : T.KK, x.1 ∈ T.toTangentSetting.adjoinClosure → Desingularization.NonarchimedeanAnalysis.IsRestricted (T.restriction x) := by
+  refine ⟨fun x y => ⟨restriction_add T x y, restriction_mul T x y⟩, fun x => ?_, fun x hx => restriction_of_mem_coeffField hExistsUniqueTaylorMap T x hx,
+    mem_ambientField_of_mem_adjoinClosure T.toTangentSetting, fun x hx => isRestricted_restriction_of_mem_adjoinClosure hExistsUniqueTaylorMap T x hx⟩
+  have hb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (T.restriction x) := ⟨‖x‖, norm_coeff_restriction_le T x⟩
+  refine ⟨hb, constantCoeff_restriction T x, le_antisymm (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (norm_nonneg _) (norm_coeff_restriction_le T x)) ?_⟩
+  have h := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hb 0
+  rw [coeff_zero_eq_constantCoeff_apply, constantCoeff_restriction] at h
+  exact h
+
+end Desingularization.SemistableReduction.AffinoidFrames.RestrictedSeries

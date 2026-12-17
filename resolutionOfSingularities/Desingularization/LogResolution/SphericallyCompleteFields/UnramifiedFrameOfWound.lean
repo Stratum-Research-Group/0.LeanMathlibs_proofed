@@ -1,0 +1,33 @@
+import Desingularization.LogResolution.OrthonormalPBasis.WoundnessInvariance
+import Desingularization.LogResolution.OrthonormalPBasis.TensorSpectrumFrameDistance
+import Desingularization.LogResolution.OrthonormalPBasis.TaylorBoundedHom
+import Desingularization.LogResolution.SphericallyCompleteFields.ShrinkingRadius
+import Desingularization.LogResolution.SphericallyCompleteFields.WoundFrameDescent
+import Desingularization.LogResolution.SphericallyCompleteFields.EmbeddingPairInvariance
+import Desingularization.LogResolution.SphericallyCompleteFields.GaussNormBoundedSeries
+import Desingularization.LogResolution.SphericallyCompleteFields.WoundnessTransfer
+import Desingularization.LogResolution.SphericallyCompleteFields.UnramifiedSeparableExtension
+import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation
+import Desingularization.LogResolution.UniformizationStates.MaximalImmediateExtension
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
+
+universe u
+namespace Desingularization.LogResolution.AdditivePolynomials
+variable {p : ℕ} [Fact p.Prime]
+
+theorem approxOfEmbeddingPairInvariant : ApproxOfEmbeddingPairInvariant.{u} p :=
+  approxOfEmbeddingPairInvariant_of_amalgamationProperty existsIsometricCompleteAlgClosed amalgamationProperty
+
+theorem frameApproxOfEmbeddingInvariant : FrameApproxOfEmbeddingInvariant.{u} p :=
+  frameApproxOfEmbeddingInvariant_of_amalgamationProperty existsIsometricCompleteAlgClosed amalgamationProperty
+
+theorem woundnessTransfer : WoundnessTransfer.{u} p :=
+  woundnessTransfer_of_woundnessInvariance woundnessInvariance
+
+theorem woundFrameDescentImmediate : WoundFrames.WoundFrameDescentImmediate.{u} p :=
+  woundFrameDescentImmediate_of_characterSplits unipotentCoordinateTower_properties existsIntegralCharacterVanishingOnStabilizer characterSplitsAnisotropically_of_prime approxOfEmbeddingPairInvariant
+
+theorem existsAmalgamationOrthoPBasis : WoundFrames.ExistsAmalgamationOrthoPBasis.{u} p :=
+  existsAmalgamationOrthoPBasis_of_amalgamationProperty amalgamationProperty
+
+end Desingularization.LogResolution.AdditivePolynomials

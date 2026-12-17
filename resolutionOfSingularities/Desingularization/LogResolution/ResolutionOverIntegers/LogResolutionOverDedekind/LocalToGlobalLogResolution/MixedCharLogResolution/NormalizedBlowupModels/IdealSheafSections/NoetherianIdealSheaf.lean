@@ -1,0 +1,12 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.NormalizedBlowupModels.IdealSheafSections.CoherentIdealOfSheaf
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.NormalizedBlowupModels.IdealSheafSections.IdealSheafOfCoherentIdeal
+namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.ModelSchemeProperties
+universe u
+
+theorem isCoherentIdealIdealOfSheaf_of_isNoetherianRing (k : Type u) [CommRing k] [IsNoetherianRing k] (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.SpecAxioms k) : IsCoherentIdealIdealOfSheaf k :=
+  FunctionFieldModels.CoherentIdealSheaf.isCoherentIdealIdealOfSheaf_of_specAxioms k hB
+
+theorem existsIdealSheafOfCoherentIdeal_of_isNoetherianRing (k : Type u) [CommRing k] [IsNoetherianRing k] (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.SpecAxioms k) : ExistsIdealSheafOfCoherentIdeal k :=
+  FunctionFieldModels.CoherentIdealSheaf.existsIdealSheafOfCoherentIdeal k
+
+end Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.ModelSchemeProperties

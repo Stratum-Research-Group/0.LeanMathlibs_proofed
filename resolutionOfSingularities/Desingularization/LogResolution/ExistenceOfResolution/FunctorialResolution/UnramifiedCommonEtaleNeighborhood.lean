@@ -1,0 +1,17 @@
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.EtaleExtensionOfUnramified
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.EtaleNeighborhoods.CommonNeighborhood
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.EtaleNeighborhoods.Defs
+import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.EmbeddedSetupSupplement
+import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.FlatBaseChangeSupplement
+namespace Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.UnramifiedCommonEtaleNeighborhood
+universe u
+
+section
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.commonEtaleNeighborhood_of_unramified_lift (p : ℕ) [Fact p.Prime] (h04 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.EtaleNeighborhoods.EtaleOverClosedSubschemeExtends.{u}) (hN : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalOfSmooth.{u})
+    (hRd : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ReducedOfSmooth.{u}) (hG : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GenericPointsPreimageIffOfFlat.{u}) : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.CommonEtaleNeighborhood.{u} p :=
+  _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.EtaleNeighborhoods.common_etale_neighborhood h04 (fun R => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.exists_etale_extension_of_unramified p R) hN hRd hG
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.UnramifiedCommonEtaleNeighborhood

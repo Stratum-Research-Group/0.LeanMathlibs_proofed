@@ -1,0 +1,8 @@
+import Foliation.Compat.Algebra.AdjoinMonomials
+import Desingularization.SemistableReduction.LogChartAlgebra.IntegralOverEtaleInclusion
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

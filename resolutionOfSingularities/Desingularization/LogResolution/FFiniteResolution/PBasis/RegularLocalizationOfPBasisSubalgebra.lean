@@ -1,0 +1,8 @@
+import Desingularization.LogResolution.FFiniteResolution.PBasis.RegularSequenceOfRegularLocal
+namespace Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents
+
+universe u
+
+theorem regularLocalizationOfPBasisSubalgebra {p : ℕ} [Fact p.Prime] : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.RegularLocalizationOfPBasisSubalgebra.{u} p := regularLocalizationOfPBasisSubalgebra_of_regularLocalFormCoeff regularLocalFormCoeffMemMaximalIdeal
+
+end Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents

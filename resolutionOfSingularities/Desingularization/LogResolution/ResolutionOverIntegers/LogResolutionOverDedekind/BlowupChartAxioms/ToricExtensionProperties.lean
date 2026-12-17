@@ -1,0 +1,11 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.CohenRingData
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricExtension
+namespace Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.BaseRing
+universe u
+open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
+
+variable (p : CohenRingData.{u})
+
+instance instIsNoetherianRingBaseRing : IsNoetherianRing (baseRing.{u} p) := inferInstance
+
+end Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.BaseRing

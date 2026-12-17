@@ -1,0 +1,22 @@
+import Desingularization.SemistableReduction.ValuedFields.AdditiveNormalForm.ClosedImage
+import Desingularization.SemistableReduction.ValuedFields.AdditiveNormalForm.TensorProductBounded
+import Desingularization.SemistableReduction.ValuedFields.AdditiveNormalForm.BoundedDecomposition
+import Desingularization.SemistableReduction.ValuedFields.DimensionThreeDescent.OrthogonalBasis
+import Desingularization.SemistableReduction.ValuedFields.DimensionThreeDescent.BasicTowerDescent
+import Desingularization.SemistableReduction.ValuedFields.DimensionThreeDescent.FrameInvariance
+import Desingularization.SemistableReduction.ValuedFields.DimensionThreeDescent.WeightBound
+import Desingularization.SemistableReduction.ValuedFields.DimensionThreeDescent.WoundOfTranscendence
+import Desingularization.SemistableReduction.ValuedFields.DimensionThreeDescent.Unramified
+import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.Amalgamation
+import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.MaximalImmediateExtension
+open Desingularization.SemistableReduction.RegularModels.AdditiveCurves
+
+universe u
+namespace Desingularization.SemistableReduction.RegularModels.AdditiveNormalForm
+variable {p : ℕ} [Fact p.Prime]
+
+theorem traceOfWound_valid : traceOfWound.{u} p := isWound_of_transcendence isClosed_of_isWound_of_separable
+
+theorem exists_upperTriangularFrame : DimensionThree.ExistsUpperTriangularFrame.{u} p := exists_bounded_decomposition exists_amalgamation
+
+end Desingularization.SemistableReduction.RegularModels.AdditiveNormalForm

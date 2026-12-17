@@ -1,0 +1,11 @@
+import Foliation.Curves.GlobalStep.JoinPreGood
+import Foliation.Curves.GlobalStep.DiscreteValuationAtHeightOnePoint
+import Foliation.Curves.GlobalStep.SpreadingOfDeltaEquation
+
+namespace Foliation.Curves.GlobalStep
+
+universe u
+
+theorem joinOfPreGoodOpensPreGood : JoinOfPreGoodOpensPreGood.{u} := joinOfPreGoodOpensPreGood_of_dvrExtendsToIntegralClosure_chartsWithGeneratorCover dvrExtendsToIntegralClosure chartsWithGeneratorCover
+
+end Foliation.Curves.GlobalStep

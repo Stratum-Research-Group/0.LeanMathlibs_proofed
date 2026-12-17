@@ -1,0 +1,9 @@
+import Desingularization.SemistableReduction.GoodOpenLoci.RadiusBoundTowerOfFlowLetter
+import Desingularization.SemistableReduction.GoodOpenLoci.EquivariantFlowLetter
+universe u
+
+namespace Desingularization.SemistableReduction.FormalFlows
+
+theorem existsTowerWithRadiusBound : ExistsTowerWithRadiusBound.{u} := existsTowerWithRadiusBound_of_existsEquivariantFlowLetter Desingularization.SemistableReduction.OneParameterFlows.existsEquivariantFlowLetter
+
+end Desingularization.SemistableReduction.FormalFlows

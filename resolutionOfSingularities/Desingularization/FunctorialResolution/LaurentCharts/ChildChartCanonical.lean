@@ -1,0 +1,13 @@
+import Desingularization.FunctorialResolution.LaurentCharts.CentreBaseChangeSmoothness
+import Desingularization.FunctorialResolution.LaurentCharts.CentreNodes
+import Desingularization.FunctorialResolution.LaurentCharts.ChildChartCanonicalBaseChange
+namespace Desingularization.FunctorialResolution.LaurentCharts.ChildChartCanonical
+universe u
+
+section
+
+theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.childChart_canonical : _root_.Desingularization.FunctorialResolution.LaurentCharts.CentreBlowupCanonicalStep.{u} := _root_.Desingularization.FunctorialResolution.LaurentCharts.childChart_canonical_of_smooth_base_change _root_.Desingularization.FunctorialResolution.LaurentCharts.smoothAt_baseChangeChart
+
+end
+
+end Desingularization.FunctorialResolution.LaurentCharts.ChildChartCanonical

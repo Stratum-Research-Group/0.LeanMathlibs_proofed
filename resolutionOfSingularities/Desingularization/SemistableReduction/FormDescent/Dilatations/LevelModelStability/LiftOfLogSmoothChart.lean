@@ -1,0 +1,29 @@
+import Desingularization.SemistableReduction.ResidueCharP.Dilatations.CarrierLevelForms.ToroidalChart
+import Desingularization.SemistableReduction.ResidueCharP.Dilatations.CarrierLevelForms.ResidueImage
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.DimensionFormula.ChartMonomialTerms
+import Desingularization.SemistableReduction.ResidueCharP.Dilatations.CarrierLevelForms.GordanLemma
+import Desingularization.SemistableReduction.FormDescent.Dilatations.LevelModelStability.LiftOfLogSmoothChartFromPolytope
+import Desingularization.SemistableReduction.FormDescent.Dilatations.LevelModelStability.GordanLemma
+import Mathlib
+import Desingularization.SemistableReduction.ResidueCharP.Dilatations.CarrierLevelForms.UnitsAndRadicals
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.FieldOfDefinition
+import Desingularization.SemistableReduction.FormDescent.Dilatations.LevelModelStability.LiftOfPolytopeMonoid
+import Desingularization.SemistableReduction.FormDescent.Dilatations.LevelModelStability.LogSmoothChart
+import Desingularization.SemistableReduction.FormDescent.Dilatations.BlowupIdealForms
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.VertexValuations
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.FieldFormProperties
+import Desingularization.SemistableReduction.LevelModels.SpreadingOut.NormalizationFiniteness
+import Desingularization.SemistableReduction.LocalUniformizationMixedChar.LocalUniformizationMonomialDenominators
+import Desingularization.SemistableReduction.FormDescent.Toroidalization.RelativeResolutionInduction
+import Desingularization.SemistableReduction.FormDescent.Toroidalization.SemistableReductionPropositions
+namespace Desingularization.SemistableReduction.LevelIdeals.ResidueCharP
+
+universe u
+
+theorem existsLiftOfPolytopeMonoid {kk : Type u} [Field kk] (g : RankOneBase kk) : ExistsLiftOfPolytopeMonoid g :=
+  existsLiftOfPolytopeMonoid_of_polytopeMonoidFG g (polytopeMonoidFG g)
+
+theorem existsLiftOfLogSmoothChart_of_etaleLift {kk : Type u} [Field kk] (g : RankOneBase kk) (hE : EtaleLiftOfLogSmoothChart g) : ExistsLiftOfLogSmoothChart g :=
+  existsLiftOfLogSmoothChart_of_polytopeMonoid_of_etaleLift g (existsLiftOfPolytopeMonoid g) hE
+
+end Desingularization.SemistableReduction.LevelIdeals.ResidueCharP

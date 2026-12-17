@@ -1,0 +1,13 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.NormalizedBlowupModels.IdealSheafSections.LocalPoints
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.NormalizedBlowupModels.IdealSheafSections.ValuativeSeparation
+namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.ModelSchemeProperties.FunctionFieldModels.NormalizedBlowupModel
+
+universe u
+
+theorem dominatedPointUnique (k : Type u) [CommRing k] : DominatedPointUnique k :=
+  dominatedPointUnique_of_valuationDominatedPointUnique k (valuationDominatedPointUnique k)
+
+theorem notMemSupportOfOneMem (k : Type u) [CommRing k] : NotMemSupportOfOneMem k :=
+  notMemSupportOfOneMem_of_valuationDominatedPointUnique k (valuationDominatedPointUnique k)
+
+end Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.ModelSchemeProperties.FunctionFieldModels.NormalizedBlowupModel

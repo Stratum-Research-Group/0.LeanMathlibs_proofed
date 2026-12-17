@@ -1,0 +1,13 @@
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentLift.DenseOpensCondition
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentLift.OffCentreDensity
+namespace Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentDenseDomain.DensePreimage
+universe u
+
+section
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentDenseDomain.dense_preimage_under_descent (p : ℕ) [Fact p.Prime] : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentLift.DescentPreservesDenseOpens.{u} p :=
+  _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentLift.dense_preimage_under_descent p
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentDenseDomain.DensePreimage

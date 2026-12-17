@@ -1,0 +1,10 @@
+import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.ToricResolutionOfFFinite
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.SncResolvingBlowupOfReduced
+universe u
+
+namespace Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes
+
+theorem exists_regularSncBlowup_of_toricResolution : ExistsRegularSncBlowupOfToricResolution.{u} := fun k _ _ hE hT X f _ _ _ _ =>
+  Desingularization.LogResolution.FFiniteRings.PDegree.NormalizedBlowupResolution.existsSncResolvingBlowupOfReduced_of_toricResolution k hE hT X f
+
+end Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes

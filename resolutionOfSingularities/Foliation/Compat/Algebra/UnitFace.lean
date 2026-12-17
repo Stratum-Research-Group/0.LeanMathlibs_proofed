@@ -1,0 +1,11 @@
+import Foliation.Compat.Resolution.PerfectBaseField
+import Foliation.Compat.Algebra.ExponentProjection
+import Foliation.Compat.Algebra.UnitMonomialsAndSaturation
+import Foliation.Compat.Patching.NormalizedBlowupIntegrallyClosed
+import Desingularization.SemistableReduction.LogChartAlgebra.UnitFace
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

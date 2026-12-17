@@ -1,0 +1,16 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.MoveLifts.WindowDictionary.MatchedTiltIdealOfChartRank
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularDescent.ZariskiChartRank
+namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer
+open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas
+
+universe u
+
+namespace LiftedIdealNormBounds
+
+theorem existsRadiusElementBoundingPowers (p : ℕ) [Fact p.Prime] (Λ kb : Type u) [CommRing Λ] [IsLocalRing Λ] [Field kb] [CharP kb p]
+    [Desingularization.LogResolution.FFiniteCharPos kb] (hT : ExtendedPowersBoundedOfRadiusElement p Λ kb) : ExistsRadiusElementBoundingPowers p Λ kb :=
+  existsRadiusElementBoundingPowers_of_chartRank p Λ kb (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DefiningEquationQuotient.zariskiChartRankAtCenterPoints Λ) hT
+
+end LiftedIdealNormBounds
+
+end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer

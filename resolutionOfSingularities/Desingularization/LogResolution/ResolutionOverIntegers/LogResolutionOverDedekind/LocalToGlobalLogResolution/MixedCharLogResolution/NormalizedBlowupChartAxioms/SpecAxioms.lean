@@ -1,0 +1,42 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.NormalizedBlowupChartAxioms.ChartAxioms
+import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.NormalizedBlowupCenters.NormalVarietyAxiomInstances
+namespace Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.NormalizedBlowupProperties
+universe u
+open Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing
+variable (p : CohenPowerSeriesBase.{u})
+
+theorem specAxioms : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.SpecAxioms (PowerSeriesBaseRing.{u} p) := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.NormalVarietyAxioms.specAxioms (PowerSeriesBaseRing.{u} p)
+
+theorem torusGradingAxioms : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.TorusGradingAxioms (PowerSeriesBaseRing.{u} p) := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.NormalVarietyAxioms.torusGradingAxioms (PowerSeriesBaseRing.{u} p)
+
+theorem varietyProperties : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.NormalVarietyAxioms (PowerSeriesBaseRing.{u} p) := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.NormalVarietyAxioms.normalVarietyAxioms (PowerSeriesBaseRing.{u} p)
+
+theorem normalizationIsFiniteChart : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.NormalizationIsFiniteChart (PowerSeriesBaseRing.{u} p) :=
+  Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.NormalVarietyAxioms.normalizationIsFiniteChart (PowerSeriesBaseRing.{u} p) (finiteNormalization p)
+
+theorem normalizationInvariant : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.NormalizationIsHomogeneous (PowerSeriesBaseRing.{u} p) :=
+  Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.NormalVarietyAxioms.normalizationIsHomogeneous (PowerSeriesBaseRing.{u} p) (finiteNormalization p)
+
+theorem idealSheafAxioms : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.IdealSheafAxioms (PowerSeriesBaseRing.{u} p) := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.NormalVarietyAxioms.idealSheafAxioms (PowerSeriesBaseRing.{u} p)
+
+theorem integralClosureAxioms : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.IntegralClosureAxioms (PowerSeriesBaseRing.{u} p) := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.NormalVarietyAxioms.integralClosureAxioms (PowerSeriesBaseRing.{u} p)
+
+theorem normalizedBlowupProperties : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.NormalizedBlowupProperties (PowerSeriesBaseRing.{u} p) := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.NormalVarietyAxioms.normalizedBlowupProperties (PowerSeriesBaseRing.{u} p) (finiteNormalization p)
+
+theorem krullDomainProperties : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.KrullDomainProperties (PowerSeriesBaseRing.{u} p) := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.NormalVarietyAxioms.krullDomainProperties (PowerSeriesBaseRing.{u} p)
+
+theorem valuativePointProperties : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.LocalSeminormProperties (PowerSeriesBaseRing.{u} p) := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.NormalVarietyAxioms.localSeminormProperties (PowerSeriesBaseRing.{u} p)
+
+theorem blowupModelProperties : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.BlowupModelProperties (PowerSeriesBaseRing.{u} p) := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.NormalVarietyAxioms.blowupModelProperties (PowerSeriesBaseRing.{u} p) (finiteNormalization p)
+
+theorem pullbackIsQIdeal : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.PullbackToOpenIsAdmissibleIdeal (PowerSeriesBaseRing.{u} p) := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.NormalVarietyAxioms.pullbackToOpenIsAdmissibleIdeal (PowerSeriesBaseRing.{u} p) (finiteNormalization p)
+
+theorem baseIsModel : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.SpaceIsBlowupModel (PowerSeriesBaseRing.{u} p) :=
+  Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.NormalVarietyAxioms.spaceIsBlowupModel (PowerSeriesBaseRing.{u} p) (finiteNormalization p)
+
+theorem openSubsetIsVariety : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.OpenSubspaceIsNormalVariety (PowerSeriesBaseRing.{u} p) :=
+  Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.NormalVarietyAxioms.openSubspaceIsNormalVariety (PowerSeriesBaseRing.{u} p)
+
+theorem isRegularLocalRingOfSnc : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.IsRegularLocalRingOfSnc (PowerSeriesBaseRing.{u} p) := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.NormalVarietyAxioms.isRegularLocalRingOfSnc (PowerSeriesBaseRing.{u} p)
+
+end Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.NormalizedBlowupProperties

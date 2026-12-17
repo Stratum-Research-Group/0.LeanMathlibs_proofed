@@ -1,0 +1,8 @@
+import Foliation.Compat.Regularity.FunctionFieldModelCompatibility
+import Desingularization.SemistableReduction.FunctionFieldModels.DominationByValuationRing
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

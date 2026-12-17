@@ -1,0 +1,8 @@
+import Foliation.Compat.Families.SeparablyGeneratedExt
+import Desingularization.SemistableReduction.SeriesFamilies.SeriesExtensionRingHom
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

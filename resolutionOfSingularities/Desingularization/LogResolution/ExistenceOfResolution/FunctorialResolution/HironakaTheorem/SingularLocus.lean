@@ -1,0 +1,16 @@
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.HironakaTheorem.SequenceConditions
+import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionAtPrimes.SmoothOfRegular
+namespace Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.HironakaTheorem.SingularLocus
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+
+universe u
+
+section
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.HironakaTheorem.singularLocus_subset_nonRegularLocus : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.HironakaTheorem.SingularLocusSubsetNonRegularLocus.{u} := by
+  intro k _ _ X f _ _ _ x hx hreg
+  exact hx (_root_.Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.SmoothnessOfRegular.smoothOfRegularOverCharZeroField k X f x hreg)
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.HironakaTheorem.SingularLocus

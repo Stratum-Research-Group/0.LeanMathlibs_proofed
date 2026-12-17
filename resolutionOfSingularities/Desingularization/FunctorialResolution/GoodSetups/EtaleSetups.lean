@@ -1,0 +1,13 @@
+import Desingularization.FunctorialResolution.GoodSetups.Definitions
+import Desingularization.FunctorialResolution.GoodSetups.JetSplitting
+import Desingularization.FunctorialResolution.KaehlerRank.EtaleSetupsFromJetSplitting
+namespace Desingularization.FunctorialResolution.GoodSetups.EtaleSetups
+universe u
+
+section
+
+theorem _root_.Desingularization.FunctorialResolution.GoodSetups.exists_jet_fields : _root_.Desingularization.FunctorialResolution.GoodSetups.JetFieldsExistAfterBaseChange.{u} := _root_.Desingularization.FunctorialResolution.GoodSetups.exists_jet_fields_of_split_jet _root_.Desingularization.FunctorialResolution.GoodSetups.exists_split_jet
+
+end
+
+end Desingularization.FunctorialResolution.GoodSetups.EtaleSetups

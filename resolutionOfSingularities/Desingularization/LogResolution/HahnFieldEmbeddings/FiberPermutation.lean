@@ -1,0 +1,76 @@
+import Desingularization.LogResolution.HahnFieldEmbeddings.GenericClassMap
+open Set MvPolynomial
+
+namespace Desingularization.LogResolution.AdditiveWords.LetterSetup
+
+open Desingularization.LogResolution.AdditiveWords.ResidueClassMoves Desingularization.AbsorbingWords.GaussPointIsometries Desingularization.AbsorbingWords.HahnSeriesApproximation Desingularization.AbsorbingWords.AlgebraicClosureMatroid
+
+section
+variable {k K κ I : Type*} [Field k] [Field K] [Field κ] [Algebra k K] [Algebra k κ]
+  {v : AbsoluteValue K ℝ} {N nS : ℕ} {E : I → Type*} [∀ i, NormedField (E i)]
+  [∀ i, Algebra k (E i)] {T : ∀ i, Desingularization.AbsorbingWords.GaussFamily k (E i) v N}
+  {S : Desingularization.AbsorbingWords.MoveSystem k κ (Desingularization.AbsorbingWords.isometricAut k (Desingularization.AbsorbingWords.RealHahnSeries κ)) (Desingularization.AbsorbingWords.PointClassOver k κ v) (Desingularization.AbsorbingWords.GradedEmbedding k κ v) I N nS} {i₀ : I} {j₀ : Fin N}
+  {R : S.AdditiveFamily i₀ j₀} {M : ℕ} {sh : List (((I × Bool) × Fin M) ⊕ Bool)}
+  (hc : IsAttachedSystem T S) (St : WordSetup S R sh)
+  (hsh : ∀ y α, Desingularization.AbsorbingWords.IsGenericFamilyOver k (S.L (S.xi y)) α →
+    (∀ s, S.IsLegalShape R sh α s y ∧ S.xi (S.evalShape R sh α s y) = S.xi y) ∧
+    ∀ s t, S.evalShape R sh α (s + t) y = S.evalShape R sh α s (S.evalShape R sh α t y))
+  [IsAlgClosed κ] (hinf : ¬ (Desingularization.AbsorbingWords.AlgebraicClosureMatroid.algebraicMatroid k κ).IsRkFinite univ) {n0 : ℕ} (hn : Algebra.trdeg k K ≤ n0)
+
+namespace WordSetup
+
+include hsh hinf hn in
+theorem classMap_neg_classMap {y₀ : Desingularization.AbsorbingWords.PointClassOver k κ v} {α : Fin (M * N) → κ} (hα : aeval α (St.reducedDenominator hc y₀) ≠ 0) (s : κ)
+    (z : Desingularization.AbsorbingWords.PointClassOver k κ v) (hz : S.xi z = S.xi y₀) : St.classMap hc α (-s) (St.classMap hc α s z) = z := by
+  have hα' : aeval α (St.reducedDenominator hc z) ≠ 0 := by rw [St.aeval_reducedDenominator_of_index_eq hc hz]; exact hα
+  rw [← St.classMap_add hc hsh hinf hn z α hα', neg_add_cancel, St.classMap_zero_apply hc hsh hinf hn z α hα']
+
+noncomputable def fiberPerm {y₀ : Desingularization.AbsorbingWords.PointClassOver k κ v} {α : Fin (M * N) → κ} (hα : aeval α (St.reducedDenominator hc y₀) ≠ 0)
+    (s : κ) : Equiv.Perm (S.Fiber y₀) where
+  toFun y := ⟨St.classMap hc α s y.1, (St.index_classMap hc α s y.1).trans y.2⟩
+  invFun y := ⟨St.classMap hc α (-s) y.1, (St.index_classMap hc α (-s) y.1).trans y.2⟩
+  left_inv y := Subtype.ext (St.classMap_neg_classMap hc hsh hinf hn hα s y.1 y.2)
+  right_inv y := Subtype.ext (by
+    have := St.classMap_neg_classMap hc hsh hinf hn hα (-s) y.1 y.2
+    rwa [neg_neg] at this)
+
+theorem fiberPerm_apply {y₀ : Desingularization.AbsorbingWords.PointClassOver k κ v} {α : Fin (M * N) → κ} (hα : aeval α (St.reducedDenominator hc y₀) ≠ 0)
+    (s : κ) (y : S.Fiber y₀) : (St.fiberPerm hc hsh hinf hn hα s y).1 = St.classMap hc α s y.1 := rfl
+
+theorem fiberPerm_symm_apply {y₀ : Desingularization.AbsorbingWords.PointClassOver k κ v} {α : Fin (M * N) → κ} (hα : aeval α (St.reducedDenominator hc y₀) ≠ 0)
+    (s : κ) (y : S.Fiber y₀) : ((St.fiberPerm hc hsh hinf hn hα s).symm y).1 = St.classMap hc α (-s) y.1 := rfl
+
+theorem fiberPerm_mem_finiteRankSupportSubgroup {y₀ : Desingularization.AbsorbingWords.PointClassOver k κ v} {α : Fin (M * N) → κ} (hα : aeval α (St.reducedDenominator hc y₀) ≠ 0)
+    (s : κ) : St.fiberPerm hc hsh hinf hn hα s ∈ S.finiteRankSupportSubgroup y₀ := by
+  refine ⟨fun g hg y y' e => ?_, range α ∪ {s}, ?_, fun g hg y => ?_⟩
+  · have hu : aeval α (St.reducedDenominator hc y.1) ≠ 0 := by rw [St.aeval_reducedDenominator_of_index_eq hc y.2]; exact hα
+    have := St.classMap_smul hc g y.1 α s hu
+    rw [S.Gp_res g hg] at this
+    rw [fiberPerm_apply, fiberPerm_apply, e]
+    exact this
+  · exact (Desingularization.AbsorbingWords.isRkFinite_range _ α).union (Matroid.isRkFinite_of_finite _ (finite_singleton s))
+  · apply Subtype.ext
+    have hu : aeval α (St.reducedDenominator hc y.1) ≠ 0 := by rw [St.aeval_reducedDenominator_of_index_eq hc y.2]; exact hα
+    have h1 : (fun i => S.res g.val (α i)) = α := funext fun i => hg _ (Or.inl ⟨i, rfl⟩)
+    have h2 : S.res g.val s = s := hg _ (Or.inr rfl)
+    have := St.classMap_smul hc g.val y.1 α s hu
+    rw [h1, h2] at this
+    rw [fiberPerm_apply, Desingularization.AbsorbingWords.MoveSystem.Stabilizer.coe_smul, this, Desingularization.AbsorbingWords.MoveSystem.Stabilizer.coe_smul, fiberPerm_apply]
+
+open Classical in
+noncomputable def fiberPermElem (y₀ : Desingularization.AbsorbingWords.PointClassOver k κ v) (α : Fin (M * N) → κ) (s : κ) : S.finiteRankSupportSubgroup y₀ :=
+  if hα : aeval α (St.reducedDenominator hc y₀) ≠ 0 then ⟨_, St.fiberPerm_mem_finiteRankSupportSubgroup hc hsh hinf hn hα s⟩ else 1
+
+theorem fiberPermElem_apply {y₀ : Desingularization.AbsorbingWords.PointClassOver k κ v} {α : Fin (M * N) → κ} (hα : aeval α (St.reducedDenominator hc y₀) ≠ 0) (s : κ)
+    (y : S.Fiber y₀) : ((St.fiberPermElem hc hsh hinf hn y₀ α s).1 y).1 = St.classMap hc α s y.1 := by
+  rw [fiberPermElem, dif_pos hα]; rfl
+
+theorem fiberPermElem_inv_apply {y₀ : Desingularization.AbsorbingWords.PointClassOver k κ v} {α : Fin (M * N) → κ} (hα : aeval α (St.reducedDenominator hc y₀) ≠ 0)
+    (s : κ) (y : S.Fiber y₀) : (((St.fiberPermElem hc hsh hinf hn y₀ α s)⁻¹).1 y).1 = St.classMap hc α (-s) y.1 := by
+  rw [fiberPermElem, dif_pos hα]; rfl
+
+end WordSetup
+
+end
+
+end Desingularization.LogResolution.AdditiveWords.LetterSetup

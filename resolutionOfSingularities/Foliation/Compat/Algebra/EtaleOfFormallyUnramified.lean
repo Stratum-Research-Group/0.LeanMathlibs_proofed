@@ -1,0 +1,11 @@
+import Foliation.Compat.Algebra.LogChartLocalStructure
+import Mathlib.RingTheory.Unramified.LocalStructure
+import Mathlib.RingTheory.Etale.Locus
+import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
+import Desingularization.SemistableReduction.LogChartAlgebra.EtaleOfFormallyUnramified
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

@@ -1,0 +1,10 @@
+import Desingularization.SemistableReduction.StableCharts.StableChartInduction
+import Desingularization.SemistableReduction.StableCharts.StableChartAdaptedToAxesInduction
+universe u
+
+namespace Desingularization.SemistableReduction.FormalFlows
+
+theorem existsStableChartAdaptedToAxes_of_corankSucc (hStep : FlowStabilizationCorankSuccHahn.{u}) : Desingularization.SemistableReduction.CubeTranslations.ExistsStableChartAdaptedToAxesInAllAmbients.{u} :=
+  existsStableChartAdaptedToAxes_of_corankSucc_of_induction hStep stableChartAdaptedToAxesOfInduction
+
+end Desingularization.SemistableReduction.FormalFlows

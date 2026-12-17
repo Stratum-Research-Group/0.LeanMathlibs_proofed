@@ -1,0 +1,13 @@
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ScaleVars
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.GoodLocus.HasseOperatorsRegularChart
+open scoped BigOperators
+open MvPowerSeries
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.ScaledDirectionTransfers
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies
+universe u
+
+variable {k : Type u} [Field k]
+
+theorem hasseOperatorsLowerWeight_of_powerSeriesHomExtensionLaws (hB : PowerSeriesHomExtensionLaws k) (hR : RegularChartLogCoord k) : HasseOperatorsLowerWeight k :=
+  hasseOperatorsLowerWeight_of_regularChartLogCoord hB hR
+end Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.ScaledDirectionTransfers

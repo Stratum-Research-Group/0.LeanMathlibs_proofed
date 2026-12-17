@@ -1,0 +1,12 @@
+import Foliation.Compat.Algebra.TubeTopologyProperties
+import Foliation.Compat.Algebra.LogCharts
+import Foliation.Compat.Algebra.StarSubdivision
+import Desingularization.SemistableReduction.LogChartAlgebra.LocalToricStructure
+import Desingularization.Statements
+import Batteries.Tactic.Alias
+import Desingularization.SemistableReduction.LogChartAlgebra.LocalMonomialOrders
+
+set_option autoImplicit false
+noncomputable section
+
+end

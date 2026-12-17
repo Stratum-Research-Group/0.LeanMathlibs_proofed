@@ -1,0 +1,9 @@
+import Foliation.Compat.Algebra.FormallyEtalePowerSeriesLift
+import Foliation.Compat.Algebra.TaylorMonomialAlgebra
+import Desingularization.SemistableReduction.LogChartAlgebra.TaylorMap
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

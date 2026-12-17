@@ -1,0 +1,26 @@
+import Desingularization.LocalUniformization.PerfectBaseField
+import Desingularization.LogResolution.IsometricExtensions.BigIsometricExtension
+import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation
+import Desingularization.LogResolution.UniformizationStates.UniquePointOverMaximal
+import Desingularization.LogResolution.UniformizationStates.OpenRestrictionFiniteSeparable
+import Desingularization.LogResolution.UniformizationStates.UniquePointConnectedness
+import Desingularization.LogResolution.UniformizationStates.TensorSpectrumConnectedOfBase
+import Desingularization.LogResolution.UniformizationStates.MaximalImmediateExtension
+import Desingularization.LogResolution.UniformizationStates.DiagonalClopenNeighborhood
+import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.NonstandardHull
+import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.PerfectPrimeField
+universe u
+namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
+
+theorem tensorSpectrumConnectedOfBase_of_prime (p : ℕ) [Fact p.Prime] : TensorSpectrumConnectedOfBase.{u} p :=
+  tensorSpectrumConnectedOfBase_of_tensorConnected amalgamationProperty isAlgClosedClosure existsIsometricCompleteAlgClosed
+    (tensorConnectedOfSimpleAdjoin_of_uniquePointOverMaximal openRestrictionOfFiniteSeparable (uniquePointOverMaximal_of_tensorNormMultiplicative Desingularization.LogResolution.FiberSystems.tensorNormMultiplicative)) existsMaximalImmediate
+
+theorem clopenNbhdDiagonalFinite_of_prime (p : ℕ) [Fact p.Prime] : LinearCompactness.ClopenNbhdDiagonalFinite.{u} p :=
+  LinearCompactness.clopenNbhdDiagonalFinite_of_tensorSpectrumConnected (k := ULift.{u} (ZMod p)) (tensorSpectrumConnectedOfBase_of_prime p) existsIsometricCompleteAlgClosed amalgamationProperty
+
+theorem clopenNbhdDiagonalFiniteNontrivialBase_of_prime (p : ℕ) [Fact p.Prime] : Desingularization.LogResolution.FFiniteRings.WeierstrassNoetherNormalization.ClopenNbhdDiagonalFiniteNontrivialBase.{u} p :=
+  Desingularization.LogResolution.FFiniteRings.WeierstrassNoetherNormalization.clopenNbhdDiagonalFiniteExtendsToNontrivialBase p (clopenNbhdDiagonalFinite_of_prime p)
+
+end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis

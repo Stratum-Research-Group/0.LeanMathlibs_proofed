@@ -1,0 +1,18 @@
+import Desingularization.WeakFactorization.SliceAssembly.WallCrossingSteps
+import Desingularization.WeakFactorization.StarExchange.ExchangeMove
+import Desingularization.WeakFactorization.CircuitRelations.CircuitSplit
+import Desingularization.WeakFactorization.WallGeometry.UpperInjectivity
+import Desingularization.WeakFactorization.Fans.UpperFlip
+import Desingularization.WeakFactorization.Fans.SliceRegularity
+import Desingularization.StatementDefinitionsSupplement
+namespace Desingularization.WeakFactorization.Fans
+open Desingularization.WeakFactorization
+
+theorem wall_crossing_of_sliceFan (hS : SliceIsRegularFan) : WallCrossingIsMove := by
+  exact wall_crossing_of_steps StarExchange.exchange_move CircuitRelations.circuit_split
+    upper_sides upper_stay upper_flip upper_injective hS
+
+theorem wall_crossing : WallCrossingIsMove := by
+  exact wall_crossing_of_sliceFan slice_isRegularFan
+
+end Desingularization.WeakFactorization.Fans

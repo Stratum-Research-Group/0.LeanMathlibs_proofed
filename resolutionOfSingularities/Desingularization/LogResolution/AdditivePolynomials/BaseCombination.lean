@@ -1,0 +1,141 @@
+import Desingularization.LogResolution.AdditivePolynomials.TruncatedApproximation
+open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.LogResolution.AnalyticFrames.ContractiveFiniteSums Cardinal
+
+universe u
+namespace Desingularization.LogResolution.AnalyticFrames.GenericExpansion
+
+namespace ExpansionData
+variable {k : Type u} [Field k] {K : Type u} [Field K] [Algebra k K] {P : Type u} [NormedField P]
+  [IsUltrametricDist P] [Algebra k P] {η : K →ₐ[k] P} {M : IntermediateField k K} {m : ℕ}
+  (S : ExpansionData k P η M m)
+
+structure BaseCombination where
+  r : ℕ
+  c : Fin r → P
+  h : Fin r → M
+  hc : ∀ s, c s ∈ S.K'
+
+variable {S}
+
+noncomputable def BaseCombination.value (ρ : S.BaseCombination) : P := ∑ s, ρ.c s * η (ρ.h s)
+
+noncomputable def BaseCombination.expansion (ρ : S.BaseCombination) : MvPowerSeries (Fin m) P := ∑ s, ρ.c s • S.ex (ρ.h s)
+
+lemma BaseCombination.value_mem_ambientRing (ρ : S.BaseCombination) : ρ.value ∈ S.AA :=
+  S.AA.sum_mem fun s _ => S.AA.mul_mem (S.K'_AA _ (ρ.hc s)) (S.hL _)
+
+lemma BaseCombination.isRestricted_expansion (ρ : S.BaseCombination) : Desingularization.NonarchimedeanAnalysis.IsRestricted ρ.expansion := S.isRestricted_sum_smul_expansion _ _
+
+variable (S) in
+def BaseCombination.one : S.BaseCombination := ⟨1, fun _ => 1, fun _ => 1, fun _ => S.K'.one_mem⟩
+
+lemma BaseCombination.one_value : (BaseCombination.one S).value = 1 := by
+  show ∑ _s : Fin 1, (1 : P) * η ((1 : M) : K) = 1
+  simp
+
+lemma BaseCombination.one_expansion : (BaseCombination.one S).expansion = 1 := by
+  show ∑ _s : Fin 1, (1 : P) • S.ex (1 : M) = 1
+  simp
+
+noncomputable def BaseCombination.mul (ρ σ : S.BaseCombination) : S.BaseCombination :=
+  ⟨ρ.r * σ.r, fun i => ρ.c (finProdFinEquiv.symm i).1 * σ.c (finProdFinEquiv.symm i).2,
+    fun i => ρ.h (finProdFinEquiv.symm i).1 * σ.h (finProdFinEquiv.symm i).2,
+    fun i => S.K'.mul_mem (ρ.hc _) (σ.hc _)⟩
+
+lemma BaseCombination.mul_value (ρ σ : S.BaseCombination) : (ρ.mul σ).value = ρ.value * σ.value := by
+  show ∑ i : Fin (ρ.r * σ.r), ρ.c (finProdFinEquiv.symm i).1 * σ.c (finProdFinEquiv.symm i).2 *
+    η ((ρ.h (finProdFinEquiv.symm i).1 * σ.h (finProdFinEquiv.symm i).2 : M)) = _
+  simp only [BaseCombination.value, Finset.sum_mul_sum]
+  rw [← Fintype.sum_prod_type', ← finProdFinEquiv.symm.sum_comp]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  simp only [MulMemClass.coe_mul, map_mul]
+  ring
+
+lemma BaseCombination.mul_expansion (ρ σ : S.BaseCombination) : (ρ.mul σ).expansion = ρ.expansion * σ.expansion := by
+  show ∑ i : Fin (ρ.r * σ.r), (ρ.c (finProdFinEquiv.symm i).1 * σ.c (finProdFinEquiv.symm i).2) •
+    S.ex (ρ.h (finProdFinEquiv.symm i).1 * σ.h (finProdFinEquiv.symm i).2) = _
+  simp only [BaseCombination.expansion, Finset.sum_mul_sum]
+  rw [← Fintype.sum_prod_type', ← finProdFinEquiv.symm.sum_comp]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [map_mul, smul_mul_smul_comm]
+
+def BaseCombination.sub (ρ σ : S.BaseCombination) : S.BaseCombination :=
+  ⟨ρ.r + σ.r, Fin.append ρ.c fun s => -σ.c s, Fin.append ρ.h σ.h, fun i => by
+    refine Fin.addCases (fun s => ?_) (fun s => ?_) i
+    · rw [Fin.append_left]; exact ρ.hc s
+    · rw [Fin.append_right]; exact S.K'.neg_mem (σ.hc s)⟩
+
+lemma BaseCombination.sub_value (ρ σ : S.BaseCombination) : (ρ.sub σ).value = ρ.value - σ.value := by
+  show ∑ s : Fin (ρ.r + σ.r), Fin.append ρ.c (fun s => -σ.c s) s * η ((Fin.append ρ.h σ.h s : M) : K) = _
+  rw [Fin.sum_univ_add]
+  simp only [Fin.append_left, Fin.append_right, neg_mul, Finset.sum_neg_distrib, sub_eq_add_neg]
+  rfl
+
+lemma BaseCombination.sub_expansion (ρ σ : S.BaseCombination) : (ρ.sub σ).expansion = ρ.expansion - σ.expansion := by
+  show ∑ s : Fin (ρ.r + σ.r), Fin.append ρ.c (fun s => -σ.c s) s • S.ex (Fin.append ρ.h σ.h s : M) = _
+  rw [Fin.sum_univ_add]
+  simp only [Fin.append_left, Fin.append_right, neg_smul, Finset.sum_neg_distrib, sub_eq_add_neg]
+  rfl
+
+noncomputable def BaseCombination.linearCombination {d : ℕ} (x : Fin d → P) (hx : ∀ i, x i ∈ S.K') (ρ : Fin d → S.BaseCombination) : S.BaseCombination :=
+  ⟨∑ i, (ρ i).r, fun j => x (finSigmaFinEquiv.symm j).1 * (ρ _).c (finSigmaFinEquiv.symm j).2,
+    fun j => (ρ _).h (finSigmaFinEquiv.symm j).2,
+    fun j => S.K'.mul_mem (hx _) ((ρ _).hc _)⟩
+
+lemma BaseCombination.linearCombination_value {d : ℕ} (x : Fin d → P) (hx : ∀ i, x i ∈ S.K') (ρ : Fin d → S.BaseCombination) :
+    (BaseCombination.linearCombination x hx ρ).value = ∑ i, x i * (ρ i).value := by
+  show ∑ j : Fin (∑ i, (ρ i).r), x (finSigmaFinEquiv.symm j).1 * (ρ _).c (finSigmaFinEquiv.symm j).2 *
+    η ((ρ _).h (finSigmaFinEquiv.symm j).2) = _
+  refine (Fintype.sum_equiv finSigmaFinEquiv.symm _
+    (fun p : (Σ i, Fin (ρ i).r) => x p.1 * (ρ p.1).c p.2 * η ((ρ p.1).h p.2)) (fun j => rfl)).trans ?_
+  rw [Fintype.sum_sigma]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [show (ρ i).value = ∑ s, (ρ i).c s * η ((ρ i).h s) from rfl, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun s _ => by ring
+
+lemma BaseCombination.linearCombination_expansion {d : ℕ} (x : Fin d → P) (hx : ∀ i, x i ∈ S.K') (ρ : Fin d → S.BaseCombination) :
+    (BaseCombination.linearCombination x hx ρ).expansion = ∑ i, x i • (ρ i).expansion := by
+  show ∑ j : Fin (∑ i, (ρ i).r), (x (finSigmaFinEquiv.symm j).1 * (ρ _).c (finSigmaFinEquiv.symm j).2) •
+    S.ex ((ρ _).h (finSigmaFinEquiv.symm j).2) = _
+  refine (Fintype.sum_equiv finSigmaFinEquiv.symm _
+    (fun p : (Σ i, Fin (ρ i).r) => (x p.1 * (ρ p.1).c p.2) • S.ex ((ρ p.1).h p.2)) (fun j => rfl)).trans ?_
+  rw [Fintype.sum_sigma]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [show (ρ i).expansion = ∑ s, (ρ i).c s • S.ex ((ρ i).h s) from rfl, Finset.smul_sum]
+  exact Finset.sum_congr rfl fun s _ => by rw [smul_smul]
+
+noncomputable def applyOrZero (δ : S.AA ≃+* S.AA) (x : P) : P := by
+  classical exact if hx : x ∈ S.AA then (δ ⟨x, hx⟩ : P) else 0
+
+lemma applyOrZero_coe {δ : S.AA ≃+* S.AA} (c : S.AA) : applyOrZero δ (c : P) = (δ c : P) := by
+  rw [applyOrZero, dif_pos c.2]
+
+noncomputable def BaseCombination.map {δ : S.AA ≃+* S.AA} (hδ : δ ∈ S.Γ) (ρ : S.BaseCombination) : S.BaseCombination :=
+  ⟨ρ.r, fun s => applyOrZero δ (ρ.c s), ρ.h, fun s => by
+    have := S.base δ hδ ⟨ρ.c s, S.K'_AA _ (ρ.hc s)⟩ (ρ.hc s)
+    rw [applyOrZero, dif_pos (S.K'_AA _ (ρ.hc s))]; exact this⟩
+
+lemma norm_applyOrZero {δ : S.AA ≃+* S.AA} (hδ : δ ∈ S.Γ) {x : P} (hx : x ∈ S.AA) : ‖applyOrZero δ x‖ = ‖x‖ := by
+  rw [applyOrZero, dif_pos hx, S.iso δ hδ]
+
+variable [CompleteSpace P]
+
+lemma BaseCombination.map_value {δ : S.AA ≃+* S.AA} (hδ : δ ∈ S.Γ) (ρ : S.BaseCombination) : (ρ.map hδ).value = applyOrZero δ ρ.value := by
+  have hy : (∑ s : Fin ρ.r, ρ.c s * η (ρ.h s)) ∈ S.AA := ρ.value_mem_ambientRing
+  show ∑ s : Fin ρ.r, applyOrZero δ (ρ.c s) * η (ρ.h s) = applyOrZero δ (∑ s : Fin ρ.r, ρ.c s * η (ρ.h s))
+  conv_rhs => rw [applyOrZero, dif_pos hy]
+  have e : (⟨∑ s, ρ.c s * η (ρ.h s), hy⟩ : S.AA) =
+      ∑ s, (⟨ρ.c s, S.K'_AA _ (ρ.hc s)⟩ : S.AA) * ⟨η (ρ.h s), S.hL _⟩ :=
+    Subtype.ext (by push_cast; rfl)
+  rw [e, ← S.sum_map_mul_eq_map_sum hδ (fun s => ⟨ρ.c s, S.K'_AA _ (ρ.hc s)⟩) ρ.h]
+  exact Finset.sum_congr rfl fun s _ => by rw [applyOrZero, dif_pos (S.K'_AA _ (ρ.hc s))]
+
+lemma BaseCombination.supNorm_expansion {A : Subfield P} (hA : S.IsSmallSubfield A) (ρ : S.BaseCombination) : Desingularization.NonarchimedeanAnalysis.supNorm ρ.expansion = ‖ρ.value‖ :=
+  S.supNorm_sum_smul_expansion_eq hA.K'A hA.exA hA.small _ ρ.hc _
+
+lemma BaseCombination.hasIntegralCoeffs_expansion {A : Subfield P} (hA : S.IsSmallSubfield A) (ρ : S.BaseCombination) (h1 : ‖ρ.value‖ ≤ 1) : HasIntegralCoeffs ρ.expansion :=
+  (hasIntegralCoeffs_iff_supNorm_le_one (hasBoundedCoeffs_of_isRestricted ρ.isRestricted_expansion)).2 (by rw [ρ.supNorm_expansion hA]; exact h1)
+
+end ExpansionData
+
+end Desingularization.LogResolution.AnalyticFrames.GenericExpansion

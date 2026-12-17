@@ -1,0 +1,5 @@
+import Desingularization.LogResolution.ValuationCharts.AtlasOfCharts
+import Desingularization.LogResolution.ValuationCharts.TrivialValuationGauss
+namespace Desingularization.LogResolution.LocalUniformizationCharts.TrivialOnGroundField
+theorem existsAtlasOfCharts : PushedBall.ExistsAtlasOfCharts := exists_atlasOfCharts
+end Desingularization.LogResolution.LocalUniformizationCharts.TrivialOnGroundField

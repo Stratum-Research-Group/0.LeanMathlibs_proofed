@@ -1,0 +1,13 @@
+import Desingularization.LocalUniformization.PerfectBaseField
+import Desingularization.SemistableReduction.SeriesFamilies.ExtendingDeformations
+import Desingularization.SemistableReduction.SeriesFamilies.FormalInverseFunction
+namespace Desingularization.SemistableReduction.BallFamilies
+open Desingularization.SemistableReduction.BallPresentations Desingularization.LogRegularModels Desingularization.SemistableReduction.BirationalAlgebra
+universe u
+variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
+
+theorem deformationExtensionProperties_of_coeffSpanProperties (hA : CoeffSpanProperties k) : DeformationExtensionProperties k :=
+  ⟨DeformationExtension.forall_algHom_ext_of_isSeparablyGenerated k, DeformationExtension.forall_exists_isDeformation_extending k, DeformationExtension.forall_algHom_ext_of_adjoin_eq_top k, SubstitutionInverse.exists_subst_inverse_of_isUnit_det k, SubstitutionInverse.algebraicIndependent_of_det_coeff_single_ne_zero, SubstitutionInverse.forall_exists_linearExtension_algEquiv k, DeformationExtension.forall_eq_subst_of_translatesCoords k,
+    DeformationExtension.forall_isGroupLaw_of_translatesCoords k hA⟩
+
+end Desingularization.SemistableReduction.BallFamilies

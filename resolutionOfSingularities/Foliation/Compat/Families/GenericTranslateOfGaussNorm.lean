@@ -1,0 +1,8 @@
+import Foliation.Compat.Families.PointsOfLocalization
+import Desingularization.SemistableReduction.SeriesFamilies.GenericTranslateOfGaussNorm
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

@@ -1,0 +1,9 @@
+import Foliation.Compat.Algebra.FaceGeneralization
+import Foliation.Compat.Algebra.LogChartMonomials
+import Desingularization.SemistableReduction.LogChartAlgebra.NonUnitMonomialsInRadical
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

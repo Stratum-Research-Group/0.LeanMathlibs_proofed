@@ -1,0 +1,18 @@
+import Desingularization.LocalUniformization.PerfectBaseField
+import Desingularization.SemistableReduction.SchemeModels.RegularLocusIsOpen.RegularityViaDifferentials
+import Desingularization.SemistableReduction.SchemeModels.RegularLocusIsOpen.FromAffineToModels
+import Desingularization.SemistableReduction.FunctionFieldModels.BirationalModelPropertiesSupplement
+import Desingularization.Statements
+import Desingularization.LogResolution.FunctionFieldModels.CotangentRankSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.FunctionFieldModelSupplement
+import Desingularization.StatementDefinitionsSupplement
+universe u
+namespace Desingularization.SemistableReduction.SchemeModels
+
+theorem regularLocusIsOpen (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (hD : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.DimensionFormula k) :
+    Desingularization.SemistableReduction.SchemeModels.RegularLocusIsOpen k := by
+  refine RegularLocusIsOpen.regularLocusIsOpen_of_primeSpectrum k ?_
+  intro A _ _ _ _
+  exact RegularLocusIsOpen.isOpen_regularLocus_primeSpectrum k A hD
+
+end Desingularization.SemistableReduction.SchemeModels

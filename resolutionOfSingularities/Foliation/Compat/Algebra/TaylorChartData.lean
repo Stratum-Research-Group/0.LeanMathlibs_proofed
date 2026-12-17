@@ -1,0 +1,15 @@
+import Foliation.Compat.Algebra.MonomialProjection
+import Foliation.Compat.Algebra.ZeroVars
+import Foliation.Compat.Algebra.MonomialAssociates
+import Desingularization.SemistableReduction.LogChartAlgebra.TaylorChartData
+import Batteries.Tactic.Alias
+import Desingularization.SemistableReduction.LogChartAlgebra.MaximalIdealMonomialSpan
+import Desingularization.SemistableReduction.LogChartAlgebra.NewtonApproximateRoot
+import Desingularization.SemistableReduction.LogChartAlgebra.TaylorApproximationProperty
+import Desingularization.SemistableReduction.LogChartAlgebra.TaylorMapRescaling
+import Desingularization.SemistableReduction.LogChartAlgebra.TaylorSystem
+
+set_option autoImplicit false
+noncomputable section
+
+end

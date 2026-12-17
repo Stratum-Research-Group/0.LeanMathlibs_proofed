@@ -1,0 +1,13 @@
+import Desingularization.SemistableReduction.GoodModels.ModelOfScheme
+import Desingularization.SemistableReduction.GoodModels.NormalModelSpace
+import Desingularization.SemistableReduction.GoodModels.FiniteNormalization
+import Desingularization.SemistableReduction.GoodModels.IntegralModel
+
+universe u
+namespace Desingularization.SemistableReduction.LevelIdeals.ResidueCharZero
+
+theorem normalModel : NormalizedBlowupModelOfFinite.{u} :=
+  normalizedBlowupModel_of modelOfScheme genericPoint_model integralModel NormalizationFinite.finite_normalization normalModel_eq_space
+
+end Desingularization.SemistableReduction.LevelIdeals.ResidueCharZero
+

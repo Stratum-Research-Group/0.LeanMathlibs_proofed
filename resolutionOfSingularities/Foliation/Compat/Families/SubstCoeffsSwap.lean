@@ -1,0 +1,9 @@
+import Foliation.Compat.Families.SubstCoeffs
+import Desingularization.SemistableReduction.SeriesFamilies.DeformationDefs
+import Desingularization.SemistableReduction.SeriesFamilies.SubstCoeffsSwap
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

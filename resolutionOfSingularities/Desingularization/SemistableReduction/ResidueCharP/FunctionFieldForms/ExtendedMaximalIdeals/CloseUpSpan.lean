@@ -1,0 +1,11 @@
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.RankOneBaseAxioms
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.IntegerImage
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.ExtendFromCoherence
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.DimensionFormula.FiniteGenerationOfCloseUpSpan
+universe u
+namespace Desingularization.SemistableReduction.LevelIdeals
+
+theorem closeUpSpanFG_valuation {kk : Type u} [Field kk] (g : RankOneBase kk) : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.CloseUpSpanFG g.vE :=
+  fun hV hJ _ hA => Desingularization.SemistableReduction.LevelIdeals.FiniteGeneration.exists_finite_span_eq_span_extendFrom (NormalizedBlowupCharts.specLocalization_rankOneBase g) (NormalizedBlowupCharts.varietyProperties_rankOneBase g) hV hJ hA
+
+end Desingularization.SemistableReduction.LevelIdeals

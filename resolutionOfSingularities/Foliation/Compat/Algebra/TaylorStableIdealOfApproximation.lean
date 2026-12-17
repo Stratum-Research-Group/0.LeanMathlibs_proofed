@@ -1,0 +1,10 @@
+import Foliation.Compat.Resolution.PerfectBaseField
+import Foliation.Compat.Algebra.TaylorSystem
+import Foliation.Compat.Algebra.TaylorMapAtPoint
+import Desingularization.SemistableReduction.LogChartAlgebra.TaylorStableIdealOfApproximation
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

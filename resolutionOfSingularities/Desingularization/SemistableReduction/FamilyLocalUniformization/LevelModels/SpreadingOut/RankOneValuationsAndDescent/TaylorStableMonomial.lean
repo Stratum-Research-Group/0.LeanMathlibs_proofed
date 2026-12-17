@@ -1,0 +1,10 @@
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.SpreadingOut.RankOneValuationsAndDescent.TaylorStableVertical
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.SpreadingOut.RankOneValuationsAndDescent.TaylorStableHorizontal
+universe u
+namespace Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings
+
+theorem taylorStableIdealEqSpanTerms_valuedGround (p : ℕ) [Fact p.Prime] {kk : Type u} [Field kk] [IsAlgClosed kk] [CharP kk p] (g : Desingularization.SemistableReduction.LevelSubrings.ValuedGround kk) :
+    Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.LogCharts.TaylorStableIdealEqSpanTerms g.vE :=
+  Desingularization.SemistableReduction.LevelSubrings.taylorStableIdealEqSpanTerms_of_horizontal_of_vertical Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.taylorStable_isMonomial_at_horizontal Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.taylorStable_isMonomial_at_vertical p g
+
+end Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings

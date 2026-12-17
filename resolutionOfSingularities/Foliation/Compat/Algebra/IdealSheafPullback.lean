@@ -1,0 +1,8 @@
+import Foliation.Compat.Algebra.LocallyGeneratedIdeals
+import Desingularization.SemistableReduction.LogChartAlgebra.IdealSheafPullback
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

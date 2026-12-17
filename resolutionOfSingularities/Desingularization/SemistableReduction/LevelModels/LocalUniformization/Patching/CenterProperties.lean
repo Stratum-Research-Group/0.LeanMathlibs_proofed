@@ -1,0 +1,14 @@
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.EmbeddedLocalUniformization.PerfectBaseField
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.Patching.CenterOnModel
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.Patching.PrincipalityLoci
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.FieldOfDefinition
+noncomputable section
+namespace Desingularization.SemistableReduction.TerminalPresentations.CubeTowers
+universe u
+variable {k : Type u} [Field k] {vk : Valuation k NNReal} [Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield vk] [Desingularization.SemistableReduction.TerminalPresentations.PerfectBaseField k]
+
+theorem centerProperties_of_algebraicLemmas (L : AlgebraicLemmas vk) : CenterProperties vk :=
+  ⟨existsUnique_isCenterOnModel L, dominates_iff_isPrincipalAt_of_isCenterOnModel L, isPrincipalAt_idealMul_iff L, isPrincipalAt_of_dominates L, exists_monomial_generator_of_isPrincipalAt L, modelBoundsIdealAt_of_isPrincipalAtCenter L, isPrincipalAt_of_idealNorm_pow_mul_eq L,
+    pullback_eq_of_idealNorm_le_of_eq L, pullback_subset_iff_idealNorm_le L, isOpenSubspace_hasLogCoordinates_isPrincipalAt_locus L, isOpenSubspace_inter_union_of_isCoveredByHomogeneousCharts L, isOpenSubspace_setOf_dominates L⟩
+
+end Desingularization.SemistableReduction.TerminalPresentations.CubeTowers

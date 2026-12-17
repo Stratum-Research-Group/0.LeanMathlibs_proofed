@@ -1,0 +1,14 @@
+import Desingularization.LocalUniformization.PerfectBaseField
+import Desingularization.SemistableReduction.LogChartAlgebra.LogCoordinatesOfTaylorMap
+import Desingularization.SemistableReduction.LogChartAlgebra.LogChartTranscendenceDegree
+import Desingularization.SemistableReduction.LogChartAlgebra.LogChartMaximalIdealSpan
+import Desingularization.SemistableReduction.LogChartAlgebra.LogChartResidueFieldSeparable
+import Desingularization.SemistableReduction.LogChartAlgebra.JacobianCoordinates
+namespace Desingularization.SemistableReduction.BirationalAlgebra.LogCharts
+universe u
+
+theorem logChartPointHasLogCoord_of_dimensionFormula (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (hB : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) (hD : DimensionFormula k)
+    (hT : LogChartTaylorExistsUnique k) : LogChartPointHasLogCoord k :=
+  LogCoordinates.logChartPointHasLogCoord_of_taylorExistsUnique hB hT (LogCoordinates.logChartTrdegEq_of_subalgebraSpectrumProperties k hB) (logChartMaximalIdealSpan_of_subalgebraSpectrumProperties k hB) (logChartResidueFieldSeparable_of_subalgebraSpectrumProperties k hB) (existsJacobianCoordinatesAtPolynomialPrime_of_dimensionFormula k hD)
+
+end Desingularization.SemistableReduction.BirationalAlgebra.LogCharts

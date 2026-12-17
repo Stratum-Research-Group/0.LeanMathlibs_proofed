@@ -1,0 +1,12 @@
+import Foliation.Compat.Resolution.PerfectBaseField
+import Foliation.Compat.Algebra.UnitsWithCoeffIn
+import Foliation.Compat.Algebra.MonoidMonomials
+import Foliation.Compat.Algebra.IdealSheafBasics
+import Foliation.Compat.Patching.LogBlowupHypotheses
+import Desingularization.SemistableReduction.LogChartAlgebra.MonomialIdealBoundsTaylor
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

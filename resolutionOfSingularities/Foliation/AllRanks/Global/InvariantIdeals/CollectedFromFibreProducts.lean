@@ -1,0 +1,40 @@
+import Foliation.AllRanks.Global.InvariantIdeals.CollectedUnconditional
+import Foliation.AllRanks.Global.InvariantIdeals.InvariantIdealStableEveryCover
+import Foliation.AllRanks.Global.InvariantIdeals.GoodCoverAutomorphismTransport
+import Foliation.AllRanks.Global.InvariantIdeals.BlowupPreGoodOfStableClosure
+
+universe u
+
+namespace Foliation.AllRanks.Global.InvariantIdeals
+
+theorem invariant_isIntegralClosureStable_everyCover_of_etaleNeighbourhoodFibreProducts_goodCoverAutomorphismTransport (hfib : EtaleNeighbourhoodFibreProducts.{u}) (htr : GoodCoverAutomorphismTransport.{u}) : InvariantIdealStableOnEveryCover.{u} :=
+  invariantIdealStableOnEveryCover_of_fibreProducts hfib admissibleCoverCompositum' htr integralClosure_stable_of_etale_jointlySurjective isIntegralClosureStable_finerCover_iff
+
+theorem invariant_add_mul_of_etaleNeighbourhoodFibreProducts_goodCoverAutomorphismTransport (hfib : EtaleNeighbourhoodFibreProducts.{u}) (htr : GoodCoverAutomorphismTransport.{u}) : InvariantIdealSumMul.{u} :=
+  invariantIdealSumMul_of_invariantIdealStableOnEveryCover (invariant_isIntegralClosureStable_everyCover_of_etaleNeighbourhoodFibreProducts_goodCoverAutomorphismTransport hfib htr)
+
+theorem nblInvariant_preGood_of_etaleNeighbourhoodFibreProducts_goodCoverAutomorphismTransport_global (hfib : EtaleNeighbourhoodFibreProducts.{u}) (htr : GoodCoverAutomorphismTransport.{u}) (hG : NormalizedBlowupPreGood.{u}) :
+    NormalizedBlowupOfInvariantPreGood.{u} :=
+  nblInvariant_preGood_of_global_of_everyCover hG (invariant_isIntegralClosureStable_everyCover_of_etaleNeighbourhoodFibreProducts_goodCoverAutomorphismTransport hfib htr)
+
+theorem invariantIdeals_remaining_of_etaleNeighbourhoodFibreProducts_goodCoverAutomorphismTransport_global (hfib : EtaleNeighbourhoodFibreProducts.{u}) (htr : GoodCoverAutomorphismTransport.{u}) (hG : NormalizedBlowupPreGood.{u}) :
+    InvariantIdealStableOnEveryCover.{u} ∧ InvariantIdealSumMul.{u} ∧ NormalizedBlowupOfInvariantPreGood.{u} :=
+  invariantIdeals_remaining_of_everyCover_of_global (invariant_isIntegralClosureStable_everyCover_of_etaleNeighbourhoodFibreProducts_goodCoverAutomorphismTransport hfib htr) hG
+
+theorem invariant_isIntegralClosureStable_everyCover_of_etaleNeighbourhoodFibreProducts (hfib : EtaleNeighbourhoodFibreProducts.{u}) : InvariantIdealStableOnEveryCover.{u} :=
+  invariantIdealStableOnEveryCover_of_fibreProducts hfib admissibleCoverCompositum goodCoverAutomorphismTransport integralClosure_stable_of_etale_jointlySurjective isIntegralClosureStable_finerCover_iff
+
+theorem invariant_add_mul_of_etaleNeighbourhoodFibreProducts (hfib : EtaleNeighbourhoodFibreProducts.{u}) : InvariantIdealSumMul.{u} :=
+  invariantIdealSumMul_of_invariantIdealStableOnEveryCover (invariant_isIntegralClosureStable_everyCover_of_etaleNeighbourhoodFibreProducts hfib)
+
+theorem nblInvariant_preGood_global_of_etaleNeighbourhoodFibreProducts (hfib : EtaleNeighbourhoodFibreProducts.{u}) : NormalizedBlowupPreGood.{u} :=
+  nbl_isPreGood_of_integralClosure_stable (invariant_isIntegralClosureStable_everyCover_of_etaleNeighbourhoodFibreProducts hfib)
+
+theorem nblInvariant_preGood_of_etaleNeighbourhoodFibreProducts (hfib : EtaleNeighbourhoodFibreProducts.{u}) : NormalizedBlowupOfInvariantPreGood.{u} :=
+  normalizedBlowupOfInvariantPreGood_of_preGood_of_chartGoodCover (nblInvariant_preGood_global_of_etaleNeighbourhoodFibreProducts hfib) (nbl_isGoodAdmissibleCover_of_integralClosure_stable (invariant_isIntegralClosureStable_everyCover_of_etaleNeighbourhoodFibreProducts hfib))
+
+theorem invariantIdeals_remaining_of_etaleNeighbourhoodFibreProducts (hfib : EtaleNeighbourhoodFibreProducts.{u}) :
+    GoodCoverAutomorphismTransport.{u} ∧ InvariantIdealStableOnEveryCover.{u} ∧ InvariantIdealSumMul.{u} ∧ NormalizedBlowupPreGood.{u} ∧ NormalizedBlowupOfInvariantPreGood.{u} :=
+  ⟨goodCoverAutomorphismTransport, invariant_isIntegralClosureStable_everyCover_of_etaleNeighbourhoodFibreProducts hfib, invariant_add_mul_of_etaleNeighbourhoodFibreProducts hfib, nblInvariant_preGood_global_of_etaleNeighbourhoodFibreProducts hfib, nblInvariant_preGood_of_etaleNeighbourhoodFibreProducts hfib⟩
+
+end Foliation.AllRanks.Global.InvariantIdeals

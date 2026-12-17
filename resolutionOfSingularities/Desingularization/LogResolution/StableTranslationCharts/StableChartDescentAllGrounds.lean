@@ -1,0 +1,8 @@
+import Desingularization.LogResolution.StableTranslationCharts.CoordinateTranslations
+import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
+import Desingularization.LogResolution.StableChartRefinement.ChartHenselizationDescent
+import Desingularization.LogResolution.HahnFieldEmbeddings.AdditivePointMap
+namespace Desingularization.LogResolution.StableCharts
+universe u
+def ExistsStableTranslationChartOverAllGrounds : Prop := Desingularization.LogResolution.AdditiveWords.StandingHypotheses.{u} fun k κ _ _ _ _ => ExistsStableTranslationChart k (Desingularization.AbsorbingWords.RealHahnSeries κ)
+end Desingularization.LogResolution.StableCharts

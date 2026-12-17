@@ -1,0 +1,12 @@
+import Desingularization.SemistableReduction.ResidueCharP.Dilatations.CarrierLevelForms.TorusPointResidues
+import Desingularization.SemistableReduction.ResidueCharP.Dilatations.CarrierLevelForms.UnitFaceCharacter
+import Desingularization.SemistableReduction.ResidueCharP.Dilatations.CarrierLevelForms.FacePrime
+import Desingularization.SemistableReduction.ResidueCharP.Dilatations.CarrierLevelForms.MonomialInduction
+import Desingularization.SemistableReduction.ResidueCharP.Dilatations.CarrierLevelForms.SaturatedLatticeOfFace
+universe u
+namespace Desingularization.SemistableReduction.LevelIdeals
+
+theorem monomialResidue {kk : Type u} [Field kk] (g : RankOneBase kk) : ResidueChartIsEtaleLogChart g :=
+  MonomialResidues.monomialResidue_of_lattice_character_kernel_induction g existsSaturatedLatticeOfFace unitFaceCharacter nonUnitMemFacePrime monomialInduction
+
+end Desingularization.SemistableReduction.LevelIdeals

@@ -1,0 +1,61 @@
+import Desingularization.LocalUniformization.PerfectBaseField
+import Desingularization.SemistableReduction.LogChartAlgebra.LogChartProperties
+import Desingularization.SemistableReduction.SeriesFamilies.Properties
+import Desingularization.SemistableReduction.LogChartAlgebra.SaturatedMonoidAlgebraNormal
+import Desingularization.SemistableReduction.LogChartAlgebra.LogChartNearPoint
+import Desingularization.SemistableReduction.LogChartAlgebra.SeparatingTranscendenceBasis
+import Desingularization.SemistableReduction.LogChartAlgebra.TaylorMapAtPoint
+import Desingularization.SemistableReduction.LogChartAlgebra.TaylorMapUniqueness
+import Desingularization.SemistableReduction.LogChartAlgebra.TaylorStableIdealMonomial
+import Desingularization.SemistableReduction.LogChartAlgebra.MonomialDivisorUnitTimesMonomial
+import Desingularization.SemistableReduction.LogChartAlgebra.GaussNormValuationBound
+import Desingularization.SemistableReduction.LogChartAlgebra.MonomialIdealBoundsTaylor
+import Desingularization.SemistableReduction.LogChartAlgebra.MonomialUnitExponentZero
+import Desingularization.SemistableReduction.LogChartAlgebra.StrictNormalCrossingsIffMonoidFree
+import Desingularization.SemistableReduction.LogChartAlgebra.UnitFace
+import Desingularization.SemistableReduction.LogChartAlgebra.NoFreeParametersOnStratum
+import Desingularization.SemistableReduction.LogChartAlgebra.SaturatedExtension
+namespace Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.LogChartProperties
+
+open Desingularization.SemistableReduction.BirationalAlgebra.LogCharts Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra
+
+universe u
+
+variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
+
+theorem saturatedMonoidAlgebraIsNormal : SaturatedMonoidAlgebraIsNormal k := Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.saturatedMonoidAlgebraIsNormal k
+
+theorem existsLogChartNearPoint : ExistsLogChartNearPoint k :=
+  existsLogChartNearPoint_of_dimensionFormula k (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties k) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalVarietyProperties k) (dimensionFormula k) (etaleOfFormallyUnramifiedOverNormalDomain.{u})
+    (saturatedMonoidAlgebraIsNormal k)
+
+theorem logCoordSeparatingTranscendenceBasis : LogCoordSeparatingTranscendenceBasis k :=
+  logCoordSeparatingTranscendenceBasis_of_logChart k (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties k) (existsLogChartNearPoint k)
+
+theorem existsUniqueTaylorMapAtPoint : ExistsUniqueTaylorMapAtPoint k :=
+  existsUniqueTaylorMapAtPoint_of_logChart k (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties k) (existsLogChartNearPoint k) (logChartTaylorExistsUnique k)
+
+theorem taylorStableIdealMonomial : TaylorStableIdealMonomial k :=
+  Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.taylorStableIdealMonomial k (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties k) (existsLogChartNearPoint k) (logChartTaylorExistsUnique k) (logCoordSeparatingTranscendenceBasis k)
+    (Desingularization.SemistableReduction.BallFamilies.FamilyAxioms.coeffSpanProperties k) (Desingularization.SemistableReduction.BallFamilies.FamilyAxioms.deformationExtensionProperties k) (Desingularization.SemistableReduction.BallFamilies.FamilyAxioms.gaussNormProperties k)
+
+theorem monomialDivisorUnitTimesMonomial : MonomialDivisorUnitTimesMonomial k :=
+  Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.monomialDivisorUnitTimesMonomial k (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties k) (existsUniqueTaylorMapAtPoint k) (taylorPreservesMonomialDivisor k) (taylorStableIdealMonomial k) (monoidMonomialsAreMonomial k)
+    (Desingularization.SemistableReduction.BallFamilies.FamilyAxioms.coeffSpanProperties k)
+
+theorem monomialUnitExponentZero : MonomialUnitExponentZero k :=
+  monomialUnitExponentZero_of_existsLogChartNearPoint k (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties k) (existsLogChartNearPoint k)
+
+theorem sncIffMonoidFree : SncIffMonoidFree k :=
+  Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.sncIffMonoidFree k (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties k) (monomialDivisorUnitTimesMonomial k) (monoidMonomialsAreMonomial k) (monomialUnitExponentZero k)
+
+theorem unitMonomialExponentMemUnitFaceGroup : UnitMonomialExponentMemUnitFaceGroup k :=
+  Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.unitMonomialExponentMemUnitFaceGroup k (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties k)
+
+theorem noFreeParametersOnStratum : NoFreeParametersOnStratum k :=
+  noFreeParametersOnStratum_of_unitTimesMonomial k (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties k) (existsLogChartNearPoint k) (monomialDivisorUnitTimesMonomial k)
+
+theorem logChartSaturatedExtension : LogChartSaturatedExtension k :=
+  logChartSaturatedExtension_of_subalgebraSpectrumProperties k (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties k)
+
+end Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.LogChartProperties

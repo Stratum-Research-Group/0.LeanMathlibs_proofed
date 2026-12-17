@@ -1,0 +1,94 @@
+import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.PerfectPrimeField
+import Desingularization.LogResolution.FFiniteResolution.GroundChange.DeckTransformProperties
+import Desingularization.LogResolution.FFiniteResolution.GroundChange.ConjugateHullPoint
+import Desingularization.LogResolution.AdditivePolynomials.ConjugateHull
+import Desingularization.LogResolution.AdditivePolynomials.ArcDatum
+import Desingularization.LogResolution.AdditivePolynomials.PowerSeriesLift
+import Desingularization.LogResolution.AdditivePolynomials.TeichmullerLift
+import Desingularization.LogResolution.AdditivePolynomials.TruncatedLift
+import Desingularization.LogResolution.AdditivePolynomials.PBasisAfterInvertingInvariant
+import Desingularization.LogResolution.AdditivePolynomials.OrthonormalPBasisOfLocalization
+import Desingularization.LogResolution.AdditivePolynomials.SeparableSpecialization
+import Desingularization.LogResolution.AdditivePolynomials.CanonicalFormSeparableSpecialization
+import Desingularization.LogResolution.AdditivePolynomials.CanonicalFormDescent
+import Desingularization.LogResolution.AdditivePolynomials.WeightEchelonBasis
+import Desingularization.LogResolution.AdditivePolynomials.TriangularSubstitutionEchelon
+import Desingularization.LogResolution.AdditivePolynomials.AffinoidCurveSubring
+import Desingularization.LogResolution.AdditivePolynomials.ConstantResidueOfCountable
+import Desingularization.LogResolution.AdditivePolynomials.GoodPointTransport
+import Desingularization.LogResolution.AdditivePolynomials.ResidueTransitionMatrix
+import Desingularization.LogResolution.AdditivePolynomials.StableActionFamily
+import Desingularization.LogResolution.AdditivePolynomials.FramedSeriesSetting
+import Desingularization.LogResolution.AdditivePolynomials.CountableResiduePoints
+import Desingularization.LogResolution.AdditivePolynomials.DeckExtension
+import Desingularization.LogResolution.AdditivePolynomials.DeckGroupClassification
+import Desingularization.LogResolution.AdditivePolynomials.InfiniteDeckTower
+import Desingularization.LogResolution.AdditivePolynomials.UnitriangularGroupUnwinding
+import Desingularization.LogResolution.AdditivePolynomials.InvariantUnwinding
+import Desingularization.LogResolution.AdditivePolynomials.DeckValueCount
+import Desingularization.LogResolution.AdditivePolynomials.DeckGroupActionExistence
+import Desingularization.LogResolution.AdditivePolynomials.DeckGroupOfLevelProperties
+import Desingularization.LogResolution.AdditivePolynomials.DeckGroupBlockClassification
+import Desingularization.LogResolution.UniformizationStates.NearArcPolynomialAction
+import Desingularization.LogResolution.UniformizationStates.IsometricEmbeddingExtension
+import Desingularization.LogResolution.UniformizationStates.CardinalityUniformStability
+import Desingularization.LogResolution.UniformizationStates.TateSubmoduleGenerators
+import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation
+import Desingularization.LogResolution.AbhyankarInequality.HenselizationAndAbhyankar
+import Desingularization.LogResolution.UniformizationStates.GaussFieldExistence
+import Desingularization.LogResolution.IsometricExtensions.BigIsometricExtension
+import Desingularization.LogResolution.PurelyInseparableApproximation.TensorFrobeniusIsometry
+import Desingularization.LogResolution.OrthonormalFrames.ResidueClassesConstant
+import Desingularization.LogResolution.FFiniteResolution.GroundChange.ResidueFieldFiniteOverGauss
+universe u
+namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.AnalyticFrames Desingularization.PolydiscAutomorphisms
+
+section
+variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p]
+
+theorem polynomialActionOfStableData_of_charP : PolynomialActionOfStableData k p := by
+  have hAr : PolyActOfNearArc k := polyActOfNearArc (AlgClosedValuedFields.AlgClosedValuedFields.existsOrthoPBasisOfThick p) (AlgClosedValuedFields.AlgClosedValuedFields.taylorMapBound p)
+  have hL : FrobeniusPowerImage.IsometricEmbeddingExtends.{u} := fun P _ _ hP => Desingularization.LogResolution.FiberSystems.isometryExtends P ⟨hP.1, hP.2, hP.3⟩
+  have hAx : AlmostInvariantNearPerfectClosure k p := almostInvariantNearPerfectClosure_of_isometricEmbeddingExtends (fun _ _ _ _ _ hw => Henselization.HenselizationAndApproximation.powerApproximationOfStableDiscs p hw) hL
+  have hPre : PolyActOfArcDatumCardinality k p := polyActOfArcDatumCardinality_of_isometryExtends (AlgClosedValuedFields.AlgClosedValuedFields.existsOrthoPBasisOfThick p) (AlgClosedValuedFields.AlgClosedValuedFields.taylorMapBound p) hAr hAx
+    (Desingularization.LogResolution.FiberSystems.smallExtensionEmbeds_of_existsIsometricCompleteAlgClosed existsIsometricCompleteAlgClosed) Desingularization.LogResolution.FiberSystems.isometryExtends
+  have hF : ArcDatumOfPFiniteOfBoundedDerivations k p :=
+    arcDatumOfPFiniteOfBoundedDerivations_of_existsPowerSeriesLift (existsPowerSeriesLift_of_existsTeichmullerLift existsTeichmullerLift (existsApproximateLift_of_tateSubmoduleNormedGenerators tateSubmoduleNormedGenerators) (hasOrthonormalPBasisOfLocalization_of_hasPBasis hasPBasisAfterInvertingInvariant))
+  have hU : ExistsResidueTransitionMatrix k p := existsResidueTransitionMatrix_of_gaussFieldExists LinearCompactness.gaussFieldExists_of_perfectBaseField
+  have hG : StableActionImpliesFamily k p := stableActionImpliesFamily_of_perfectBaseField (affinoidOfCurveSubring_of_tateSubmoduleNormedGenerators tateSubmoduleNormedGenerators) (actionTransportsGoodPoints_of_ringHomUniqueAndDisplaced Desingularization.LogResolution.FiberSystems.ringHomUniqueAndDisplaced) hU
+    existsWeightEchelonBasis (canonicalOfUnwoundPBasis_of_canonicalOverSepClosed p separableSpecialization (canonicalOverSepClosed_of_separableSpecialization separableSpecialization)) triangularSubstActsOnEchelonBasis
+    Desingularization.LogResolution.FiberSystems.isometryExtends
+  exact PolynomialActionCriteria.polynomialActionOfStableData_of_stableActionImpliesFamily hG hF hPre
+
+theorem polyActOfDeckTransforms_of_residueClassesConstant (hK : Desingularization.LogResolution.DeckTransformations.ResidueClassesConstant k p) (hPt : Desingularization.LogResolution.DeckTransformations.BoundedPointIsConjugateHullPoint k p) : Desingularization.LogResolution.DeckTransformations.PolynomialFamilyOfDeckTransformationProperties.{u} k p := by
+  have hVC : Desingularization.LogResolution.FiberSystems.VirtualCoordinatesIsFiberSystem k p := Desingularization.LogResolution.FiberSystems.virtualCoordinatesIsFiberSystem
+  have hVol : Desingularization.LogResolution.FiberSystems.FiberSystemBaseChangeAndVolume k p := Desingularization.LogResolution.FiberSystems.fiberSystemBaseChangeAndVolume
+  have hFH : Desingularization.LogResolution.FiberSystems.FiberSystemHomogeneous k := Desingularization.LogResolution.FiberSystems.fiberSystemHomogeneous_of_baseChangeAndVolume hVol Desingularization.AbsorbingWords.smallEmbeddingExtendsToRingEquiv
+  have hTC : TangentModelsDifferByTriangularAut k p := tangentModelsDifferByTriangularAut hVC hVol hFH
+  have hIsometriesPermuteFibers : IsometriesPermuteFibersOfSeparatingBasis k p := isometriesPermuteFibersOfSeparatingBasis_of_tangentModels hTC (existsVirtualCoordinatesPolydisc (AlgClosedValuedFields.AlgClosedValuedFields.existsOrthoPBasisOfThick p) (AlgClosedValuedFields.AlgClosedValuedFields.taylorMapBound p))
+    (Desingularization.LogResolution.ArtinSchreierFlows.thickOfPowMem_of_existsOrthoPBasisOfThick (AlgClosedValuedFields.AlgClosedValuedFields.existsOrthoPBasisOfThick p))
+  have hIsometriesTransitiveOnBlocks : IsometriesTransitiveOnBlocksOfSeparatingBasis k p := isometriesTransitiveOnBlocksOfSeparatingBasis hVC hFH hTC hIsometriesPermuteFibers
+  have hWholeLevel : WholeLevelProperties k p := wholeLevelProperties_of_towerProperties Desingularization.LogResolution.FiberSystems.towerProperties
+  have hDE : ExistsDeckExtensionToLevelField k p := existsDeckExtensionToLevelField Desingularization.LogResolution.FiberSystems.ringHomUniqueAndDisplaced Desingularization.LogResolution.FiberSystems.existsUniqueTaylorMap
+  have hDC : DeckValuesEqualSameBlock k p := deckValuesEqualSameBlock_of_isometryExtends hDE (taylorProperties _) hIsometriesPermuteFibers hIsometriesTransitiveOnBlocks hTC Desingularization.LogResolution.FiberSystems.ringHomUniqueAndDisplaced
+    Desingularization.LogResolution.FiberSystems.isometryExtends (Desingularization.LogResolution.FiberSystems.existsBigIsometricExtension_of_smallExtensionEmbeds (Desingularization.LogResolution.FiberSystems.smallExtensionEmbeds_of_existsIsometricCompleteAlgClosed existsIsometricCompleteAlgClosed))
+  have hDA : ExistsDeckGroupActionOfInfinite k p :=
+    existsDeckGroupActionOfInfinite hDE hDC Desingularization.LogResolution.FiberSystems.ringHomUniqueAndDisplaced Desingularization.LogResolution.FiberSystems.existsUniqueTaylorMap hWholeLevel (taylorProperties _) hIsometriesTransitiveOnBlocks
+  have hDCl : DeckGroupActionClassifiesBlock k p := deckGroupActionClassifiesBlock_of_taylorProperties hIsometriesPermuteFibers (taylorProperties _) hWholeLevel Desingularization.AbsorbingWords.smallEmbeddingExtendsToRingEquiv
+  have hAG : ExistsCurveOfInfiniteDeckTower k p := existsCurveOfInfiniteDeckTower_of_perfect (constantResidueOfCountable_of_tateSubmoduleNormedGenerators tateSubmoduleNormedGenerators) triangularSubstActsOnEchelonBasis
+    (notWoundOfUnitriangularGroup_of_invariantAddSubgroup p invariantUnwindingAddSubgroup) Desingularization.LogResolution.FiberSystems.ringHomUniqueAndDisplaced Desingularization.LogResolution.FiberSystems.existsUniqueTaylorMap
+  exact PolynomialActionCriteria.polyActOfDeckGroup_of_boundedPointIsConjugateHullPoint (existsFramedSeriesSettingOfSetting_of_existsUniqueTaylorMap Desingularization.LogResolution.FiberSystems.existsUniqueTaylorMap)
+    (countableResiduePointsOfHull_of_ringHomUniqueAndDisplaced Desingularization.LogResolution.FiberSystems.ringHomUniqueAndDisplaced Desingularization.AbsorbingWords.smallEmbeddingExtendsToRingEquiv)
+    Desingularization.LogResolution.DeckTransformations.tensorFrobeniusIsometric hK hPt hDA hDCl (deckGroupOfBlockClassification_of_isometryExtends Desingularization.LogResolution.FiberSystems.isometryExtends hWholeLevel)
+    (nonemptyOfDeckGroup_of_wholeLevelProperties hIsometriesTransitiveOnBlocks (taylorProperties _) hWholeLevel) hAG (polynomialActionOfStableData_of_charP k p)
+end
+
+theorem polyActOfDeckTransforms_zmod_of_boundedPointIsConjugateHullPoint (p : ℕ) [Fact p.Prime] (hPt : Desingularization.LogResolution.DeckTransformations.BoundedPointIsConjugateHullPoint.{u} (ULift.{u} (ZMod p)) p) :
+    Desingularization.LogResolution.DeckTransformations.PolynomialFamilyOfDeckTransformationProperties.{u} (ULift.{u} (ZMod p)) p :=
+  polyActOfDeckTransforms_of_residueClassesConstant (ULift.{u} (ZMod p)) p (Desingularization.LogResolution.DeckTransformations.residueClassesConstant_of_existsReductionRelation (Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.existsReductionRelation p)) hPt
+
+theorem polyActOfDeckTransforms_zmod (p : ℕ) [Fact p.Prime] : Desingularization.LogResolution.DeckTransformations.PolynomialFamilyOfDeckTransformationProperties.{u} (ULift.{u} (ZMod p)) p :=
+  polyActOfDeckTransforms_zmod_of_boundedPointIsConjugateHullPoint p (boundedPointIsConjugateHullPoint_zmod p)
+
+end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances

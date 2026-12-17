@@ -1,0 +1,18 @@
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DifferentialStratification.SpreadingGerms
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DifferentialStratification.StratificationData
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LocalStandardForm.PurityAndTransverseElements
+import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.RootedSetups.TwoTowerConstruction
+import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.RootedSetups.WindowData
+import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.RootedSetups.WindowTower
+namespace Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DifferentialStratification.DifferentialCondition
+universe u
+
+section
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DifferentialStratification.differential_condition_of_independent_cotangents (p : ℕ) [Fact p.Prime] (h : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DifferentialStratification.IndependentCotangentsOnSupport.{u} p) : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LocalStandardForm.HasTransverseElementsAlongCenters.{u} p :=
+  fun Tr κ Er U hH x hI hπ =>
+    _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DifferentialStratification.differential_data_of_independent_cotangents _ _ _ x ((U.T2.level κ.L').2.crs.2.2.2.2.1 x) (h Tr κ Er U hH x hI hπ)
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DifferentialStratification.DifferentialCondition

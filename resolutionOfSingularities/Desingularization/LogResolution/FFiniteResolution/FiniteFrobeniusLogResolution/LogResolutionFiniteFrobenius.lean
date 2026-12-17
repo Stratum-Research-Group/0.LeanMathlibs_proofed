@@ -1,0 +1,12 @@
+import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.LogResolutionOfThickUniformization
+import Desingularization.LogResolution.FFiniteResolution.ResolutionOverFFiniteField
+universe u
+namespace Desingularization.LogResolution.FFiniteRings.LogResolutionFiniteFrobenius
+
+theorem logResolutionOfFiniteFrobenius : FiniteFrobenius.LogResolutionOfFiniteFrobenius.{u} :=
+  logResolutionOfFiniteFrobenius_of_thickUniformization
+    (Desingularization.LogResolution.FFiniteRings.LocalUniformizationToResolution.localUniformizationThickAllDegrees_of_existsRegularChartInClosure fun p _ Ω _ _ _ w hc => Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.existsRegularChartInClosureWithMultiplier (p := p) Ω w hc)
+    (fun p _ => Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.GaussExtensionTransfer.valuationChartsOverFFinite_of_stableTranslationChart Desingularization.LogResolution.AdditiveWords.hahnFieldIsLargeComplete Desingularization.LogResolution.PushedBall.existsStableTranslationChartOverAllGrounds p)
+    (fun k _ _ => Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.ToricRefinement.toricRefinement k) NullAdmissibleCubes.framesReturnOverFFiniteGround
+
+end Desingularization.LogResolution.FFiniteRings.LogResolutionFiniteFrobenius

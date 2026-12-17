@@ -1,0 +1,62 @@
+import Desingularization.FunctorialResolution.LocalChoice.GluedChoice
+import Desingularization.FunctorialResolution.FunctorialBlowupTower.AdmissibilityTransfer
+import Desingularization.FunctorialResolution.LocalChoice.IdealDescent
+import Desingularization.FunctorialResolution.RegularityUnderSmoothMaps
+import Desingularization.FunctorialResolution.DifferentialsUnderSmoothMaps
+import Desingularization.HironakaResolution.Schemes.IdealSheafDataSupplement
+import Desingularization.LogResolution.FunctionFieldModels.CotangentRankSupplement
+import Desingularization.LogResolution.NormalizedBlowupResolution.ChartIdealBoundsSupplement
+import Desingularization.LogResolution.PresentationChains.PresentationFamiliesSupplement
+import Desingularization.LogResolution.SimpleNormalCrossings.BlowupRestrictionIsoSupplement
+import Desingularization.SemistableReduction.FamilyLocalUniformization.ComponentBlowups.BlowupChartLocalToGlobal
+import Desingularization.SemistableReduction.ComponentBlowups.ComponentDecompositionSupplement
+import Desingularization.SemistableReduction.ComponentBlowups.ConductorSupplement
+import Desingularization.SemistableReduction.ComponentBlowups.NormalizationGeneratorsSupplement
+import Desingularization.SemistableReduction.ComponentBlowups.NormalizationIdealConditionsSupplement
+import Desingularization.SemistableReduction.FamilyLocalUniformization.ComponentBlowups.SpecBlowupChart
+import Desingularization.SemistableReduction.FunctionFieldModels.BirationalModelPropertiesSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.BirationalModelSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.BlowupDominationSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.FunctionFieldModelSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.IntegrallyClosedStalkSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.NormalizationFiniteSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.NormalizationModelSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.NormalizationMorphismSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.NormalizeIntegralSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.NormalizedBlowupNormalizationSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.PrincipalBlowupDominationSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.ProjectiveModelSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.RealValuationCenterSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.RegularParametersSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.SectionsSubalgebraChartSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.SpecSubalgebraMorphismSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.StalkSubalgebraFractionFieldSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.StalkSubalgebraLocalRingSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.StalkSubalgebraSpecializationSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.ValuativeSeparatednessSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.CloseUpSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.IdealSheafBasicsSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.LocallyGeneratedIdealsSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.ValuativeBlowupPropertiesSupplement
+import Desingularization.SemistableReduction.SeriesFamilies.DeformationDefs
+import Desingularization.StatementDefinitionsSupplement
+universe u
+
+namespace Desingularization.FunctorialResolution
+
+theorem exists_canonical_local_centers_of_steps (hSpan : Ingredients.ExistsSmoothSpanOfGenericPoints.{u}) (hRK : Ingredients.RegularIffFreeDifferentials.{u}) (hKF : Ingredients.KernelFlatBaseChangeAffine.{u})
+    (hLS : Ingredients.LocalizationStalkIso.{u}) (hRU : Ingredients.RegularAscendsAlongSmooth.{u}) (hRD : Ingredients.RegularDescendsAlongSmooth.{u}) (hPE : Ingredients.PairPullbackEquality.{u}) :
+    Ingredients.ExistsCanonicalLocalCenters.{u} := by
+  have hRS := regular_iff_under_smooth_of_differentials hRK free_differentials_smooth_ascent
+  refine Ingredients.local_choice_of_ingredients hSpan ?_ ?_ ?_ ?_ ?_
+  · intro k _ _ p _ _ j R
+    exact FunctorialBlowupTower.generic_of_admissible R hRS hLS
+  · intro k _ _ p _ _ j R
+    exact LocalChoice.tower_ideal_descent_of_pair_equality R hKF (hPE k p j R)
+  · exact map_comap_identity
+  · intro k _ _ p _ _ j R
+    exact FunctorialBlowupTower.admissible_ascends R hRS hRU
+  · intro k _ _ p _ _ j R
+    exact FunctorialBlowupTower.admissible_descends R hRD
+
+end Desingularization.FunctorialResolution

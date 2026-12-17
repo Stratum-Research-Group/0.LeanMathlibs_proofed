@@ -1,0 +1,9 @@
+import Foliation.Compat.Algebra.SubalgebraSpectrumAxioms
+import Foliation.Compat.Patching.NormalizedBlowupIntegrallyClosed
+import Desingularization.SemistableReduction.LogChartAlgebra.AwayLocalization
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

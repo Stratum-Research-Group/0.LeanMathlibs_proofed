@@ -1,0 +1,8 @@
+import Foliation.Compat.Algebra.NormFamilyTopology
+import Desingularization.SemistableReduction.LogChartAlgebra.ValuationSpaceCompactness
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

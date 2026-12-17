@@ -1,0 +1,16 @@
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BallTransport.StrictChartConditions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.EtaleBallTransport.JacobianDefinitions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.EtaleBallTransport.LogJacobianDeterminants
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogLiftMultiplicity.EqualDimensionJacobianUnit
+namespace Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogLiftMultiplicity.BallTransitivity
+section
+
+universe u
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogLiftMultiplicity.ball_transitivity_of_equal_dimension_of_jacobian_unit (p : ℕ) [Fact p.Prime] (hD : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.EtaleBallTransport.ChartDimensionsEqual.{u} p) (hU : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.EtaleBallTransport.JacobianUnitModEquation.{u} p) :
+    _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BallTransport.StrictChartsBallTransport.{u} p :=
+  _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ball_transport_of_dim_jacobian_log p hD hU (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogLiftMultiplicity.log_multiplicity_of_equal_dimension_of_jacobian_unit hD hU)
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogLiftMultiplicity.BallTransitivity

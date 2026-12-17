@@ -1,0 +1,52 @@
+import Desingularization.SemistableReduction.ResidueCharP.ConcaveFunctionIdeals.SemistableModelExistence
+import Desingularization.SemistableReduction.GroundFieldChange.StrataComplex.ModelIdealCoherence
+import Desingularization.SemistableReduction.GroundFieldChange.StrataComplex.DirectedLevels
+import Desingularization.SemistableReduction.GroundFieldChange.StrataComplex.LevelSemistability
+import Desingularization.SemistableReduction.GroundFieldChange.StrataComplex.SemistableChartsOfSpreading
+import Desingularization.SemistableReduction.GroundFieldChange.StrataComplex.RamifiedLevel
+import Desingularization.SemistableReduction.GroundFieldChange.StrataComplex.ReductionToAlgClosedCharZero
+import Desingularization.SemistableReduction.GroundFieldChange.StrataComplex.StrataConeComplexOfLevels
+import Desingularization.SemistableReduction.GroundFieldChange.StrataComplex.NoVertexRefinement
+
+namespace Desingularization.SemistableReduction.LevelIdeals.GroundFieldDescent
+universe u
+
+theorem levelStructure_of_charZero (kk : Type u) [Field kk] [IsAlgClosed kk] [CharZero kk] (g : RankOneBase kk) [CharZero g.Eb] : PropertiesAtAllLevels g :=
+  propertiesAtAllLevels kk g
+
+theorem coordinateDescent : LogCoordDescendsToLevel.{u} := coordinateDescent_of_splitting integersSplitOverLevelIntegers linearIndepOverFieldFormOfLevelField
+
+theorem levelsExist : ExistsCommonGoodLevel.{u} :=
+  levelsExist_of_directed coordinateDescent fieldFormsDirected exists_functionFieldForm exists_formModel formModelPoints levelStructure_of_charZero
+
+theorem stratumDescent : StratumDescendsOfGoodLevel.{u} :=
+  stratumDescent_exists_of_levels polytopeMonoid_eq_levelMonoid fieldFormsDirected hasFormMonotone levelStructure_of_charZero
+
+theorem strataComplexVertical : StrataComplexOverAllGrounds.{u} :=
+  strataConeComplex_of_levels levelsExist coordinateDescent existsModelOfCoveredByFormCharts formModelPoints stratumDescent levelStructure_of_charZero
+    (fun kk _ _ _ g _ L => locallyToric_discreteSubfield (levelStructure_of_charZero kk g) L)
+
+theorem modelIdealCoherent : CoherenceCriterionOverAllGrounds.{u} := modelIdealCoherent_of_forall_levelStructure levelStructure_of_charZero
+
+theorem idealCoherent : IdealCoherenceOverAllGrounds.{u} :=
+  idealCoherent_of_modelIdealCoherent existsModelOfCoveredByFormCharts existsIdealOfIdealForm idealHasFormOnChartsOfIdealForm modelIdealCoherent
+
+theorem idealOfModel : IdealDescriptionOverAllGrounds.{u} := idealOfModel_of_idealCoherent idealCoherent
+
+theorem existsCellChart : ExistsCellChartOverAllGrounds.{u} :=
+  existsCellChart_of_stratumDescent existsModelOfCoveredByFormCharts formModelPoints coordinateDescent levelStructure_of_charZero stratumDescent
+
+theorem levelSemistable : ExistsSemistableLevelOverAllGrounds.{u} :=
+  levelSemistable_of_idealCoherent idealCoherent existsCellChart coordinateDescent formOfExtendedSubmoduleEq formModelPoints levelStructure_of_charZero
+
+theorem semistableReduction : SemistableChartSpecialFiberReduced.{u} := semistableReduction_of_forall_algClosed_charZero levelStructure_of_charZero
+
+theorem semistableCharts : SemistableChartsOverAllGrounds.{u} :=
+  semistableCharts_of_spreading_of_semistableReduction existsModelOfCoveredByFormCharts exists_idealForm_of_cosupport_in_specialFiber formModelPoints normalizedBlowup_isChartDefinedOverForm semistableReduction levelSemistable
+
+theorem noVerticalRefinement : NoVerticalRefinementOverAllGrounds.{u} := noVertexRefinement_of_forall_levels levelsExist
+
+theorem semistableRefinement : SemistableRefinementFamilyExists.{u} :=
+  semistableRefinement_of_strataConeComplex strataComplexVertical noVerticalRefinement ramifiedLevel_exists idealOfModel semistableCharts
+
+end Desingularization.SemistableReduction.LevelIdeals.GroundFieldDescent

@@ -1,0 +1,11 @@
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharacteristic.VerticalPolynomialCoordinates
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharacteristic.LevelProperties
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.GroundResidueMap
+noncomputable section
+universe u
+namespace Desingularization.SemistableReduction.LevelIdeals
+
+theorem polynomialCoordinatesAtVerticalPrimesOfLevels : PolynomialCoordinatesAtVerticalPrimesOfLevels.{u} := fun kk _ _ g L =>
+  Desingularization.SemistableReduction.FiniteNormalization.BlowupAlgebra.LogChart.PolynomialCoordinates.polynomialCoordinatesAtVerticalPrimes_of_perfectResidueField kk L.residueMap (DiscreteSubfield.residueMap_surjective L) L.residueMap_eq_zero_iff
+
+end Desingularization.SemistableReduction.LevelIdeals

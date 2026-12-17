@@ -1,0 +1,12 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.MoveLifts.WindowDictionary.SeminormPointsCoverOfProductSnc
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.ProductCharts.NormalizedBlowupProductCharts.NormalizedBlowupProjection
+universe u
+namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltFrameReduction
+
+theorem strictNormalCrossingsProduct (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k] : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TiltSeminormPointsCoverOfMoveRefinement.IsSncProdChartOfIsSnc k :=
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.AscendingCharts.BlowupProjection.ProductChartBlowup.isSncProdChartOfIsSnc k
+
+theorem tiltFrameGradedPointsLocal : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TiltSeminormPointsCover.{u} :=
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.tiltSeminormPointsCover_of_productIsSnc fun k _ _ => strictNormalCrossingsProduct k
+
+end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltFrameReduction

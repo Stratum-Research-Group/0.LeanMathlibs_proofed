@@ -1,0 +1,11 @@
+import Foliation.Compat.Algebra.LogChartExistence
+import Foliation.Compat.Algebra.MonomialLinearIndependence
+import Foliation.Compat.Algebra.HeightComapNonunits
+import Foliation.Compat.Algebra.QuotientTrdeg
+import Desingularization.SemistableReduction.LogChartAlgebra.MonomialsIndependentOfDimension
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

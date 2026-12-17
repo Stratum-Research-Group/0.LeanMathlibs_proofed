@@ -1,0 +1,13 @@
+import Desingularization.SemistableReduction.LevelModels.SpreadingOut.RankOneValuationsAndDescent.IdealOfGenerators
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.IntegerImage
+import Desingularization.SemistableReduction.LevelModels.SpreadingOut.RankOneValuationsAndDescent.OpenComplementZeroLocus
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.ExtendFromCoherence
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.RankOneBaseAxioms
+namespace Desingularization.SemistableReduction.LevelIdeals
+universe u
+
+theorem complementOfOpenIsZeroLocus_valuation {kk : Type u} [Field kk] (g : RankOneBase kk) : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.ComplementOfOpenIsZeroLocus.{u} g.vE :=
+  Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.ComplementOfOpenSubspace.complementOfOpenIsZeroLocus_of_closeUpIsIdeal (NormalizedBlowupCharts.specLocalization_rankOneBase g) (NormalizedBlowupCharts.grading_rankOneBase g) (NormalizedBlowupCharts.varietyProperties_rankOneBase g)
+    (fun hV' hJ' W' => Desingularization.SemistableReduction.LevelIdeals.FiniteGeneration.isCoherentIdealSheaf_extendFrom (NormalizedBlowupCharts.specLocalization_rankOneBase g) (NormalizedBlowupCharts.varietyProperties_rankOneBase g) hV' hJ' W')
+
+end Desingularization.SemistableReduction.LevelIdeals

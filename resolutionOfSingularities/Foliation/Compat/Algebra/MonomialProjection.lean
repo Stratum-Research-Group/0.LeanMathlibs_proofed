@@ -1,0 +1,9 @@
+import Foliation.Compat.Algebra.ApproxMonomialExpansion
+import Desingularization.CommutativeAlgebra.LogHasseDeriv
+import Desingularization.CommutativeAlgebra.MonomialProjection
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

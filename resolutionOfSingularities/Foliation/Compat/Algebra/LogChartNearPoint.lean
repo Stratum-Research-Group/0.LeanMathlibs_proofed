@@ -1,0 +1,9 @@
+import Foliation.Compat.Resolution.PerfectBaseField
+import Foliation.Compat.Algebra.EtaleOverMonomialSubalgebra
+import Desingularization.SemistableReduction.LogChartAlgebra.LogChartNearPoint
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

@@ -1,0 +1,14 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.CoherentIdealOfIdealSheaf
+import Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.IdealSheafOfCoherentIdeal
+import Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.IdealSheafSupport
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ChartAxiomsOfNoetherian
+namespace Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.IdealSheaves
+
+open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
+
+universe u
+
+theorem isCoherentIdealOfIdealSheaf_of_isNoetherianRing (k : Type u) [CommRing k] [IsNoetherianRing k] : IsCoherentIdealOfIdealSheaf k :=
+  isCoherentIdealOfIdealSheaf_of_chartAxioms k (chartAxioms_of_isNoetherianRing k)
+
+end Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.IdealSheaves

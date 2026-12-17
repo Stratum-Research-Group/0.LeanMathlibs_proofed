@@ -1,0 +1,13 @@
+import Desingularization.SemistableReduction.PolydiscInvariance.VariableScaling
+import Desingularization.SemistableReduction.GoodOpenLoci.ScalingLaurentMonomial
+open scoped BigOperators
+open MvPowerSeries
+namespace Desingularization.SemistableReduction.CubeTranslations.ScaledDirectionDictionary
+open Desingularization.SemistableReduction.BallPresentations Desingularization.LogRegularModels Desingularization.SemistableReduction.BirationalAlgebra Desingularization.SemistableReduction.BallFamilies
+universe u
+
+variable {k : Type u} [Field k]
+
+theorem directionHomogeneousWeights_of_regularChartLogCoordCorrespondence (hB : DeformationExtensionProperties k) (hR : RegularChartLogCoordCorrespondence k) : DirectionHomogeneousWeights k :=
+  directionHomogeneousWeights_of_regularChartLogCoord hB hR
+end Desingularization.SemistableReduction.CubeTranslations.ScaledDirectionDictionary

@@ -1,0 +1,17 @@
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.StableIdeals.ConstantsAndJacobianCut.JacobianCriterionAtLevel
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.StableIdeals.ConstantsAndJacobianCut.ResidueTrdegAtLevel
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.StableIdeals.ConstantsAndJacobianCut.JacobianCriterionShrinking
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.StableIdeals.UnitLocusRestriction
+namespace Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings
+universe u
+
+theorem existsLevelCut_of_varietyProperties_of_shrink (p : ℕ) [Fact p.Prime] {kk : Type u} [Field kk] [IsAlgClosed kk] [CharP kk p] (g : Desingularization.SemistableReduction.LevelSubrings.ValuedGround kk) [Desingularization.SemistableReduction.TerminalPresentations.PerfectBaseField g.Eb]
+    (hB : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.SpecLocalizationProperties g.vE) (hV : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.VarietyProperties g.vE) (hCB : Desingularization.SemistableReduction.TerminalPresentations.SemistableBlowups.CutConsequencesOfHorizontal g.vE) (hS : Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.JacobianCriterionOnShrunkCurve g) : Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.EventuallyLevelCutOfJacobian g :=
+  Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.existsLevelCut_of_levelFrameShrink p g (fun hJC => Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.jacobianCriterionAtLargeLevels_of_offBoundary g hB hV hCB hJC) (Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.residueFieldTrdegAtLargeLevels_of_cutConsequencesOfHorizontal g hCB) hS
+    (Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.levelFrameRestrictsToUnitLocus (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties kk) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalVarietyProperties kk) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.idealSheafAxioms kk) (Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalizedBlowupChartDescription kk))
+
+theorem existsLevelCut_of_varietyProperties (p : ℕ) [Fact p.Prime] {kk : Type u} [Field kk] [IsAlgClosed kk] [CharP kk p] (g : Desingularization.SemistableReduction.LevelSubrings.ValuedGround kk) [Desingularization.SemistableReduction.TerminalPresentations.PerfectBaseField g.Eb]
+    (hB : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.SpecLocalizationProperties g.vE) (hV : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.VarietyProperties g.vE) (hCB : Desingularization.SemistableReduction.TerminalPresentations.SemistableBlowups.CutConsequencesOfHorizontal g.vE) : Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.EventuallyLevelCutOfJacobian g :=
+  Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.existsLevelCut_of_varietyProperties_of_shrink p g hB hV hCB (Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.jacobianCriterionOnShrunkCurve_of_isAlgClosed g)
+
+end Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings

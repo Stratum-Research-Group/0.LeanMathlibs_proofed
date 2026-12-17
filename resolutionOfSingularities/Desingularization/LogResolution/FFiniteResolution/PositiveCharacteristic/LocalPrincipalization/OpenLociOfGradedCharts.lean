@@ -1,0 +1,90 @@
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
+import Desingularization.LocalUniformization.PerfectBaseField
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalPrincipalization.PullbackOfIdealNormBound
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates
+universe u
+variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
+
+theorem isOpenIn_isCoveredByGradedCharts_top_mem_loci (L : CommutativeAlgebraHypotheses k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {s a b}, F.IsAdmissibleIdeal F.X s →
+    F.IsAdmissibleIdeal F.X a → F.IsAdmissibleIdeal F.X b → ∀ V ∈ [{R ∈ normalizedBlowup F.X s | IsLogRegular (pullback F.X F.π) R},
+      {R ∈ normalizedBlowup F.X s | IsPrincipalAt (pullback F.X a) R}, {R ∈ normalizedBlowup F.X s | pullback F.X b R ⊆ pullback F.X a R}],
+    IsOpenIn V (normalizedBlowup F.X s) ∧ F.G.IsCoveredByGradedCharts V ∧ ⊤ ∈ V := by
+  intro K _ _ j F s a b hs ha hb V hV
+  have hW := PrincipalLocus.isNormalizedBlowup_normalizedBlowup L F hs
+  have hmv := L.model.var hW
+  have hv := hmv.1
+  have hqa := PrincipalLocus.isAdmissibleIdeal_pullback L F hs ha
+  have hqb := PrincipalLocus.isAdmissibleIdeal_pullback L F hs hb
+  rw [List.mem_cons, List.mem_cons, List.mem_singleton] at hV
+  rcases hV with rfl | rfl | rfl
+  · obtain ⟨h1, h2, -⟩ := L.localResolutionHypotheses.go K j F _ hW
+    exact ⟨h1, h2, L.var.top hv, PrincipalLocus.isLogRegular_pullback_boundaryIdeal_top L F⟩
+  · exact PrincipalLocus.isOpenIn_isPrincipalAt_locus L F.G hv hmv.2.1 hqa.1 hqa.2.1
+  · obtain ⟨h1, h2⟩ := L.idls.le_open (PrincipalLocus.isOpenIn_self L hv) hqb.1 hqa.1
+    exact ⟨h1, h2 F.G hmv.2.1 hqb.2.1 hqa.2.1, L.var.top hv,
+      fun x _ => PrincipalLocus.mem_top_of_isCoherentIdeal L hv hqa.1 (L.var.top hv) x⟩
+
+theorem isOpenIn_inter_union_of_isCoveredByGradedCharts (L : CommutativeAlgebraHypotheses k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {s V V'}, F.IsAdmissibleIdeal F.X s →
+    IsOpenIn V (normalizedBlowup F.X s) → F.G.IsCoveredByGradedCharts V → IsOpenIn V' (normalizedBlowup F.X s) → F.G.IsCoveredByGradedCharts V' →
+    (IsOpenIn (V ∩ V') (normalizedBlowup F.X s) ∧ F.G.IsCoveredByGradedCharts (V ∩ V')) ∧ IsOpenIn (V ∪ V') (normalizedBlowup F.X s) ∧ F.G.IsCoveredByGradedCharts (V ∪ V') := by
+  intro K _ _ j F s V V' _ hV hGV hV' hGV'
+  refine ⟨⟨L.var.inter hV hV', L.localResolutionHypotheses.ii K j F.G V V' hGV hGV'⟩, ⟨Set.union_subset hV.1 hV'.1, ?_⟩, ?_⟩
+  · rintro R (hR | hR)
+    · obtain ⟨A, hA, hRA, h⟩ := hV.2 R hR; exact ⟨A, hA, hRA, h.trans Set.subset_union_left⟩
+    · obtain ⟨A, hA, hRA, h⟩ := hV'.2 R hR; exact ⟨A, hA, hRA, h.trans Set.subset_union_right⟩
+  · rintro R (hR | hR)
+    · obtain ⟨A, hA, hi, hRA, h⟩ := hGV R hR; exact ⟨A, hA, hi, hRA, h.trans Set.subset_union_left⟩
+    · obtain ⟨A, hA, hi, hRA, h⟩ := hGV' R hR; exact ⟨A, hA, hi, hRA, h.trans Set.subset_union_right⟩
+
+theorem isOpenIn_dominating_preimage (L : CommutativeAlgebraHypotheses k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {s s' V}, F.IsAdmissibleIdeal F.X s →
+    F.IsAdmissibleIdeal F.X s' → IsOpenIn V (normalizedBlowup F.X s) → F.G.IsCoveredByGradedCharts V →
+    IsOpenIn {R ∈ normalizedBlowup F.X s' | ∃ y ∈ V, Dominates R y} (normalizedBlowup F.X s') ∧
+      F.G.IsCoveredByGradedCharts {R ∈ normalizedBlowup F.X s' | ∃ y ∈ V, Dominates R y} := by
+  intro K _ _ j F s s' V hs hs' hV hGV
+  have hmv' := L.model.var (PrincipalLocus.isNormalizedBlowup_normalizedBlowup L F hs')
+  have hv' := hmv'.1
+  have hv := PrincipalLocus.isNormalSeparatedVariety_normalizedBlowup L F hs
+  have hq := PrincipalLocus.isAdmissibleIdeal_pullback L F hs' hs
+  have hpt : ∀ R ∈ normalizedBlowup F.X s', BirationalSubalgebras.IsPoint R := fun R hR => by
+    obtain ⟨A, hA, hRA, -⟩ := L.var.pt hv' hR; exact ⟨A, hA, hRA⟩
+  have hover : ∀ U ⊆ normalizedBlowup F.X s', BirationalSubalgebras.LiesOver U F.X := fun U hU R hR => hmv'.2.2.1.1 R (hU hR)
+  obtain ⟨hUo, hUG, -⟩ := PrincipalLocus.isOpenIn_isPrincipalAt_locus L F.G hv' hmv'.2.1 hq.1 hq.2.1
+  have hPU : ∀ R ∈ normalizedBlowup F.X s', (∃ y ∈ V, Dominates R y) → IsPrincipalAt (pullback F.X s) R := by
+    rintro R hR ⟨y, hy, hd⟩
+    have hsub : ({R} : Set (Subalgebra k K)) ⊆ normalizedBlowup F.X s' := by
+      rintro R' rfl; exact hR
+    have := (L.nbl2.over_iff F.var hs.1 (fun R' hR' => hpt R' (hsub hR')) (hover _ hsub)).2
+      (by rintro R' rfl; exact ⟨y, hV.1 hy, hd⟩)
+    exact this R rfl
+  by_cases hne : ({R ∈ normalizedBlowup F.X s' | IsPrincipalAt (pullback F.X s) R} : Set (Subalgebra k K)).Nonempty
+  · have hvU := L.localResolutionHypotheses.ov K _ _ hv' hUo hne
+    have hOU : BirationalSubalgebras.LiesOver {R ∈ normalizedBlowup F.X s' | IsPrincipalAt (pullback F.X s) R} (normalizedBlowup F.X s) :=
+      (L.nbl2.over_iff F.var hs.1 (fun R (hR : R ∈ {R ∈ normalizedBlowup F.X s' | IsPrincipalAt (pullback F.X s) R}) => hpt R hR.1)
+        (hover _ (by intro R hR; exact hR.1))).1 (fun R hR => hR.2)
+    obtain ⟨h1, h2⟩ := L.var.preim hvU hv hOU hV
+    have e : {R ∈ {R ∈ normalizedBlowup F.X s' | IsPrincipalAt (pullback F.X s) R} | ∃ y ∈ V, Dominates R y} =
+        {R ∈ normalizedBlowup F.X s' | ∃ y ∈ V, Dominates R y} := by
+      ext R; constructor
+      · rintro ⟨hR, h⟩; exact ⟨hR.1, h⟩
+      · rintro ⟨hR, h⟩; exact ⟨⟨hR, hPU R hR h⟩, h⟩
+    rw [← e]
+    exact ⟨PrincipalLocus.isOpenIn_of_isOpenIn_of_subset h1 (fun R hR => hR.1), h2 F.G hUG hGV⟩
+  · have hE : ∀ R ∈ {R ∈ normalizedBlowup F.X s' | ∃ y ∈ V, Dominates R y}, False :=
+      fun R hR => hne ⟨R, hR.1, hPU R hR.1 hR.2⟩
+    exact ⟨⟨fun R hR => hR.1, fun R hR => (hE R hR).elim⟩, fun R hR => (hE R hR).elim⟩
+
+theorem isPrincipalAt_of_idealNorm_pow_mul_eq (L : CommutativeAlgebraHypotheses k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {s a R} {N : ℕ}
+    {m₁ m₂ : K}, F.IsAdmissibleIdeal F.X s →
+    F.IsAdmissibleIdeal F.X a → R ∈ normalizedBlowup F.X s → 0 < N → m₁ ∈ monomials (pullback F.X F.π) R → m₂ ∈ monomials (pullback F.X F.π) R →
+    (∀ w ∈ F.tube {R}, idealNorm F.X a w ^ N * w.v m₂ = w.v m₁) → IsPrincipalAt (pullback F.X a) R :=
+  fun hs ha hR hN hm₁ hm₂ hn => Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.PrincipalLocus.isPrincipalAt_of_idealNorm_pow_mul_eq L hs ha hR hN hm₁ hm₂ hn
+
+theorem pullback_eq_of_idealNorm_le_of_eq (L : CommutativeAlgebraHypotheses k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {s a b R w},
+    F.IsAdmissibleIdeal F.X s →
+    F.IsAdmissibleIdeal F.X a → F.IsAdmissibleIdeal F.X b → R ∈ normalizedBlowup F.X s → IsPrincipalAt (pullback F.X b) R →
+    (∀ w' ∈ F.tube {R}, idealNorm F.X a w' ≤ idealNorm F.X b w') → w ∈ F.tube {R} → idealNorm F.X a w = idealNorm F.X b w →
+    pullback F.X a R = pullback F.X b R :=
+  fun hs ha hb hR hpb hle hw heq => Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.PrincipalLocus.pullback_eq_of_idealNorm_le_of_eq L hs ha hb hR hpb hle hw heq
+
+end Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending

@@ -1,0 +1,16 @@
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.RationalCones.SemistableLogCoordinatesOfVertical
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.RationalCones.RadicalOfUniformizerIdeal
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.RationalCones.NormalizedBlowupDomination
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.RationalCones.LevelBlowupSemistable
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.Patching.StandingHypotheses
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.RationalCones.ToroidalReductionRefinement
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.RationalCones.SemistableLevelFormSnc
+namespace Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings
+universe u
+
+theorem isSncOfIsSemistableLevelForm_of_isAlgClosed (p : ℕ) [Fact p.Prime] {kk : Type u} [Field kk] [IsAlgClosed kk] [CharP kk p] (g : Desingularization.SemistableReduction.LevelSubrings.ValuedGround kk) : Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.IsSncOfIsSemistableLevelForm g := by
+  intro K _ _ W L hW _ R hR hv hP hss
+  obtain ⟨A, hA, hRA, -⟩ := Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.exists_isAffineChart_of_mem hW hR
+  exact Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.exists_logCoordinates_isSemistable_of_isVertical p L (Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.isFunctionField_of_isAffineChart hA) R hv hP (Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.exists_submodule_eq_nonunitsIn_of_mem_spec hRA) hss
+
+end Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings

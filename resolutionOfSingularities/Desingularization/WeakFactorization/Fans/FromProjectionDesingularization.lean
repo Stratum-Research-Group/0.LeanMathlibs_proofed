@@ -1,0 +1,11 @@
+import Desingularization.WeakFactorization.Fans.FromProjectionWallCrossing
+import Desingularization.WeakFactorization.Fans.WallCrossing
+import Desingularization.StatementDefinitionsSupplement
+namespace Desingularization.WeakFactorization.Fans
+open Desingularization.WeakFactorization
+
+theorem toric_weak_factorization_of_projection_desingularization (h2 : HasProjectionDesingularization) : ToricWeakFactorization := by
+  exact toric_weak_factorization_of_projection_desingularization_wall_crossing h2
+    (fun hS => wall_crossing_of_sliceFan hS)
+
+end Desingularization.WeakFactorization.Fans

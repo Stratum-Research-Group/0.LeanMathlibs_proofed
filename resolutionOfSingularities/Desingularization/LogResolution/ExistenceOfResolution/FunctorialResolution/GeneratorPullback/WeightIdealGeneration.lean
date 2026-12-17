@@ -1,0 +1,34 @@
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.AmpleOverComposition.GeneratorLociBasis
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ChartModels.ModelTiesAndLogLiftRefinement
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentDataPullback.NormalizedBlowupUniqueness
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullbackWeights.GradedHomConditions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IdealPullbackComparison.LocalGenerationComparison
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IdealPullbackComparison.WeightZeroGeneration
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LocalGenerationByWeightZero.LocalGeneration
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MultiplicativeGroupCoaction.NormalActionHomogeneity
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerCoactions.MultiplicativeActionsAndCoactions
+namespace Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GeneratorPullback.WeightIdealGeneration
+universe u
+
+section
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GeneratorLocalization.sections_generated_by_weight_zero (p : ℕ) [Fact p.Prime] : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IdealPullbackComparison.LocallyGeneratedByWeightZero.{u} p := by
+  apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LocalGenerationByWeightZero.local_generation_by_weight_zero <;>
+    first
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentDataPullback.normalizedBlowup_unique
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentDataPullback.normalizedBlowup_unique p
+    | exact fun q _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DescentDataPullback.normalizedBlowup_unique q
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.isNormalizedBlowup_pullback_of_smooth
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.isNormalizedBlowup_pullback_of_smooth p
+    | exact fun q _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.isNormalizedBlowup_pullback_of_smooth q
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GeneratorPullback.weight_ideal_le_comap (p : ℕ) [Fact p.Prime] : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FiberPullbackWeights.IdealsLeComapPullback.{u} p := by
+  apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IdealPullbackComparison.idealsLeComapPullback_of_localGeneration <;>
+    first
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GeneratorLocalization.sections_generated_by_weight_zero
+    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GeneratorLocalization.sections_generated_by_weight_zero p
+    | exact fun q _ => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GeneratorLocalization.sections_generated_by_weight_zero q
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GeneratorPullback.WeightIdealGeneration

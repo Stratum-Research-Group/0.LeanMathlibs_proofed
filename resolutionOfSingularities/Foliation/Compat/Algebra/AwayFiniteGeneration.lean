@@ -1,0 +1,8 @@
+import Foliation.Compat.Algebra.AwayLocalization
+import Desingularization.SemistableReduction.LogChartAlgebra.AwayFiniteGeneration
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

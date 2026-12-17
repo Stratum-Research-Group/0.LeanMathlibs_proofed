@@ -1,0 +1,211 @@
+import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.SupNormOfEvaluation
+import Desingularization.SemistableReduction.ValuedFields.ClosedLoci.GaussPointFiniteness
+open scoped NNReal
+open MvPowerSeries Desingularization.SemistableReduction.RegularModels.AdditiveCurves Desingularization.SemistableReduction.RegularModels.AdditiveCurves.GlobalFrames Desingularization.SemistableReduction.RegularModels.AdditiveCurves.SeriesComposition
+
+universe u
+namespace Desingularization.SemistableReduction.RegularModels.HullDynamics.FiberPolynomial
+
+variable {j : ℕ}
+
+def baseRing {E : Type u} [NormedField E] (W : Fin j → series j E) : Prop :=
+  ∀ m, Desingularization.SemistableReduction.RegularModels.AdditiveCurves.GlobalFrames.IsIntegral (W m) ∧ constantCoeff (W m) = 0
+
+section
+variable {E H : Type u} [NormedField E] [NormedField H] (ι : E →+* H)
+
+lemma isIntegral_map (hι : iso ι) {f : series j E} (hf : Desingularization.SemistableReduction.RegularModels.AdditiveCurves.GlobalFrames.IsIntegral f) : Desingularization.SemistableReduction.RegularModels.AdditiveCurves.GlobalFrames.IsIntegral (map ι f) := fun I => by
+  rw [coeff_map, hι]; exact hf I
+
+lemma isBounded_map (hι : iso ι) {f : series j E} (hf : IsBounded f) : IsBounded (map ι f) := by
+  obtain ⟨C, hC⟩ := hf
+  exact ⟨C, fun I => by rw [coeff_map, hι]; exact hC I⟩
+
+lemma coeff_zero_map (hι : iso ι) {W : Fin j → series j E} (hW : baseRing W) : baseRing fun m => map ι (W m) := fun m =>
+  ⟨isIntegral_map ι hι (hW m).1, by rw [constantCoeff_map, (hW m).2, map_zero]⟩
+
+lemma baseRing.isAdmissible {W : Fin j → series j H} (hW : baseRing W) {ρ : ℝ} (hρ : 0 ≤ ρ) : IsAdmissible ρ W := fun m =>
+  ⟨(hW m).1, by rw [(hW m).2, norm_zero]; exact hρ⟩
+
+lemma baseRing.hasSubst {W : Fin j → series j E} (hW : baseRing W) : HasSubst W :=
+  hasSubst_of_constantCoeff_zero fun m => (hW m).2
+
+end
+
+section
+variable {E H : Type u} [NormedField E] [NormedField H] [IsUltrametricDist H] [CompleteSpace H]
+  (ι : E →+* H)
+
+lemma subst_eq_comp {W : Fin j → series j H} (hW : baseRing W) (F : series j H) : subst W F = comparison W F :=
+  (comp_eq_subst (fun m => (hW m).2) F).symm
+
+theorem eval_subst (hι : iso ι) {W : Fin j → series j E} (hW : baseRing W) {F : series j E} (hF : IsBounded F)
+    {e : Fin j → H} (he : IsInDomain e) :
+    evalAt e (map ι (subst W F)) = evalAt (fun m => evalAt e (map ι (W m))) (map ι F) := by
+  obtain ⟨ρ, h0, h1, hρ⟩ := exists_radius he
+  rw [map_subst hW.hasSubst, subst_eq_comp (coeff_zero_map ι hι hW)]
+  exact evalAt_comp ((coeff_zero_map ι hι hW).isAdmissible h0) h0 h1 hρ (isBounded_map ι hι hF)
+
+lemma norm_eval_le {W : Fin j → series j H} (hW : baseRing W) {ρ : ℝ} (h0 : 0 ≤ ρ) (h1 : ρ ≤ 1)
+    {e : Fin j → H} (he : ∀ m, ‖e m‖ ≤ ρ) (m : Fin j) : ‖evalAt e (W m)‖ ≤ ρ :=
+  norm_evalAt_le (hW.isAdmissible h0) h0 h1 he m
+
+lemma eval_mem_disk {W : Fin j → series j H} (hW : baseRing W) {e : Fin j → H} (he : IsInDomain e) :
+    IsInDomain fun m => evalAt e (W m) := by
+  obtain ⟨ρ, h0, h1, hρ⟩ := exists_radius he
+  exact fun m => (norm_eval_le hW h0 h1.le hρ m).trans_lt h1
+
+lemma norm_eval_sub_const {F : series j H} {A : ℝ} (hA : 0 ≤ A) (hF : ∀ I, ‖coeff I F‖ ≤ A) {ρ : ℝ}
+    (h0 : 0 ≤ ρ) (h1 : ρ < 1) {e : Fin j → H} (he : ∀ m, ‖e m‖ ≤ ρ) :
+    ‖evalAt e F - constantCoeff F‖ ≤ A * ρ := by
+  have hb : IsBounded F := ⟨A, hF⟩
+  have he' : ∀ m, ‖e m‖ < 1 := fun m => (he m).trans_lt h1
+  rw [← eval_C e (constantCoeff F), ← eval_sub he' hb (hasBoundedCoeffs_C _)]
+  have hfil : filtration ρ A 1 (F - C (constantCoeff F)) := by
+    refine mem_filtration_of_support (fun I => ?_) (fun J hJ => ?_) h0
+    · rw [map_sub, coeff_C]
+      split_ifs with hI
+      · subst hI; simp [hA]
+      · simpa using hF I
+    · rw [Nat.lt_one_iff, Finsupp.degree_eq_zero_iff] at hJ
+      subst hJ; simp
+  simpa [pow_one] using norm_evalAt_of_mem_filtration h0 h1.le he hA hfil
+
+end
+
+section
+variable {H : Type u} [NormedField H] [IsUltrametricDist H]
+
+lemma norm_pow_sub_pow_le {x y : H} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) (n : ℕ) :
+    ‖x ^ n - y ^ n‖ ≤ ‖x - y‖ := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have e : x ^ (n + 1) - y ^ (n + 1) = x * (x ^ n - y ^ n) + (x - y) * y ^ n := by ring
+    rw [e]
+    refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ?_)
+    · rw [norm_mul]
+      calc ‖x‖ * ‖x ^ n - y ^ n‖ ≤ 1 * ‖x - y‖ :=
+            mul_le_mul hx ih (norm_nonneg _) zero_le_one
+        _ = ‖x - y‖ := one_mul _
+    · rw [norm_mul, norm_pow]
+      calc ‖x - y‖ * ‖y‖ ^ n ≤ ‖x - y‖ * 1 :=
+            mul_le_mul_of_nonneg_left (pow_le_one₀ (norm_nonneg _) hy) (norm_nonneg _)
+        _ = ‖x - y‖ := mul_one _
+
+lemma norm_prod_sub_prod_le {ι : Type*} (s : Finset ι) {a b : ι → H} {d : ℝ} (hd : 0 ≤ d)
+    (ha : ∀ i, ‖a i‖ ≤ 1) (hb : ∀ i, ‖b i‖ ≤ 1) (hab : ∀ i, ‖a i - b i‖ ≤ d) :
+    ‖∏ i ∈ s, a i - ∏ i ∈ s, b i‖ ≤ d := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simpa using hd
+  | insert i s hi ih =>
+    rw [Finset.prod_insert hi, Finset.prod_insert hi]
+    have e : a i * ∏ x ∈ s, a x - b i * ∏ x ∈ s, b x =
+        a i * (∏ x ∈ s, a x - ∏ x ∈ s, b x) + (a i - b i) * ∏ x ∈ s, b x := by ring
+    rw [e]
+    have hB : ‖∏ x ∈ s, b x‖ ≤ 1 := by
+      rw [norm_prod]; exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun x _ => hb x
+    refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ?_)
+    · rw [norm_mul]
+      calc ‖a i‖ * _ ≤ 1 * d := mul_le_mul (ha i) ih (norm_nonneg _) zero_le_one
+        _ = d := one_mul _
+    · rw [norm_mul]
+      calc ‖a i - b i‖ * _ ≤ d * 1 := mul_le_mul (hab i) hB (norm_nonneg _) hd
+        _ = d := mul_one _
+
+lemma norm_monomial_sub_le {e e' : Fin j → H} (he : ∀ m, ‖e m‖ ≤ 1) (he' : ∀ m, ‖e' m‖ ≤ 1) {d : ℝ}
+    (hd : 0 ≤ d) (hee : ∀ m, ‖e m - e' m‖ ≤ d) (I : Fin j →₀ ℕ) :
+    ‖Desingularization.SemistableReduction.RegularModels.AdditiveCurves.SeriesComposition.monomial e I - Desingularization.SemistableReduction.RegularModels.AdditiveCurves.SeriesComposition.monomial e' I‖ ≤ d := by
+  unfold Desingularization.SemistableReduction.RegularModels.AdditiveCurves.SeriesComposition.monomial Finsupp.prod
+  refine norm_prod_sub_prod_le _ hd (fun i => ?_) (fun i => ?_) (fun i => ?_)
+  · rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (he i)
+  · rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (he' i)
+  · exact (norm_pow_sub_pow_le (he i) (he' i) _).trans (hee i)
+
+variable [CompleteSpace H]
+
+theorem norm_eval_sub_eval_le {f : series j H} (hf : Desingularization.SemistableReduction.RegularModels.AdditiveCurves.GlobalFrames.IsIntegral f) {e e' : Fin j → H} (he : IsInDomain e)
+    (he' : IsInDomain e') {d : ℝ} (hd : 0 ≤ d) (hee : ∀ m, ‖e m - e' m‖ ≤ d) :
+    ‖evalAt e f - evalAt e' f‖ ≤ d := by
+  have hb : IsBounded f := ⟨1, hf⟩
+  rw [eval_eq_tsum, eval_eq_tsum, ← (summable_eval he hb).tsum_sub (summable_eval he' hb)]
+  refine norm_tsum_le_of_le hd fun I => ?_
+  rw [← mul_sub, norm_mul]
+  calc ‖coeff I f‖ * ‖Desingularization.SemistableReduction.RegularModels.AdditiveCurves.SeriesComposition.monomial e I - Desingularization.SemistableReduction.RegularModels.AdditiveCurves.SeriesComposition.monomial e' I‖ ≤ 1 * d :=
+        mul_le_mul (hf I) (norm_monomial_sub_le (fun m => (he m).le) (fun m => (he' m).le) hd hee I)
+          (norm_nonneg _) zero_le_one
+    _ = d := one_mul _
+
+end
+
+section
+variable {H : Type u} [NormedField H] [IsUltrametricDist H]
+
+lemma prod_const_pow (c : H) (I : Fin j →₀ ℕ) : (I.prod fun _ e => c ^ e) = c ^ I.degree := by
+  rw [Finsupp.prod, Finsupp.degree_apply, Finset.prod_pow_eq_pow_sum]
+
+lemma monomial_smul (c : H) (y : Fin j → H) (I : Fin j →₀ ℕ) :
+    Desingularization.SemistableReduction.RegularModels.AdditiveCurves.SeriesComposition.monomial (fun m => c * y m) I = c ^ I.degree * Desingularization.SemistableReduction.RegularModels.AdditiveCurves.SeriesComposition.monomial y I := by
+  unfold Desingularization.SemistableReduction.RegularModels.AdditiveCurves.SeriesComposition.monomial
+  rw [← prod_const_pow c I, ← Finsupp.prod_mul]
+  simp only [mul_pow]
+
+lemma coeff_rescale_const (c : H) (G : series j H) (I : Fin j →₀ ℕ) :
+    coeff I (rescale (fun _ => c) G) = c ^ I.degree * coeff I G := by
+  rw [coeff_rescale, prod_const_pow]
+
+lemma evalAt_rescale (c : H) (y : Fin j → H) (G : series j H) :
+    evalAt (fun m => c * y m) G = evalAt y (rescale (fun _ => c) G) := by
+  rw [eval_eq_tsum, eval_eq_tsum]
+  congr 1; funext I
+  rw [coeff_rescale_const, monomial_smul]; ring
+
+lemma rescale_subst (c : H) {s : Fin j → series j H} (hs : ∀ m, constantCoeff (s m) = 0) (F : series j H) :
+    rescale (fun _ => c) (subst s F) = subst (fun m => rescale (fun _ => c) (s m)) F := by
+  rw [rescale_eq_subst, subst_comp_subst_apply (hasSubst_of_constantCoeff_zero hs)
+    (HasSubst.smul_X _)]
+  congr 1; funext m; rw [rescale_eq_subst]
+
+variable [CompleteSpace H]
+
+theorem eval_subst_weighted {s : Fin j → series j H} (hs0 : ∀ m, constantCoeff (s m) = 0) {γ l : ℝ}
+    (hγ0 : 0 < γ) (hγ1 : γ ≤ 1) (hsb : ∀ m I, ‖coeff I (s m)‖ * γ ^ (2 * I.degree) ≤ γ)
+    (hl0 : 0 ≤ l) (hl : l < γ ^ 2) {c : H} (hc : ‖c‖ = γ ^ 2) {x : Fin j → H}
+    (hx : ∀ m, ‖x m‖ ≤ l) :
+    (∀ m, ‖evalAt x (s m)‖ ≤ l / γ) ∧
+    ∀ F : series j H, IsBounded F → evalAt x (subst s F) = evalAt (fun m => evalAt x (s m)) F := by
+  have hg2 : 0 < γ ^ 2 := by positivity
+  have hc0 : c ≠ 0 := by rw [← norm_ne_zero_iff, hc]; exact hg2.ne'
+  set ρ := l / γ ^ 2 with hρ
+  have hρ0 : 0 ≤ ρ := div_nonneg hl0 hg2.le
+  have hρ1 : ρ < 1 := (div_lt_one hg2).2 hl
+  set y : Fin j → H := fun m => c⁻¹ * x m with hy
+  have hxy : x = fun m => c * y m := by funext m; simp [hy, hc0]
+  have hyb : ∀ m, ‖y m‖ ≤ ρ := fun m => by
+    rw [hy, norm_mul, norm_inv, hc, hρ, div_eq_inv_mul]
+    exact mul_le_mul_of_nonneg_left (hx m) (inv_nonneg.2 hg2.le)
+  set s' : Fin j → series j H := fun m => rescale (fun _ => c) (s m) with hs'
+  have hcs : ∀ m I, ‖coeff I (s' m)‖ ≤ γ := fun m I => by
+    rw [hs', coeff_rescale_const, norm_mul, norm_pow, hc, ← pow_mul, mul_comm]
+    exact hsb m I
+  have hs'0 : ∀ m, constantCoeff (s' m) = 0 := fun m => by
+    rw [← coeff_zero_eq_constantCoeff_apply, hs', coeff_rescale_const,
+      coeff_zero_eq_constantCoeff_apply, hs0, mul_zero]
+  have hA : baseRing s' := fun m => ⟨fun I => (hcs m I).trans hγ1, hs'0 m⟩
+  have hev : ∀ m, evalAt x (s m) = evalAt y (s' m) := fun m => by rw [hxy, evalAt_rescale]
+  refine ⟨fun m => ?_, fun F hF => ?_⟩
+  · rw [hev]
+    have hfil : filtration ρ γ 1 (s' m) := mem_filtration_of_support (hcs m) (fun J hJ => by
+      rw [Nat.lt_one_iff, Finsupp.degree_eq_zero_iff] at hJ
+      subst hJ; rw [coeff_zero_eq_constantCoeff_apply, hs'0]) hρ0
+    have := norm_evalAt_of_mem_filtration hρ0 hρ1.le hyb hγ0.le hfil
+    calc _ ≤ γ * ρ ^ 1 := this
+      _ = l / γ := by rw [pow_one, hρ]; field_simp
+  · rw [hxy, evalAt_rescale, rescale_subst c hs0, ← hxy, subst_eq_comp hA]
+    rw [evalAt_comp (hA.isAdmissible hρ0) hρ0 hρ1 hyb hF]
+    congr 1; funext m; rw [hev]
+
+end
+
+end Desingularization.SemistableReduction.RegularModels.HullDynamics.FiberPolynomial

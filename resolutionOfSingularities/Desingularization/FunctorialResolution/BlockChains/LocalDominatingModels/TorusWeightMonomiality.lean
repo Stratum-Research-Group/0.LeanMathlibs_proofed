@@ -1,0 +1,10 @@
+import Desingularization.SemistableReduction.LocalDominatingModels.TorusWeightMonomiality
+import Desingularization.FunctorialResolution.BlockChains.LocalDominatingModels.HomogeneousMonomialsOfCubes
+namespace Desingularization.SemistableReduction.Cubes
+universe u
+variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
+
+theorem _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.torusWeightIsMonomial_of_cubeProperties (L : _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.LocalAlgebraInputs k) (FC : _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.FamilyResults k) (h : _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.CubeProperties k) (hCubeBlowupLiesOverBlowup : BallFamilies.CubeBlowupLiesOverBlowup k) : _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.TorusWeightIsMonomial k :=
+  _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.TorusWeightIsMonomial.torusWeightIsMonomial_of_isLocalizationOfHomogeneousMonomials L (_root_.Desingularization.FunctorialResolution.BlockChains.Cubes.TorusWeightIsMonomial.isLocalizationOfHomogeneousMonomials_of_cubeProperties L h hCubeBlowupLiesOverBlowup)
+
+end Desingularization.SemistableReduction.Cubes

@@ -1,0 +1,9 @@
+import Foliation.Compat.Resolution.PerfectBaseField
+import Foliation.Compat.Algebra.SncOfRegularParameters
+import Desingularization.SemistableReduction.LogChartAlgebra.SncIffRegularParameters
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

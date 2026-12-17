@@ -1,0 +1,15 @@
+import Foliation.Curves.GaloisCharts.IncreasingValuationFromWeightedOrder
+import Foliation.Curves.GaloisCharts.WeightedGradedPolynomial
+import Foliation.Curves.GaloisCharts.RegularParametersAdaptedToDerivation
+import Foliation.Curves.GaloisCharts.LeibnizMapWeightedOrder
+import Foliation.Curves.GaloisCharts.ClosedPointDimension
+import Foliation.Curves.GaloisCharts.WeightedResidueIndependence
+
+namespace Foliation.Curves.GaloisCharts
+
+universe u
+
+theorem notGoodDerivationHasIncreasingDivisorialValuation : NotGoodDerivationHasIncreasingDivisorialValuation.{u} :=
+  notGoodDerivationHasIncreasingDivisorialValuation_of_weightedOrder regularParamsWeightedGradedIsPolynomial weightedOrderIsValuation existsParamsAdaptedToNilpotentLeibnizMap leibnizMapRaisesWeightedOrder weightedResiduesAlgIndependent krullDimClosedPointEqTrdeg
+
+end Foliation.Curves.GaloisCharts

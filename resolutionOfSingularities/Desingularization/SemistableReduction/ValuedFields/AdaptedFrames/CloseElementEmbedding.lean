@@ -1,0 +1,91 @@
+import Desingularization.SemistableReduction.ValuedFields.AdaptedFrames.NonzeroOrderOfClosure
+open MvPowerSeries Filter Topology
+universe u
+namespace Desingularization.SemistableReduction.RegularModels.AnalyticFrame.FrobeniusDecomposition
+open Desingularization.SemistableReduction.RegularModels.AdditiveCurves Desingularization.SemistableReduction.RegularModels.AdditiveCurves.GlobalFrames Desingularization.SemistableReduction.RegularModels.AffineSemistableModels
+
+section
+variable {E : Type*} [NormedField E] [IsUltrametricDist E]
+
+lemma norm_eq_of_dist_lt {a b : E} {c : ℝ} (hc : c < 1) (h : ‖a - b‖ ≤ c * ‖b‖) : ‖a‖ = ‖b‖ := by
+  by_cases hb : b = 0
+  · subst hb; simp at h; rw [h]
+  have hbp : 0 < ‖b‖ := norm_pos_iff.2 hb
+  have hlt : ‖a - b‖ < ‖b‖ := lt_of_le_of_lt h (by nlinarith)
+  apply le_antisymm
+  · have := IsUltrametricDist.norm_add_le_max (a - b) b
+    rw [sub_add_cancel] at this
+    exact this.trans (max_le hlt.le le_rfl)
+  · have := IsUltrametricDist.norm_add_le_max (b - a) a
+    rw [sub_add_cancel, norm_sub_rev] at this
+    rcases le_max_iff.1 this with h1 | h1
+    · exact absurd h1 (not_le.2 hlt)
+    · exact h1
+
+lemma surjective_of_dist_lt [CompleteSpace E] (φ : E →+* E) {c : ℝ} (hc0 : 0 ≤ c) (hc : c < 1)
+    (h : ∀ x, ‖φ x - x‖ ≤ c * ‖x‖) : Function.Surjective φ := by
+  intro y
+  let f : E → E := fun x => y + x - φ x
+  have hf : ContractingWith ⟨c, hc0⟩ f := by
+    refine ⟨by exact_mod_cast hc, LipschitzWith.of_dist_le_mul fun x x' => ?_⟩
+    rw [dist_eq_norm, dist_eq_norm]
+    have e : f x - f x' = -(φ (x - x') - (x - x')) := by simp only [f, map_sub]; ring
+    rw [e, norm_neg]
+    exact h _
+  have hfix := ContractingWith.fixedPoint_isFixedPt (f := f) hf
+  refine ⟨ContractingWith.fixedPoint f hf, ?_⟩
+  have : y + ContractingWith.fixedPoint f hf - φ (ContractingWith.fixedPoint f hf) =
+    ContractingWith.fixedPoint f hf := hfix
+  linear_combination -this
+
+lemma eq_zero_of_le_pow {x : E} {A ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1)
+    (h : ∀ N, ‖x‖ ≤ A * ρ ^ N) : x = 0 := by
+  rw [← norm_le_zero_iff]
+  have ht : Tendsto (fun k : ℕ => A * ρ ^ k) atTop (𝓝 (A * 0)) :=
+    (tendsto_pow_atTop_nhds_zero_of_lt_one hρ0 hρ1).const_mul A
+  rw [mul_zero] at ht
+  exact ge_of_tendsto' ht h
+end
+
+section
+variable {k : Type u} [Field k] {K P : Type u} [Field K] [Algebra k K] [NormedField P]
+  [IsUltrametricDist P] [Algebra k P] {p : ℕ} {η : K →ₐ[k] P} {n j : ℕ}
+  {t : Fin n → K} {hj : j ≤ n} (Y : ChartDatum p η t j hj .top)
+
+lemma generator_mem_subfield (f : Y.O) (g : series j Y.P₀) (hf : (f : series n Y.P₀) = chartLift hj g) : Y.ξ f ∈ Y.Kj := by
+  rw [Y.Kj_eq]
+  exact (le_sup_right : _ ≤ Y.T.K' ⊔ _) (Subfield.subset_closure ⟨f, g, hf, rfl⟩)
+
+noncomputable def liftIntegers (g : SeriesComposition.bounded (Fin j) Y.P₀) : Y.O := ⟨chartLift hj g.1, (Y.O_eq _).2 (hasBoundedCoeffs_lift hj g.2)⟩
+
+noncomputable def inclusion : SeriesComposition.bounded (Fin j) Y.P₀ →+* Y.Kj where
+  toFun g := ⟨Y.ξ (liftIntegers Y g), generator_mem_subfield Y _ g.1 rfl⟩
+  map_one' := by
+    apply Subtype.ext
+    show Y.ξ (liftIntegers Y 1) = 1
+    rw [show liftIntegers Y 1 = 1 from Subtype.ext (lift_one hj), map_one]
+  map_mul' a b := by
+    apply Subtype.ext
+    show Y.ξ (liftIntegers Y (a * b)) = Y.ξ (liftIntegers Y a) * Y.ξ (liftIntegers Y b)
+    rw [show liftIntegers Y (a * b) = liftIntegers Y a * liftIntegers Y b from Subtype.ext (lift_mul hj _ _), map_mul]
+  map_zero' := by
+    apply Subtype.ext
+    show Y.ξ (liftIntegers Y 0) = 0
+    rw [show liftIntegers Y 0 = 0 from Subtype.ext (lift_zero hj), map_zero]
+  map_add' a b := by
+    apply Subtype.ext
+    show Y.ξ (liftIntegers Y (a + b)) = Y.ξ (liftIntegers Y a) + Y.ξ (liftIntegers Y b)
+    rw [show liftIntegers Y (a + b) = liftIntegers Y a + liftIntegers Y b from Subtype.ext (lift_add hj _ _), RingHom.map_add]
+
+lemma embedding_val (g : SeriesComposition.bounded (Fin j) Y.P₀) : (inclusion Y g : P) = Y.ξ (liftIntegers Y g) := rfl
+
+lemma generator_eq_embedding (f : Y.O) (g : series j Y.P₀) (hg : Desingularization.SemistableReduction.RegularModels.AdditiveCurves.IsBounded g) (hf : (f : series n Y.P₀) = chartLift hj g) :
+    Y.ξ f = inclusion Y ⟨g, hg⟩ := by
+  rw [embedding_val]; congr 1; exact Subtype.ext hf
+
+lemma norm_embedding (g : SeriesComposition.bounded (Fin j) Y.P₀) : ‖inclusion Y g‖ = Desingularization.SemistableReduction.RegularModels.AdditiveCurves.supNorm g.1 := by
+  show ‖Y.ξ (liftIntegers Y g)‖ = _
+  rw [Y.ξ_iso]; exact supNorm_lift hj g.2
+
+end
+end Desingularization.SemistableReduction.RegularModels.AnalyticFrame.FrobeniusDecomposition

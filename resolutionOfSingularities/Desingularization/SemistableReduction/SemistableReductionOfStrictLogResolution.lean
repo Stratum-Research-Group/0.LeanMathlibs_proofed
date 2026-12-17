@@ -1,0 +1,21 @@
+import Desingularization.SemistableReduction.ResidueCharZeroOfStrictLogResolution
+import Desingularization.SemistableReduction.CharZeroTransfer.SemistableReductionTransfer
+import Desingularization.SemistableReduction.Defectless.GaussRingNoDefect
+import Desingularization.EtaleReducedness.RegularStalkOfSmooth
+import Desingularization.SemistableReduction.GoodModels.GoodModel
+import Desingularization.KummerCovers.LocallyToricNormalization
+
+universe u
+namespace Desingularization.SemistableReduction.LevelIdeals.ResidueCharZero
+
+theorem strongSemistableReductionResidueCharZero_of_strictLogResolution (hQE : Desingularization.SemistableModelConstruction.ToricModels.NoetherianQuasiExcellentOfResidueCharZero.{u}) (hLR : Desingularization.StrictLogResolutionTheorem.{u}) :
+    SemistableReductionEtaleLocallyStandardOfResidueCharZero.{u} :=
+  strongSemistableReduction_residueCharZero_of_noDefect gaussRing_hasNoDefect hQE hLR Desingularization.SemistableModelConstruction.ToricModels.LogResolutionHypotheses.exists_logResolution Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.existsKummerNormalizedBaseChange goodModel
+    semistableReduction_refinement semistableReduction_of_semistableModel semistableReduction_descent_charZero semistableReduction_transfer_charZero
+
+theorem semistableReductionResidueCharZero_of_strictLogResolution (hQE : Desingularization.SemistableModelConstruction.ToricModels.NoetherianQuasiExcellentOfResidueCharZero.{u})
+    (hLR : Desingularization.StrictLogResolutionTheorem.{u}) :
+    Desingularization.SemistableReductionResidueCharZero.{u} :=
+  semistableReductionResidueCharZero_of_strengthened (strongSemistableReductionResidueCharZero_of_strictLogResolution hQE hLR)
+
+end Desingularization.SemistableReduction.LevelIdeals.ResidueCharZero

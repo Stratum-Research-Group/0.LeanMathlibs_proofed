@@ -1,0 +1,42 @@
+import Foliation.CodimOne.CurvesInputs.IndEtaleOverLocalizedParameters
+import Foliation.Curves.LocalToGlobal.RegularSystemOfParametersIndependent
+import Foliation.Curves.LocalToGlobal.NormalLocalDomainHenselizationExists
+import Foliation.CodimOne.CurvesInputs.StandardRingHypotheses
+import Foliation.CodimOne.CurvesInputs.SettingBasicLemmas
+import Foliation.CodimOne.CurvesInputs.LocalizationAtEvaluationKernel
+import Foliation.CodimOne.CurvesInputs.EvaluationKernelPrimeAndSurjective
+import Foliation.CodimOne.CurvesInputs.HenselianRingGeneratedByOmega
+import Foliation.CodimOne.CurvesInputs.MonomialsAndValuationRingAdjoinOmega
+import Foliation.CodimOne.CurvesInputs.HenselianHullInStrictHenselization
+import Foliation.CodimOne.CurvesInputs.NormBallHenselian
+import Foliation.CodimOne.CurvesInputs.ParametersAlgebraicallyIndependent
+import Foliation.CodimOne.CurvesInputs.EvSurjectiveOnFTa
+import Foliation.CodimOne.CurvesInputs.EvAndResElementary
+import Foliation.CodimOne.CurvesInputs.TowerCoordinatesAlgebraicallyIndependent
+import Foliation.CodimOne.CurvesInputs.ChartRingIsHenselization
+import Foliation.CodimOne.CurvesInputs.AMIsHenselization
+import Foliation.CodimOne.CurvesInputs.PolynomialsOverValuationRingNormal
+import Foliation.CodimOne.CurvesInputs.HenselianHullIsHenselization
+import Foliation.CodimOne.CurvesInputs.LocalizationAtNormBallIdeal
+import Foliation.CodimOne.CurvesInputs.HenselizedChartRingInAM
+import Foliation.CodimOne.CurvesInputs.HenselizationStatementsAssembly
+import Foliation.CodimOne.CurvesInputs.LocalizationAtKernelOfEv
+import Foliation.CodimOne.CurvesInputs.HenselizationLocalIndEtale
+
+universe u
+
+namespace Foliation.CodimOne.CurvesInputs
+
+open Curves.Local.Derivations
+
+variable {k Ω E : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω] [Field E]
+  [Algebra k E]
+
+theorem valuationRingPreimageHenselian_of_existsHenselizationOfNormalLocalDomain {S : Curves.LocalToGlobal.StrictHenselianSetting k Ω E} (hS : S.IsStandardRings) (hEx : Curves.LocalToGlobal.ExistsHenselizationOfNormalLocalDomain.{u}) : Curves.LocalToGlobal.ValuationRingPreimageHenselian S :=
+  Curves.LocalToGlobal.StrictHenselianSetting.valuationRingPreimageHenselian_of_localIndEtale_of_isStdRg hS Curves.LocalToGlobal.regularSystemOfParametersAlgebraicIndependent hEx
+    (localIndEtale_localizationAt_valuationRingScaledHenselization_over_localizationAt_adjoin_coefficientFieldAndParams hS Curves.LocalToGlobal.regularSystemOfParametersAlgebraicIndependent hEx)
+
+theorem valuationRingPreimageHenselian_of_isStandardRings {S : Curves.LocalToGlobal.StrictHenselianSetting k Ω E} (hS : S.IsStandardRings) : Curves.LocalToGlobal.ValuationRingPreimageHenselian S :=
+  valuationRingPreimageHenselian_of_existsHenselizationOfNormalLocalDomain hS Foliation.Curves.LocalToGlobal.existsHenselizationOfNormalLocalDomain_holds
+
+end Foliation.CodimOne.CurvesInputs

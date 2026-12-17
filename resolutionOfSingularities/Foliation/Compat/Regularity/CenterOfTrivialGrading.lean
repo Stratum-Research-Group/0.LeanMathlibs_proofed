@@ -1,0 +1,9 @@
+import Foliation.Compat.Regularity.ExistsValuationCenter
+import Desingularization.SemistableReduction.FunctionFieldModels.CenterOfTrivialGrading
+import Desingularization.Statements
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

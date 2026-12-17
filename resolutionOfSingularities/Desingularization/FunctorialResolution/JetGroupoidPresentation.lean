@@ -1,0 +1,15 @@
+import Desingularization.FunctorialResolution.JetGroupoidExistence.QuotientSections
+import Desingularization.FunctorialResolution.PluckerQuotient.OrbitSeparatingFamily.StableQuotient
+import Desingularization.LogResolution.FunctionFieldModels.CotangentRankSupplement
+import Desingularization.LogResolution.PresentationChains.PresentationFamiliesSupplement
+import Desingularization.StatementDefinitionsSupplement
+universe u
+
+namespace Desingularization.FunctorialResolution
+
+theorem exists_jet_groupoid_presentation : JetGroupoidDataAfterLocalization.{u} := by
+  exact JetGroupoidExistence.jet_groupoid_of_localization GroupoidQuotient.stable_group_quotient
+    JetGroupoidLocalization.equations_localize JetGroupoidLocalization.smoothness_localizes
+    JetGroupoidQuotient.quotient_localizes
+
+end Desingularization.FunctorialResolution

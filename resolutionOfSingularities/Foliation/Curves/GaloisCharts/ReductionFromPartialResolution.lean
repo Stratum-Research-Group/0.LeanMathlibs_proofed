@@ -1,0 +1,11 @@
+import Foliation.Curves.GaloisCharts.CurvesReductionChain
+import Foliation.Curves.GaloisCharts.DerivationGoodOverLcLocus
+
+universe u
+
+namespace Foliation.Curves.GaloisCharts
+
+theorem foliationByCurvesReduction_of_existsLogCanonicalModification : Statement.CompleteModels.ExistsLogCanonicalModification.{u} → Statement.FoliationByCurvesReduction.{u} :=
+  foliationByCurvesReduction_of_existsLogCanonicalModification_of_chartDerivationGoodOverLcLocus chartDerivationGoodOverLcLocus
+
+end Foliation.Curves.GaloisCharts

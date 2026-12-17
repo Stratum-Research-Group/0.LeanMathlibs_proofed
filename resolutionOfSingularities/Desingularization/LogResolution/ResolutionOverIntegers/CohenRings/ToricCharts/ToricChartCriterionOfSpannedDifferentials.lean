@@ -1,0 +1,15 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.ToricCharts.ToricChartCriterionFiniteGeneration
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.ToricCharts.ToricResolutionAndPrincipalization
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.ToricCharts.RegularLocalDomain
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularLocusOpenness.KrullDimAssociatedGraded
+namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ToricChartCriterionAway
+
+universe u
+
+theorem toricChartCriterionOfFG_of_existsAwayOmegaSpanned (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (hS : ToricChartCriterion.ExistsAwayOmegaSpanned Λ) (hCS : ToricChartCriterion.ToricChartOfRecentredChart Λ) :
+    ToricChartCriterionOfFG Λ :=
+  toricChartCriterionOfFG_of_toricChartCriterion Λ FlatnessAndRegularity.krullDim_associatedGraded_eq RegularLocalDomain.isDomainOfRegularLocal
+    (ToricChartCriterion.toricChartCriterion_of_existsToricChartOfPrincipal Λ (by first | exact ToricResolutionFromFlatSpread.existsToricChartOfPrincipal | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ToricResolutionFromFlatSpread.existsToricChartOfPrincipal Λ) FlatnessAndRegularity.krullDim_associatedGraded_eq
+      RegularLocalDomain.isDomainOfRegularLocal hS hCS)
+
+end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ToricChartCriterionAway

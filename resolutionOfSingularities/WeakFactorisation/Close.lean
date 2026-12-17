@@ -1,0 +1,15 @@
+import Desingularization.WeakFactorization.WeakFactorizationTheorem
+import Desingularization.WeakFactorization.WeakFactorizationTheorems
+import WeakFactorisation.Bridge
+
+universe u
+
+namespace WeakFactorisation
+
+theorem weakFactorisationPerfect_holds : WeakFactorisationPerfect.{u} :=
+  Bridge.weakFactorisationPerfect_of_library Desingularization.WeakFactorization.weak_factorization
+
+theorem weakFactorisationPerfectWithBoundary_holds : WeakFactorisationPerfectWithBoundary.{u} :=
+  Bridge.weakFactorisationPerfectWithBoundary_of_library Desingularization.WeakFactorization.weak_factorization_with_boundary
+
+end WeakFactorisation

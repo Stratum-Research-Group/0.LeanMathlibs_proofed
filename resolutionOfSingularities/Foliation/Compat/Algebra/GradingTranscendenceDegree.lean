@@ -1,0 +1,10 @@
+import Foliation.Compat.Algebra.DegreeLatticeBasis
+import Foliation.Compat.Torification.LogBlowupsAndTaylorIdeals
+import Desingularization.SemistableReduction.LogChartAlgebra.GradingTranscendenceDegree
+import Desingularization.Statements
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

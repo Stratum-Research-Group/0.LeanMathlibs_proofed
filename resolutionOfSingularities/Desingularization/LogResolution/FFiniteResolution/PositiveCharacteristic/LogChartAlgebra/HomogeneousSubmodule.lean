@@ -1,0 +1,149 @@
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.SubalgebraSpecProperties
+open scoped BigOperators
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.GradedSubalgebraProperties
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations
+universe u
+variable {k K : Type u} [Field k] [Field K] [Algebra k K] {j : ℕ}
+
+def homogeneousSubmodule (G : TorusGrading k K j) (P : Submodule k K) : Submodule k K := ⨆ l, G.pc l ⊓ P
+
+theorem component_eq_zero_of_sum_eq_zero (G : TorusGrading k K j) (u : Finset (Fin j → ℤ)) (e : (Fin j → ℤ) → K)
+    (he : ∀ l ∈ u, e l ∈ G.pc l) (hs0 : ∑ l ∈ u, e l = 0) : ∀ l ∈ u, e l = 0 := by
+  classical
+  intro l hl
+  have h1 : e l = -∑ m ∈ u.erase l, e m := by
+    rw [← Finset.add_sum_erase u e hl] at hs0
+    exact eq_neg_of_add_eq_zero_left hs0
+  have h2 : e l ∈ ⨆ (m) (_ : m ≠ l), G.pc m := by
+    rw [h1]
+    refine Submodule.neg_mem _ (Submodule.sum_mem _ fun m hm => ?_)
+    have hml : m ≠ l := Finset.ne_of_mem_erase hm
+    exact (le_iSup₂ (f := fun m (_ : m ≠ l) => G.pc m) m hml) (he m (Finset.mem_of_mem_erase hm))
+  exact Submodule.disjoint_def.mp (G.indep l) _ (he l hl) h2
+
+theorem mem_homogeneousSubmodule (G : TorusGrading k K j) {P : Submodule k K} {l : Fin j → ℤ} {x : K} (h1 : x ∈ G.pc l)
+    (h2 : x ∈ P) : x ∈ homogeneousSubmodule G P :=
+  (le_iSup (fun m => G.pc m ⊓ P) l) (Submodule.mem_inf.mpr ⟨h1, h2⟩)
+
+theorem mul_mem_homogeneousSubmodule (G : TorusGrading k K j) {P Q Z : Submodule k K}
+    (h : ∀ x y, x ∈ P → y ∈ Q → x * y ∈ Z) {x y : K} (hx : x ∈ homogeneousSubmodule G P) (hy : y ∈ homogeneousSubmodule G Q) :
+    x * y ∈ homogeneousSubmodule G Z := by
+  unfold homogeneousSubmodule at hx hy
+  refine Submodule.iSup_induction (motive := fun x => x * y ∈ homogeneousSubmodule G Z) _ hx ?_ (by simp) ?_
+  · intro l x hx
+    refine Submodule.iSup_induction (motive := fun y => x * y ∈ homogeneousSubmodule G Z) _ hy ?_ (by simp) ?_
+    · intro l' y hy
+      exact mem_homogeneousSubmodule G (G.mul l l' x y (Submodule.mem_inf.mp hx).1 (Submodule.mem_inf.mp hy).1)
+        (h x y (Submodule.mem_inf.mp hx).2 (Submodule.mem_inf.mp hy).2)
+    · intro y y' h1 h2
+      rw [mul_add]
+      exact add_mem h1 h2
+  · intro x x' h1 h2
+    rw [add_mul]
+    exact add_mem h1 h2
+
+theorem exists_sum_component_of_mem_homogeneousSubmodule (G : TorusGrading k K j) {P : Submodule k K} {x : K} (hx : x ∈ homogeneousSubmodule G P) :
+    ∃ (s : Finset (Fin j → ℤ)) (c : (Fin j → ℤ) → K), (∀ l, c l ∈ G.pc l ∧ c l ∈ P) ∧
+      (∀ l ∉ s, c l = 0) ∧ x = ∑ l ∈ s, c l := by
+  unfold homogeneousSubmodule at hx
+  obtain ⟨f, hf, rfl⟩ := (Submodule.mem_iSup_iff_exists_finsupp _ x).mp hx
+  exact ⟨f.support, f, fun l => Submodule.mem_inf.mp (hf l),
+    fun l hl => Finsupp.notMem_support_iff.mp hl, rfl⟩
+
+theorem component_mem_of_le_homogeneousSubmodule (G : TorusGrading k K j) {N : Submodule k K} (hN : N ≤ homogeneousSubmodule G N)
+    (s : Finset (Fin j → ℤ)) (c : (Fin j → ℤ) → K) (hc : ∀ l, c l ∈ G.pc l)
+    (hy : (∑ l ∈ s, c l) ∈ N) : ∀ l ∈ s, c l ∈ N := by
+  classical
+  obtain ⟨t, d, hd, hd0, hsum⟩ := exists_sum_component_of_mem_homogeneousSubmodule G (hN hy)
+  have key := component_eq_zero_of_sum_eq_zero G (s ∪ t) (fun l => (if l ∈ s then c l else 0) - d l)
+    (fun l _ => Submodule.sub_mem _ (by split_ifs; exact hc l; exact Submodule.zero_mem _) (hd l).1)
+    (by
+      have h2 : ∑ l ∈ s ∪ t, d l = ∑ l ∈ t, d l :=
+        (Finset.sum_subset Finset.subset_union_right fun l _ hl => hd0 l hl).symm
+      rw [Finset.sum_sub_distrib, Finset.sum_ite_mem, Finset.union_inter_cancel_left, h2, ← hsum,
+        sub_self])
+  intro l hl
+  have := key l (Finset.mem_union_left _ hl)
+  simp only [hl, if_true, sub_eq_zero] at this
+  rw [this]
+  exact (hd l).2
+
+theorem span_le_homogeneousSubmodule (G : TorusGrading k K j) {A : Subalgebra k K} {S : Set K} (hA : G.IsGradedSubalgebra A)
+    (hS : ∀ f ∈ S, IsHomogeneous G f) :
+    (Submodule.span A S).restrictScalars k ≤ homogeneousSubmodule G ((Submodule.span A S).restrictScalars k) := by
+  intro x hx
+  rw [Submodule.restrictScalars_mem] at hx
+  induction hx using Submodule.span_induction with
+  | mem x hx =>
+    obtain ⟨l, hl⟩ := hS x hx
+    exact mem_homogeneousSubmodule G hl (Submodule.subset_span hx)
+  | zero => exact zero_mem _
+  | add x y _ _ h1 h2 => exact add_mem h1 h2
+  | smul a x _ h =>
+    have ha : (a : K) ∈ homogeneousSubmodule G (Subalgebra.toSubmodule A) := hA a.2
+    have := mul_mem_homogeneousSubmodule G (P := Subalgebra.toSubmodule A)
+      (Q := (Submodule.span A S).restrictScalars k) (Z := (Submodule.span A S).restrictScalars k)
+      (fun x y hx hy => by
+        have := Submodule.smul_mem (Submodule.span A S) (⟨x, hx⟩ : A) hy
+        simpa [Subalgebra.smul_def] using this) ha h
+    simpa [Subalgebra.smul_def] using this
+
+theorem exists_finite_homogeneous_adjoin_eq (G : TorusGrading k K j) {A : Subalgebra k K} (hA : G.IsGradedSubalgebra A) (hfg : A.FG) :
+    ∃ T : Set K, T.Finite ∧ (∀ f ∈ T, IsHomogeneous G f) ∧ A = Algebra.adjoin k T := by
+  classical
+  obtain ⟨t, ht⟩ := hfg
+  have hmem : ∀ x : t, (x : K) ∈ Subalgebra.toSubmodule A := fun x => by
+    rw [Subalgebra.mem_toSubmodule, ← ht]
+    exact Algebra.subset_adjoin x.2
+  choose s c hc _ hsum using fun x : t => exists_sum_component_of_mem_homogeneousSubmodule G (hA (hmem x))
+  refine ⟨⋃ x : t, (fun l => c x l) '' (s x : Set _),
+    Set.finite_iUnion fun x => (s x).finite_toSet.image _, ?_, ?_⟩
+  · intro f hf
+    simp only [Set.mem_iUnion, Set.mem_image] at hf
+    obtain ⟨x, l, -, rfl⟩ := hf
+    exact ⟨l, (hc x l).1⟩
+  · apply le_antisymm
+    · rw [← ht, Algebra.adjoin_le_iff]
+      intro x hx
+      rw [show x = _ from hsum ⟨x, hx⟩]
+      exact Subalgebra.sum_mem _ fun l hl =>
+        Algebra.subset_adjoin (Set.mem_iUnion.2 ⟨⟨x, hx⟩, l, hl, rfl⟩)
+    · rw [Algebra.adjoin_le_iff]
+      intro f hf
+      simp only [Set.mem_iUnion, Set.mem_image] at hf
+      obtain ⟨x, l, -, rfl⟩ := hf
+      exact (hc x l).2
+
+theorem isGradedSubalgebra_adjoin_union (G : TorusGrading k K j) {A : Subalgebra k K} {S : Set K} (hA : G.IsGradedSubalgebra A)
+    (hS : ∀ f ∈ S, IsHomogeneous G f) : G.IsGradedSubalgebra (Algebra.adjoin k ((A : Set K) ∪ S)) := by
+  intro x hx
+  change x ∈ homogeneousSubmodule G _
+  rw [Subalgebra.mem_toSubmodule] at hx
+  have hAB : Subalgebra.toSubmodule A ≤ Subalgebra.toSubmodule (Algebra.adjoin k ((A : Set K) ∪ S)) :=
+    fun y hy => (Algebra.subset_adjoin (Or.inl hy) : y ∈ Algebra.adjoin k ((A : Set K) ∪ S))
+  induction hx using Algebra.adjoin_induction with
+  | mem x hx =>
+    rcases hx with hx | hx
+    · exact (iSup_mono fun l => inf_le_inf_left _ hAB) (hA hx)
+    · obtain ⟨l, hl⟩ := hS x hx
+      exact mem_homogeneousSubmodule G hl (Algebra.subset_adjoin (Or.inr hx))
+  | algebraMap r =>
+    have : algebraMap k K r ∈ G.pc 0 := by
+      rw [Algebra.algebraMap_eq_smul_one]
+      exact Submodule.smul_mem _ r G.one
+    exact mem_homogeneousSubmodule G this (Subalgebra.algebraMap_mem _ r)
+  | add x y _ _ h1 h2 => exact add_mem h1 h2
+  | mul x y _ _ h1 h2 => exact mul_mem_homogeneousSubmodule G (fun x y hx hy => Subalgebra.mul_mem _ hx hy) h1 h2
+
+theorem exists_sum_component_eq_of_mem {K : Type u} [Field K] [Algebra k K] {j} {G : TorusGrading k K j} {A : Subalgebra k K} {x : K}
+    (hA : G.IsGradedSubalgebra A) (hx : x ∈ A) :
+    ∃ (s : Finset (Fin j → ℤ)) (c : (Fin j → ℤ) → K), (∀ l, c l ∈ G.pc l ∧ c l ∈ A) ∧ x = ∑ l ∈ s, c l := by
+  obtain ⟨s, c, hc, -, h⟩ := exists_sum_component_of_mem_homogeneousSubmodule G (hA hx)
+  exact ⟨s, c, hc, h⟩
+
+theorem component_mem_spanIn_of_sum_mem {K : Type u} [Field K] [Algebra k K] {j} {G : TorusGrading k K j} {A : Subalgebra k K} {S : Set K}
+    (s : Finset (Fin j → ℤ)) (c : (Fin j → ℤ) → K) (hA : G.IsGradedSubalgebra A) (hS : ∀ f ∈ S, IsHomogeneous G f)
+    (hc : ∀ l, c l ∈ G.pc l) (h : (∑ l ∈ s, c l) ∈ spanIn A S) : ∀ l ∈ s, c l ∈ spanIn A S :=
+  component_mem_of_le_homogeneousSubmodule G (span_le_homogeneousSubmodule G hA hS) s c hc h
+
+end Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.GradedSubalgebraProperties

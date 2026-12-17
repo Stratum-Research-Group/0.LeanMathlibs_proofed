@@ -1,0 +1,8 @@
+import Foliation.Compat.Algebra.FaceProjectionOfMonomials
+import Desingularization.SemistableReduction.LogChartAlgebra.FacePrimeIdeals
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

@@ -1,0 +1,16 @@
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.PointRefinementOfLogLift
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.PrincipalChartDistance.TransportConditions
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.SameCenterRefinement.PointRefinementComparison
+import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.SameCenterRefinement.Refinements
+namespace Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.EtaleComparisonOfLogLift
+universe u
+
+section
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.etaleComparison_of_logLiftRefinement (p : ℕ) [Fact p.Prime] (hLog : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.SameCenterRefinement.LogLiftRefinement.{u} p)
+    (hL : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.PrincipalChartDistance.PrincipalChartsCenterTransport.{u} p) : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.PrincipalChartDistance.PrincipalChartsDistanceNonincreasing.{u} p :=
+  _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.etaleComparison_of_pointRefinement p (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.pointRefinement_of_logLiftRefinement p hLog) hL
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.EtaleComparisonOfLogLift

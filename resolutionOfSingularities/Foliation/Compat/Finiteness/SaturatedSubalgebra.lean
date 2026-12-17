@@ -1,0 +1,8 @@
+import Foliation.Compat.Algebra.HomogeneousComponents
+import Desingularization.SemistableReduction.GoodOpenLoci.SaturatedSubalgebra
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

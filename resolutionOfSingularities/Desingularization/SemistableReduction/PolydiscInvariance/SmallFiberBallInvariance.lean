@@ -1,0 +1,13 @@
+import Desingularization.SemistableReduction.PolydiscInvariance.SmallFiberBallsAndTrivialValuation
+import Desingularization.SemistableReduction.PolydiscInvariance.TranscendenceBasisExchange
+import Desingularization.SemistableReduction.PolydiscInvariance.TaylorMapExtension
+namespace Desingularization.SemistableReduction.CubeTranslations
+
+universe u
+
+variable (k : Type u) [Field k]
+
+theorem smallFiberBallsInvariant_of_weightedBoundProperties (hWeightedBoundProperties : WeightedBoundProperties k) (hB : Desingularization.SemistableReduction.BallFamilies.DeformationExtensionProperties k) : SmallFiberBallsInvariant k :=
+  Desingularization.SemistableReduction.CubeTranslations.SmallFiberBallsInvariant.smallFiberBallsInvariant_of_weightedBoundProperties hWeightedBoundProperties hB (transcendenceBasisExchange k) (taylorMapExtension_of_weightedBoundProperties k hWeightedBoundProperties hB)
+
+end Desingularization.SemistableReduction.CubeTranslations

@@ -1,0 +1,13 @@
+import Desingularization.SemistableReduction.SncBlowups.UnitRadiusSncDefs
+import Desingularization.FunctorialResolution.BlockChains.SncBlowups.GaussPointPrincipalizationDefs
+namespace Desingularization.SemistableReduction.SingularLocusIdeals
+open Desingularization.SemistableReduction.BallPresentations Desingularization.LogRegularModels Desingularization.SemistableReduction.GermFamilies.ResolutionHypotheses Desingularization.SemistableReduction.BirationalAlgebra Desingularization.SemistableReduction.Cubes Desingularization.SemistableReduction.BallFamilies
+universe u
+variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
+def _root_.Desingularization.FunctorialResolution.BlockChains.SingularLocusIdeals.UnitRadiusSncOfLocalization : Prop :=
+  (∀ (A : _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.LocalizedFrame k) (I I' : Desingularization.LogRegularModels.IdealSheaf k A.K) (F' : Desingularization.LogRegularModels.TorusInvariantPair k A.K A.j) (c' : _root_.Desingularization.FunctorialResolution.BlockChains.BallPresentations.PresentationChain F' F'.X) (pp : IsPrincipalUniformizer F'), A.IsStable I →
+    _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.IsFrameLocalization A.F F' A.c c' I' → BirationalAlgebra.LiesOver (Desingularization.LogRegularModels.normalizedBlowup A.space I') (Desingularization.LogRegularModels.normalizedBlowup A.space I) →
+    (∀ R' ∈ Desingularization.LogRegularModels.normalizedBlowup A.space I', ∀ R ∈ Desingularization.LogRegularModels.normalizedBlowup A.space I, Desingularization.LogRegularModels.Dominates R' R → Desingularization.LogRegularModels.IsLogRegular A.uniformizerIdeal R → Desingularization.LogRegularModels.IsRegularWithNormalCrossings A.uniformizerIdeal R') → _root_.Desingularization.FunctorialResolution.BlockChains.SingularLocusIdeals.SncWhereRadiusUnit (_root_.Desingularization.FunctorialResolution.BlockChains.SingularLocusIdeals.withFrame A F' c' pp)) ∧
+  ∀ (A : _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.LocalizedFrame k) (F' : Desingularization.LogRegularModels.TorusInvariantPair k A.K A.j) (c' : _root_.Desingularization.FunctorialResolution.BlockChains.BallPresentations.PresentationChain F' F'.X) (pp : IsPrincipalUniformizer F'), _root_.Desingularization.FunctorialResolution.BlockChains.SingularLocusIdeals.SncWhereRadiusUnit A →
+    _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.IsFrameLocalization A.F F' A.c c' oneIdeal → _root_.Desingularization.FunctorialResolution.BlockChains.SingularLocusIdeals.SncWhereRadiusUnit (_root_.Desingularization.FunctorialResolution.BlockChains.SingularLocusIdeals.withFrame A F' c' pp)
+end Desingularization.SemistableReduction.SingularLocusIdeals

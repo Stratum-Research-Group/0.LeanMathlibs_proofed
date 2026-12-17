@@ -1,0 +1,19 @@
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.GeneratorConditions
+import Desingularization.FunctorialResolution.ArtinianChainConstruction.JetBounds
+namespace Desingularization.FunctorialResolution.ArtinianChainConstruction.ChartBoundsFromArcs
+universe u
+
+section
+
+def _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.SecondChartsAttainBoundOfLiftAndDescent : Prop :=
+  _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.BoundedValuationSetLocalizes.{u} → _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.ArcPointExtendsToLocalization.{u} → _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.ArcsRegularOverCharts.{u} → _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.ArcLiftsToCharts.{u} → _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.JetIdealDescendsToChartAlgebra.{u} → _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.SecondChartsAttainBound.{u}
+
+def _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.SecondChartsAttainBoundOfDescent : Prop :=
+  _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.BoundedValuationSetLocalizes.{u} → _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.ArcPointExtendsToLocalization.{u} → _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.ArcsRegularOverCharts.{u} → _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.JetIdealDescendsToChartAlgebra.{u} → _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.SecondChartsAttainBound.{u}
+
+def _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.ChartAlgebraAttainsBoundOfArcs : Prop :=
+  _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.ArcsRegularOverCharts.{u} → _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.JetIdealDescendsToChartAlgebra.{u} → _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.ChartAlgebraAttainsBound.{u}
+
+end
+
+end Desingularization.FunctorialResolution.ArtinianChainConstruction.ChartBoundsFromArcs

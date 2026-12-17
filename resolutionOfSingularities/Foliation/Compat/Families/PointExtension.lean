@@ -1,0 +1,10 @@
+import Foliation.Compat.Resolution.PerfectBaseField
+import Foliation.Compat.Families.PointOfSeminorm
+import Foliation.Compat.Families.GenericTranslateOfGaussNorm
+import Desingularization.SemistableReduction.SeriesFamilies.PointExtension
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

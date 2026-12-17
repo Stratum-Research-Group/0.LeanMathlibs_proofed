@@ -1,0 +1,10 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.HomogeneousZariskiCharts.StrictNormalCrossingsPolynomialExtension
+import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.JouanolouTrickOfSncPrincipal
+namespace Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc
+
+universe u
+
+theorem jouanolouTrickNoetherian (Λ : Type u) [CommRing Λ] [IsNoetherianRing Λ] : JouanolouTrickNoetherian Λ :=
+  jouanolouTrickNoetherian_of_sncPrincipal Λ (RegularSystemExtension.sncPrincipalOfPolynomialExtension Λ)
+
+end Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc

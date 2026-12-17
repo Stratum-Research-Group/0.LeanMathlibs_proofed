@@ -1,0 +1,11 @@
+import Foliation.Compat.Resolution.PerfectBaseField
+import Foliation.Compat.Regularity.RegularLocalRingIsDomain
+import Foliation.Compat.Regularity.IntegrallyClosedOfQuotient
+import Foliation.Compat.Regularity.BirationalModelProperties
+import Desingularization.SemistableReduction.FunctionFieldModels.IntegrallyClosedOfRegular
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

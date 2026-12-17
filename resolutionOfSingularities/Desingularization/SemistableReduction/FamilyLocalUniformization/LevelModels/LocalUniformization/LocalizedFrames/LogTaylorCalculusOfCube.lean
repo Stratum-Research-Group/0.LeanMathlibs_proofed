@@ -1,0 +1,26 @@
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.EmbeddedLocalUniformization.PerfectBaseField
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.Patching.TaylorMapNorms
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.Patching.LogOrderBound
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.Patching.LogOrderNumerics
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.Patching.GaussPointOfBall
+import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.LocalUniformization.Patching.LogBlowup
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.Patching.CenterProperties
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.Patching.CommonCenterRefinement
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.Patching.IdealNormBounds
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.Patching.CubePullbackIdeal
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.FieldOfDefinition
+noncomputable section
+namespace Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.CubeTowers
+universe u
+variable {k : Type u} [Field k] {vk : Valuation k NNReal} [Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield vk] [Desingularization.SemistableReduction.TerminalPresentations.PerfectBaseField k]
+theorem logTaylorCalculus_of_cubeProperties (L : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.AlgebraicLemmas vk) (FC : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.FamilyLemmas vk) (h1 : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.CubeProperties vk) (h2 : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.CubeHasLogCoordinates vk) (hQ : Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.CubePullbackIdeals vk) : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.LogTaylorCalculus vk :=
+  have T := Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.taylorMapComputesNorms_of_familyLemmas L FC
+  have D := Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.logOrderNumericalProperties_of_taylorMapComputesNorms L FC T
+  have Cf := Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.centerProperties_of_algebraicLemmas L
+  have Bp := Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.existsGaussPointOfBall L FC T D
+  have Lb := Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.CubeTowers.logBlowupProperties L FC T D Cf
+  ⟨T, D, Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.logOrderBoundedOnGoodLocus_of_familyLemmas L FC, Bp, Lb, Cf,
+    ⟨Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.exists_isLogRefinement_isPrincipalAtCenter_of_boundsIdealAt L D Cf Lb, Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.exists_stable_refinements_with_common_center L D Cf Lb, Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.boundsIdealAt_trans L D Cf Lb, Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.maxTaylorCoeffNorm_eq_and_supNormOnBall_eq_of_equivalentAt L D Cf Lb,
+      Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.boundsIdealAt_idealMul_idealAdd_idealPow L D Cf Bp h1 h2, Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.exists_normalizedTube_boundsIdealAt_iff_idealNorm_eq L D Cf Bp h1 h2, Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.isStableIdeal_unitIdeal_boundaryIdeal_mul_add_pow L D Cf Bp h1 h2,
+      Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.boundsIdealAt_pullbackIdeal_iff_of_isCube L D Cf Bp h1 h2 (Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.isAdmissibleIdeal_pullbackIdeal_of_isCube L h1 hQ)⟩⟩
+end Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.CubeTowers

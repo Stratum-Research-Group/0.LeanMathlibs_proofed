@@ -1,0 +1,41 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.LogLiftBalls.EtaleChartDistance
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.LogLiftBalls.NormalizedBlowupChartPowerSeries
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.JacobianNormBound
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.UntiltPropositions
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.LogLiftBalls.UntiltBallProperties
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.LogLiftBalls.GaussNormLaurent
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.ResidueClassAvoidance
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.LogLiftBalls.OpenBallLeadingTerms
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.LogLiftBalls.NormalizedBlowupChartLift
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.LogLiftBalls.PolyradiusRescaling
+import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularDescent.ChartMapSubstitution
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.RegularQuotient
+import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionOverPerfectFields.Basic
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.WittVector.Basic
+import Mathlib.Algebra.MonoidAlgebra.Defs
+import Mathlib.RingTheory.Localization.AtPrime.Basic
+import Mathlib.RingTheory.Ideal.Cotangent
+import Mathlib.Algebra.MvPolynomial.PDeriv
+import Mathlib.Algebra.MvPolynomial.Expand
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Desingularization.LogResolution.ResolutionOverIntegers.BlowupFlatBaseChange.JacobianCotangentIndependence
+import Mathlib
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.DerivationCriterionCharP
+import Mathlib.FieldTheory.Finite.Polynomial
+import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
+import Mathlib.RingTheory.Polynomial.Basic
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.RegularLocusOpen
+import Desingularization.LogResolution.ResolutionOverIntegers.BlowupFlatBaseChange.SmoothLocusRegularStalk
+namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints
+
+open Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance
+
+universe u
+
+variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
+  (V : PerfectCompleteValuation p O) (n : ℕ)
+
+theorem normalizedBlowupChartLiftsToQuotient : NormalizedBlowupChartLiftsToQuotient V n := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.normalizedBlowupChartLiftsToQuotient V n
+
+end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints

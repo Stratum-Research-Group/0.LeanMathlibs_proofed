@@ -1,0 +1,156 @@
+import Desingularization.SemistableReduction.PositiveCharacteristicResolution.LogBlowupsAndTaylorMaps
+import Desingularization.SemistableReduction.LocalDominatingModels.NormCalculusOfCubes
+import Desingularization.SemistableReduction.ImmediateRadicialExtensions.EmbeddedLocalUniformization
+import Desingularization.LogResolution.RegularSystemMonomials.EmbeddedResolutionFromModels
+import Desingularization.LogResolution.RegularSystemMonomials.EmbeddedResolutionOfModels
+import Desingularization.LogResolution.RegularSystemMonomials.EmbeddedResolutionOfSpaces
+import Desingularization.LogResolution.RegularSystemMonomials.SeparationOfCenters
+import Desingularization.LogResolution.RegularSystemMonomials.TransverseCutsForAllCenters
+import Desingularization.LogResolution.RegularSystemMonomials.OneCenterCut.TransverseCutsForOneCenter
+import Desingularization.LogResolution.RegularSystemMonomials.TransverseCutSteps.TransverseCutFromSteps
+import Desingularization.LogResolution.RegularSystemMonomials.TrivialFrames.TrivialFrameOfStage
+import Desingularization.LogResolution.RegularSystemMonomials.StageBlowups.StageNormalizedBlowup
+import Desingularization.LogResolution.RegularSystemMonomials.BlowupComposition.ClosedUnderComposition
+import Desingularization.LogResolution.RegularSystemMonomials.DilatationSpans
+import Desingularization.LogResolution.RegularSystemMonomials.TransverseCutsOfLocalBlowups
+import Desingularization.LogResolution.RegularSystemMonomials.TransverseCharts.LaurentMonomials
+import Desingularization.LogResolution.RegularSystemMonomials.FreenessOfLogChartNonUnits
+import Desingularization.LogResolution.RegularSystemMonomials.CenterIdealsOverPerfectFields
+import Desingularization.LogResolution.RegularSystemMonomials.DilatationCharts.LogChartOfDilatation
+import Desingularization.LogResolution.RegularSystemMonomials.LogChartOfPromotion
+import Desingularization.LogResolution.RegularSystemMonomials.LogChartOfUnramified
+import Desingularization.LogResolution.RegularSystemMonomials.InductiveTransversalization
+import Desingularization.LogResolution.RegularSystemMonomials.GluedTransversalization.GluedTransversalization
+import Desingularization.LogResolution.RegularSystemMonomials.ChartTransversalization
+import Desingularization.LogResolution.RegularSystemMonomials.LogCoordinateLifts
+import Desingularization.SemistableReduction.RegularSncBlowups.ResolutionByOneBlowupFromStableCharts
+import Desingularization.SemistableReduction.LocalRefinement.ResolutionOverPerfectFields
+import Desingularization.Statements
+import Desingularization.HironakaResolution.Schemes.IdealSheafDataSupplement
+import Desingularization.LogResolution.FunctionFieldModels.CotangentRankSupplement
+import Desingularization.LogResolution.NormalizedBlowupResolution.ChartIdealBoundsSupplement
+import Desingularization.SemistableReduction.ChartsOfValuations.LocalUniformizationReductionsSupplement
+import Desingularization.SemistableReduction.ChartsOfValuations.ProductChartsSupplement
+import Desingularization.SemistableReduction.ChartsOfValuations.RankTrdegHenselizationSupplement
+import Desingularization.SemistableReduction.ComponentBlowups.ComponentDecompositionSupplement
+import Desingularization.SemistableReduction.ComponentBlowups.ConductorSupplement
+import Desingularization.SemistableReduction.ComponentBlowups.NormalizationGeneratorsSupplement
+import Desingularization.SemistableReduction.ComponentBlowups.NormalizationIdealConditionsSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.BirationalModelPropertiesSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.BirationalModelSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.BlowupDominationSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.FunctionFieldModelSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.IntegrallyClosedStalkSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.NormalizationFiniteSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.NormalizationModelSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.NormalizationMorphismSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.NormalizeIntegralSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.NormalizedBlowupNormalizationSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.PrincipalBlowupDominationSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.ProjectiveModelSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.RealValuationCenterSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.RegularParametersSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.SectionsSubalgebraChartSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.SpecSubalgebraMorphismSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.StalkSubalgebraFractionFieldSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.StalkSubalgebraLocalRingSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.StalkSubalgebraSpecializationSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.ValuativeSeparatednessSupplement
+import Desingularization.SemistableReduction.LocalMonomialization.MonomializationReductionsSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.CloseUpSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.DvrNonunitRadicalSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.GoodLocusPropertiesSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.IdealSheafBasicsSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.LocallyGeneratedIdealsSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.LogChartLocalPropertiesSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.SncOfEtaleLogChartSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.StratumOrdersSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.ToricResolutionSupplement
+import Desingularization.SemistableReduction.LogChartAlgebra.ValuativeBlowupPropertiesSupplement
+import Desingularization.SemistableReduction.OrthonormalFrames.FramedDatumSupplement
+import Desingularization.SemistableReduction.PositiveCharacteristicResolution.LogChartsAndTaylorMapsSupplement
+import Desingularization.SemistableReduction.SeriesFamilies.GaussPointSeparationSupplement
+import Desingularization.StatementDefinitionsSupplement
+universe u
+
+open Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions in
+theorem Desingularization.LogResolution.RegularSystemMonomials.embeddedResolutionOfModel_of_charP (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p] (n : ℕ) :
+    _root_.Desingularization.LogResolution.RegularSystemMonomials.EmbeddedResolutionOfModel k n := by
+  have hP : Desingularization.SemistableReduction.AlgClosedValuedFields.HasPolynomialFamilyOfNotAbhyankar k :=
+    Desingularization.SemistableReduction.AlgClosedValuedFields.hasPolynomialFamilyOfNotAbhyankar_of_perfect k p
+  have hM : Desingularization.SemistableReduction.HasMonomialChartUniformizationOfTrdegLE k n :=
+    Desingularization.SemistableReduction.AlgClosedValuedFields.valuedFunctionFieldsTrdegLE_of_hasPolynomialFamily p hP n
+  have hE : Desingularization.SemistableReduction.Cubes.LocalRefinementUpToDim k n :=
+    Desingularization.SemistableReduction.LocalRefinement.ResolutionTheorems.localRefinementUpToDim
+      Desingularization.SemistableReduction.FormalFlows.exists_stableChart_adaptedToAxes_in_all_ambients k p n
+  have hB : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k := Desingularization.SemistableReduction.BirationalAlgebra.subalgebraSpectrumProperties k
+  have hV : Desingularization.SemistableReduction.BirationalAlgebra.NormalVarietyProperties k := Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalVarietyProperties k
+  have hI : Desingularization.SemistableReduction.BirationalAlgebra.CoherentIdealProperties k := Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.idealSheafAxioms k
+  have hIc : Desingularization.SemistableReduction.BirationalAlgebra.IntegralClosureProperties k := Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.integralClosureAxioms k
+  have hN2 : Desingularization.SemistableReduction.BirationalAlgebra.NormalizedBlowupProperties k := Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalizedBlowupProperties k
+  have hND : Desingularization.SemistableReduction.BirationalAlgebra.NormalizedBlowupChartDescription k := Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties.normalizedBlowupChartDescription k
+  have hNC : Desingularization.SemistableReduction.SingularLocusIdeals.NormalizedClosureProperties k := @Desingularization.SemistableReduction.SingularLocusIdeals.StableModels.normalizedClosureProperties k _ _
+  have hNF : Desingularization.SemistableReduction.BirationalAlgebra.NormalizationFinite k := @Desingularization.SemistableReduction.BirationalAlgebra.normalizationFinite k _ _
+  have hLG : Desingularization.SemistableReduction.SingularLocusIdeals.ChartBlowupGeneratesClosureIdeal k := @Desingularization.SemistableReduction.SingularLocusIdeals.chartBlowupGeneratesClosureIdeal k _ _
+  have hNP : Desingularization.SemistableReduction.SingularLocusIdeals.NormalizedBlowupChartEqAdjoinPow k := @Desingularization.SemistableReduction.SingularLocusIdeals.StableModels.normalizedBlowupChartEqAdjoinPow k _ _
+  have hBI : Desingularization.SemistableReduction.SingularLocusIdeals.BlowupIdentification k := @Desingularization.SemistableReduction.SingularLocusIdeals.StableModels.blowup_identification k _ _
+  have hDG : Desingularization.SemistableReduction.SingularLocusIdeals.ConormalGenOfDeltaPrincipal k := @Desingularization.SemistableReduction.SingularLocusIdeals.StableModels.conormalGenOfDeltaPrincipal k _ _
+  have hSF : Desingularization.SemistableReduction.SingularLocusIdeals.SncLogCoordProperties k := Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.sncLogCoordProperties k p n hM
+  have hCB : Desingularization.SemistableReduction.SingularLocusIdeals.ConsequencesOfCut k := Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.consequencesOfCut k p n hM
+  have hES : Desingularization.SemistableReduction.SingularLocusIdeals.ExistsStableSncModel k := Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.existsStableSncModel k p n hM
+  have hSO : Desingularization.SemistableReduction.GermFamilies.ResolutionHypotheses.IsStableUnderIdealOps k := Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.isStableUnderIdealOps k p n hM
+  have hRE : Desingularization.SemistableReduction.SingularLocusIdeals.ExistsRestrictionToClosure k := Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.existsRestrictionToClosure k p n hM
+  have hRT : Desingularization.SemistableReduction.SingularLocusIdeals.ResolutionFrameOfCutStratum k := Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.resolutionFrameOfCutStratum k p n hM
+  have hRS : Desingularization.SemistableReduction.SingularLocusIdeals.StableIdealsRestrictAndPullBack k := Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.stableIdealsRestrictAndPullBack k p n hM
+  have hDS : Desingularization.SemistableReduction.SingularLocusIdeals.DeltaIdealStableGeneratedByMinors k := Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.deltaIdealStableGeneratedByMinors k p n hM
+  have hSG : Desingularization.SemistableReduction.SingularLocusIdeals.RestrictionGoodNearLocus k := Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.restrictionGoodNearLocus k p n hM
+  have hSB : Desingularization.SemistableReduction.SingularLocusIdeals.StrictlyStableProperties k := Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.strictlyStableProperties k p n hM
+  have hMF : Desingularization.SemistableReduction.SingularLocusIdeals.MonomialIdealProperties k := Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.monomialIdealProperties k p n hM
+  have hLB : Desingularization.SemistableReduction.Cubes.LocalLogBlowupProperties k := Desingularization.SemistableReduction.Cubes.NormCalculus.lb
+    (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.normCalculus k p n hM)
+  have hTF : Desingularization.LogResolution.RegularSystemMonomials.TrivialFrameOfStage k :=
+    Desingularization.LogResolution.RegularSystemMonomials.trivialFrameOfStage k
+  have hSU : Desingularization.LogResolution.RegularSystemMonomials.StageNormalizedBlowup k :=
+    Desingularization.LogResolution.RegularSystemMonomials.stageNormalizedBlowup k
+  have hC : Desingularization.LogResolution.RegularSystemMonomials.NormalizedBlowupCompClosed k :=
+    Desingularization.LogResolution.RegularSystemMonomials.normalizedBlowupCompClosed k
+  have hTC : Desingularization.LogResolution.RegularSystemMonomials.ExistsLogChartOfTransverseCut k :=
+    Desingularization.LogResolution.RegularSystemMonomials.existsLogChartOfTransverseCut k
+  have hU : Desingularization.LogResolution.RegularSystemMonomials.IsLogChartOfUnramified k :=
+    Desingularization.LogResolution.RegularSystemMonomials.isLogChartOfUnramified k
+  have hCF : Desingularization.LogResolution.RegularSystemMonomials.FreeOfLogChartNonUnits k :=
+    Desingularization.LogResolution.RegularSystemMonomials.freeOfLogChartNonUnits k
+  have hPE : Desingularization.LogResolution.RegularSystemMonomials.CenterIdealEqSpanOfExtends k :=
+    Desingularization.LogResolution.RegularSystemMonomials.centerIdealEqSpanOfExtends_of_perfect k
+  have hSL : Desingularization.LogResolution.RegularSystemMonomials.LogCoordinatesLiftFromResidue k :=
+    Desingularization.LogResolution.RegularSystemMonomials.logCoordinatesLiftFromResidue_of_snc hSF
+  have hCS : Desingularization.LogResolution.RegularSystemMonomials.ChartTransversalization k :=
+    Desingularization.LogResolution.RegularSystemMonomials.chartTransversalization_of_localFacts
+    hB hNF hIc hLG hSL hNP hBI hDG hSF hCB
+  have hGS : Desingularization.LogResolution.RegularSystemMonomials.GluedTransversalization k :=
+    Desingularization.LogResolution.RegularSystemMonomials.gluedTransversalization_of_chartTransversalization
+    hB hIc hI hND hV hNC hCS
+  have hLS : Desingularization.LogResolution.RegularSystemMonomials.InductiveTransversalization k :=
+    Desingularization.LogResolution.RegularSystemMonomials.inductiveTransversalization_of_gluedTransversalization
+    hB hV hI hIc hN2 hSO hRE hRT hRS hDS hES hSG hGS hSB hCB hMF
+  have hO : Desingularization.LogResolution.RegularSystemMonomials.TransverseCutOneCenter k n :=
+    Desingularization.LogResolution.RegularSystemMonomials.transverseCutOneCenter_of_inductiveTransversalization
+    k n hE hTF hLS
+  have hA : Desingularization.LogResolution.RegularSystemMonomials.TransverseCutAllCenters k n :=
+    Desingularization.LogResolution.RegularSystemMonomials.transverseCutAllCenters_of_oneCenter k n hO hSU hC
+  have hD : Desingularization.LogResolution.RegularSystemMonomials.DilatationPreservesTransverseCut k :=
+    Desingularization.LogResolution.RegularSystemMonomials.dilatationPreservesTransverseCut_of_charts k hTC
+    (Desingularization.LogResolution.RegularSystemMonomials.isLogChartOfDilatation_of_unramified k hU)
+    (Desingularization.LogResolution.RegularSystemMonomials.isLogChartOfPromotion_of_unramified k hU) hCF hPE
+  have hTL : Desingularization.LogResolution.RegularSystemMonomials.TransverseCutOfLocalBlowup k :=
+    Desingularization.LogResolution.RegularSystemMonomials.transverseCutOfLocalBlowup_of_logChart k hTC hCF hPE
+  have hF : Desingularization.LogResolution.RegularSystemMonomials.NormalCrossingsTransverseCut k n :=
+    Desingularization.LogResolution.RegularSystemMonomials.normalCrossingsTransverseCut_of_steps k n hE hTF hSU hC
+    hD hTL hES hLB
+  exact Desingularization.LogResolution.RegularSystemMonomials.embeddedResolutionOfModel_of_space k n
+    (Desingularization.LogResolution.RegularSystemMonomials.embeddedResolutionOfSpace_of_allCenters k n
+      (Desingularization.LogResolution.RegularSystemMonomials.separateCenters_of_perfect k) hA hF hSU hC)
+
+theorem Desingularization.existsEmbeddedResolution : _root_.Desingularization.LogResolution.RegularSystemMonomials.EmbeddedResolution.ExistsEmbeddedResolution.{u} := by
+  exact Desingularization.LogResolution.RegularSystemMonomials.existsEmbeddedResolution_of_model
+    (fun k _ _ p _ _ n => Desingularization.LogResolution.RegularSystemMonomials.embeddedResolutionOfModel_of_charP k p n)

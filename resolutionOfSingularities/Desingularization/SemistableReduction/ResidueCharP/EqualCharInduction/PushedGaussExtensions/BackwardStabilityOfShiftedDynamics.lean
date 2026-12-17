@@ -1,0 +1,91 @@
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.ToricRefinementOfBallProperty
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.GaussBaseField
+import Desingularization.SemistableReduction.LevelModels.StableChartTheorem.FramedRing
+import Desingularization.SemistableReduction.LevelModels.StableChartTheorem.ChartLifting.EmbeddedLocalUniformizationDefs
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HahnSeriesFields.StartingFamily
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.ParameterFamilies
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.ProductChartReduction
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HahnSeriesFields.HahnFieldAlgClosed
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.GenericPushDynamics
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.SpecializationWithCharts
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.SpecializedChartOfUnitBall
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.UnitBallDomainOfPushMaps
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.BallPointsActionOfSpecialization
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.SpecializationOutsideFinite
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.StableToricRefinement
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.MonomialBoundsOfGenericIdentityPoint
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.StableToricRefinementOfProductChart
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.ToricHenselizationProperties
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.HenselianFunctionValuesInHenselization
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.HenselizationPointExtension
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.ProductChartsResidueCoordinates
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.StabilityOfGroundFields
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.ToricRefinementPoints
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HahnSeriesFields.Specialization
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HahnSeriesFields.NormPreservingSpecialization
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.PushMapsBallOfHenselianCommutation
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.BallPointsExtendAndPreserveNorms
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HahnSeriesFields.BoundaryParameterPreimage
+import Desingularization.SemistableReduction.LevelModels.StableChartTheorem.StableChartHahnComponents
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.FamilyPreservesBallNorms
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.GaussTuples.GenericSolutions
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HahnSeriesFields.InverseDynamicsIntoBall
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharAmbientFields.CharPOpenGround
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharInduction.HahnFields.StandingHypotheses
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharInduction.HahnFields.CorankInductionReduction
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharInduction.PushedGaussExtensions.BackwardStabilityOfAmbientField
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharInduction.PushedGaussExtensions.BackwardStabilityOfStandingHypotheses
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharInduction.PushedGaussExtensions.PushedFamily
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharInduction.PushedGaussExtensions.PushedFamilyOfCompatibleMap
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharInduction.PushedGaussExtensions.HahnInductionDefs
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharInduction.PushedGaussExtensions.GaussStartFamilyDefs
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharInduction.PushedGaussExtensions.TowerWithBound
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharInduction.PushedGaussExtensions.BackwardStabilityDefs
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharInduction.PushedGaussExtensions.PushedEmbeddingDefs
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharInduction.PushedGaussExtensions.EntireLetterThetaPush
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.StabilizingGaussExtensions
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharInduction.RadiusShifts.LargeCompleteAmbientField
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharInduction.RadiusShifts.EquivariantTranslationDefs
+universe u
+namespace Desingularization.SemistableReduction.EqualCharacteristicReduction.PushedFamily
+open Desingularization.SemistableReduction.TerminalPresentations
+open Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases
+open Desingularization.SemistableReduction.TerminalPresentations.AbsorbingWords
+open Desingularization.SemistableReduction.EqualCharacteristicReduction.EquivariantTranslation
+open Desingularization.SemistableReduction.TerminalPresentations.ValuationChartsAndHenselization
+open Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.InductionOnCorank
+open Desingularization.SemistableReduction.EqualCharacteristicReduction.PushedFamily.HahnFieldInduction
+namespace ShiftedDynamicsStability
+open Desingularization.SemistableReduction.TerminalPresentations
+open Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases
+
+theorem inverseDynamicsMapsIntoBall_of_largeCompleteAmbientField (hLargeCompleteAmbientField : Desingularization.SemistableReduction.EqualCharacteristicReduction.EquivariantTranslation.LargeCompleteAmbientField.{u}) : Desingularization.SemistableReduction.EqualCharacteristicReduction.PushedFamily.HahnFieldInduction.ForallTowerOverHahnField.{u} (fun X Y => BallDynamics.Specialization.PushMapsBall.InverseDynamicsMapsIntoBall (X := X) (Y := Y)) := by
+  intro kk _ _ gr _ κ _ _ _ _ p _ _ hrk hH K N a n FF nA ℓA X Y _ _
+  obtain ⟨hB, hcomp⟩ := hLargeCompleteAmbientField kk gr κ p hrk hH
+  haveI : IsAlgClosed (AbsorbingWords.RealHahnSeriesField κ) := hahnField_isAlgClosed κ
+  haveI := hcomp
+  haveI : IsAlgClosed gr.Eb := hB.ground.1
+  haveI : Desingularization.SemistableReduction.TerminalPresentations.PerfectBaseField gr.Eb := Desingularization.SemistableReduction.TerminalPresentations.PerfectBaseField.instPerfectBaseFieldOfIsAlgClosed gr.Eb
+  exact AbsorbingWords.inverseDynamicsMapsIntoBall_of_memHenselization (henselianFunctionValuesMemHenselization_of_isGround hB.ground)
+
+theorem familyPreservesBallNorms_of_largeCompleteAmbientField (hLargeCompleteAmbientField : Desingularization.SemistableReduction.EqualCharacteristicReduction.EquivariantTranslation.LargeCompleteAmbientField.{u}) : Desingularization.SemistableReduction.EqualCharacteristicReduction.PushedFamily.HahnFieldInduction.ForallTowerOverHahnField.{u} (fun X Y => BallNormStability.FamilyPreservesBallNorms (X := X) (Y := Y)) := by
+  intro kk _ _ gr _ κ _ _ _ _ p _ _ hrk hH K N a n FF nA ℓA X Y _ _
+  obtain ⟨hB, hcomp⟩ := hLargeCompleteAmbientField kk gr κ p hrk hH
+  haveI : IsAlgClosed (AbsorbingWords.RealHahnSeriesField κ) := hahnField_isAlgClosed κ
+  haveI := hcomp
+  haveI : IsAlgClosed gr.Eb := hB.ground.1
+  haveI : Desingularization.SemistableReduction.TerminalPresentations.PerfectBaseField gr.Eb := Desingularization.SemistableReduction.TerminalPresentations.PerfectBaseField.instPerfectBaseFieldOfIsAlgClosed gr.Eb
+  have hw := hB.ground
+  exact BallNormStability.familyPreservesBallNorms_of_genericSolutionsCorrespond (existsProductChart hw) (ChartHenselizationProperties.chartHenselizationIsLocalIdempotent hw)
+    (BallNormStability.parametersMemHenselization_of_genericAtIdentityPoint (ChartHenselizationProperties.chartHenselizationIsLocalIdempotent hw) BallNormStability.isGenericParameter_identityPoint) (chartPointsExtendToHenselization_of_isGround hw) (henselianFunctionValuesMemHenselization_of_isGround hw)
+    BallNormStability.FamilyConjugation.AdditiveSystemSolutions.genericSolutionsCorrespond
+
+theorem backwardStability_of_shiftedDynamics (hLargeCompleteAmbientField : Desingularization.SemistableReduction.EqualCharacteristicReduction.EquivariantTranslation.LargeCompleteAmbientField.{u}) (hTowerInverse : Desingularization.SemistableReduction.EqualCharacteristicReduction.PushedFamily.HahnFieldInduction.ForallTowerOverHahnField.{u} (fun X _ => BallDynamics.InverseAfterExtensionEq (X := X)))
+    (hRes : Desingularization.SemistableReduction.EqualCharacteristicReduction.PushedFamily.HahnFieldInduction.ForallTowerOverHahnField.{u} (fun X Y => BallDynamics.Specialization.PushedChart.ResidueTrdegAttainedAtCenter (X := X) (Y := Y)))
+    (hC2 : Desingularization.SemistableReduction.EqualCharacteristicReduction.PushedFamily.HahnFieldInduction.ForallTowerOverHahnField.{u} (fun X Y => BallDynamics.ExistsMonomialChartOverGaussExtension (X := X) (Y := Y)))
+    (hB : Desingularization.SemistableReduction.EqualCharacteristicReduction.PushedFamily.HahnFieldInduction.ForallTowerOverHahnField.{u} (fun X Y => BallDynamics.Specialization.PushMapsBall.ShiftedDynamicsMapsInto (X := X) (Y := Y)))
+    (hB' : Desingularization.SemistableReduction.EqualCharacteristicReduction.PushedFamily.HahnFieldInduction.ForallTowerOverHahnField.{u} (fun X Y => BallDynamics.Specialization.PushMapsBall.ShiftedDynamicsMapsOnto (X := X) (Y := Y))) : Desingularization.SemistableReduction.EqualCharacteristicReduction.PushedFamily.BackwardStability.{u} :=
+  Desingularization.SemistableReduction.EqualCharacteristicReduction.PushedFamily.BackwardStability.TowerDescent.backwardStability_of_inverseDynamics_of_ballNorms hLargeCompleteAmbientField hTowerInverse hRes hC2 (inverseDynamicsMapsIntoBall_of_largeCompleteAmbientField hLargeCompleteAmbientField) hB hB' (familyPreservesBallNorms_of_largeCompleteAmbientField hLargeCompleteAmbientField)
+
+end ShiftedDynamicsStability
+end Desingularization.SemistableReduction.EqualCharacteristicReduction.PushedFamily

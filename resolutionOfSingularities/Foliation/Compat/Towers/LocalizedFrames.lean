@@ -1,0 +1,15 @@
+import Foliation.Compat.Resolution.PerfectBaseField
+import Foliation.Compat.Torification.Torification
+import Foliation.Compat.Patching.LogBlowupHypotheses
+import Foliation.Compat.Patching.PointwiseModelSystem
+import Desingularization.SemistableReduction.LocalDominatingModels.LocalizedFrames
+import Batteries.Tactic.Alias
+import Desingularization.SemistableReduction.LocalDominatingModels.LocalDominatingModels
+import Desingularization.SemistableReduction.LocalDominatingModels.PointwiseOrderReduction
+
+set_option autoImplicit false
+noncomputable section
+
+attribute [instance] Desingularization.SemistableReduction.Cubes.LocalizedFrame.instField Desingularization.SemistableReduction.Cubes.LocalizedFrame.instAlgebra
+
+end

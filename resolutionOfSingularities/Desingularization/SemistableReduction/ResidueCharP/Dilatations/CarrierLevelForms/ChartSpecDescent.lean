@@ -1,0 +1,21 @@
+import Desingularization.SemistableReduction.ResidueCharP.Dilatations.CarrierLevelForms.EtaleLogChartLevelForm
+import Desingularization.SemistableReduction.ResidueCharP.Dilatations.CarrierLevelForms.FiniteLogChartCover
+import Desingularization.SemistableReduction.ResidueCharP.ChartFormDescent.RegularSemistableLocalRings.ChartSpecDescent
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.IntegerSplitting.AdjoinForm
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.IntegerSplitting.LocalizationForm
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.IntegerSplitting.LyingOver
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.FieldFormsDirected
+namespace Desingularization.SemistableReduction.LevelIdeals
+universe u
+
+theorem chartSpecDescends : ChartSpecDescends.{u} :=
+  chartSpecDescends_of_adjoin_of_localization FormsOverSubfield.adjoinHasFormOverSubfield FormsOverSubfield.formOfLocalizationEqOverSubfield FormsOverSubfield.existsPrimeLyingOverOverSubfield
+
+theorem levelFormLogChartedOfLogChartCover {kk : Type u} [Field kk] (g : RankOneBase kk) : LevelFormLogChartedOfLogChartCover g :=
+  levelFormLogChartedOfCover_of_etaleLogChart g (levelFormOfEtaleLogChartIsLogChart_of_chartSpecDescends chartSpecDescends g)
+
+theorem levelFormLogChartedOfGoodCharts_of_logChartNearGoodPoint {kk : Type u} [Field kk] (g : RankOneBase kk)
+    (hGC : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.LogCharts.LogChartNearGoodPoint g.vE) : LevelFormLogChartedOfGoodCharts g :=
+  levelFormLogChartedOfGoodCharts_of_cover fieldFormsDirected g (levelFormLogChartedOfLogChartCover g) (logChartCoverOfGoodCharts_of_logChartNearGoodPoint g hGC)
+
+end Desingularization.SemistableReduction.LevelIdeals

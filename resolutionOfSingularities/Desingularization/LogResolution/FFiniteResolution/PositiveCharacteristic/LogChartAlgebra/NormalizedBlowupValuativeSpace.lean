@@ -1,0 +1,77 @@
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
+import Desingularization.LocalUniformization.PerfectBaseField
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.SubalgebraSpecPropertiesHold
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.GradedChartLocalization
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.VarietyProperties
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.NormalizationFinite
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.NormalizationTorusInvariant
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.IdealSheaf
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.IntegralClosureIdeal
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.IntegralClosureInvariance
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.ValuativeCriterion
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.KrullProperty
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.NormalizedBlowup
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.NormalizedBlowupUniversalProperty
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.ClosureExtension
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.NormalizedBlowupComposition
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.ValuativePointProperties
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.ModelProperties
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.NormDeterminesIntegralClosure
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.IdealNormsSeparateTube
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.ChartTubeCompactness
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.ValuativeSpaceTopology
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.GradedSurjectionTrdeg
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.NormalizedBlowupCompStability
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalPrincipalization.NormalizedBlowupVariety
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.PowerSeriesHomExtension
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.PreservationProperties
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.StructuralProperties
+
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates
+
+universe u
+
+variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
+
+theorem subalgebraSpecProperties : SubalgebraSpecProperties k := subalgebraSpec_properties k
+
+theorem gradedSubalgebraProperties : GradedSubalgebraProperties k := homogeneousDecomposition_of_spec k (subalgebraSpecProperties k)
+
+theorem varietyProperties : VarietyProperties k := varietyProperties_of_subalgebraSpecProperties k (subalgebraSpecProperties k) (gradedSubalgebraProperties k)
+
+theorem normalizationFinite : NormalizationFinite k := normalizationFinite_of_fFiniteCharPos k
+
+theorem idealSheafProperties : IdealSheafProperties k := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.idealSheafProperties (subalgebraSpecProperties k) (gradedSubalgebraProperties k) (varietyProperties k)
+
+theorem integralClosureProperties : IntegralClosureProperties k := integralClosureIdeal_properties_of_spec k (subalgebraSpecProperties k)
+
+theorem valuativeCriterion : ValuativeCriterion k := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.valuativeCriterion k (subalgebraSpecProperties k) (integralClosureProperties k)
+
+theorem krullProperty : KrullProperty k := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.krullProperty k (subalgebraSpecProperties k)
+
+theorem preservationProperties : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PreservationProperties k :=
+  Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.preservationProperties k (subalgebraSpecProperties k) (krullProperty k) (integralClosureProperties k) (normalizationFinite k)
+    (Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PowerSeriesMaps.powerSeriesMapProperties k) (Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PowerSeriesMaps.powerSeriesHomExtensionLaws k)
+
+theorem normalizationInvariant : NormalizationInvariant k := normalizationInvariant_of_normalizationFinite k (normalizationFinite k) (preservationProperties k)
+
+theorem normalizedBlowupProperties : NormalizedBlowupProperties k := normalizedBlowupProperties_of_normalization k (subalgebraSpecProperties k) (gradedSubalgebraProperties k) (idealSheafProperties k) (normalizationFinite k) (normalizationInvariant k)
+
+theorem integralClosurePreservesInvariance : IntegralClosurePreservesInvariance k := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.integralClosurePreservesInvariance k (subalgebraSpecProperties k) (gradedSubalgebraProperties k) (idealSheafProperties k) (normalizedBlowupProperties k)
+
+theorem valuativePointProperties : ValuativePointProperties k := valuativePointProperties_of_integralClosureProperties k (integralClosureProperties k)
+
+theorem normalizedBlowupUniversalProperties : NormalizedBlowupUniversalProperties k := normalizedBlowupUniversalProperties_of_valuativePoint k (subalgebraSpecProperties k) (varietyProperties k) (idealSheafProperties k) (integralClosureProperties k) (normalizedBlowupProperties k) (valuativePointProperties k)
+
+theorem closureExtensionOfIdeal : ClosureExtensionOfIdeal k := closureExtensionOfIdeal_of_gradedSubalgebraProperties k (subalgebraSpecProperties k) (gradedSubalgebraProperties k) (varietyProperties k)
+
+theorem normalizedBlowupCompEqBlowupMul : NormalizedBlowupCompEqBlowupMul k :=
+  normalizedBlowupCompEqBlowupMul_of_integralClosureProperties k (subalgebraSpecProperties k) (varietyProperties k) (idealSheafProperties k) (integralClosureProperties k) (normalizedBlowupProperties k) (normalizedBlowupUniversalProperties k) (closureExtensionOfIdeal k)
+
+theorem modelProperties : ModelProperties k :=
+  modelProperties_of_normalizedBlowupProperties k (subalgebraSpecProperties k) (varietyProperties k) (idealSheafProperties k) (integralClosureProperties k) (integralClosurePreservesInvariance k) (valuativeCriterion k) (normalizedBlowupProperties k) (normalizedBlowupUniversalProperties k)
+    (valuativePointProperties k) (closureExtensionOfIdeal k) (normalizedBlowupCompEqBlowupMul k)
+
+theorem normalizedBlowupIsVariety : NormalizedBlowupIsVariety k := (normalizedBlowupUniversalProperties k).normalizedBlowupVariety
+
+end Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.StructuralProperties

@@ -8,6 +8,7 @@
   * [`formal-math/`](formal-math/) — Machine-checked Lean 4 formalizations from `anthropics/formal-math` (Apache-2.0; original copyright & `NOTICE` preserved in each project).
   * [`ExoticFourSphere/`](ExoticFourSphere/) — Levent Alpöge / Claude disproof of the smooth 4D Poincaré conjecture (`leanprover/lean4:v4.33.1`, `15,127` jobs).
   * [`openai-math/`](openai-math/) — Machine-checked Lean 4 formalizations from `openai/math` (Apache-2.0; original copyright & `LICENSE` preserved).
+  * [`resolutionOfSingularities/`](resolutionOfSingularities/) — Resolution of singularities and semistable reduction in positive, mixed, and zero characteristic (`riccardobrasca/resolutionOfSingularities`, `leanprover/lean4:v4.37.0-rc1`, `73,597` jobs + `FormalConjecturesResolution.lean`).
 
 ---
 
@@ -276,4 +277,10 @@ All headline theorems depend solely on Lean's standard axioms (`propext`, `Class
 
 ### 3. [`ExoticFourSphere/`](ExoticFourSphere/) (Full `lake build` Passed — `15,127` Jobs, `leanprover/lean4:v4.33.1`)
 Machine-checked Lean 4 counterexample to the smooth four-dimensional Poincaré conjecture (`manolesc/ExoticFourSphere`, produced by Levent Alpöge / Claude using $SU(2) \times SU(2) \times U(1) \times U(1)$ monopole invariants across **6,421** `.lean` modules; full `15,127`-job `lake build` verified locally with exit code `0`).
+
+---
+
+### 4. [`resolutionOfSingularities/`](resolutionOfSingularities/) (All 10 Targets + Axiom Verification Passed — `73,597` Jobs, `leanprover/lean4:v4.37.0-rc1`)
+Machine-checked Lean 4 proofs of resolution of singularities and semistable reduction in positive, mixed ($\mathrm{Spec}\,\mathbb{Z}$), and zero characteristic (`riccardobrasca/resolutionOfSingularities` @ `31c5631b`, **38,417** `.lean` modules). All 9 default Lake targets (`Desingularization`, `LargeCharacteristic`, `Together`, `WeakFactorizationAndEmbedded`, `WeakFactorisation`, `FunctorialOverPerfectFields`, `FunctorialOverIntegers`, `Foliation`, `ResolutionCharZero`) plus `ResolutionComparator` and `lake env lean Verification/FormalConjecturesResolution.lean` passed locally with exit code `0`, confirming `'FormalConjecturesResolution.resolution_of_singularities' depends on axioms: [propext, Classical.choice, Quot.sound]`.
+
 

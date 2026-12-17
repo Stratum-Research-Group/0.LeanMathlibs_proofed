@@ -1,0 +1,19 @@
+import Foliation.Curves.GaloisCharts.CurvesReductionFromLocalStatements
+import Foliation.Curves.GaloisCharts.ReductionToSmooth
+import Foliation.Curves.GaloisCharts.ZariskiModelOfProperScheme
+import Foliation.Curves.GaloisCharts.LcLocusOfLogCanonicalStalk
+import Foliation.Curves.GaloisCharts.SchemeOfCompleteModel
+
+universe u
+
+namespace Foliation.Curves.GaloisCharts
+
+theorem foliationByCurvesReduction_of_existsLogCanonicalModification_existsLogCanonicalOrbifoldChartModel_existsSchemeOfCompleteModel (h3 : ExistsLogCanonicalOrbifoldChartModel.{u}) (h4 : ExistsSchemeOfCompleteModel.{u}) :
+    Statement.CompleteModels.ExistsLogCanonicalModification.{u} → Statement.FoliationByCurvesReduction.{u} :=
+  foliationByCurvesReduction_of_existsLogCanonicalModification_of_localStatements reductionToSmoothSuffices exists_isCompleteModel_localRings_eq_stalks_of_isProper inLogCanonicalLocus_stalk_of_foliationLogCanonicalAt h3 h4
+
+theorem foliationByCurvesReduction_of_existsLogCanonicalModification_existsLogCanonicalOrbifoldChartModel (h3 : ExistsLogCanonicalOrbifoldChartModel.{u}) :
+    Statement.CompleteModels.ExistsLogCanonicalModification.{u} → Statement.FoliationByCurvesReduction.{u} :=
+  foliationByCurvesReduction_of_existsLogCanonicalModification_existsLogCanonicalOrbifoldChartModel_existsSchemeOfCompleteModel h3 existsSchemeOfCompleteModel
+
+end Foliation.Curves.GaloisCharts

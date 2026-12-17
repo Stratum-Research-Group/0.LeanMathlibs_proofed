@@ -1,0 +1,20 @@
+import Desingularization.SemistableReduction.ValuedFields.SemistableModel.InfinitePerfectField
+import Desingularization.SemistableReduction.ValuedFields.DimensionThreeDescent.DivisionEndomorphismRing
+import Desingularization.SemistableReduction.ValuedFields.DimensionThreeDescent.EndomorphismAlgebra
+import Desingularization.SemistableReduction.ValuedFields.ClosedLoci.DenseHull
+import Desingularization.SemistableReduction.ValuedFields.ClosedLoci.ClopenFiniteLocus
+import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.StrongSemistableReduction
+import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.RingHomExistence
+import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.NewtonLift
+import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.IntegralBasis
+import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.LatticeFiniteGeneration
+import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.LinearCompactness
+open Desingularization.SemistableReduction.RegularModels.AdditiveCurves
+
+universe u
+namespace Desingularization.SemistableReduction.RegularModels.AdditiveNormalForm
+variable (p : ℕ) [Fact p.Prime]
+
+theorem isUnramified : IsUnramified.{u} p := isUnramified_of_residue_separable (HullDynamics.ClosedFiniteLocus.isClosed_stabilizer p) pullbackProperties_of_prime
+
+end Desingularization.SemistableReduction.RegularModels.AdditiveNormalForm

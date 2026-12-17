@@ -1,0 +1,78 @@
+import Desingularization.CommutativeAlgebra.NonzeroBoxPoint
+import Desingularization.CommutativeAlgebra.Saturation
+import Desingularization.CommutativeAlgebra.StarSubdivisionIndex
+import Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.FrobeniusSurjectiveModP
+import Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.BaseChangeCharZero
+import Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.BoundaryPointsFromRegularity
+import Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.KrullDimensionFormula
+import Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.MonomialStructureTransfer
+import Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.RegularQuotientOfEtale
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.AwayCharts
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.AwayIntegrality
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.BlowupModelAxioms
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.BlowupModelBasic
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ChartAxioms
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ChartAxiomsOfNoetherian
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.IdealSheafAxioms
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.IntegralElementsInLocalization
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.LocalSeminorm
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.LocalizationAtPoint
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.LocallyGeneratedIdeals
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.LogBlowupSequences
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.LogSettingStrata
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.MonomialIdeals
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.NormalVarieties
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.NormalizedBlowupCharts
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.NormalizedBlowupIsVariety
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.OrderLatticeIndex
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ProductAffineLine
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.RationalPowerIdeals
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.RegularityOfSncCharts
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.StarIdeal
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.StarShape
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricBoundary.QuotientIsDomain
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricBoundary.ToricChartLayerLogChart
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricBoundary.ToricChartProperties
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricBoundary.ToricChartPropertiesSupplement
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricExtension
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricExtensionConditions
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricExtensionGrading
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricExtensionNormalization
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToroidalChart
+import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.TrivialNormalizedBlowup
+import Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.CubeTower
+import Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.DivisibleLocusDefs
+import Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.NormSphereGermDefs
+import Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.UnitBall
+import Desingularization.LogResolution.ResolutionOverIntegers.TorusQuotients.StableIdealEquivariance
+import Desingularization.LogResolution.ResolutionOverIntegers.TorusQuotients.TorusQuotientDescent
+import Mathlib
+namespace Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.MixedCharacteristicBase.MixedCharacteristicBase
+section
+open Set
+universe u
+
+variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] [IsDiscreteValuationRing Λ] [CharZero Λ]
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.MixedCharacteristicBase.unramifiedPerfectResidueAtPrimes_of_mixedCharacteristic {p : ℕ} (hBase : _root_.Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.IrreducibleAndFrobeniusSurjectiveModP Λ p) (hpp : p.Prime) : _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.ToroidalChartNeighborhood.UnramifiedPerfectResidueAtPrimes Λ := by
+  intro q hq hqu
+  have hpu : ¬ IsUnit (p : Λ) := hBase.1.not_isUnit
+  have hqp : q = p := by
+    by_contra h
+    have hcop : Nat.Coprime q p := (Nat.coprime_primes hq hpp).2 h
+    have hc : IsCoprime ((q : ℤ) : Λ) ((p : ℤ) : Λ) :=
+      (Nat.isCoprime_iff_coprime.2 hcop).map (Int.castRingHom Λ)
+    simp only [Int.cast_natCast] at hc
+    obtain ⟨a, b, hab⟩ := hc
+    have hu : IsUnit (a * (q : Λ) + b * (p : Λ)) := by rw [hab]; exact isUnit_one
+    rcases IsLocalRing.isUnit_or_isUnit_of_isUnit_add hu with h1 | h1
+    · exact hqu (isUnit_of_mul_isUnit_right h1)
+    · exact hpu (isUnit_of_mul_isUnit_right h1)
+  subst hqp
+  refine ⟨PrincipalIdealRing.isMaximal_of_irreducible hBase.1, fun m _ hpm a => ?_⟩
+  obtain ⟨y, c, hc⟩ := hBase.2 a
+  exact ⟨y, by rw [hc]; exact m.mul_mem_right c hpm⟩
+
+end
+
+end Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.MixedCharacteristicBase.MixedCharacteristicBase

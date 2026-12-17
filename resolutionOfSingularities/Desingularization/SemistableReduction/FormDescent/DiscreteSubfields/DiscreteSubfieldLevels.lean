@@ -1,0 +1,16 @@
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.DiscreteSubfieldLevels
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharacteristic.ValuedFieldFoundations
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharacteristic.DiscreteLevelProperties
+import Desingularization.SemistableReduction.ResidueCharP.EqualCharacteristic.NormalizationAtForms.LevelPropertiesDiscrete
+import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.GroundResidueMap
+import Mathlib
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.FunctionFieldForms
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.DimensionFormula.JacobianParametersOverIntegers
+universe u
+
+namespace Desingularization.SemistableReduction.LevelIdeals.ResidueCharP
+
+theorem rankOneBase_levelPropertiesOfDiscrete (kk : Type u) [Field kk] [IsAlgClosed kk] (g : RankOneBase kk) (hR : Desingularization.SemistableReduction.LevelSubrings.NormalizationIsFG g.vE) : LevelPropertiesOfDiscrete g :=
+  levelProperties_hold_of_discrete kk g hR
+
+end Desingularization.SemistableReduction.LevelIdeals.ResidueCharP

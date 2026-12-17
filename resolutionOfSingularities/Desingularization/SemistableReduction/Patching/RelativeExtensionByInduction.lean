@@ -1,0 +1,5 @@
+import Desingularization.SemistableReduction.Patching.WeakRelativeExtensionInduction
+import Desingularization.SemistableReduction.Patching.CubeFilling
+namespace Desingularization.SemistableReduction.GermFamilies.GermFamily
+theorem weakRelativeExtensionOfInduction (Ω : GermFamily) : Ω.WeakRelativeExtensionOfInduction := weakRelativeExtensionOfInduction_of_fillsCube Ω fun X D => Desingularization.Patching.PointwiseModelSystem.fillsCube_of_rationalRankLE (Ω.G X) D
+end Desingularization.SemistableReduction.GermFamilies.GermFamily

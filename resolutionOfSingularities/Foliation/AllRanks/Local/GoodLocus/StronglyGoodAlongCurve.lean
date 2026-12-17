@@ -1,0 +1,17 @@
+import Mathlib
+import Foliation.AllRanks.Local.GoodLocus.StronglyGoodAlongCurveReduction
+import Foliation.AllRanks.Local.GoodLocus.FormalWitnessExists
+import Foliation.AllRanks.Local.GoodLocus.FormalModelAlongArc
+import Foliation.AllRanks.Local.GoodLocus.FormalArcNilpotentNormalPart
+import Foliation.AllRanks.Local.GoodLocus.ArcThroughPoint
+
+universe u
+
+namespace Foliation.AllRanks.Local.GoodLocus
+
+theorem isStronglyGood_curveGenericPoint_of_existsArcAlongCurve (hA : ExistsArcAlongCurve.{u}) : StronglyGoodAlongCurves.{u} :=
+  isStronglyGood_curveGenericPoint_of_arcReduction hA existsFormalModelAlongArc nonStronglyGoodHasFormalWitness not_nilpotent_normalLinearPart_of_isStronglyGood
+
+theorem isStronglyGood_curveGenericPoint_of_isStronglyGood_closedPoint : StronglyGoodAlongCurves.{u} := isStronglyGood_curveGenericPoint_of_existsArcAlongCurve existsArcAlongCurve
+
+end Foliation.AllRanks.Local.GoodLocus

@@ -1,0 +1,14 @@
+import Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.IntegralityUnderBaseChange
+import Desingularization.FunctorialResolution.IntegralClosureSmoothBaseChange
+import Desingularization.FunctorialResolution.NormalizationBaseChange.NormalizationUnderSmoothBaseChange
+import Desingularization.StatementDefinitionsSupplement
+universe u
+
+namespace Desingularization.FunctorialResolution.GroupoidSmoothness.Rees
+
+theorem rees_baseChange_smooth : Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ReesCommutesWithBaseChange.{u} := by
+  exact rees_baseChange_of_normality
+    Desingularization.FunctorialResolution.integral_closure_ideal_smooth_base_change
+    Desingularization.FunctorialResolution.NormalizationBaseChange.normalization_smooth_base_change
+
+end Desingularization.FunctorialResolution.GroupoidSmoothness.Rees

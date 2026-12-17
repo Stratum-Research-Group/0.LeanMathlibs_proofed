@@ -1,0 +1,21 @@
+import Desingularization.SemistableReduction.ValuedFields.PosCharLocalUniformization.EtaleChartCenter.PrestandardChart
+import Desingularization.SemistableReduction.ValuedFields.PosCharLocalUniformization.EtaleChartCenter.ChartMinpoly
+import Desingularization.SemistableReduction.ValuedFields.PosCharLocalUniformization.EtaleChartCenter.EtaleChart
+import Desingularization.SemistableReduction.ValuedFields.PosCharLocalUniformization.EtaleChartCenter.ChartInjectivity
+import Desingularization.SemistableReduction.ValuedFields.PosCharLocalUniformization.GaussValuationCharts.IntegrallyClosedChart
+import Desingularization.SemistableReduction.ValuedFields.PosCharLocalUniformization.AbhyankarInequality.CompletionInequality
+import Desingularization.SemistableReduction.ValuedFields.PosCharLocalUniformization.EtaleSemistableChart
+import Desingularization.SemistableReduction.ValuedFields.PosCharLocalUniformization.AbhyankarInequality.CompleteAmbientField
+import Desingularization.SemistableReduction.ValuedFields.PosCharLocalUniformization.AbhyankarInequality.TransportAlongEquiv
+open scoped NNReal
+
+universe u
+namespace Desingularization.SemistableReduction.RegularModels.PositiveCharacteristic.EtaleSemistableChart
+open Desingularization.SemistableReduction.RegularModels Desingularization.SemistableReduction.RegularModels.LocalUniformization Desingularization.SemistableReduction.RegularModels.PositiveCharacteristic.SemistableChartLocalUniformization
+
+theorem exists_chart_of_algebraicIndependent {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
+    (hI : MonomialChartGaussValuation.IsChartIndependent k Ω w) : HasSemistableChart k Ω w :=
+  exists_isEtaleSemistableChart_of_hasLocalUniformization (chart_isPrestandard k Ω w) (MonomialChartGaussValuation.isIntegrallyClosed_chart hI) (minpoly_chart k Ω w)
+    (fun K S => injOn_of_algebraicIndependent S (hI K S)) (isEtale_chart k Ω w)
+
+end Desingularization.SemistableReduction.RegularModels.PositiveCharacteristic.EtaleSemistableChart

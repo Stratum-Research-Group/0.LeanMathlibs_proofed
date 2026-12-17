@@ -1,0 +1,19 @@
+import Desingularization.FunctorialResolution.RegularityAndDifferentials.FreeDifferentials
+import Desingularization.FunctorialResolution.DifferentialsUnderSmoothMaps
+import Desingularization.FunctorialResolution.RegularityUnderSmoothMaps
+import Desingularization.FunctorialResolution.OpennessOfRegularLocus.FiniteTypeAlgebras
+import Desingularization.LogResolution.FunctionFieldModels.CotangentRankSupplement
+import Desingularization.LogResolution.PresentationChains.PresentationFamiliesSupplement
+import Desingularization.StatementDefinitionsSupplement
+universe u
+
+namespace Desingularization.FunctorialResolution
+
+theorem regular_iff_regular_under_smooth : Desingularization.FunctorialResolution.Ingredients.RegularIffRegularUnderSmooth.{u} := by
+  exact regular_iff_under_smooth_of_differentials
+    RegularityAndDifferentials.regular_iff_free_differentials free_differentials_smooth_ascent
+
+theorem regularLocus_isOpen : Desingularization.FunctorialResolution.Ingredients.RegularLocusOpen.{u} := by
+  exact OpennessOfRegularLocus.regularLocus_isOpen_of_differentials RegularityAndDifferentials.regular_iff_free_differentials
+
+end Desingularization.FunctorialResolution

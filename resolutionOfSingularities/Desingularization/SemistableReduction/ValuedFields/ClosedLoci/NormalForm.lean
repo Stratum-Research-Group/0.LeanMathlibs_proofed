@@ -1,0 +1,84 @@
+import Desingularization.SemistableReduction.ValuedFields.ClosedLoci.Signature
+open MvPowerSeries Desingularization.SemistableReduction.RegularModels.AdditiveCurves Desingularization.SemistableReduction.RegularModels.AdditiveCurves.GlobalFrames Desingularization.SemistableReduction.RegularModels.AdditiveCurves.SeriesComposition Polynomial
+
+universe u
+namespace Desingularization.SemistableReduction.RegularModels.HullDynamics.DifferenceSignature
+
+section
+variable {Kb : Type u} [NormedField Kb]
+
+noncomputable abbrev normalForm (Kc : Subfield Kb) (h : ∃ x ∈ Kc, 1 < ‖x‖) : NontriviallyNormedField Kc where
+  __ := SubfieldClass.toNormedField Kc
+  non_trivial := by obtain ⟨x, hx, h1⟩ := h; exact ⟨⟨x, hx⟩, h1⟩
+
+instance instContinuousSMul (Kc : Subfield Kb) : ContinuousSMul Kc Kb :=
+  ⟨(continuous_subtype_val.comp continuous_fst).mul continuous_snd⟩
+
+theorem isClosed_finiteDimensional [CompleteSpace Kb] (Kc : Subfield Kb) (hc : IsClosed (Kc : Set Kb))
+    (h : ∃ x ∈ Kc, 1 < ‖x‖) (W : Submodule Kc Kb) [FiniteDimensional Kc W] :
+    IsClosed (W : Set Kb) := by
+  refine @Submodule.closed_of_finiteDimensional Kc Kb (normalForm Kc h) ?_ _ _ _ _ _ _ W ?_
+  · letI := normalForm Kc h
+    have hi : Isometry (Subtype.val : Kc → Kb) := Isometry.of_dist_eq fun x y => rfl
+    rw [completeSpace_iff_isComplete_range hi.isUniformInducing]
+    rw [Subtype.range_coe]
+    exact hc.isComplete
+  · assumption
+
+theorem isClosed_adjoint [CompleteSpace Kb] (Kc : Subfield Kb) (hc : IsClosed (Kc : Set Kb))
+    (h : ∃ x ∈ Kc, 1 < ‖x‖) {θ : Kb} (hθ : _root_.IsIntegral Kc θ) :
+    IsClosed ((IntermediateField.adjoin Kc {θ}).toSubfield : Set Kb) := by
+  haveI : FiniteDimensional Kc (IntermediateField.adjoin Kc {θ}) :=
+    IntermediateField.adjoin.finiteDimensional hθ
+  haveI : FiniteDimensional Kc (IntermediateField.adjoin Kc {θ}).toSubalgebra.toSubmodule := this
+  exact isClosed_finiteDimensional Kc hc h (IntermediateField.adjoin Kc {θ}).toSubalgebra.toSubmodule
+
+end
+
+variable {p : ℕ} [hp : Fact p.Prime] {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
+  [CharP P p] {G : GlobalFrame p j P}
+
+section
+variable {W : Fin j → series j P} {σ : G.E →+* G.E}
+
+lemma isClosed_range (hσ : Signature G W σ) : IsClosed (σ.fieldRange : Set G.E) := by
+  rw [RingHom.coe_fieldRange]
+  exact (AddMonoidHomClass.isometry_of_norm σ hσ.1).isUniformInducing.isComplete_range.isClosed
+
+lemma large_mem_range (hσ : Signature G W σ) (hon : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r) :
+    ∃ x ∈ σ.fieldRange, 1 < ‖x‖ := by
+  obtain ⟨l, hl⟩ := hon 2 (by norm_num)
+  exact ⟨const G l, ⟨const G l, automorphism_constant hσ.2 l⟩, by rw [norm_constant, hl]; norm_num⟩
+
+lemma radical_eq_top (hσ : Signature G W σ) (hb : ∀ g : series j P, IsBounded g → IsBounded (subst W g))
+    (hon : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r)
+    (hrad : ∃ (e : ℕ) (c : ℝ), c < 1 ∧ ∀ f : series j P, Desingularization.SemistableReduction.RegularModels.AdditiveCurves.GlobalFrames.IsIntegral f → ∃ g : series j P, Desingularization.SemistableReduction.RegularModels.AdditiveCurves.GlobalFrames.IsIntegral g ∧
+      Desingularization.SemistableReduction.RegularModels.AdditiveCurves.supNorm (f ^ p ^ e - subst W g) ≤ c) :
+    ∃ (e : ℕ) (c : ℝ), 0 < c ∧ c < 1 ∧ ∀ z : G.E, ∃ s ∈ σ.fieldRange,
+      ‖z ^ p ^ (e + 1) - s‖ ≤ c * ‖z‖ ^ p ^ (e + 1) := by
+  obtain ⟨e, c, hc, hrad⟩ := hrad
+  set c' := max c (1 / 2)
+  have hc'1 : c' < 1 := max_lt hc (by norm_num)
+  have hc'2 : 1 / 2 ≤ c' := le_max_right _ _
+  have hO : ∀ f : G.O, ∃ s ∈ σ.fieldRange, ‖G.ψ f ^ p ^ e - s‖ ≤ c' * ‖G.ψ f‖ ^ p ^ e := by
+    intro f
+    obtain ⟨s, hs, h1⟩ := radical_integers hb hσ.2 hon (pow_pos hp.out.pos e) hrad f
+    exact ⟨s, hs, h1.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity))⟩
+  refine ⟨e, c', by linarith, hc'1, fun z => ?_⟩
+  have := charP_field G
+  have h2 := radical_pow (K := σ.fieldRange) (q := p ^ e) (by linarith) hc'1.le
+    (radical_field e hc'1 hc'2 hO) z
+  rwa [← pow_succ] at h2
+
+lemma eq_top_of_automorphism (hσ : Signature G W σ) (hb : ∀ g : series j P, IsBounded g → IsBounded (subst W g))
+    (hon : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r)
+    (hrad : ∃ (e : ℕ) (c : ℝ), c < 1 ∧ ∀ f : series j P, Desingularization.SemistableReduction.RegularModels.AdditiveCurves.GlobalFrames.IsIntegral f → ∃ g : series j P, Desingularization.SemistableReduction.RegularModels.AdditiveCurves.GlobalFrames.IsIntegral g ∧
+      Desingularization.SemistableReduction.RegularModels.AdditiveCurves.supNorm (f ^ p ^ e - subst W g) ≤ c)
+    {F : Subfield G.E} (hKF : σ.fieldRange ≤ F) (hu : ∀ m, G.ψ (G.u m) ∈ F)
+    (hF : IsClosed (F : Set G.E)) : F = ⊤ := by
+  obtain ⟨e, c, hc0, hc1, h⟩ := radical_eq_top hσ hb hon hrad
+  exact eq_top_of_radical hKF hu hF hc0 hc1 e h
+
+end
+
+end Desingularization.SemistableReduction.RegularModels.HullDynamics.DifferenceSignature

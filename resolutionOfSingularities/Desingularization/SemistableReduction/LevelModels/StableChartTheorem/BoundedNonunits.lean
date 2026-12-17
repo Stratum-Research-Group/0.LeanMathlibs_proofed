@@ -1,0 +1,11 @@
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PolydiscInvariance.NonunitNormBound
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.DimensionFormula.KrullDomainAndTubeDefs
+universe u
+
+namespace Desingularization.SemistableReduction.LevelSubrings
+
+structure HasBoundedNonunitsAndRankOneGenerizations {k : Type u} [Field k] (vk : Valuation k NNReal) [Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield vk] : Prop where
+  mbd : Desingularization.SemistableReduction.TerminalPresentations.CoordinateShiftsOnBalls.NormBoundOfNonunitsAtLocalization vk
+  krull : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.KrullDomainProperty vk
+
+end Desingularization.SemistableReduction.LevelSubrings

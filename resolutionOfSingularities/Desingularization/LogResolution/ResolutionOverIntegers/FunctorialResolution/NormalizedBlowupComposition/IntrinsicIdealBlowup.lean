@@ -1,0 +1,22 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.NormalizedBlowupComposition.NormalizedBlowupBaseChange
+import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.NormalizedBlowupComposition.BlowupAffineCharts
+import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.NormalizedBlowupComposition.IntegralOverIdeal
+import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.NormalizedBlowupComposition.BlowupChartCover
+import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.NormalizedBlowupComposition.NormalizationAffineCover
+import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.NormalizedBlowupComposition.IdealIntegralClosure
+import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.NormalizedBlowupComposition.IntegralClosurePowIdealSheaf
+import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.NormalizedBlowupComposition.LocallyPrincipalLift
+import Desingularization.HironakaResolution.Blowup.BlowupProper
+import Desingularization.HironakaResolution.Schemes.IdealSheafData
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+
+universe u
+
+namespace Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupIntegralClosure
+
+theorem support_pow_le {X : Scheme.{u}} (I : X.IdealSheafData) (n : ℕ) : (I ^ n).support ≤ I.support := by
+  cases n with
+  | zero => simp
+  | succ n => rw [Scheme.IdealSheafData.support_pow_succ]
+
+end Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupIntegralClosure

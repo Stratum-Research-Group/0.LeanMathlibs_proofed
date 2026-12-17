@@ -1,0 +1,26 @@
+import Desingularization.SemistableReduction.GoodModels.GoodModelOfScheme
+import Desingularization.SemistableReduction.GoodModels.KummerBaseChange
+import Desingularization.SemistableReduction.GoodModels.HorizontalVerticalDescent
+import Desingularization.SemistableReduction.GoodModels.ToricModelFiniteType
+import Desingularization.SemistableReduction.GoodModels.SmoothGenericFiber.SmoothGenericFiber
+import Desingularization.SemistableReduction.GoodModels.SmoothGenericFiber.NormalizedBlowupVariety
+import Desingularization.SemistableReduction.GoodModels.GluedChartSchemes.FlatSeparatedModelOfCharts
+import Desingularization.SemistableReduction.CharZeroTransfer.SemistableReductionTransfer
+import Desingularization.SemistableReduction.GoodModels.BlowupBaseChange
+import Desingularization.SemistableReduction.GoodModels.NormalModel
+import Desingularization.SemistableReduction.GoodModels.SpreadModel
+import Desingularization.SemistableReduction.GoodModels.PullbackModelSections
+import Desingularization.SemistableReduction.GoodModels.TensorIntegerEmbedding
+
+universe u
+namespace Desingularization.SemistableReduction.LevelIdeals.ResidueCharZero
+
+theorem goodModel_of_tensor_of_toricLogResolution (hT : TensorExtensionEmbedding.{u}) (hL : LogCoordinatesOfToricChart.{u}) : GoodNormalizedBlowupOfLocallyToricModel.{u} :=
+  goodModel_of_scheme extension_of_variety extension_ring exists_flat_separated_model_of_charts smooth_genericFiber
+    (kummerSpace_of_flat_blowup extension_of_dvr (baseModel_of_pullbackModel (pullbackModel_of_tensorExtension hT) space_pullback) flat_over_dvr
+      blowupBaseChange ideal_of_idealSheaf normalModel radical_of_reduced chart_of_toric hL)
+    isVariety_normalizedBlowup horizontal_normalizedBlowup vertical_descent nonUnits_sub semistableReduction_coordinateLift
+
+theorem goodModel_of_toricLogResolution (hL : LogCoordinatesOfToricChart.{u}) : GoodNormalizedBlowupOfLocallyToricModel.{u} := goodModel_of_tensor_of_toricLogResolution tensorProduct_injective_and_isFractionField_of_le hL
+
+end Desingularization.SemistableReduction.LevelIdeals.ResidueCharZero

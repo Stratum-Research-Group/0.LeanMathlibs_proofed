@@ -1,0 +1,25 @@
+import Mathlib
+import Foliation.AllRanks.Local.GoodLocus.StronglyGoodGeneralization
+import Foliation.AllRanks.Local.GoodLocus.CoefficientBoundAtClosedPoint
+import Foliation.AllRanks.Local.GoodLocus.StronglyGoodOfCoefficientBound
+import Foliation.AllRanks.Local.GoodLocus.StronglyGoodLocusCorollaries
+import Foliation.AllRanks.Local.GoodLocus.RegularClosedPointOnModel
+import Foliation.AllRanks.Local.GoodLocus.StronglyGoodCriterion
+
+universe u
+
+namespace Foliation.AllRanks.Local.GoodLocus
+
+theorem preservingDerivationsInValuationSpan_of_isStronglyGood : ValuationSpanOnStronglyGoodLocus.{u} := preservingDerivationsInValuationSpan_of_isStronglyGood_of_closedPoints_of_isOpen preservingDerivationsInValuationSpan_of_isStronglyGood_closedPoint sgLocus_isOpen
+
+theorem preservingDerivationsInValuationSpan_iff_isStronglyGood : ValuationSpanIffStronglyGoodAtClosedPoints.{u} := preservingDerivationsInValuationSpan_iff_isStronglyGood_of_closedPoint_isOpen preservingDerivationsInValuationSpan_of_isStronglyGood_closedPoint sgLocus_isOpen
+
+theorem sgClosedPoints_constructible : StronglyGoodClosedPointsDescription.{u} := ⟨isStronglyGood_iff_closedPoints_of_isOpen_isStronglyGood_locus sgLocus_isOpen, isStronglyGood_closedPoints_constructible_of_isOpen_isStronglyGood_locus sgLocus_isOpen⟩
+
+theorem sgLocus_open_constructible_valuative :
+    StronglyGoodImpliesValuationSpan.{u} ∧ ValuationSpanImpliesStronglyGood.{u} ∧ StronglyGoodIffAtClosedPoints.{u} ∧ ClosedStronglyGoodPointsConstructible.{u} ∧ StronglyGoodClosedPointsDescription.{u} ∧
+      StronglyGoodLocusOpen.{u} ∧ ValuationSpanOnStronglyGoodLocus.{u} ∧ ValuationSpanIffStronglyGoodAtClosedPoints.{u} :=
+  ⟨preservingDerivationsInValuationSpan_of_isStronglyGood_closedPoint, isStronglyGood_localizeDerivationModule_closedPoint_of_preservingDerivationsInValuationSpan, sgClosedPoints_constructible.1, sgClosedPoints_constructible.2, sgClosedPoints_constructible, sgLocus_isOpen, preservingDerivationsInValuationSpan_of_isStronglyGood,
+    preservingDerivationsInValuationSpan_iff_isStronglyGood⟩
+
+end Foliation.AllRanks.Local.GoodLocus

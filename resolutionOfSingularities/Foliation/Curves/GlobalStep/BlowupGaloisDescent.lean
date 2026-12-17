@@ -1,0 +1,13 @@
+import Foliation.Curves.GlobalStep.BlowupGaloisDescentAssembly
+import Foliation.Curves.GlobalStep.GaloisStableBlowupThroughPoint
+import Foliation.Curves.GlobalStep.GaloisStableIdealFromBase
+import Foliation.Curves.GlobalStep.BlowupExtendedIdealDescent
+import Foliation.Curves.GlobalStep.ContractionIsCentre
+
+namespace Foliation.Curves.GlobalStep
+
+universe u
+
+theorem exists_galoisStableIdeal_blowup_descent : ExistsGaloisStableBlowupOverChart.{u} := exists_galoisStableIdeal_blowup_descent_of_chart_descent_centre existsGaloisStableBlowupThroughPoint galoisStableBlowupEqBaseIdealBlowup blowupExtendedIdealGaloisDescent contractionOfPointIsCentre
+
+end Foliation.Curves.GlobalStep

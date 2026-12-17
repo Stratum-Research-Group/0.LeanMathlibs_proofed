@@ -1,0 +1,106 @@
+import Desingularization.LogResolution.ResolutionOverIntegers.MoveLifts.LocalTorsorMaps
+import Desingularization.LogResolution.ResolutionOverIntegers.MoveLifts.TransitionMatrices.ReductionToTorsorRing
+import Desingularization.LogResolution.ResolutionOverIntegers.MoveLifts.TransitionMatrices.UniversalShiftRing
+import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.LogChart
+namespace Desingularization.LogResolution.ResolutionOverIntegers.MoveLifts.TransitionMatrices.ReductionToTorsorRingSupplement
+section
+
+section
+
+open MvPolynomial
+
+universe w
+
+variable {p : ℕ} [Fact p.Prime] {n nB r' : ℕ} {S : Type w} [CommRing S]
+
+variable (Ch : _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.LogChart n S) (τL : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.LocalTorsorMap p Ch r' nB)
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.span_p_le_span_p_prod : Ideal.span {(p : S)} ≤ Ideal.span {(p : S), ∏ i, Ch.coord i ^ Ch.α i} :=
+  Ideal.span_mono (Set.singleton_subset_iff.2 (Set.mem_insert _ _))
+
+noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.modPToReduction : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.modP p S →+* _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.SpecialFiberRing p Ch := Ideal.Quotient.factor (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.span_p_le_span_p_prod Ch)
+
+noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.reductionToTorsorRing : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.SpecialFiberRing p Ch →+* _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.TorsorLaurentRing p Ch r' :=
+  (algebraMap (MvPolynomial (Fin n ⊕ Fin r') (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.SpecialFiberRing p Ch)) (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.TorsorLaurentRing p Ch r')).comp MvPolynomial.C
+
+noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.torsorVar (k : Fin n ⊕ Fin r') : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.TorsorLaurentRing p Ch r' :=
+  algebraMap (MvPolynomial (Fin n ⊕ Fin r') (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.SpecialFiberRing p Ch)) (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.TorsorLaurentRing p Ch r') (X k : MvPolynomial (Fin n ⊕ Fin r') (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.SpecialFiberRing p Ch))
+
+noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.basePointToUniversal : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.TorsorLaurentRing p Ch r' →+* _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.universalRing τL.h τL.tau := (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.projToUniversal τL.h τL.tau).comp ((_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.toAway τL.h).comp MvPolynomial.C)
+
+noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.polyToUniversal : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.modPPolyRing p n r' nB S →+* _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.universalRing τL.h τL.tau :=
+  eval₂Hom (((_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.basePointToUniversal Ch τL).comp (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.reductionToTorsorRing Ch)).comp (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.modPToReduction Ch))
+    (Sum.elim (fun k => _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.basePointToUniversal Ch τL (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.torsorVar Ch k))
+      (Sum.elim (fun b => _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.projToUniversal τL.h τL.tau (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.toAway τL.h (X b))) (fun b => _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.toUniversal τL.h τL.tau (X b))))
+
+noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.unitPreimageSubmonoid : Submonoid (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.modPPolyRing p n r' nB S) := (IsUnit.submonoid (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.universalRing τL.h τL.tau)).comap (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.polyToUniversal Ch τL)
+
+abbrev _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.unitLocalization : Type w := Localization (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.unitPreimageSubmonoid Ch τL)
+
+noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.coordInLocalization (i : Fin n) : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.unitLocalization Ch τL :=
+  algebraMap (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.modPPolyRing p n r' nB S) (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.unitLocalization Ch τL) (MvPolynomial.C (Ideal.Quotient.mk _ (Ch.coord i)))
+
+noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.monomialEquation : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.unitLocalization Ch τL := ∏ i : Ch.xs, _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.coordInLocalization Ch τL i.1 ^ Ch.α i.1
+
+abbrev _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.quotientByEquation : Type w := _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.unitLocalization Ch τL ⧸ Ideal.span {_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.monomialEquation Ch τL}
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.prod_logCoords_eq_prod {M : Type*} [CommMonoid M] (y : Fin n → M) :
+    ∏ i : Ch.xs, y i.1 ^ Ch.α i.1 = ∏ i, y i ^ Ch.α i := by
+  rw [Finset.prod_coe_sort Ch.xs (fun i => y i ^ Ch.α i)]
+  exact Finset.prod_subset (Finset.subset_univ _) (fun i _ hi => by rw [Ch.α_zero i hi, pow_zero])
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.polyToUniversal_C_mk (s : S) : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.polyToUniversal Ch τL (MvPolynomial.C (Ideal.Quotient.mk _ s)) =
+    _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.basePointToUniversal Ch τL (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.reductionToTorsorRing Ch (Ideal.Quotient.mk _ s)) := by
+  simp [_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.polyToUniversal, _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.modPToReduction]
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.mk_prod_coord_pow_exponent_eq_zero : (Ideal.Quotient.mk _ (∏ i, Ch.coord i ^ Ch.α i) : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.SpecialFiberRing p Ch) = 0 :=
+  Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.subset_span (Set.mem_insert_of_mem _ rfl))
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.algebraMap_C_prod_eq_monomialEquation : algebraMap (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.modPPolyRing p n r' nB S) (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.unitLocalization Ch τL)
+    (MvPolynomial.C (Ideal.Quotient.mk _ (∏ i, Ch.coord i ^ Ch.α i))) = _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.monomialEquation Ch τL := by
+  rw [_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.monomialEquation, _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.prod_logCoords_eq_prod]; simp [_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.coordInLocalization, map_prod, map_pow]
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.isUnit_polyToUniversal_of_mem_unitPreimageSubmonoid (m : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.unitPreimageSubmonoid Ch τL) : IsUnit (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.polyToUniversal Ch τL m) := (IsUnit.mem_submonoid_iff _).1 (Submonoid.mem_comap.1 m.2)
+
+noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.localizationToUniversal : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.unitLocalization Ch τL →+* _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.universalRing τL.h τL.tau := IsLocalization.lift (M := _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.unitPreimageSubmonoid Ch τL) (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.isUnit_polyToUniversal_of_mem_unitPreimageSubmonoid Ch τL)
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.localizationToUniversal_algebraMap (q : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.modPPolyRing p n r' nB S) : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.localizationToUniversal Ch τL (algebraMap _ _ q) = _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.polyToUniversal Ch τL q :=
+  IsLocalization.lift_eq _ _
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.localizationToUniversal_monomialEquation : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.localizationToUniversal Ch τL (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.monomialEquation Ch τL) = 0 := by
+  rw [← _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.algebraMap_C_prod_eq_monomialEquation, _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.localizationToUniversal_algebraMap, _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.polyToUniversal_C_mk, _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.mk_prod_coord_pow_exponent_eq_zero, map_zero, map_zero]
+
+noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.quotientToUniversal : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.quotientByEquation Ch τL →+* _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.universalRing τL.h τL.tau :=
+  Ideal.Quotient.lift _ (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.localizationToUniversal Ch τL) (fun a ha => by
+    obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.1 ha
+    rw [map_mul, _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.localizationToUniversal_monomialEquation, mul_zero])
+
+noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.polyToQuotient : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.modPPolyRing p n r' nB S →+* _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.quotientByEquation Ch τL := (Ideal.Quotient.mk _).comp (algebraMap _ _)
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.quotientToUniversal_polyToQuotient (q : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.modPPolyRing p n r' nB S) : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.quotientToUniversal Ch τL (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.polyToQuotient Ch τL q) = _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.polyToUniversal Ch τL q := by
+  simp only [_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.quotientToUniversal, _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.polyToQuotient, RingHom.comp_apply, Ideal.Quotient.lift_mk, _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.localizationToUniversal_algebraMap]
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.quotientToUniversal_mk (c : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.unitLocalization Ch τL) : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.quotientToUniversal Ch τL (Ideal.Quotient.mk _ c) = _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.localizationToUniversal Ch τL c := Ideal.Quotient.lift_mk _ _ _
+
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.isUnit_of_isUnit_quotientToUniversal (y : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.quotientByEquation Ch τL) (hy : IsUnit (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.quotientToUniversal Ch τL y)) : IsUnit y := by
+  obtain ⟨c, rfl⟩ := Ideal.Quotient.mk_surjective y
+  obtain ⟨⟨a, m⟩, rfl⟩ := IsLocalization.mk'_surjective (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.unitPreimageSubmonoid Ch τL) c
+  rw [_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.quotientToUniversal_mk] at hy
+  have h1 := IsLocalization.mk'_spec (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.unitLocalization Ch τL) a m
+  have hm : IsUnit (algebraMap _ (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.unitLocalization Ch τL) (m : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.modPPolyRing p n r' nB S)) := IsLocalization.map_units _ m
+  have ha : IsUnit (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.polyToUniversal Ch τL a) := by
+    have e : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.localizationToUniversal Ch τL (algebraMap _ _ a) =
+        _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.localizationToUniversal Ch τL (IsLocalization.mk' (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.unitLocalization Ch τL) a m) * _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.localizationToUniversal Ch τL (algebraMap _ _ (m : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.modPPolyRing p n r' nB S)) := by
+      rw [← map_mul, h1]
+    rw [_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.localizationToUniversal_algebraMap] at e
+    rw [e]; exact hy.mul (hm.map _)
+  have hau : IsUnit (algebraMap _ (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.unitLocalization Ch τL) a) :=
+    IsLocalization.map_units (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.unitLocalization Ch τL) (⟨a, Submonoid.mem_comap.2 ((IsUnit.mem_submonoid_iff _).2 ha)⟩ : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.UniversalReductionRing.unitPreimageSubmonoid Ch τL)
+  rw [← h1] at hau
+  exact (isUnit_of_mul_isUnit_left hau).map _
+
+end
+
+end
+
+end Desingularization.LogResolution.ResolutionOverIntegers.MoveLifts.TransitionMatrices.ReductionToTorsorRingSupplement

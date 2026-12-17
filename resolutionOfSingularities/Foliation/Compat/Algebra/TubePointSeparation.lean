@@ -1,0 +1,8 @@
+import Foliation.Compat.Algebra.TubeSeparationByPowers
+import Desingularization.SemistableReduction.LogChartAlgebra.TubePointSeparation
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

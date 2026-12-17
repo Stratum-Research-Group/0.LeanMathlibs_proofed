@@ -1,0 +1,13 @@
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PolydiscInvariance.FiberInvariance
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PolydiscInvariance.TranscendenceBasisExchange
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PolydiscInvariance.BoundedTaylorMapOfWeightedBounds
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.FieldOfDefinition
+noncomputable section
+namespace Desingularization.SemistableReduction.TerminalPresentations.CoordinateShiftsOnBalls
+universe u
+variable {k : Type u} [Field k] (vk : Valuation k NNReal) [Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield vk]
+
+theorem smallFiberBallInvariant_of_weightedBoundProperties (hWeightedBoundProperties : WeightedBoundProperties vk) (hB : Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.PowerSeriesExtensionProperties vk) : TranslationBallInvariantUnderSmallPolydisc vk :=
+  TranslationBallInvariantUnderSmallPolydisc.of_weightedBoundProperties hWeightedBoundProperties hB transcendenceBasisExchange (existsBoundedTaylorMap_of_weightedBoundProperties vk hWeightedBoundProperties hB)
+
+end Desingularization.SemistableReduction.TerminalPresentations.CoordinateShiftsOnBalls

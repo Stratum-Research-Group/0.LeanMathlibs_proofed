@@ -1,0 +1,12 @@
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.IdealFormDirected
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.FieldFormsDirected
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.AdjoinForm
+import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.IntegerImage
+universe u
+
+namespace Desingularization.SemistableReduction.LevelIdeals
+
+theorem eventuallyExistsIdealForm : EventuallyExistsIdealForm.{u} :=
+  eventuallyExistsIdealForm_of_fieldFormsDirected fieldFormsDirected adjoinHasForm
+
+end Desingularization.SemistableReduction.LevelIdeals

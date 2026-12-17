@@ -1,0 +1,8 @@
+import Foliation.Compat.Families.SubstLeftInverse
+import Desingularization.SemistableReduction.SeriesFamilies.AlgebraicIndependenceOfJacobian
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

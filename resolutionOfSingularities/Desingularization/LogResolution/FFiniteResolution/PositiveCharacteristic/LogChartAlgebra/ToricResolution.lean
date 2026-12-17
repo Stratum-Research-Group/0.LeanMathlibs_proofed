@@ -1,0 +1,15 @@
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
+import Desingularization.LocalUniformization.PerfectBaseField
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.NormalizedBlowupValuativeSpace
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.LogBlowupProperties
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.ToricResolutionOfStarSubdivision
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.StructuralProperties
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates
+universe u
+variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
+theorem toricResolution_and_toricResolutionPrincipalizing : ToricModels.ToricResolution k ∧ ToricModels.ToricResolutionPrincipalizing k ∧ ToricResolution k :=
+  ToricModels.ToricProperties.toricResolution_and_principalizing k (LogCharts.LogChartProperties.logChartOnBasicOpen k) (LogCharts.LogChartProperties.logChartPointHasLogCoord k) (LogCharts.LogChartProperties.monomialDivisorEqUnitMulMonomial k) (LogCharts.LogChartProperties.noFreeParamsAtMonomialPoint k)
+    (LogCharts.LogChartProperties.faceRadicalIsPrime k) (LogCharts.LogChartProperties.logChartUnitExponentMemUnitFace k) (LogCharts.LogChartProperties.sncIffFreeMonoid k) (LogCharts.LogChartProperties.logBlowupPointHasLogCoord k)
+    (LogCharts.LogChartProperties.logChartSaturatedBaseChange k) (LogCharts.LogChartProperties.taylorStableIdealMonomial k)
+theorem globalToricResolution : ToricResolution k := (toricResolution_and_toricResolutionPrincipalizing k).2.2
+end Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.StructuralProperties

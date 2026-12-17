@@ -1,0 +1,18 @@
+import Desingularization.LogResolution.FFiniteResolution.PBasis.ResiduePBasis.GroundFieldChangeAssembly
+import Desingularization.LogResolution.FFiniteResolution.PBasis.ResiduePBasis.CenterSubalgebraAdaptedPBasis
+import Desingularization.LogResolution.FFiniteResolution.PBasis.ResiduePBasis.TrivialSubfieldLift
+import Desingularization.LogResolution.FFiniteResolution.PBasis.ResiduePBasis.MutuallyDenseValuations
+import Desingularization.LogResolution.FFiniteResolution.PBasis.ResiduePBasis.PIndependentCardinality
+import Desingularization.LogResolution.FFiniteResolution.PBasis.ResiduePBasis.CoefficientFieldExchange
+import Desingularization.LogResolution.FFiniteResolution.PBasis.ResiduePBasis.ResidualIndependence
+namespace Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.CoefficientFieldExchange.GroundFieldChangePBasis
+
+universe u
+
+theorem changeOfGroundFieldOfPBasisLemmas (p : ℕ) [Fact p.Prime] : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.ChangeOfGroundFieldOfPBasisLemmas.{u} p :=
+  Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.CoefficientFieldExchange.changeOfGroundFieldOfPBasisLemmas_of_conjuncts (p := p) (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.CoefficientFieldExchange.existsCenterSubalgebraAdaptedPBasis (p := p))
+    (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.CoefficientFieldExchange.TrivialSubfieldLift.existsTrivialSubfieldLiftOfCenterResidue (p := p)) (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.CoefficientFieldExchange.MutuallyDenseRestriction.mutuallyDenseSameRatRankAndPBases (p := p))
+    (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.CoefficientFieldExchange.MutuallyDenseRestriction.thickPBasisTransferToClosure (p := p)) (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.CoefficientFieldExchange.isPBasisOfPIndepCardEq (p := p))
+    (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.CoefficientFieldExchange.resTrdegEqOfResiduallyIndep (p := p)) (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.CoefficientFieldExchange.coefficientFieldExchange (p := p))
+
+end Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.CoefficientFieldExchange.GroundFieldChangePBasis

@@ -1,0 +1,11 @@
+import Foliation.AllRanks.Global.PrincipalizationRule.RuleIsPrincipalization
+import Foliation.AllRanks.Global.PrincipalizationRule.EtalePullback
+import Foliation.AllRanks.Global.PrincipalizationRule.DerivationsLift
+
+namespace Foliation.AllRanks.Global.PrincipalizationRule
+
+theorem isGoodPrincipalizationRule_kollarPrincipalizationRule : Statement.IsGoodPrincipalizationRule kollarPrincipalizationRule := ⟨kollarPrincipalizationRule_isPrincipalization, kollarPrincipalizationRule_pullback_etale, kollarPrincipalizationRule_derivationLifts⟩
+
+theorem existsGoodPrincipalizationRule : Statement.ExistsGoodPrincipalizationRule := ⟨kollarPrincipalizationRule, isGoodPrincipalizationRule_kollarPrincipalizationRule⟩
+
+end Foliation.AllRanks.Global.PrincipalizationRule

@@ -1,0 +1,18 @@
+import Desingularization.SemistableReduction.FunctionFieldModels.StalkSubalgebraLocalRing
+import Desingularization.SemistableReduction.FunctionFieldModels.ValuativeSeparatedness
+import Desingularization.SemistableReduction.FunctionFieldModels.StalkSubalgebraLocalRingSupplement
+import Desingularization.SemistableReduction.SchemeModels.DominationPredicates
+import Desingularization.Statements
+import Desingularization.SemistableReduction.FunctionFieldModels.BirationalModelPropertiesSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.FunctionFieldModelSupplement
+import Desingularization.SemistableReduction.FunctionFieldModels.ValuativeSeparatednessSupplement
+import Desingularization.StatementDefinitionsSupplement
+namespace Desingularization.SemistableReduction.SchemeModels
+universe u
+
+theorem dominationDeterminesPoint (k : Type u) [Field k] : Desingularization.SemistableReduction.SchemeModels.DominationDeterminesPoint k := by
+  exact dominated_point_unique k (eq_of_dominated_by_valuationRing k)
+
+theorem notMemSupportOfOneMemIdeal (k : Type u) [Field k] : Desingularization.SemistableReduction.SchemeModels.NotMemSupportOfOneMemIdeal k := by
+  exact ideal_eq_top k (eq_of_dominated_by_valuationRing k)
+end Desingularization.SemistableReduction.SchemeModels

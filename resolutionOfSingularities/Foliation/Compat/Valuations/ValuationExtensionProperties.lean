@@ -1,0 +1,10 @@
+import Foliation.Compat.Resolution.PerfectBaseField
+import Foliation.Compat.Monomialization.MonomializationReductions
+import Desingularization.SemistableReduction.AbhyankarInequality.ValuationExtensionProperties
+import Desingularization.Statements
+import Batteries.Tactic.Alias
+
+set_option autoImplicit false
+noncomputable section
+
+end

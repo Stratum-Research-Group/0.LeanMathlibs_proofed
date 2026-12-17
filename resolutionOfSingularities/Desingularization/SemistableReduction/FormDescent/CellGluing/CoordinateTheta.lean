@@ -1,0 +1,26 @@
+import Desingularization.SemistableReduction.ResidueCharP.SemistableBlowups.ValuationTowerLemmas
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.NormalizedBlowupCharts.NoMonomialPoint
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.NormalizedBlowupCharts.LocalCubeRefinement
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.NormalizedBlowupCharts.ThetaCube
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.NormalizedBlowupCharts.NormalizationLocalRing
+import Desingularization.SemistableReduction.LevelModels.LocalUniformization.NormalizedBlowupCharts.PurelyTranscendentalAppend
+import Desingularization.SemistableReduction.FormDescent.CellGluing.CoordinateGluing
+import Mathlib
+import Desingularization.SemistableReduction.FormDescent.Toroidalization.RelativeResolutionInduction
+import Desingularization.SemistableReduction.FormDescent.Toroidalization.LocalChartInputs
+import Desingularization.SemistableReduction.FormDescent.Toroidalization.SemistableReductionPropositions
+import Desingularization.SemistableReduction.FormDescent.Toroidalization.LocalToroidalization
+universe u
+
+namespace Desingularization.SemistableReduction.LevelIdeals.ResidueCharP
+
+open Desingularization.SemistableReduction.LevelSubrings (NormalizationIsFG HasBoundedNonunitsAndRankOneGenerizations FieldExtensionProperty FieldExtensionPropertyPosChar)
+
+theorem coordinateThetaOfCells : CoordinateThetaOfCells.{u} :=
+  fun _ _ _ _ _ _ g _ L S0 S2 hMonomialCellComponentCases n k3 k4 =>
+    Desingularization.SemistableReduction.TerminalPresentations.CoordinateShiftsOnBalls.existsThetaCube_of_coordinateTranslationDataExists g.vE n L.tower_basic L.famL L.famC L.calcu L.qcen S0.gext S0.reg S0.cubeCen
+      S2.modelAt S0.torKeep S0.gaussCube
+      (Desingularization.SemistableReduction.TerminalPresentations.CoordinateShiftsOnBalls.NormalizationAdjoin.localRingOfNormalizationAdjoinUnion_of_specLocalization g.vE L.base) Desingularization.SemistableReduction.TerminalPresentations.CoordinateShiftsOnBalls.NormalizationAdjoin.purelyTranscendentalAppend
+      L.cancel k3 k4 hMonomialCellComponentCases.axSet
+
+end Desingularization.SemistableReduction.LevelIdeals.ResidueCharP

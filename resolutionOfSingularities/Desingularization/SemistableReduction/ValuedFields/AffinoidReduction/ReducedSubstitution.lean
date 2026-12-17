@@ -1,0 +1,74 @@
+import Desingularization.SemistableReduction.ValuedFields.AffinoidReduction.IntegralSubstitution
+open scoped NNReal
+open MvPowerSeries
+
+universe u
+namespace Desingularization.SemistableReduction.RegularModels.AffineSemistableModels.InvariantSubfields
+open Desingularization.SemistableReduction.RegularModels.AdditiveCurves Desingularization.SemistableReduction.RegularModels.AdditiveCurves.GlobalFrames Desingularization.SemistableReduction.RegularModels.UniversalSplitting.JacobianInverse Desingularization.SemistableReduction.RegularModels.AffineSemistableModels.RenameSurjectivity
+
+section
+variable {k K : Type u} [Field k] [Field K] [Algebra k K] {Q : Type u} [NormedField Q]
+  [IsUltrametricDist Q] [Algebra k Q] {p n j : ℕ} {t : Fin n → K}
+
+lemma isReduced_subst {c : Fin n → MvPowerSeries (Fin n ⊕ Fin 0) Q} (hc0 : ∀ m, constantCoeff (c m) = 0)
+    (f : series n Q) : TowerLayerRing Q n (subst c f) = subst (fun m => TowerLayerRing Q n (c m)) f := by
+  have hc : HasSubst c := hasSubst_of_constantCoeff_zero hc0
+  show rename (towerLayerRingEquiv n) (subst c f) = subst (fun m => rename (towerLayerRingEquiv n) (c m)) f
+  simp only [rename_eq_subst]
+  exact subst_comp_subst_apply hc (HasSubst.X_comp _) f
+
+theorem isRadical_C [Fact p.Prime] [CharP Q p] (hFibExtInsep : UniversalSplitting.ExistsFibrationExtensionPurelyInseparable.{u} k p) (hVol : HullDynamics.fiberVolume.{u} k p)
+    (hQ : LargeAction k Q) (hEssFiniteType : Algebra.EssFiniteType k K) (ht : IsSeparatingBasis k t) (η : K →ₐ[k] Q)
+    (Φ : K →ₐ[k] series n Q) (hvc : IsValuationCompatible p η Φ) (hfib : HullDynamics.IsFibration (⊥ : IntermediateField k K) t η Φ)
+    (S : ChartPredatum p η t j) (y : Fin n → S.M) (hRM : HullDynamics.IsRelativelySeparating (⊥ : IntermediateField k S.M) y)
+    (hfibM : HullDynamics.IsFibration (⊥ : IntermediateField k S.M) y (η.comp S.M.val) S.Φ)
+    (c : Fin n → MvPowerSeries (Fin n ⊕ Fin 0) Q) (hc0 : ∀ m, constantCoeff (c m) = 0)
+    (hΦc : ∀ h : S.M, Φ h = TowerLayerRing Q n (subst c (S.Φ h))) :
+    ∃ c' : Fin n → series n Q, UniversalSplitting.IsRadical p c' ∧
+      ∀ m, c m = subst (fun a => (X (Sum.inl a) : MvPowerSeries (Fin n ⊕ Fin 0) Q)) (c' m) := by
+  have hRt : HullDynamics.IsRelativelySeparating (⊥ : IntermediateField k K) t := Desingularization.SemistableReduction.RegularModels.HullDynamics.FirstOrderDerivations.isSeparable_bot t ht
+  have hRt' : HullDynamics.IsRelativelySeparating ((⊥ : IntermediateField k S.M).map S.M.val) t := by
+    rw [IntermediateField.map_bot]; exact hRt
+  have hpow : ∀ g : K, g ^ p ^ S.a ∈ (S.M.val).fieldRange := fun g => ⟨⟨_, S.pow_mem g⟩, rfl⟩
+  obtain ⟨Ψ', c'', hfib', hrad, hcomp, -⟩ :=
+    hFibExtInsep S.M K Q S.M.val n S.a ⊥ y t η S.Φ hQ hEssFiniteType hpow hRM hRt' hfibM
+  rw [IntermediateField.map_bot] at hfib'
+  have hvc' : IsValuationCompatible p η Ψ' := (hVol K Q n ⊥ t η Ψ' hQ hRt hfib').2.2.2 rfl Φ hvc
+  have hmapid : ∀ f : series n Q, MvPowerSeries.map ((AlgHom.id k Q : Q →ₐ[k] Q) : Q →+* Q) f = f := by
+    intro f; ext; simp
+  have hid : (AlgHom.id k Q).comp η = η := AlgHom.id_comp η
+  have hctrΦ : HullDynamics.IsContraction (⊥ : IntermediateField k K) ((AlgHom.id k Q).comp η) Φ := hid ▸ hfib.ctr
+  have hctrΨ : HullDynamics.IsContraction (⊥ : IntermediateField k K) ((AlgHom.id k Q).comp η) Ψ' := hid ▸ hfib'.ctr
+  obtain ⟨τ, hτ, hΦτ⟩ := hfib'.univ Q (AlgHom.id k Q) (fun x => rfl) (Fin n) Φ hctrΦ
+  obtain ⟨τ', hτ', hΨτ⟩ := hfib.univ Q (AlgHom.id k Q) (fun x => rfl) (Fin n) Ψ' hctrΨ
+  simp only [hmapid] at hΦτ hΨτ
+  have hτs : HasSubst τ := hasSubst_of_constantCoeff_zero (fun m => (hτ m).2)
+  have hτ's : HasSubst τ' := hasSubst_of_constantCoeff_zero (fun m => (hτ' m).2)
+  have hX0 : ∀ m, constantCoeff (X m : series n Q) = 0 := fun m => constantCoeff_X m
+  have hsubX : ∀ f : series n Q, subst (fun m => (X m : series n Q)) f = f := fun f => by
+    rw [subst_self]; rfl
+  have hinv : ∀ m, subst τ (τ' m) = X m := by
+    have := subst_eq_of_coeff_condition (p := p) hvc (a := fun m => subst τ (τ' m)) (b := fun m => X m)
+      (fun m => by rw [TaylorPoints.constantCoeff_subst_zero (fun m => (hτ m).2), (hτ' m).2]) hX0
+      (fun h => by rw [hsubX, ← subst_comp_subst_apply hτ's hτs, ← hΨτ, ← hΦτ])
+    exact fun m => congrFun this m
+  have hinv' : ∀ m, subst τ' (τ m) = X m := by
+    have := subst_eq_of_coeff_condition (p := p) hvc' (a := fun m => subst τ' (τ m)) (b := fun m => X m)
+      (fun m => by rw [TaylorPoints.constantCoeff_subst_zero (fun m => (hτ' m).2), (hτ m).2]) hX0
+      (fun h => by rw [hsubX, ← subst_comp_subst_apply hτs hτ's, ← hΦτ, ← hΨτ])
+    exact fun m => congrFun this m
+  have hc''0 : ∀ m, constantCoeff (c'' m) = 0 := fun m => (hrad.1.1 m).2
+  have hc''s : HasSubst c'' := hasSubst_of_constantCoeff_zero hc''0
+  have heq : (fun m => TowerLayerRing Q n (c m)) = fun m => subst τ (c'' m) := by
+    apply subst_eq_of_coeff_condition (p := p) S.vc
+    · intro m; rw [constantCoeff_rescale, hc0]
+    · intro m; rw [TaylorPoints.constantCoeff_subst_zero (fun m => (hτ m).2), hc''0]
+    · intro h
+      rw [← isReduced_subst hc0, ← hΦc, ← subst_comp_subst_apply hc''s hτs, ← hcomp, hΦτ]
+      rfl
+  refine ⟨fun m => TowerLayerRing Q n (c m), ?_, fun m => ?_⟩
+  · rw [heq]; exact isRadical_conj hrad hτ hτ' hinv hinv'
+  · rw [← rescale_symm]; exact ((TowerLayerRing Q n).symm_apply_apply _).symm
+end
+
+end Desingularization.SemistableReduction.RegularModels.AffineSemistableModels.InvariantSubfields
