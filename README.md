@@ -10,6 +10,7 @@
   * [`openai-math/`](openai-math/) — Machine-checked Lean 4 formalizations from `openai/math` (Apache-2.0; original copyright & `LICENSE` preserved).
   * [`resolutionOfSingularities/`](resolutionOfSingularities/) — Resolution of singularities and semistable reduction in positive, mixed, and zero characteristic (`riccardobrasca/resolutionOfSingularities`, `leanprover/lean4:v4.37.0-rc1`, `73,597` jobs + `FormalConjecturesResolution.lean`).
   * [`formal-papers/`](formal-papers/) — Machine-checked `PaperLib` reusable mathematical library from `google-deepmind/formal-papers` (Apache-2.0; `leanprover/lean4:v4.36.0`, **43,521 / 43,521** modules verified + full `@[megatheorem]` audit in [`formal-papers/MEGATHEOREMS.md`](formal-papers/MEGATHEOREMS.md)).
+  * [`riemann-hypothesis/`](riemann-hypothesis/), [`grh-lean/`](grh-lean/), [`schoenfeld-rh-lean/`](schoenfeld-rh-lean/) — Machine-checked Lean 4 proofs of the Riemann Hypothesis, Generalized Riemann Hypothesis for Dirichlet $L$-functions, and Schoenfeld's explicit $\psi(x)$ prime-error bound equivalence (Apache-2.0; original `LICENSE`, `NOTICE`, and `ATTRIBUTION.md` preserved).
 
 ---
 
@@ -295,6 +296,19 @@ Machine-checked Lean 4 reusable mathematical library (`PaperLib`) from `google-d
   * **`189` `megatheorem` declarations** (backed by monomorphic `private axiom <thm>.megatheoremAx` constants) across **`156` modules**, plus **`1,665` `@[megatheorem_corollary]` declarations** across **`230` modules**.
   * **Breakdown by `PaperLib` domain:** `NumberTheory` (46), `Analysis` (28), `GroupTheory` (24), `Combinatorics` (18), `Geometry` (14), `Probability` (11), `Topology` (9), `AlgebraicGeometry` (6), `Dynamics` (6), `Computability` (5), `RingTheory` (4), `Algebra` (3), `AlgebraicTopology` (3), `KnotTheory` (3), `RepresentationTheory` (3), `FieldTheory` (2), `MeasureTheory` (2), `LowDimTopology` (1), `Optimization` (1).
   * *Note on monolithic all-import audit:* Importing all 43,521 modules into one environment hits one upstream typeclass instance diamond (`Matrix.instNonUnitalCFCMatrix` defined in both `PaperLib.Analysis.Matrix.SpectralPseudoinverse` and `PaperLib.Probability.CentralLimitTheorem.MatrixSlutsky`); each module compiles and verifies cleanly in its own dependency cone.
+
+---
+
+### 6. Riemann Hypothesis & Generalized Riemann Hypothesis (`grh-lean/`, `riemann-hypothesis/`, `schoenfeld-rh-lean/`)
+All four Lake builds and `#print axioms` checks passed locally with exit code `0`, confirming every headline theorem depends solely on Lean's standard axioms (`[propext, Classical.choice, Quot.sound]`, `0` `sorry` outside standalone `Challenge.lean` files):
+
+| Directory | Upstream Source | Toolchain | `.lean` Files | Verified Theorems & Jobs |
+|---|---|---|---|---|
+| [`grh-lean/grh-compact/`](grh-lean/grh-compact) | `lsernau/grh-lean` @ `72fead1` (Levent Alpöge / Anthropic / Claude, ~76k LoC compact edition) | `leanprover/lean4:v4.35.0` | 796 | `riemannHypothesis` (Mathlib `RiemannHypothesis`), `riemannZeta_eq_zero_re`, `LFunction_ne_zero_of_half_lt_re`, `LFunction_eq_zero_re`, `LFunction_eq_zero_re_of_isPrimitive` (`9,843` jobs + `PrintAxioms.lean`) |
+| [`grh-lean/grh/`](grh-lean/grh) | `lsernau/grh-lean` @ `72fead1` (Levent Alpöge / Anthropic / Claude, ~300k LoC readable edition) | `leanprover/lean4:v4.35.0` | 805 | Same 5 RH & Dirichlet $L$-function GRH theorems (`9,852` jobs + `PrintAxioms.lean`) |
+| [`riemann-hypothesis/`](riemann-hypothesis) | `leanprover-community/riemann-hypothesis` @ `6825a87` (Lean community refactored RH & GRH + `formal-conjectures` comparator) | `leanprover/lean4:v4.37.0` | 827 | Same 5 RH & Dirichlet $L$-function GRH theorems built against Mathlib + TauCeti `v4.37.0` (`31,853` jobs + `PrintAxioms.lean`) |
+| [`schoenfeld-rh-lean/`](schoenfeld-rh-lean) | `AndrewVSutherland/schoenfeld-rh-lean` @ `0e52d7b` (Andrew V. Sutherland, MIT) | `leanprover/lean4:v4.35.0` | 90 | `schoenfeld_strict_bound_iff_riemannHypothesis`: $(\forall x \ge 73.2,\; |\psi(x) - x| < \sqrt{x}\log^2 x / (8\pi)) \iff \mathrm{RiemannHypothesis}$ (`9,133` jobs + `#print axioms`) |
+
 
 
 
