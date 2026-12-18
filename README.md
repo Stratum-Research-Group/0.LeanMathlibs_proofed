@@ -312,8 +312,8 @@ All four Lake builds and `#print axioms` checks passed locally with exit code `0
 
 ---
 
-### 7. [`formal-papers-periods/`](formal-papers-periods/) (206 Standalone Papers / 1506 `.lean` Modules Verified Across 26 Period Repositories, `leanprover/lean4:v4.36.0`)
-Standalone Lean 4 formalizations of historical and modern mathematical & computer science works from `google-deepmind/formal-papers-<period>` (Apache-2.0; original `LICENSE`, `README.md`, and `formalization.yaml` preserved; compiled locally with `warn.sorry = true` and `warningAsError = true` against `PaperLib` @ `73c76b4ba558` — **25** period repositories 100% complete so far):
+### 7. [`formal-papers-periods/`](formal-papers-periods/) (983 Standalone Papers / 7459 `.lean` Modules Verified Across 33 Period Repositories, `leanprover/lean4:v4.36.0`)
+Standalone Lean 4 formalizations of historical and modern mathematical & computer science works from `google-deepmind/formal-papers-<period>` (Apache-2.0; original `LICENSE`, `README.md`, and `formalization.yaml` preserved; compiled locally with `warn.sorry = true` and `warningAsError = true` against `PaperLib` @ `73c76b4ba558` — **30** period repositories 100% complete so far):
 
 | Period Repository | Verified Papers | Verified `.lean` Modules | Axiom Profile (`formalization.yaml`) |
 |---|---|---|---|
@@ -342,4 +342,11 @@ Standalone Lean 4 formalizations of historical and modern mathematical & compute
 | [`formal-papers-2007/`](formal-papers-periods/formal-papers-2007) | 3 / 3 (100% Complete) | 20 | 3 standard-only / 0 with `PaperLib` megatheorems |
 | [`formal-papers-2008/`](formal-papers-periods/formal-papers-2008) | 43 / 43 (100% Complete) | 314 | 42 standard-only / 1 with `PaperLib` megatheorems |
 | [`formal-papers-2009/`](formal-papers-periods/formal-papers-2009) | 61 / 61 (100% Complete) | 489 | 60 standard-only / 1 with `PaperLib` megatheorems |
-| [`formal-papers-2010/`](formal-papers-periods/formal-papers-2010) | 62 / 73 (In Progress) | 559 | 62 standard-only / 0 with `PaperLib` megatheorems |
+| [`formal-papers-2010/`](formal-papers-periods/formal-papers-2010) | 70 / 73 (In Progress) | 627 | 70 standard-only / 0 with `PaperLib` megatheorems |
+| [`formal-papers-2011/`](formal-papers-periods/formal-papers-2011) | 59 / 59 (100% Complete) | 454 | 58 standard-only / 1 with `PaperLib` megatheorems |
+| [`formal-papers-2012/`](formal-papers-periods/formal-papers-2012) | 102 / 102 (100% Complete) | 728 | 102 standard-only / 0 with `PaperLib` megatheorems |
+| [`formal-papers-2013/`](formal-papers-periods/formal-papers-2013) | 109 / 109 (100% Complete) | 726 | 109 standard-only / 0 with `PaperLib` megatheorems |
+| [`formal-papers-2014/`](formal-papers-periods/formal-papers-2014) | 123 / 123 (100% Complete) | 1005 | 122 standard-only / 1 with `PaperLib` megatheorems |
+| [`formal-papers-2015/`](formal-papers-periods/formal-papers-2015) | 140 / 140 (100% Complete) | 1106 | 139 standard-only / 1 with `PaperLib` megatheorems |
+| [`formal-papers-2016/`](formal-papers-periods/formal-papers-2016) | 120 / 121 (In Progress) | 944 | 120 standard-only / 0 with `PaperLib` megatheorems |
+| [`formal-papers-2017/`](formal-papers-periods/formal-papers-2017) | 116 / 149 (In Progress) | 922 | 113 standard-only / 3 with `PaperLib` megatheorems |
