@@ -11,6 +11,7 @@
   * [`resolutionOfSingularities/`](resolutionOfSingularities/) — Resolution of singularities and semistable reduction in positive, mixed, and zero characteristic (`riccardobrasca/resolutionOfSingularities`, `leanprover/lean4:v4.37.0-rc1`, `73,597` jobs + `FormalConjecturesResolution.lean`).
   * [`formal-papers/`](formal-papers/) — Machine-checked `PaperLib` reusable mathematical library from `google-deepmind/formal-papers` (Apache-2.0; `leanprover/lean4:v4.36.0`, **43,521 / 43,521** modules verified + full `@[megatheorem]` audit in [`formal-papers/MEGATHEOREMS.md`](formal-papers/MEGATHEOREMS.md)).
   * [`riemann-hypothesis/`](riemann-hypothesis/), [`grh-lean/`](grh-lean/), [`schoenfeld-rh-lean/`](schoenfeld-rh-lean/) — Machine-checked Lean 4 proofs of the Riemann Hypothesis, Generalized Riemann Hypothesis for Dirichlet $L$-functions, and Schoenfeld's explicit $\psi(x)$ prime-error bound equivalence (Apache-2.0; original `LICENSE`, `NOTICE`, and `ATTRIBUTION.md` preserved).
+  * [`formal-papers-periods/`](formal-papers-periods/) — Locally verified standalone mathematical & computer science paper formalizations from `google-deepmind/formal-papers-<period>` (`pre1500`–`2026`, Apache-2.0, `leanprover/lean4:v4.36.0`).
 
 ---
 
@@ -309,6 +310,36 @@ All four Lake builds and `#print axioms` checks passed locally with exit code `0
 | [`riemann-hypothesis/`](riemann-hypothesis) | `leanprover-community/riemann-hypothesis` @ `6825a87` (Lean community refactored RH & GRH + `formal-conjectures` comparator) | `leanprover/lean4:v4.37.0` | 827 | Same 5 RH & Dirichlet $L$-function GRH theorems built against Mathlib + TauCeti `v4.37.0` (`31,853` jobs + `PrintAxioms.lean`) |
 | [`schoenfeld-rh-lean/`](schoenfeld-rh-lean) | `AndrewVSutherland/schoenfeld-rh-lean` @ `0e52d7b` (Andrew V. Sutherland, MIT) | `leanprover/lean4:v4.35.0` | 90 | `schoenfeld_strict_bound_iff_riemannHypothesis`: $(\forall x \ge 73.2,\; |\psi(x) - x| < \sqrt{x}\log^2 x / (8\pi)) \iff \mathrm{RiemannHypothesis}$ (`9,133` jobs + `#print axioms`) |
 
+---
 
+### 7. [`formal-papers-periods/`](formal-papers-periods/) (206 Standalone Papers / 1506 `.lean` Modules Verified Across 26 Period Repositories, `leanprover/lean4:v4.36.0`)
+Standalone Lean 4 formalizations of historical and modern mathematical & computer science works from `google-deepmind/formal-papers-<period>` (Apache-2.0; original `LICENSE`, `README.md`, and `formalization.yaml` preserved; compiled locally with `warn.sorry = true` and `warningAsError = true` against `PaperLib` @ `73c76b4ba558` — **25** period repositories 100% complete so far):
 
-
+| Period Repository | Verified Papers | Verified `.lean` Modules | Axiom Profile (`formalization.yaml`) |
+|---|---|---|---|
+| [`formal-papers-pre1500/`](formal-papers-periods/formal-papers-pre1500) | 1 / 1 (100% Complete) | 1 | 1 standard-only / 0 with `PaperLib` megatheorems |
+| [`formal-papers-1500s/`](formal-papers-periods/formal-papers-1500s) | 1 / 1 (100% Complete) | 1 | 1 standard-only / 0 with `PaperLib` megatheorems |
+| [`formal-papers-1600s/`](formal-papers-periods/formal-papers-1600s) | 2 / 2 (100% Complete) | 2 | 2 standard-only / 0 with `PaperLib` megatheorems |
+| [`formal-papers-1700s/`](formal-papers-periods/formal-papers-1700s) | 1 / 1 (100% Complete) | 1 | 1 standard-only / 0 with `PaperLib` megatheorems |
+| [`formal-papers-1800s/`](formal-papers-periods/formal-papers-1800s) | 1 / 1 (100% Complete) | 1 | 1 standard-only / 0 with `PaperLib` megatheorems |
+| [`formal-papers-1900s/`](formal-papers-periods/formal-papers-1900s) | 2 / 2 (100% Complete) | 2 | 2 standard-only / 0 with `PaperLib` megatheorems |
+| [`formal-papers-1910s/`](formal-papers-periods/formal-papers-1910s) | 2 / 2 (100% Complete) | 2 | 2 standard-only / 0 with `PaperLib` megatheorems |
+| [`formal-papers-1920s/`](formal-papers-periods/formal-papers-1920s) | 1 / 1 (100% Complete) | 1 | 1 standard-only / 0 with `PaperLib` megatheorems |
+| [`formal-papers-1930s/`](formal-papers-periods/formal-papers-1930s) | 3 / 3 (100% Complete) | 4 | 3 standard-only / 0 with `PaperLib` megatheorems |
+| [`formal-papers-1940s/`](formal-papers-periods/formal-papers-1940s) | 2 / 2 (100% Complete) | 5 | 2 standard-only / 0 with `PaperLib` megatheorems |
+| [`formal-papers-1950s/`](formal-papers-periods/formal-papers-1950s) | 3 / 3 (100% Complete) | 3 | 3 standard-only / 0 with `PaperLib` megatheorems |
+| [`formal-papers-1960s/`](formal-papers-periods/formal-papers-1960s) | 1 / 1 (100% Complete) | 1 | 1 standard-only / 0 with `PaperLib` megatheorems |
+| [`formal-papers-1970s/`](formal-papers-periods/formal-papers-1970s) | 1 / 1 (100% Complete) | 1 | 1 standard-only / 0 with `PaperLib` megatheorems |
+| [`formal-papers-1980s/`](formal-papers-periods/formal-papers-1980s) | 2 / 2 (100% Complete) | 8 | 2 standard-only / 0 with `PaperLib` megatheorems |
+| [`formal-papers-1990s/`](formal-papers-periods/formal-papers-1990s) | 2 / 2 (100% Complete) | 9 | 2 standard-only / 0 with `PaperLib` megatheorems |
+| [`formal-papers-2000/`](formal-papers-periods/formal-papers-2000) | 2 / 2 (100% Complete) | 11 | 2 standard-only / 0 with `PaperLib` megatheorems |
+| [`formal-papers-2001/`](formal-papers-periods/formal-papers-2001) | 1 / 1 (100% Complete) | 17 | 1 standard-only / 0 with `PaperLib` megatheorems |
+| [`formal-papers-2002/`](formal-papers-periods/formal-papers-2002) | 2 / 2 (100% Complete) | 9 | 2 standard-only / 0 with `PaperLib` megatheorems |
+| [`formal-papers-2003/`](formal-papers-periods/formal-papers-2003) | 1 / 1 (100% Complete) | 5 | 1 standard-only / 0 with `PaperLib` megatheorems |
+| [`formal-papers-2004/`](formal-papers-periods/formal-papers-2004) | 2 / 2 (100% Complete) | 12 | 2 standard-only / 0 with `PaperLib` megatheorems |
+| [`formal-papers-2005/`](formal-papers-periods/formal-papers-2005) | 2 / 2 (100% Complete) | 13 | 2 standard-only / 0 with `PaperLib` megatheorems |
+| [`formal-papers-2006/`](formal-papers-periods/formal-papers-2006) | 2 / 2 (100% Complete) | 15 | 2 standard-only / 0 with `PaperLib` megatheorems |
+| [`formal-papers-2007/`](formal-papers-periods/formal-papers-2007) | 3 / 3 (100% Complete) | 20 | 3 standard-only / 0 with `PaperLib` megatheorems |
+| [`formal-papers-2008/`](formal-papers-periods/formal-papers-2008) | 43 / 43 (100% Complete) | 314 | 42 standard-only / 1 with `PaperLib` megatheorems |
+| [`formal-papers-2009/`](formal-papers-periods/formal-papers-2009) | 61 / 61 (100% Complete) | 489 | 60 standard-only / 1 with `PaperLib` megatheorems |
+| [`formal-papers-2010/`](formal-papers-periods/formal-papers-2010) | 62 / 73 (In Progress) | 559 | 62 standard-only / 0 with `PaperLib` megatheorems |
