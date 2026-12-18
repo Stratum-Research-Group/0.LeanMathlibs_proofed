@@ -11,8 +11,8 @@
   * [`resolutionOfSingularities/`](resolutionOfSingularities/) — Resolution of singularities and semistable reduction in positive, mixed, and zero characteristic (`riccardobrasca/resolutionOfSingularities`, `leanprover/lean4:v4.37.0-rc1`, `73,597` jobs + `FormalConjecturesResolution.lean`).
   * [`formal-papers/`](formal-papers/) — Machine-checked `PaperLib` reusable mathematical library from `google-deepmind/formal-papers` (Apache-2.0; `leanprover/lean4:v4.36.0`, **43,521 / 43,521** modules verified + full `@[megatheorem]` audit in [`formal-papers/MEGATHEOREMS.md`](formal-papers/MEGATHEOREMS.md)).
   * [`riemann-hypothesis/`](riemann-hypothesis/), [`grh-lean/`](grh-lean/), [`schoenfeld-rh-lean/`](schoenfeld-rh-lean/) — Machine-checked Lean 4 proofs of the Riemann Hypothesis, Generalized Riemann Hypothesis for Dirichlet $L$-functions, and Schoenfeld's explicit $\psi(x)$ prime-error bound equivalence (Apache-2.0; original `LICENSE`, `NOTICE`, and `ATTRIBUTION.md` preserved).
-  * [`formal-papers-periods/`](formal-papers-periods/) — Locally verified standalone mathematical & computer science paper formalizations from `google-deepmind/formal-papers-<period>` (`pre1500`–`2026`, Apache-2.0, `leanprover/lean4:v4.36.0`).
-  * [`TauCeti/`](TauCeti/), [`pfr/`](pfr/), [`ten-proofs/`](ten-proofs/) — Additional locally verified Lean 4 landmark libraries & proofs (`TauCetiProject/TauCeti` Layer-2 library, Terence Tao's `teorth/pfr` Polynomial Freiman–Ruzsa Conjecture, and OpenAI's *Ten Advances in Mathematics and Theoretical Computer Science*).
+  * [`formal-papers-periods/`](formal-papers-periods/) — Locally verified standalone mathematical & computer science paper formalizations from `google-deepmind/formal-papers-<period>` (`pre1500`–`2018` currently pushed, Apache-2.0, `leanprover/lean4:v4.36.0`).
+  * [`TauCeti/`](TauCeti/), [`pfr/`](pfr/) — Additional locally verified Lean 4 landmark libraries & proofs (`TauCetiProject/TauCeti` Layer-2 library and Terence Tao's `teorth/pfr` Polynomial Freiman–Ruzsa Conjecture).
 
 ---
 
@@ -34,7 +34,7 @@ All headline theorems depend solely on Lean's standard axioms (`propext`, `Class
 
 ---
 
-### 2. `openai-math/` (424 Modules Built Across 237 Family Folders, `leanprover/lean4:v4.34.1`)
+### 2. `openai-math/` (424 Modules Built Across 238 Family Folders, `leanprover/lean4:v4.34.1`)
 
 | Family Folder | Challenge | Solution Module |
 |---|---|---|
@@ -293,10 +293,10 @@ Machine-checked Lean 4 proofs of resolution of singularities and semistable redu
 Machine-checked Lean 4 reusable mathematical library (`PaperLib`) from `google-deepmind/formal-papers` @ `6fbdced1b` (Apache-2.0; original copyright & `LICENSE` preserved; built atop `Mathlib`, `TauCeti`, `cslib`, and `cslib-frontier` at `v4.36.0` with `warn.sorry = true` and `warningAsError = true`):
 
 * **Verified Modules:** **43,521 / 43,521** `PaperLib` `.lean` modules (`100%` `.olean` verification: `43,500` prebuilt cache modules unpacked & checked + `21` newly merged modules in `PaperLib.Combinatorics.PlanarDistance.*`, `PaperLib.SetTheory.Cardinal.ClubGuessing`, and `PaperLib.SetTheory.Pcf.*` compiled locally with exit code `0`).
-* **Standard-Axiom-Only Modules:** **43,291** `PaperLib` modules (`99.47%`) contain zero `megatheorem` or `@[megatheorem_corollary]` declarations (`0` `sorry`, standard Lean axioms `propext`, `Classical.choice`, `Quot.sound` only).
+* **Zero-Declaration Modules (Neither `megatheorem` Nor `@[megatheorem_corollary]`):** **43,271** `PaperLib` modules (`99.43%`, computed as `43,521 - 250` where `250` is the union of the `153` `megatheorem` modules and `233` `@[megatheorem_corollary]` modules inside `PaperLib/`).
 * **Recorded `@[megatheorem]` Dependencies (full per-declaration ledger in [`formal-papers/MEGATHEOREMS.md`](formal-papers/MEGATHEOREMS.md)):**
-  * **`189` `megatheorem` declarations** (backed by monomorphic `private axiom <thm>.megatheoremAx` constants) across **`156` modules**, plus **`1,665` `@[megatheorem_corollary]` declarations** across **`230` modules**.
-  * **Breakdown by `PaperLib` domain:** `NumberTheory` (46), `Analysis` (28), `GroupTheory` (24), `Combinatorics` (18), `Geometry` (14), `Probability` (11), `Topology` (9), `AlgebraicGeometry` (6), `Dynamics` (6), `Computability` (5), `RingTheory` (4), `Algebra` (3), `AlgebraicTopology` (3), `KnotTheory` (3), `RepresentationTheory` (3), `FieldTheory` (2), `MeasureTheory` (2), `LowDimTopology` (1), `Optimization` (1).
+  * **`187` `megatheorem` declarations** (grep-matched `^\s*megatheorem\s+[A-Za-z_]` in `formal-papers/`, excluding docstring prose `via`, `pillars`, `across`; backed by monomorphic `private axiom <thm>.megatheoremAx` constants) across **`153` modules**, plus **`1,649` `@[megatheorem_corollary]` lines** across **`235` modules** (`1,643` across `233` `PaperLib/` files; the other 2 files are `scripts/Axioms.lean` and `scripts/runLinter.lean`).
+  * **Breakdown by `PaperLib` domain:** `NumberTheory` (45), `Analysis` (28), `GroupTheory` (24), `Combinatorics` (18), `Geometry` (14), `Probability` (12), `Topology` (9), `AlgebraicGeometry` (6), `Computability` (5), `Dynamics` (5), `RingTheory` (4), `Algebra` (3), `AlgebraicTopology` (3), `KnotTheory` (3), `RepresentationTheory` (3), `MeasureTheory` (2), `FieldTheory` (1), `LowDimTopology` (1), `Optimization` (1).
   * *Note on monolithic all-import audit:* Importing all 43,521 modules into one environment hits one upstream typeclass instance diamond (`Matrix.instNonUnitalCFCMatrix` defined in both `PaperLib.Analysis.Matrix.SpectralPseudoinverse` and `PaperLib.Probability.CentralLimitTheorem.MatrixSlutsky`); each module compiles and verifies cleanly in its own dependency cone.
 
 ---
@@ -314,9 +314,9 @@ All four Lake builds and `#print axioms` checks passed locally with exit code `0
 ---
 
 ### 7. [`formal-papers-periods/`](formal-papers-periods/) (1137 Standalone Papers / 8682 `.lean` Modules Verified Across 34 Period Repositories, `leanprover/lean4:v4.36.0`)
-Standalone Lean 4 formalizations of historical and modern mathematical & computer science works from `google-deepmind/formal-papers-<period>` (Apache-2.0; original `LICENSE`, `README.md`, and `formalization.yaml` preserved; compiled locally with `warn.sorry = true` and `warningAsError = true` against `PaperLib` @ `73c76b4ba558` — **30** period repositories 100% complete so far):
+Standalone Lean 4 formalizations of historical and modern mathematical & computer science works from `google-deepmind/formal-papers-<period>` (`pre1500`–`2018` currently pushed; Apache-2.0; original `LICENSE`, `README.md`, and `formalization.yaml` preserved; compiled locally with `warn.sorry = true` and `warningAsError = true` against `PaperLib` @ `73c76b4ba558` — **30** period repositories 100% complete so far). Note: **259 of the 1,137 papers** contain modules named `Errata`, `Refutation`, or `Counterexample` (formal refutations/corrections of the source paper rather than proofs of it), which the period `README.md` files do not state.
 
-| Period Repository | Verified Papers | Verified `.lean` Modules | Axiom Profile (`formalization.yaml`) |
+| Period Repository | Verified Papers | Verified `.lean` Modules | Upstream-Declared Axiom Profile (`formalization.yaml`, not `#print axioms`) |
 |---|---|---|---|
 | [`formal-papers-pre1500/`](formal-papers-periods/formal-papers-pre1500) | 1 / 1 (100% Complete) | 1 | 1 standard-only / 0 with `PaperLib` megatheorems |
 | [`formal-papers-1500s/`](formal-papers-periods/formal-papers-1500s) | 1 / 1 (100% Complete) | 1 | 1 standard-only / 0 with `PaperLib` megatheorems |
@@ -355,10 +355,10 @@ Standalone Lean 4 formalizations of historical and modern mathematical & compute
 
 ---
 
-### 8. Additional Verified Landmark Libraries & Proofs (`TauCeti/`, `pfr/`, `ten-proofs/`, …)
+### 8. Additional Verified Landmark Libraries & Proofs (`TauCeti/`, `pfr/`)
 
 | Directory | Upstream Source | Toolchain | `.lean` Files | Verified Scope & Jobs |
 |---|---|---|---|---|
-| [`TauCeti/`](TauCeti) | `TauCetiProject/TauCeti` @ `ee9a02b7a` (Lean FRO & Mathlib Initiative Layer-2 AI-authored mathematics library, Apache-2.0) | `leanprover/lean4:v4.37.0` | 73,927 | Full `TauCeti` reusable library downstream of Mathlib (`164,136` jobs, `0` `sorry`, `0` custom axioms, `0` `native_decide`; also installed globally via `~/.lake/config.toml` & `tauceti-lean`) |
-| [`pfr/`](pfr) | `teorth/pfr` @ `f494b11` (Terence Tao et al., Polynomial Freiman–Ruzsa Conjecture / Marton's Conjecture, Apache-2.0) | `leanprover/lean4:v4.37.0-rc2` | 74 | Marton's conjecture in characteristic 2 (exponents 12 & 9), bounded-torsion abelian PFR, weak PFR over $\mathbb{Z}$, and Shannon entropy Ruzsa inequalities (`7,283` jobs, exit `0`) |
+| [`TauCeti/`](TauCeti) | `TauCetiProject/TauCeti` @ `ee9a02b7a` (Lean FRO & Mathlib Initiative Layer-2 AI-authored mathematics library, Apache-2.0) | `leanprover/lean4:v4.37.0` | 73,927 | Full `TauCeti` reusable library downstream of Mathlib (`164,136` jobs, exit `0`). Source scans of `TauCeti/TauCeti/`: `0` `native_decide`, `0` code-level `sorry`/`admit` tokens, `0` non-comment `axiom` declarations (the 33 grep hits are docstring prose). Full `lake exe axioms` ran `phase audit-import` + `phase audit-duplicates` (exit `1` on compiler-synthesized `.match_N.congr_eq_M` duplicates). Also installed globally via `~/.lake/config.toml` & `tauceti-lean`. |
+| [`pfr/`](pfr) | `teorth/pfr` @ `f494b11` (Terence Tao et al., Polynomial Freiman–Ruzsa Conjecture / Marton's Conjecture, Apache-2.0) | `leanprover/lean4:v4.37.0-rc2` | 74 | Marton's conjecture in characteristic 2 (exponents 12 & 9), bounded-torsion abelian PFR, weak PFR over $\mathbb{Z}$, and Shannon entropy Ruzsa inequalities (`6,598` cache-warm jobs / `7,283` cold build, exit `0`). Note: `defaultTargets` includes `PFRPalomar.Challenge` (6 deliberate `sorry`s at `PFRPalomar/Challenge.lean:73,88,103,119,130,135` per the Comparator convention) and `lakefile.toml:16` sets `warn.sorry = false`. |
 
