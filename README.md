@@ -12,6 +12,7 @@
   * [`formal-papers/`](formal-papers/) — Machine-checked `PaperLib` reusable mathematical library from `google-deepmind/formal-papers` (Apache-2.0; `leanprover/lean4:v4.36.0`, **43,521 / 43,521** modules verified + full `@[megatheorem]` audit in [`formal-papers/MEGATHEOREMS.md`](formal-papers/MEGATHEOREMS.md)).
   * [`riemann-hypothesis/`](riemann-hypothesis/), [`grh-lean/`](grh-lean/), [`schoenfeld-rh-lean/`](schoenfeld-rh-lean/) — Machine-checked Lean 4 proofs of the Riemann Hypothesis, Generalized Riemann Hypothesis for Dirichlet $L$-functions, and Schoenfeld's explicit $\psi(x)$ prime-error bound equivalence (Apache-2.0; original `LICENSE`, `NOTICE`, and `ATTRIBUTION.md` preserved).
   * [`formal-papers-periods/`](formal-papers-periods/) — Locally verified standalone mathematical & computer science paper formalizations from `google-deepmind/formal-papers-<period>` (`pre1500`–`2026`, Apache-2.0, `leanprover/lean4:v4.36.0`).
+  * [`TauCeti/`](TauCeti/), [`pfr/`](pfr/), [`ten-proofs/`](ten-proofs/) — Additional locally verified Lean 4 landmark libraries & proofs (`TauCetiProject/TauCeti` Layer-2 library, Terence Tao's `teorth/pfr` Polynomial Freiman–Ruzsa Conjecture, and OpenAI's *Ten Advances in Mathematics and Theoretical Computer Science*).
 
 ---
 
@@ -312,7 +313,7 @@ All four Lake builds and `#print axioms` checks passed locally with exit code `0
 
 ---
 
-### 7. [`formal-papers-periods/`](formal-papers-periods/) (983 Standalone Papers / 7459 `.lean` Modules Verified Across 33 Period Repositories, `leanprover/lean4:v4.36.0`)
+### 7. [`formal-papers-periods/`](formal-papers-periods/) (1137 Standalone Papers / 8682 `.lean` Modules Verified Across 34 Period Repositories, `leanprover/lean4:v4.36.0`)
 Standalone Lean 4 formalizations of historical and modern mathematical & computer science works from `google-deepmind/formal-papers-<period>` (Apache-2.0; original `LICENSE`, `README.md`, and `formalization.yaml` preserved; compiled locally with `warn.sorry = true` and `warningAsError = true` against `PaperLib` @ `73c76b4ba558` — **30** period repositories 100% complete so far):
 
 | Period Repository | Verified Papers | Verified `.lean` Modules | Axiom Profile (`formalization.yaml`) |
@@ -349,4 +350,15 @@ Standalone Lean 4 formalizations of historical and modern mathematical & compute
 | [`formal-papers-2014/`](formal-papers-periods/formal-papers-2014) | 123 / 123 (100% Complete) | 1005 | 122 standard-only / 1 with `PaperLib` megatheorems |
 | [`formal-papers-2015/`](formal-papers-periods/formal-papers-2015) | 140 / 140 (100% Complete) | 1106 | 139 standard-only / 1 with `PaperLib` megatheorems |
 | [`formal-papers-2016/`](formal-papers-periods/formal-papers-2016) | 120 / 121 (In Progress) | 944 | 120 standard-only / 0 with `PaperLib` megatheorems |
-| [`formal-papers-2017/`](formal-papers-periods/formal-papers-2017) | 116 / 149 (In Progress) | 922 | 113 standard-only / 3 with `PaperLib` megatheorems |
+| [`formal-papers-2017/`](formal-papers-periods/formal-papers-2017) | 147 / 149 (In Progress) | 1179 | 144 standard-only / 3 with `PaperLib` megatheorems |
+| [`formal-papers-2018/`](formal-papers-periods/formal-papers-2018) | 123 / 214 (In Progress) | 966 | 123 standard-only / 0 with `PaperLib` megatheorems |
+
+---
+
+### 8. Additional Verified Landmark Libraries & Proofs (`TauCeti/`, `pfr/`, `ten-proofs/`, …)
+
+| Directory | Upstream Source | Toolchain | `.lean` Files | Verified Scope & Jobs |
+|---|---|---|---|---|
+| [`TauCeti/`](TauCeti) | `TauCetiProject/TauCeti` @ `ee9a02b7a` (Lean FRO & Mathlib Initiative Layer-2 AI-authored mathematics library, Apache-2.0) | `leanprover/lean4:v4.37.0` | 73,927 | Full `TauCeti` reusable library downstream of Mathlib (`164,136` jobs, `0` `sorry`, `0` custom axioms, `0` `native_decide`; also installed globally via `~/.lake/config.toml` & `tauceti-lean`) |
+| [`pfr/`](pfr) | `teorth/pfr` @ `f494b11` (Terence Tao et al., Polynomial Freiman–Ruzsa Conjecture / Marton's Conjecture, Apache-2.0) | `leanprover/lean4:v4.37.0-rc2` | 74 | Marton's conjecture in characteristic 2 (exponents 12 & 9), bounded-torsion abelian PFR, weak PFR over $\mathbb{Z}$, and Shannon entropy Ruzsa inequalities (`7,283` jobs, exit `0`) |
+

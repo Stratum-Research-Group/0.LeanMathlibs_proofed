@@ -1,0 +1,108 @@
+/-
+Copyright (c) 2026 Mei contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Codex
+-/
+module
+
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+
+import TauCeti.LinearAlgebra.AffineSpace.Independent
+
+/-!
+# Finite-dimensional affine spans and bases
+
+Adding one or two points to an affine subspace preserves properness when its
+codimension exceeds the number of added points. The ambient affine space is over
+an arbitrary division ring; no topology is needed.
+
+`TauCeti.exists_affineBasis_range_eq_insert` extends a translated affine basis of the kernel of a
+linear functional by a transverse point to an affine basis of the ambient space.
+
+Adapted from `Mei/Geometry/Affine/Generic.lean` at commit
+`7f1e4c7714fb020473694755ad8748c8f15d0e7f` (Apache 2.0).
+Source: https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/Geometry/Affine/Generic.lean
+-/
+
+public section
+
+open Set
+open scoped Affine
+
+namespace AffineSubspace
+
+variable {k V P : Type*} [DivisionRing k] [AddCommGroup V] [Module k V] [AffineSpace V P]
+
+/-- Adding one point to a subspace of codimension at least two still gives a
+proper affine subspace. -/
+theorem affineSpan_insert_ne_top_of_finrank (S : AffineSubspace k P)
+    (hS : Module.finrank k S.direction + 1 < Module.finrank k V) (x : P) :
+    affineSpan k (insert x (S : Set P)) ≠ ⊤ := by
+  intro htop
+  have hle := finrank_vectorSpan_insert_le S x
+  rw [← direction_affineSpan, htop, direction_top, finrank_top] at hle
+  exact (not_le_of_gt hS) hle
+
+/-- Adjoining two points to a subspace of codimension at least three leaves
+a proper affine subspace. The two points need not be distinct. -/
+theorem affineSpan_pair_union_ne_top_of_finrank (S : AffineSubspace k P)
+    (hS : Module.finrank k S.direction + 2 < Module.finrank k V) (x y : P) :
+    affineSpan k ({x, y} ∪ (S : Set P)) ≠ ⊤ := by
+  have hfirst := finrank_vectorSpan_insert_le S y
+  have hsecond := finrank_vectorSpan_insert_le_set k (insert y (S : Set P)) x
+  intro he
+  have he' : affineSpan k (insert x (insert y (S : Set P))) = ⊤ := by
+    simpa only [insert_union, singleton_union] using he
+  rw [← direction_affineSpan, he', direction_top, finrank_top] at hsecond
+  omega
+
+end AffineSubspace
+
+namespace TauCeti
+
+open Module
+
+variable {k E : Type*} [DivisionRing k] [AddCommGroup E] [Module k E]
+
+/-- The cone on a translate `x + b₀` of an affine basis `b₀` of the hyperplane direction `ker ℓ`,
+with apex `x + δ • v` off the hyperplane, is spanned by an affine basis of `E`. -/
+theorem exists_affineBasis_range_eq_insert {ℓ : E →ₗ[k] k} {v : E} (hv : ℓ v = 1)
+    (x : E) {δ : k} (hδ : δ ≠ 0)
+    (b₀ : AffineBasis (Fin (finrank k (LinearMap.ker ℓ) + 1)) k
+      (LinearMap.ker ℓ)) :
+    ∃ b : AffineBasis (Fin (finrank k E + 1)) k E, range b =
+      insert (x + δ • v) ((fun w : LinearMap.ker ℓ => x + (w : E)) '' range b₀) := by
+  let := b₀.finiteDimensional
+  let := FiniteDimensional.of_injective ℓ.quotKerEquivRange.toLinearMap
+    ℓ.quotKerEquivRange.injective
+  let := Module.Finite.of_submodule_quotient (LinearMap.ker ℓ)
+  have hdim : finrank k (LinearMap.ker ℓ) + 1 + 1 = finrank k E + 1 := by
+    have h := LinearMap.finrank_range_add_finrank_ker ℓ
+    rw [LinearMap.range_eq_top.2 fun t => ⟨t • v, by simp [hv]⟩, finrank_top,
+      finrank_self] at h
+    omega
+  let W : Submodule k E := LinearMap.ker ℓ
+  -- The translation `w ↦ x + w` of the hyperplane direction onto the hyperplane through `x`.
+  let f : W →ᵃ[k] E := AffineMap.const k W x + W.subtype.toAffineMap
+  have hf (w : W) : f w = x + w := rfl
+  set q : Fin (finrank k W + 1 + 1) → E := Fin.cons (x + δ • v) (f ∘ b₀) with hq
+  have hind : AffineIndependent k q := by
+    refine affineIndependent_fin_cons.2 ⟨?_, fun hspan => ?_⟩
+    · exact b₀.ind.map' f fun w w' h => Subtype.ext (by simpa [hf] using h)
+    · -- The base lies in the affine hyperplane `x + W`, while the apex does not.
+      have hle : affineSpan k (range (f ∘ b₀)) ≤ AffineSubspace.mk' x W := by
+        rw [affineSpan_le]
+        rintro _ ⟨i, rfl⟩
+        simp [AffineSubspace.mem_mk', hf]
+      have := hle hspan
+      simp [AffineSubspace.mem_mk', W, hv, hδ] at this
+  have htot : affineSpan k (range q) = ⊤ :=
+    hind.affineSpan_eq_top_iff_card_eq_finrank_add_one.2 (by simpa using hdim)
+  -- Mathlib has no `AffineBasis.coe_mk`; the coercion of the structure literal is `q`.
+  let b : AffineBasis (Fin (finrank k W + 1 + 1)) k E := ⟨q, hind, htot⟩
+  have hbq : ⇑b = q := rfl
+  refine ⟨b.reindex (finCongr hdim), ?_⟩
+  rw [AffineBasis.coe_reindex, EquivLike.range_comp, hbq, hq, Fin.range_cons, range_comp]
+  rfl
+
+end TauCeti

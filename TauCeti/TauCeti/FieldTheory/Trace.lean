@@ -1,0 +1,190 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+module
+
+public import Mathlib.FieldTheory.NormalizedTrace
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.RingTheory.Discriminant
+public import Mathlib.RingTheory.Trace.Basic
+import TauCeti.FieldTheory.Minpoly
+import TauCeti.LinearAlgebra.Dimension.IsQuadraticExtension
+
+/-!
+# Trace lemmas for field extensions
+
+This file collects reusable trace facts for field extensions.
+
+## Main results
+
+* `NumberField.trace_eq_zero_of_sq_ratCast`: the number-field
+  specialization saying that `x² ∈ ℚ`, `x ∉ ℚ` implies `Tr x = 0`.
+* `TauCeti.Algebra.trace_eq_zero_of_sq_algebraMap_of_not_mem_range`: the corresponding
+  trace-vanishing statement for any field extension.
+* `TauCeti.Algebra.discr_one_elem_eq_trace_sq_sub_four_mul_norm`: in a quadratic algebra, the
+  trace-form discriminant of `{1, x}` is `tr(x)² - 4 N(x)`.
+* `Module.Basis.discr_eq_trace_sq_sub_four_mul_norm`: the same formula for a basis `1, α`
+  indexed by `Fin 2`.
+* `TauCeti.Algebra.discr_one_elem_eq_of_sq_algebraMap`: in a quadratic extension, the
+  trace-form discriminant of the square-root basis `{1, x}` is `4a` when `x² = a` and
+  `x ∉ F`.
+* `TauCeti.Algebra.exists_trace_mul_ne_zero`: in a finite separable extension, a nonzero `x`
+  has some `y` with `Tr (x * y) ≠ 0`.
+* `TauCeti.Algebra.normalizedTrace_normalizedTrace_of_le`: for intermediate fields `E ≤ F` of an
+  algebraic extension, the normalized trace to `E` factors through the normalized trace to `F`.
+* `TauCeti.Algebra.normalizedTrace_eq_self_of_mem`: the normalized trace to an intermediate field
+  `E` is the identity on `E`.
+
+## Provenance
+
+The results on the trace `Algebra.trace` were migrated from
+[kim-em/erdos-unit-distance](https://github.com/kim-em/erdos-unit-distance), the
+formalization of L. Alpöge's disproof of the uniform-constant Erdős unit-distance
+conjecture, where these trace facts supported square-root basis computations over number fields.
+-/
+
+public section
+
+open Module Polynomial
+
+namespace TauCeti
+
+namespace Algebra
+
+/-- In a field extension, an element outside the base field whose square lies in the
+base field has trace zero (in an infinite-dimensional extension, every trace is zero). -/
+theorem trace_eq_zero_of_sq_algebraMap_of_not_mem_range {F L : Type*} [Field F] [Field L]
+    [Algebra F L] {x : L} {r : F}
+    (hx2 : x ^ 2 = algebraMap F L r) (hx : x ∉ (algebraMap F L).range) :
+    Algebra.trace F L x = 0 := by
+  by_cases hfd : FiniteDimensional F L
+  swap
+  · rw [Algebra.trace_eq_zero_of_not_exists_basis F ?_, LinearMap.zero_apply]
+    · rintro ⟨s, ⟨b⟩⟩
+      exact hfd (Module.Finite.of_basis b)
+  have haeval : aeval x (X ^ 2 - C r : F[X]) = 0 := by simp [hx2]
+  have hdvd : minpoly F x ∣ (X ^ 2 - C r) := minpoly.dvd F x haeval
+  have hint : IsIntegral F x := Algebra.IsIntegral.isIntegral x
+  have hne : (X ^ 2 - C r : F[X]) ≠ 0 := Polynomial.X_pow_sub_C_ne_zero (by norm_num) r
+  have hdeg2 : (minpoly F x).natDegree = 2 := by
+    have hle : (minpoly F x).natDegree ≤ 2 := by
+      have := Polynomial.natDegree_le_of_dvd hdvd hne
+      simpa [Polynomial.natDegree_X_pow_sub_C] using this
+    have hge : 2 ≤ (minpoly F x).natDegree := by
+      by_contra h
+      rw [not_le] at h
+      interval_cases hh : (minpoly F x).natDegree
+      · exact (minpoly.natDegree_pos hint).ne' hh
+      · exact hx (minpoly.natDegree_eq_one_iff.mp hh)
+    omega
+  have heq : minpoly F x = X ^ 2 - C r :=
+    minpoly_eq_X_pow_sub_C_of_pow_eq_of_natDegree_eq two_ne_zero hx2 hdeg2
+  rw [trace_eq_finrank_mul_minpoly_nextCoeff, heq]
+  have hnc : (X ^ 2 - C r : F[X]).nextCoeff = 0 := by
+    rw [Polynomial.nextCoeff_of_natDegree_pos
+      (by rw [Polynomial.natDegree_X_pow_sub_C]; norm_num)]
+    simp [Polynomial.coeff_X_pow]
+  rw [hnc]; simp
+
+section IsQuadraticExtension
+
+variable {R S : Type*} [CommRing R] [Nontrivial R] [CommRing S] [Algebra R S]
+  [Algebra.IsQuadraticExtension R S]
+
+/-- In a quadratic algebra `S / R`, the trace-form discriminant of the pair `{1, x}` is the
+discriminant `tr(x)² - 4 N(x)` of the characteristic polynomial `X² - tr(x) X + N(x)` of `x`.
+No hypothesis on `x` is needed: for `x ∈ R` both sides vanish. -/
+theorem discr_one_elem_eq_trace_sq_sub_four_mul_norm (x : S) :
+    Algebra.discr R ![1, x] = Algebra.trace R S x ^ 2 - 4 * Algebra.norm R x := by
+  have hx2 : x * x = Algebra.trace R S x • x - algebraMap R S (Algebra.norm R x) := by
+    rw [← pow_two, Algebra.IsQuadraticExtension.sq_eq_trace_smul_sub_norm R]
+  have h1 : Algebra.trace R S 1 = 2 := by
+    rw [← map_one (algebraMap R S), Algebra.trace_algebraMap,
+      Algebra.IsQuadraticExtension.finrank_eq_two R S, two_nsmul, one_add_one_eq_two]
+  rw [Algebra.discr_def, Matrix.det_fin_two]
+  simp only [Algebra.traceMatrix_apply, Algebra.traceForm_apply, Matrix.cons_val_zero,
+    Matrix.cons_val_one, mul_one, one_mul, hx2, map_sub, map_smul, smul_eq_mul, h1]
+  rw [← mul_one (algebraMap R S (Algebra.norm R x)), ← Algebra.smul_def, map_smul, h1,
+    smul_eq_mul]
+  ring
+
+end IsQuadraticExtension
+
+variable {F L : Type*} [Field F] [Field L] [Algebra F L]
+
+/-- For a quadratic extension `L / F` and an element `x ∉ F` whose square is `a ∈ F`, the
+trace-form discriminant of the square-root basis `{1, x}` equals `4 a`. -/
+theorem discr_one_elem_eq_of_sq_algebraMap {x : L} {a : F} (hfin : finrank F L = 2)
+    (hx2 : x ^ 2 = algebraMap F L a) (hx : x ∉ (algebraMap F L).range) :
+    Algebra.discr F ![1, x] = 4 * a := by
+  have : Algebra.IsQuadraticExtension F L := ⟨hfin⟩
+  have htr0 : Algebra.trace F L x = 0 :=
+    trace_eq_zero_of_sq_algebraMap_of_not_mem_range hx2 hx
+  have hnorm : algebraMap F L (Algebra.norm F x) = algebraMap F L (-a) := by
+    have := Algebra.IsQuadraticExtension.sq_eq_trace_smul_sub_norm F x
+    rw [htr0, zero_smul, zero_sub, hx2] at this
+    rw [map_neg, this, neg_neg]
+  rw [discr_one_elem_eq_trace_sq_sub_four_mul_norm, htr0,
+    (algebraMap F L).injective hnorm]
+  ring
+
+/-- In a finite separable extension `L / F`, a nonzero `x` has some `y` with `Tr (x * y) ≠ 0`,
+by nondegeneracy of the trace form (`traceForm_nondegenerate`). This generalizes Mathlib's
+`FiniteField.trace_to_zmod_nondegenerate` from `ZMod (ringChar L)` to any base field. -/
+theorem exists_trace_mul_ne_zero [FiniteDimensional F L] [Algebra.IsSeparable F L] {x : L}
+    (hx : x ≠ 0) : ∃ y, Algebra.trace F L (x * y) ≠ 0 := by
+  by_contra! h
+  exact hx ((traceForm_nondegenerate F L).1 x fun y ↦ by simpa using h y)
+
+/-- For intermediate fields `E ≤ F` of an algebraic extension `Ω / k` in characteristic zero, the
+normalized trace from `Ω` to `E` factors through the normalized trace from `Ω` to `F`. -/
+theorem normalizedTrace_normalizedTrace_of_le {k Ω : Type*} [Field k] [Field Ω] [Algebra k Ω]
+    [CharZero k] [Algebra.IsIntegral k Ω] {E F : IntermediateField k Ω} (h : E ≤ F) (x : Ω) :
+    Algebra.normalizedTrace E Ω (Algebra.normalizedTrace F Ω x) =
+      Algebra.normalizedTrace E Ω x := by
+  let _ : Algebra E F := (IntermediateField.inclusion h).toAlgebra
+  have : IsScalarTower E F Ω := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
+  have : Algebra.IsIntegral E F := Algebra.IsIntegral.tower_bot Ω
+  rw [← Algebra.normalizedTrace_trans_apply E F Ω x,
+    ← Algebra.normalizedTrace_algebraMap_apply E F Ω, IntermediateField.algebraMap_apply]
+
+/-- The normalized trace from an algebraic extension `Ω / k` in characteristic zero to an
+intermediate field `E` is the identity on `E`. -/
+theorem normalizedTrace_eq_self_of_mem {k Ω : Type*} [Field k] [Field Ω] [Algebra k Ω]
+    [CharZero k] [Algebra.IsIntegral k Ω] {E : IntermediateField k Ω} {x : Ω} (hx : x ∈ E) :
+    (Algebra.normalizedTrace E Ω x : Ω) = x := by
+  lift x to E using hx
+  rw [← IntermediateField.algebraMap_apply E x, Algebra.normalizedTrace_algebraMap_apply_eq_self,
+    IntermediateField.algebraMap_apply]
+
+end Algebra
+
+end TauCeti
+
+namespace Module.Basis
+
+/-- The discriminant of a basis `1, α` of an `R`-algebra `S`, indexed by `Fin 2`, is
+`tr(α)² - 4 N(α)`. The basis makes `S` a quadratic algebra over `R`, so this is
+`TauCeti.Algebra.discr_one_elem_eq_trace_sq_sub_four_mul_norm` read in the basis. -/
+theorem discr_eq_trace_sq_sub_four_mul_norm {R S : Type*} [CommRing R] [Nontrivial R]
+    [CommRing S] [Algebra R S] (b : Basis (Fin 2) R S) (hb : b 0 = 1) :
+    Algebra.discr R b = Algebra.trace R S (b 1) ^ 2 - 4 * Algebra.norm R (b 1) := by
+  have := Algebra.IsQuadraticExtension.of_basis b
+  have hb' : ⇑b = ![1, b 1] := by
+    ext i
+    fin_cases i <;> simp [hb]
+  rw [congrArg (Algebra.discr R) hb', TauCeti.Algebra.discr_one_elem_eq_trace_sq_sub_four_mul_norm]
+
+end Module.Basis
+
+namespace NumberField
+
+/-- In a number field, an irrational element whose square is rational has trace zero. -/
+theorem trace_eq_zero_of_sq_ratCast {K : Type*} [Field K] [NumberField K]
+    {x : K} {r : ℚ} (hx2 : x ^ 2 = algebraMap ℚ K r) (hx : x ∉ (algebraMap ℚ K).range) :
+    Algebra.trace ℚ K x = 0 :=
+  TauCeti.Algebra.trace_eq_zero_of_sq_algebraMap_of_not_mem_range hx2 hx
+
+end NumberField

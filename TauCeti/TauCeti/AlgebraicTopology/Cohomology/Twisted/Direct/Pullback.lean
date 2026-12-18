@@ -1,0 +1,245 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+module
+
+public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Basic
+public import TauCeti.Logic.Function.Extend
+
+/-!
+# Pullback of singular cochains with local coefficients
+
+A continuous map `f : X ⟶ Y` pulls a cochain valued in a local system `L` on `Y` back to a
+cochain valued in `f^* L` on `X`. Its value on a simplex `σ` is the original value on `f ∘ σ`.
+Inverse vertex transport commutes with this operation, so it defines a map of cosimplicial
+modules, cochain complexes, and cohomology groups. These maps respect identities, composition,
+and coefficient maps, using the canonical identifications of pullback systems.
+
+For subsets `A ⊆ B` of a space, pullback along the inclusion followed by the identification of
+the two restrictions of `L` to `A` restricts cochains from `B` to `A`
+(`TauCeti.LocalCoefficientSystem.subsetCochainComplexPullback`), surjectively in every degree.
+
+These are cochains valued in `L` itself, not in its dual. In particular, pullback to a covering
+space can be followed by a trivialization of the pulled-back system to compare local cochains
+on the base with cochains on the cover.
+
+## References
+
+* A. Hatcher, *Algebraic Topology*, Section 3.H.
+* K. S. Brown, *Cohomology of Groups*, Springer, 1982, Sections II.4 and III.1.
+-/
+
+public section
+
+noncomputable section
+
+open CategoryTheory SimplexCategory
+open scoped Simplicial
+
+universe u v w
+
+namespace TauCeti.LocalCoefficientSystem
+
+variable {R : Type u} [Ring R] {X Y Z : TopCat.{v}}
+  (f : X ⟶ Y) (L : LocalCoefficientSystem.{u, v, w} R Y)
+
+/-- Pullback commutes with a change of local coefficients. -/
+@[reassoc]
+lemma cochainsPullback_coefficient_naturality {K : LocalCoefficientSystem.{u, v, w} R Y}
+    (η : L ⟶ K) :
+    cochainsCoefficientMap η ≫ cochainsPullback f K =
+      cochainsPullback f L ≫ cochainsCoefficientMap ((pullback f.hom).map η) := by
+  apply NatTrans.ext
+  funext n
+  apply ConcreteCategory.hom_ext
+  intro c
+  apply cochains_ext
+  intro σ
+  simp only [NatTrans.comp_app, ModuleCat.comp_apply]
+  rw [cochainsPullback_eval, cochainsCoefficientMap_eval, cochainsCoefficientMap_eval,
+    cochainsPullback_eval, pullback_map_app]
+  -- The initial vertex of the image simplex is definitionally the image of its initial vertex.
+  rfl
+
+/-- Pullback along the identity is the canonical identification of coefficient systems. -/
+@[simp]
+lemma cochainsPullback_id (L : LocalCoefficientSystem.{u, v, w} R X) :
+    cochainsPullback (𝟙 X) L =
+      cochainsCoefficientMap ((pullbackIdIso (R := R) X).inv.app L) := by
+  apply NatTrans.ext
+  funext n
+  apply ConcreteCategory.hom_ext
+  intro c
+  apply cochains_ext
+  intro σ
+  rw [cochainsPullback_eval, cochainsCoefficientMap_eval]
+  simp only [pullbackIdIso_inv_app_app]
+  -- The identity simplex map and the identity on its fibre act definitionally as identities.
+  rfl
+
+/-- Pullback along a composite is successive pullback, with its canonical coefficient
+identification. -/
+@[reassoc]
+lemma cochainsPullback_comp (g : Y ⟶ Z) (L : LocalCoefficientSystem.{u, v, w} R Z) :
+    cochainsPullback (f ≫ g) L ≫
+        cochainsCoefficientMap ((pullbackCompIso f.hom g.hom).hom.app L) =
+      cochainsPullback g L ≫ cochainsPullback f ((pullback g.hom).obj L) := by
+  apply NatTrans.ext
+  funext n
+  apply ConcreteCategory.hom_ext
+  intro c
+  apply cochains_ext
+  intro σ
+  simp only [NatTrans.comp_app, ModuleCat.comp_apply]
+  simp only [Functor.comp_obj]
+  rw [cochainsCoefficientMap_eval, pullbackCompIso_hom_app_app]
+  rw [cochainsPullback_eval f, cochainsPullback_eval g, cochainsPullback_eval (f ≫ g)]
+  -- Composite simplex maps and pullback fibres agree definitionally; the fibre map is identity.
+  rfl
+
+/-- Pullback of cochain complexes is natural in the local coefficient system. -/
+@[reassoc]
+lemma cochainComplexPullback_coefficient_naturality
+    {K : LocalCoefficientSystem.{u, v, w} R Y} (η : L ⟶ K) :
+    cochainComplexCoefficientMap η ≫ cochainComplexPullback f K =
+      cochainComplexPullback f L ≫ cochainComplexCoefficientMap ((pullback f.hom).map η) := by
+  simp only [cochainComplexPullback_eq, cochainComplexCoefficientMap_eq, Category.assoc,
+    eqToHom_trans_assoc, eqToHom_refl, Category.id_comp, ← Functor.map_comp_assoc,
+    cochainsPullback_coefficient_naturality]
+
+/-- Pullback of cochain complexes along the identity is the canonical coefficient map. -/
+@[simp]
+lemma cochainComplexPullback_id (L : LocalCoefficientSystem.{u, v, w} R X) :
+    cochainComplexPullback (𝟙 X) L =
+      cochainComplexCoefficientMap ((pullbackIdIso (R := R) X).inv.app L) := by
+  simp only [cochainComplexPullback_eq, cochainComplexCoefficientMap_eq, cochainsPullback_id]
+
+/-- Pullback of cochain complexes respects composition. -/
+@[reassoc]
+lemma cochainComplexPullback_comp (g : Y ⟶ Z) (L : LocalCoefficientSystem.{u, v, w} R Z) :
+    cochainComplexPullback (f ≫ g) L ≫
+        cochainComplexCoefficientMap ((pullbackCompIso f.hom g.hom).hom.app L) =
+      cochainComplexPullback g L ≫ cochainComplexPullback f ((pullback g.hom).obj L) := by
+  simp only [cochainComplexPullback_eq, cochainComplexCoefficientMap_eq, Category.assoc,
+    eqToHom_trans_assoc, eqToHom_refl, Category.id_comp, ← Functor.map_comp_assoc,
+    cochainsPullback_comp]
+
+variable {f} in
+/-- Restricting cochains along `g` and then along `f` is restricting them along a map `h` equal to
+`f ≫ g`, read in the coefficients pulled back along `h`. -/
+lemma cochainComplexPullback_comp_eqToHom {g : Y ⟶ Z} {h : X ⟶ Z} (hfg : f ≫ g = h)
+    (L : LocalCoefficientSystem.{u, v, w} R Z)
+    (e : (pullback f.hom).obj ((pullback g.hom).obj L) = (pullback h.hom).obj L) :
+    cochainComplexPullback g L ≫ cochainComplexPullback f _ ≫
+        cochainComplexCoefficientMap (eqToHom e) = cochainComplexPullback h L := by
+  subst hfg
+  rw [← cochainComplexPullback_comp_assoc, pullbackCompIso_hom_app_eq_eqToHom,
+    ← cochainComplexCoefficientMap_comp, eqToHom_trans, eqToHom_refl,
+    cochainComplexCoefficientMap_id, Category.comp_id]
+
+/-- Pullback of cochains along a monomorphism is surjective in every degree: a cochain on the
+simplices of `X` extends by zero to the other simplices of `Y`. -/
+theorem cochainComplexPullback_f_surjective [Mono f] (n : ℕ) :
+    Function.Surjective ((cochainComplexPullback f L).f n) := by
+  intro c
+  have : Mono (TopCat.toSSet.map f) := Functor.map_mono _ _
+  obtain ⟨g, hg⟩ := ((mono_iff_injective ((TopCat.toSSet.map f).app (Opposite.op ⦋n⦌))).1
+    inferInstance).surjective_pi_comp_right (G := fun τ ↦ L.obj (initialVertex τ)) 0
+    ((cochainComplexXIso _ n).hom c)
+  refine ⟨(cochainComplexXIso L n).inv g, cochainComplex_ext _ fun σ ↦ ?_⟩
+  rw [cochainComplexPullback_eval, cochainComplexXIso_inv_eval]
+  exact (congrFun hg σ).trans (cochainComplexXIso_hom_apply _ n c σ)
+
+instance epi_cochainComplexPullback [Mono f] : Epi (cochainComplexPullback f L) :=
+  HomologicalComplex.epi_of_epi_f _ fun n ↦
+    (ModuleCat.epi_iff_surjective _).2 (cochainComplexPullback_f_surjective f L n)
+
+/-- Pullback on singular cohomology with values in a local system. -/
+def cohomologyPullback (n : ℕ) : cohomology L n ⟶ cohomology ((pullback f.hom).obj L) n :=
+  HomologicalComplex.homologyMap (cochainComplexPullback f L) n
+
+/-- Cohomology pullback is induced by cochain pullback. -/
+lemma cohomologyPullback_eq (n : ℕ) :
+    cohomologyPullback f L n =
+      HomologicalComplex.homologyMap (cochainComplexPullback f L) n := (rfl)
+
+/-- Pullback on cohomology is natural in the local coefficient system. -/
+@[reassoc]
+lemma cohomologyPullback_coefficient_naturality {K : LocalCoefficientSystem.{u, v, w} R Y}
+    (η : L ⟶ K) (n : ℕ) :
+    cohomologyCoefficientMap η n ≫ cohomologyPullback f K n =
+      cohomologyPullback f L n ≫ cohomologyCoefficientMap ((pullback f.hom).map η) n := by
+  simp only [cohomologyPullback, cohomologyCoefficientMap_eq,
+    ← HomologicalComplex.homologyMap_comp, cochainComplexPullback_coefficient_naturality]
+
+/-- Identity pullback on cohomology is the canonical coefficient identification. -/
+@[simp]
+lemma cohomologyPullback_id (L : LocalCoefficientSystem.{u, v, w} R X) (n : ℕ) :
+    cohomologyPullback (𝟙 X) L n =
+      cohomologyCoefficientMap ((pullbackIdIso (R := R) X).inv.app L) n := by
+  simp [cohomologyPullback, cohomologyCoefficientMap_eq]
+
+/-- Pullback on cohomology respects composition. -/
+@[reassoc]
+lemma cohomologyPullback_comp (g : Y ⟶ Z) (L : LocalCoefficientSystem.{u, v, w} R Z) (n : ℕ) :
+    cohomologyPullback (f ≫ g) L n ≫
+        cohomologyCoefficientMap ((pullbackCompIso f.hom g.hom).hom.app L) n =
+      cohomologyPullback g L n ≫ cohomologyPullback f ((pullback g.hom).obj L) n := by
+  simp only [cohomologyPullback, cohomologyCoefficientMap_eq,
+    ← HomologicalComplex.homologyMap_comp, cochainComplexPullback_comp]
+
+section Subset
+
+variable {X : TopCat.{v}} (L : LocalCoefficientSystem.{u, v, w} R X) {A B : Set X}
+
+/-- The restriction of cochains with values in `L` from a subset `B` of `X` to a subset `A ⊆ B`,
+with `L` restricted to `B` and to `A`: pullback along the inclusion of `A` into `B`, followed by
+the identification of the two restrictions of `L` to `A`. -/
+def subsetCochainComplexPullback (h : A ⊆ B) :
+    ((pullback (X := TopCat.of ↥B) (ContinuousMap.subtypeVal B)).obj L).cochainComplex ⟶
+      ((pullback (X := TopCat.of ↥A) (ContinuousMap.subtypeVal A)).obj L).cochainComplex :=
+  cochainComplexPullback (TopCat.ofHom (ContinuousMap.inclusion h)) _ ≫
+    cochainComplexCoefficientMap
+      ((pullbackCompIso (TopCat.ofHom (ContinuousMap.inclusion h)).hom
+        (TopCat.ofHom (ContinuousMap.subtypeVal B)).hom).inv.app L)
+
+/-- Restricting a cochain from `B` to `A ⊆ B` evaluates it on the image simplex. -/
+@[simp↓]
+lemma subsetCochainComplexPullback_eval (h : A ⊆ B) (n : ℕ)
+    (c : ((pullback (X := TopCat.of ↥B) (ContinuousMap.subtypeVal B)).obj L).cochainComplex.X n)
+    (σ : (TopCat.toSSet.obj (TopCat.of ↥A)) _⦋n⦌) :
+    cochainComplexEval _ n σ ((subsetCochainComplexPullback L h).f n c) =
+      cochainComplexEval _ n
+        ((TopCat.toSSet.map (TopCat.ofHom (ContinuousMap.inclusion h))).app _ σ) c := by
+  rw [subsetCochainComplexPullback, HomologicalComplex.comp_f, ModuleCat.comp_apply]
+  refine (cochainComplexCoefficientMap_eval _ n _ σ).trans ?_
+  rw [pullbackCompIso_inv_app_app]
+  exact cochainComplexPullback_eval _ _ n c σ
+
+/-- Restricting cochains from `X` to `B` and then to `A ⊆ B` is restricting them to `A`. -/
+@[reassoc (attr := simp)]
+lemma cochainComplexPullback_comp_subsetCochainComplexPullback (h : A ⊆ B) :
+    cochainComplexPullback (TopCat.ofHom (ContinuousMap.subtypeVal B)) L ≫
+        subsetCochainComplexPullback L h =
+      cochainComplexPullback (TopCat.ofHom (ContinuousMap.subtypeVal A)) L := by
+  ext n c : 3
+  refine cochainComplex_ext _ fun σ ↦ ?_
+  rw [HomologicalComplex.comp_f, ModuleCat.comp_apply, subsetCochainComplexPullback_eval]
+  exact (cochainComplexPullback_eval (TopCat.ofHom (ContinuousMap.subtypeVal B)) L n c _).trans
+    (cochainComplexPullback_eval (TopCat.ofHom (ContinuousMap.subtypeVal A)) L n c σ).symm
+
+/-- Restriction from `B` to `A ⊆ B` is surjective in every degree: a cochain of `A` extends by zero
+to the simplices of `B` that do not lie in `A`. -/
+instance epi_subsetCochainComplexPullback (h : A ⊆ B) : Epi (subsetCochainComplexPullback L h) := by
+  have : Mono (TopCat.ofHom (ContinuousMap.inclusion h)) :=
+    (TopCat.mono_iff_injective _).2 (Set.inclusion_injective h)
+  exact epi_comp' (epi_cochainComplexPullback (TopCat.ofHom (ContinuousMap.inclusion h)) _)
+    (@IsIso.epi_of_iso _ _ _ _ _ ((cochainComplexFunctor R (TopCat.of ↥A)).mapIso
+      ((pullbackCompIso (TopCat.ofHom (ContinuousMap.inclusion h)).hom
+        (TopCat.ofHom (ContinuousMap.subtypeVal B)).hom).app L).symm).isIso_hom)
+
+end Subset
+
+end TauCeti.LocalCoefficientSystem

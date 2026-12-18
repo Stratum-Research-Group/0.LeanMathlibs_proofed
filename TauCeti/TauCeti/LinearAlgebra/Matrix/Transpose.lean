@@ -1,0 +1,45 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+module
+
+public import Mathlib.Algebra.Polynomial.AlgebraMap
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.FieldTheory.Minpoly.Basic
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
+
+/-!
+# Polynomials evaluated at a transpose
+
+Evaluating a polynomial at the transpose of a square matrix gives the transpose of its value
+(`Matrix.aeval_transpose`). This is the image of `Polynomial.aeval_algHom_apply` under Mathlib's
+`Matrix.transposeAlgEquiv` to the opposite ring. Consequently a square matrix over a field and its
+transpose have the same minimal polynomial (`Matrix.minpoly_transpose`).
+-/
+
+public section
+
+open Polynomial
+
+namespace Matrix
+
+variable {n R α : Type*} [Fintype n] [DecidableEq n] [CommSemiring R] [CommSemiring α]
+  [Algebra R α]
+
+/-- Evaluating a polynomial at the transpose of a matrix gives the transpose of its value. -/
+theorem aeval_transpose (M : Matrix n n α) (q : R[X]) : aeval Mᵀ q = (aeval M q)ᵀ :=
+  MulOpposite.op_injective <| by
+    rw [← aeval_op_apply]
+    exact aeval_algHom_apply (transposeAlgEquiv n R α) M q
+
+/-- A square matrix over a field and its transpose have the same minimal polynomial. -/
+@[simp]
+theorem minpoly_transpose {K : Type*} [Field K] (M : Matrix n n K) :
+    minpoly K Mᵀ = minpoly K M :=
+  eq_of_monic_of_associated (minpoly.monic (isIntegral Mᵀ)) (minpoly.monic (isIntegral M)) <|
+    associated_of_dvd_dvd (minpoly.dvd K _ (by rw [aeval_transpose, minpoly.aeval, transpose_zero]))
+      (minpoly.dvd K _ (transpose_eq_zero.1 (by rw [← aeval_transpose, minpoly.aeval])))
+
+end Matrix
