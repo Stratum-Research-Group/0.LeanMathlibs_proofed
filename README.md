@@ -12,7 +12,7 @@
   * [`formal-papers/`](formal-papers/) — Machine-checked `PaperLib` reusable mathematical library from `google-deepmind/formal-papers` (Apache-2.0; `leanprover/lean4:v4.36.0`, **43,521 / 43,521** modules verified + full `@[megatheorem]` audit in [`formal-papers/MEGATHEOREMS.md`](formal-papers/MEGATHEOREMS.md)).
   * [`riemann-hypothesis/`](riemann-hypothesis/), [`grh-lean/`](grh-lean/), [`schoenfeld-rh-lean/`](schoenfeld-rh-lean/) — Machine-checked Lean 4 proofs of the Riemann Hypothesis, Generalized Riemann Hypothesis for Dirichlet $L$-functions, and Schoenfeld's explicit $\psi(x)$ prime-error bound equivalence (Apache-2.0; original `LICENSE`, `NOTICE`, and `ATTRIBUTION.md` preserved).
   * [`formal-papers-periods/`](formal-papers-periods/) — Locally verified standalone mathematical & computer science paper formalizations from `google-deepmind/formal-papers-<period>` (`pre1500`–`2018` currently pushed, Apache-2.0, `leanprover/lean4:v4.36.0`).
-  * [`TauCeti/`](TauCeti/), [`pfr/`](pfr/), [`ten-proofs/`](ten-proofs/), [`NavierStokesAndEuler/`](NavierStokesAndEuler/) — Additional locally verified Lean 4 landmark libraries & proofs (`TauCetiProject/TauCeti` Layer-2 library, Terence Tao's `teorth/pfr` Polynomial Freiman–Ruzsa Conjecture, OpenAI's *Ten Advances in Mathematics and Theoretical Computer Science*, and OpenAI's *Finite time blowup for Navier–Stokes and Euler equations*).
+  * [`TauCeti/`](TauCeti/), [`pfr/`](pfr/), [`ten-proofs/`](ten-proofs/), [`NavierStokesAndEuler/`](NavierStokesAndEuler/), [`Weil/`](Weil/), [`navier-stokes/`](navier-stokes/) — Additional locally verified Lean 4 landmark libraries & proofs (`TauCetiProject/TauCeti` Layer-2 library, Terence Tao's `teorth/pfr` Polynomial Freiman–Ruzsa Conjecture, OpenAI's *Ten Advances in Mathematics and Theoretical Computer Science* and *Finite time blowup for Navier–Stokes and Euler equations*, `AxiomMath/Weil` Weil Conjectures, and Alpöge–Buckmaster's `tristanbuckmaster/navier-stokes`).
 
 ---
 
@@ -357,7 +357,7 @@ Standalone Lean 4 formalizations of historical and modern mathematical & compute
 
 ---
 
-### 8. Additional Verified Landmark Libraries & Proofs (`TauCeti/`, `pfr/`, `ten-proofs/`, `NavierStokesAndEuler/`)
+### 8. Additional Verified Landmark Libraries & Proofs (`TauCeti/`, `pfr/`, `ten-proofs/`, `NavierStokesAndEuler/`, `Weil/`, `navier-stokes/`)
 
 | Directory | Upstream Source | Toolchain | `.lean` Files | Verified Scope & Jobs |
 |---|---|---|---|---|
@@ -366,3 +366,5 @@ Standalone Lean 4 formalizations of historical and modern mathematical & compute
 
 | [`ten-proofs/`](ten-proofs) | `openai/ten-proofs` @ `94bc0fe` (OpenAI, *Ten Advances in Mathematics and Theoretical Computer Science*) | `leanprover/lean4:v4.32.0` | 23 | All 10 results (`SpherePacking`, `MetricCodes`, `NonSoficGroup`, `ConnesRigidity`, `Permanent`, `QuantumParallelRepetition`, `GapCVP`, `EhrhartVolumeInequality`, `MulticolorTriangleRamsey`, `CompactnessAndDegeneracy`; `8,666` jobs, exit `0`). |
 | [`NavierStokesAndEuler/`](NavierStokesAndEuler) | `openai/NavierStokesAndEuler` @ `f9e8bc5` (OpenAI, *Finite time blowup for Navier–Stokes and Euler equations*) | `leanprover/lean4:v4.34.0-rc2` | 2659 | `NavierStokes.Comparator.navier_stokes_breakdown_R3`, `navier_stokes_breakdown_periodic`, `Euler.euler_breakdown_R3`, `exists_compact_smooth_euler_singularity` (`11,424` jobs, exit `0`; all 4 theorems verified `[propext, Classical.choice, Quot.sound]` only). |
+| [`Weil/`](Weil) | `AxiomMath/Weil` @ `27cdb20` (AxiomMath, *The Weil Conjectures in Lean*, Apache-2.0) | `leanprover/lean4:v4.34.0-rc2` | 980 | All 4 Weil conjectures (rationality, functional equation, Deligne's theorem / RH over finite fields, Betti-number comparison via étale cohomology; exit `0`). |
+| [`navier-stokes/`](navier-stokes) | `tristanbuckmaster/navier-stokes` @ `ad53419` (L. Alpöge & T. Buckmaster, *Finite-time blow-up for the Navier–Stokes equations*) | `leanprover/lean4:v4.33.1` | 2271 | Finite-time blow-up for the 3D Navier–Stokes equations (`10,987` jobs, exit `0`). |
