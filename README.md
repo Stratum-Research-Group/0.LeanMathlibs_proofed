@@ -313,8 +313,8 @@ All four Lake builds and `#print axioms` checks passed locally with exit code `0
 
 ---
 
-### 7. [`formal-papers-periods/`](formal-papers-periods/) (1137 Standalone Papers / 8682 `.lean` Modules Verified Across 34 Period Repositories, `leanprover/lean4:v4.36.0`)
-Standalone Lean 4 formalizations of historical and modern mathematical & computer science works from `google-deepmind/formal-papers-<period>` (`pre1500`–`2018` currently pushed; Apache-2.0; original `LICENSE`, `README.md`, and `formalization.yaml` preserved; compiled locally with `warn.sorry = true` and `warningAsError = true` against `PaperLib` @ `73c76b4ba558` — **30** period repositories 100% complete so far). Note: **259 of the 1,137 papers** contain modules named `Errata`, `Refutation`, or `Counterexample` (formal refutations/corrections of the source paper rather than proofs of it), which the period `README.md` files do not state.
+### 7. [`formal-papers-periods/`](formal-papers-periods/) (2213 Standalone Papers / 17492 `.lean` Modules Verified Across 36 Period Repositories, `leanprover/lean4:v4.36.0`)
+Standalone Lean 4 formalizations of historical and modern mathematical & computer science works from `google-deepmind/formal-papers-<period>` (`pre1500`–`2020` currently pushed; Apache-2.0; original `LICENSE`, `README.md`, and `formalization.yaml` preserved; compiled locally with `warn.sorry = true` and `warningAsError = true` against `PaperLib` @ `73c76b4ba558` — **30** period repositories 100% complete so far). Note: **518 of the 2,213 papers** contain modules named `Errata`, `Refutation`, or `Counterexample` (formal refutations/corrections of the source paper rather than proofs of it), which the period `README.md` files do not state.
 
 | Period Repository | Verified Papers | Verified `.lean` Modules | Upstream-Declared Axiom Profile (`formalization.yaml`, not `#print axioms`) |
 |---|---|---|---|
@@ -351,7 +351,9 @@ Standalone Lean 4 formalizations of historical and modern mathematical & compute
 | [`formal-papers-2015/`](formal-papers-periods/formal-papers-2015) | 140 / 140 (100% Complete) | 1106 | 139 standard-only / 1 with `PaperLib` megatheorems |
 | [`formal-papers-2016/`](formal-papers-periods/formal-papers-2016) | 120 / 121 (In Progress) | 944 | 120 standard-only / 0 with `PaperLib` megatheorems |
 | [`formal-papers-2017/`](formal-papers-periods/formal-papers-2017) | 147 / 149 (In Progress) | 1179 | 144 standard-only / 3 with `PaperLib` megatheorems |
-| [`formal-papers-2018/`](formal-papers-periods/formal-papers-2018) | 123 / 214 (In Progress) | 966 | 123 standard-only / 0 with `PaperLib` megatheorems |
+| [`formal-papers-2018/`](formal-papers-periods/formal-papers-2018) | 209 / 214 (In Progress) | 1740 | 209 standard-only / 0 with `PaperLib` megatheorems |
+| [`formal-papers-2019/`](formal-papers-periods/formal-papers-2019) | 300 / 307 (In Progress) | 2506 | 297 standard-only / 3 with `PaperLib` megatheorems |
+| [`formal-papers-2020/`](formal-papers-periods/formal-papers-2020) | 690 / 705 (In Progress) | 5530 | 686 standard-only / 4 with `PaperLib` megatheorems |
 
 ---
 
