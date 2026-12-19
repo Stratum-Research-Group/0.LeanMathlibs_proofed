@@ -12,7 +12,7 @@
   * [`formal-papers/`](formal-papers/) — Machine-checked `PaperLib` reusable mathematical library from `google-deepmind/formal-papers` (Apache-2.0; `leanprover/lean4:v4.36.0`, **43,521 / 43,521** modules verified + full `@[megatheorem]` audit in [`formal-papers/MEGATHEOREMS.md`](formal-papers/MEGATHEOREMS.md)).
   * [`riemann-hypothesis/`](riemann-hypothesis/), [`grh-lean/`](grh-lean/), [`schoenfeld-rh-lean/`](schoenfeld-rh-lean/) — Machine-checked Lean 4 proofs of the Riemann Hypothesis, Generalized Riemann Hypothesis for Dirichlet $L$-functions, and Schoenfeld's explicit $\psi(x)$ prime-error bound equivalence (Apache-2.0; original `LICENSE`, `NOTICE`, and `ATTRIBUTION.md` preserved).
   * [`formal-papers-periods/`](formal-papers-periods/) — Locally verified standalone mathematical & computer science paper formalizations from `google-deepmind/formal-papers-<period>` (`pre1500`–`2018` currently pushed, Apache-2.0, `leanprover/lean4:v4.36.0`).
-  * [`TauCeti/`](TauCeti/), [`pfr/`](pfr/) — Additional locally verified Lean 4 landmark libraries & proofs (`TauCetiProject/TauCeti` Layer-2 library and Terence Tao's `teorth/pfr` Polynomial Freiman–Ruzsa Conjecture).
+  * [`TauCeti/`](TauCeti/), [`pfr/`](pfr/), [`ten-proofs/`](ten-proofs/), [`NavierStokesAndEuler/`](NavierStokesAndEuler/) — Additional locally verified Lean 4 landmark libraries & proofs (`TauCetiProject/TauCeti` Layer-2 library, Terence Tao's `teorth/pfr` Polynomial Freiman–Ruzsa Conjecture, OpenAI's *Ten Advances in Mathematics and Theoretical Computer Science*, and OpenAI's *Finite time blowup for Navier–Stokes and Euler equations*).
 
 ---
 
@@ -357,10 +357,12 @@ Standalone Lean 4 formalizations of historical and modern mathematical & compute
 
 ---
 
-### 8. Additional Verified Landmark Libraries & Proofs (`TauCeti/`, `pfr/`)
+### 8. Additional Verified Landmark Libraries & Proofs (`TauCeti/`, `pfr/`, `ten-proofs/`, `NavierStokesAndEuler/`)
 
 | Directory | Upstream Source | Toolchain | `.lean` Files | Verified Scope & Jobs |
 |---|---|---|---|---|
 | [`TauCeti/`](TauCeti) | `TauCetiProject/TauCeti` @ `ee9a02b7a` (Lean FRO & Mathlib Initiative Layer-2 AI-authored mathematics library, Apache-2.0) | `leanprover/lean4:v4.37.0` | 73,927 | Full `TauCeti` reusable library downstream of Mathlib (`164,136` jobs, exit `0`). Source scans of `TauCeti/TauCeti/`: `0` `native_decide`, `0` code-level `sorry`/`admit` tokens, `0` non-comment `axiom` declarations (the 33 grep hits are docstring prose). Full `lake exe axioms` ran `phase audit-import` + `phase audit-duplicates` (exit `1` on compiler-synthesized `.match_N.congr_eq_M` duplicates). Also installed globally via `~/.lake/config.toml` & `tauceti-lean`. |
 | [`pfr/`](pfr) | `teorth/pfr` @ `f494b11` (Terence Tao et al., Polynomial Freiman–Ruzsa Conjecture / Marton's Conjecture, Apache-2.0) | `leanprover/lean4:v4.37.0-rc2` | 74 | Marton's conjecture in characteristic 2 (exponents 12 & 9), bounded-torsion abelian PFR, weak PFR over $\mathbb{Z}$, and Shannon entropy Ruzsa inequalities (`6,598` cache-warm jobs / `7,283` cold build, exit `0`). Note: `defaultTargets` includes `PFRPalomar.Challenge` (6 deliberate `sorry`s at `PFRPalomar/Challenge.lean:73,88,103,119,130,135` per the Comparator convention) and `lakefile.toml:16` sets `warn.sorry = false`. |
 
+| [`ten-proofs/`](ten-proofs) | `openai/ten-proofs` @ `94bc0fe` (OpenAI, *Ten Advances in Mathematics and Theoretical Computer Science*) | `leanprover/lean4:v4.32.0` | 23 | All 10 results (`SpherePacking`, `MetricCodes`, `NonSoficGroup`, `ConnesRigidity`, `Permanent`, `QuantumParallelRepetition`, `GapCVP`, `EhrhartVolumeInequality`, `MulticolorTriangleRamsey`, `CompactnessAndDegeneracy`; `8,666` jobs, exit `0`). |
+| [`NavierStokesAndEuler/`](NavierStokesAndEuler) | `openai/NavierStokesAndEuler` @ `f9e8bc5` (OpenAI, *Finite time blowup for Navier–Stokes and Euler equations*) | `leanprover/lean4:v4.34.0-rc2` | 2659 | `NavierStokes.Comparator.navier_stokes_breakdown_R3`, `navier_stokes_breakdown_periodic`, `Euler.euler_breakdown_R3`, `exists_compact_smooth_euler_singularity` (`11,424` jobs, exit `0`; all 4 theorems verified `[propext, Classical.choice, Quot.sound]` only). |
