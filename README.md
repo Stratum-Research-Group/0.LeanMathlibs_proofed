@@ -12,7 +12,7 @@
   * [`formal-papers/`](formal-papers/) — Machine-checked `PaperLib` reusable mathematical library from `google-deepmind/formal-papers` (Apache-2.0; `leanprover/lean4:v4.36.0`, **43,521 / 43,521** modules verified + full `@[megatheorem]` audit in [`formal-papers/MEGATHEOREMS.md`](formal-papers/MEGATHEOREMS.md)).
   * [`riemann-hypothesis/`](riemann-hypothesis/), [`grh-lean/`](grh-lean/), [`schoenfeld-rh-lean/`](schoenfeld-rh-lean/) — Machine-checked Lean 4 proofs of the Riemann Hypothesis, Generalized Riemann Hypothesis for Dirichlet $L$-functions, and Schoenfeld's explicit $\psi(x)$ prime-error bound equivalence (Apache-2.0; original `LICENSE`, `NOTICE`, and `ATTRIBUTION.md` preserved).
   * [`formal-papers-periods/`](formal-papers-periods/) — Locally verified standalone mathematical & computer science paper formalizations from `google-deepmind/formal-papers-<period>` (`pre1500`–`2018` currently pushed, Apache-2.0, `leanprover/lean4:v4.36.0`).
-  * [`TauCeti/`](TauCeti/), [`pfr/`](pfr/), [`ten-proofs/`](ten-proofs/), [`NavierStokesAndEuler/`](NavierStokesAndEuler/), [`Weil/`](Weil/), [`navier-stokes/`](navier-stokes/) — Additional locally verified Lean 4 landmark libraries & proofs (`TauCetiProject/TauCeti` Layer-2 library, Terence Tao's `teorth/pfr` Polynomial Freiman–Ruzsa Conjecture, OpenAI's *Ten Advances in Mathematics and Theoretical Computer Science* and *Finite time blowup for Navier–Stokes and Euler equations*, `AxiomMath/Weil` Weil Conjectures, and Alpöge–Buckmaster's `tristanbuckmaster/navier-stokes`).
+  * [`TauCeti/`](TauCeti/), [`pfr/`](pfr/), [`ten-proofs/`](ten-proofs/), [`NavierStokesAndEuler/`](NavierStokesAndEuler/), [`Weil/`](Weil/), [`navier-stokes/`](navier-stokes/), [`fermats-last-theorem/`](fermats-last-theorem/) — Additional locally verified Lean 4 landmark libraries & proofs (`TauCetiProject/TauCeti` Layer-2 library, Terence Tao's `teorth/pfr` Polynomial Freiman–Ruzsa Conjecture, OpenAI's *Ten Advances in Mathematics and Theoretical Computer Science* and *Finite time blowup for Navier–Stokes and Euler equations*, `AxiomMath/Weil` Weil Conjectures, Alpöge–Buckmaster's `tristanbuckmaster/navier-stokes`, and `anthropics/fermats-last-theorem`).
 
 ---
 
@@ -357,7 +357,7 @@ Standalone Lean 4 formalizations of historical and modern mathematical & compute
 
 ---
 
-### 8. Additional Verified Landmark Libraries & Proofs (`TauCeti/`, `pfr/`, `ten-proofs/`, `NavierStokesAndEuler/`, `Weil/`, `navier-stokes/`)
+### 8. Additional Verified Landmark Libraries & Proofs (`TauCeti/`, `pfr/`, `ten-proofs/`, `NavierStokesAndEuler/`, `Weil/`, `navier-stokes/`, `fermats-last-theorem/`)
 
 | Directory | Upstream Source | Toolchain | `.lean` Files | Verified Scope & Jobs |
 |---|---|---|---|---|
@@ -368,3 +368,4 @@ Standalone Lean 4 formalizations of historical and modern mathematical & compute
 | [`NavierStokesAndEuler/`](NavierStokesAndEuler) | `openai/NavierStokesAndEuler` @ `f9e8bc5` (OpenAI, *Finite time blowup for Navier–Stokes and Euler equations*) | `leanprover/lean4:v4.34.0-rc2` | 2659 | `NavierStokes.Comparator.navier_stokes_breakdown_R3`, `navier_stokes_breakdown_periodic`, `Euler.euler_breakdown_R3`, `exists_compact_smooth_euler_singularity` (`11,424` jobs, exit `0`; all 4 theorems verified `[propext, Classical.choice, Quot.sound]` only). |
 | [`Weil/`](Weil) | `AxiomMath/Weil` @ `27cdb20` (AxiomMath, *The Weil Conjectures in Lean*, Apache-2.0) | `leanprover/lean4:v4.34.0-rc2` | 980 | All 4 Weil conjectures (rationality, functional equation, Deligne's theorem / RH over finite fields, Betti-number comparison via étale cohomology; exit `0`). |
 | [`navier-stokes/`](navier-stokes) | `tristanbuckmaster/navier-stokes` @ `ad53419` (L. Alpöge & T. Buckmaster, *Finite-time blow-up for the Navier–Stokes equations*) | `leanprover/lean4:v4.33.1` | 2271 | Finite-time blow-up for the 3D Navier–Stokes equations (`10,987` jobs, exit `0`). |
+| [`fermats-last-theorem/`](fermats-last-theorem) | `anthropics/fermats-last-theorem` @ `6e837e75` (Anthropic, *Fermat's Last Theorem*, Apache-2.0; original `LICENSE`, `NOTICE`, and `ATTRIBUTION.md` preserved) | `leanprover/lean4:v4.33.1` | 60,478 | Full `lake build` of Fermat's Last Theorem via Frey curve, Langlands–Tunnell, modular curves, and modularity lifting (`34,337` final-pass jobs, exit `0`). |
