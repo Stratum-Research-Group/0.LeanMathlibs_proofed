@@ -34,7 +34,7 @@ All headline theorems depend solely on Lean's standard axioms (`propext`, `Class
 
 ---
 
-### 2. `openai-math/` (424 Modules Built Across 238 Family Folders, `leanprover/lean4:v4.34.1`)
+### 2. `openai-math/` (429 Modules Built Across 239 Family Folders, `leanprover/lean4:v4.34.1`)
 
 | Family Folder | Challenge | Solution Module |
 |---|---|---|
@@ -275,6 +275,7 @@ All headline theorems depend solely on Lean's standard axioms (`propext`, `Class
 | `383_Diophantine_problems` | `ClassicalABC`, `EffectiveABC`, `EffectiveVojta`, `MinimalFourTermException`, `SharpHigherABC`, `TruncatedVojta`, `UnboundedVojta` | `OAI.NumberTheory.ABC.Main`, `OAI.NumberTheory.ABC.Effective.Main`, `OAI.NumberTheory.EffectiveVojta.SolverTheorems`, `OAI.NumberTheory.Vojta.Unbounded.Four.MinimalException`, `OAI.NumberTheory.Vojta.Unbounded.SharpHigherAbc`, `OAI.NumberTheory.Vojta.Main`, `OAI.NumberTheory.Vojta.Unbounded.RelativeTruncatedHeight` |
 | `384_The_extended_Riemann_hypothesis_for_Dedekind_zeta_` | `ExtendedRiemannHypothesis`, `HeckeArtin` | `OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures`, `OAI.NumberTheory.ExtendedRiemannHypothesis.Main` |
 | `385_Beal_s_conjecture_and_powerful_progressions` | `Beal`, `FermatLastTheorem` | `OAI.NumberTheory.Beal.GCD`, `OAI.NumberTheory.Beal.FermatLastTheorem` |
+| `386_BSD_Sha_and_Tate_conjecture_December_19_2026` | `BSD`, `FunctionFieldBSD`, `ShaAV`, `ShaFiniteness`, `TateDivisorsSurface` | `OAI.NumberTheory.BSD.WeakBSD`, `OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator` *(with inline `u_pow_adic` fix in `SelmerFiltrations/Grid.lean`)*, `OAI.NumberTheory.ShaAV.Comparator`, `OAI.NumberTheory.ShaFiniteness.Comparator` |
 | `misc` | `MatrixFields`, `YamabeFamily` | `OAI.LinearAlgebra.MatrixFields.Main`, `OAI.Yamabe.Family` |
 
 ---
