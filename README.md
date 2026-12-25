@@ -3,6 +3,15 @@
 ## Verification & Compute Credits
 
 * **Local Build, Verification & Compute:** **Nicholas Charles Mynhardt** (**Stratum Research Group**)
+* **Note on Curated Snapshots:** Family directories (e.g., `openai-math/382_.../`, `openai-math/386_.../`) are **curated source snapshots**, not standalone Lake packages. All local builds run inside their full upstream Lake workspace before verified sources are copied here.
+* **Index by Organization / Author:**
+  * **Stratum Research Group (Original):** [`SRG/`](SRG/)
+  * **Anthropic:** [`formal-math/`](formal-math/), [`fermats-last-theorem/`](fermats-last-theorem/)
+  * **OpenAI:** [`openai-math/`](openai-math/), [`ten-proofs/`](ten-proofs/), [`NavierStokesAndEuler/`](NavierStokesAndEuler/)
+  * **Google DeepMind:** [`formal-papers/`](formal-papers/), [`formal-papers-periods/`](formal-papers-periods/)
+  * **AxiomMath:** [`Weil/`](Weil/)
+  * **Lean FRO / TauCeti Project:** [`TauCeti/`](TauCeti/)
+  * **Independent Researchers & Community:** [`ExoticFourSphere/`](ExoticFourSphere/) (L. Alpöge / Claude), [`navier-stokes/`](navier-stokes/) (L. Alpöge & T. Buckmaster), [`resolutionOfSingularities/`](resolutionOfSingularities/) (R. Brasca et al.), [`pfr/`](pfr/) (T. Tao et al.), [`riemann-hypothesis/`](riemann-hypothesis/), [`grh-lean/`](grh-lean/), [`schoenfeld-rh-lean/`](schoenfeld-rh-lean/)
 * **Original Sources:**
   * [`SRG/`](SRG/) — Original Lean 4 + Mathlib discoveries & specifications by **Stratum Research Group**.
   * [`formal-math/`](formal-math/) — Machine-checked Lean 4 formalizations from `anthropics/formal-math` (Apache-2.0; original copyright & `NOTICE` preserved in each project).
