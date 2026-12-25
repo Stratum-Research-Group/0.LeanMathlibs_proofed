@@ -99,7 +99,7 @@ private lemma isProper_ultrafilterDualIdeal {ι : Type u} (U : Ultrafilter ι) :
 
 private lemma pcfSetOn_subtype_eq {ι : Type u} {a : ι → Cardinal.{u}} (ha_pos : ∀ i, 0 < a i)
     (S : Set ι) (T : Set S) :
-    pcfSetOn (fun i : S ↦ a i.1) T = pcfSetOn a (Subtype.val '' T) := by
+    pcfSetOn (fun i : S ↦ a i.val) T = pcfSetOn a (Subtype.val '' T) := by
   classical
   have : ∀ i, Nonempty (a i).ord.ToType := fun i ↦ nonempty_toType (ha_pos i)
   ext μ
@@ -122,7 +122,7 @@ private lemma pcfSetOn_subtype_eq {ι : Type u} {a : ι → Cardinal.{u}} (ha_po
         simp only [Set.mem_compl_iff, Set.mem_ofPred_eq, not_not] at hnot
         simp only [Set.mem_preimage, Set.mem_compl_iff, Set.mem_ofPred_eq, not_not, hi, ↓reduceDIte]
         exact hnot
-      · obtain ⟨α, hα⟩ := hcof (fun i : S ↦ g i.1)
+      · obtain ⟨α, hα⟩ := hcof (fun i : S ↦ g i.val)
         refine ⟨α, ?_⟩
         rw [Order.Ideal.idealLt_iff, mem_ultrafilterDualIdeal_iff] at hα ⊢
         change Subtype.val ⁻¹' _ ∈ U
@@ -160,7 +160,7 @@ private lemma pcfSetOn_subtype_eq {ι : Type u} {a : ι → Cardinal.{u}} (ha_po
     rw [hasUltrafilterTrueCofinality_iff]
     obtain ⟨_, hreg, f, hinc, hcof⟩ := hasUltrafilterTrueCofinality_iff.mp hU
     refine ⟨isProper_ultrafilterDualIdeal _,
-      hreg, fun α i ↦ f α i.1, fun α β hαβ ↦ ?_, fun g ↦ ?_⟩
+      hreg, fun α i ↦ f α i.val, fun α β hαβ ↦ ?_, fun g ↦ ?_⟩
     · have h1 := hinc hαβ
       rw [Order.Ideal.idealLt_iff, mem_ultrafilterDualIdeal_iff] at h1 ⊢
       change Subtype.val '' _ ∈ U
@@ -307,7 +307,7 @@ private lemma exists_smooth_isPcfGenerator_of_two_succ_lt {ι : Type u} {a : ι 
         (∀ y, ∃ β < u y,
           {z : ι | z ∈ B₀ y ∧ ¬ prev k₀ hk₀ z < f y β z} ∈ pcfLtIdeal a (a y)) ∧
         (∀ y (m : Set.Iio k₀) (x : ι),
-          gClos (fun x' ↦ {z | prev m.1 (m.2.trans hk₀) z < f x' (prev k₀ hk₀ x') z}) x y <
+          gClos (fun x' ↦ {z | prev m.val (m.property.trans hk₀) z < f x' (prev k₀ hk₀ x') z}) x y <
             u y) := fun k prev k₀ hk₀ ↦ by
     have hcoord : ∀ y : ι, ∃ uy : (a y).ord.ToType,
         prev k₀ hk₀ y < uy ∧
@@ -315,7 +315,7 @@ private lemma exists_smooth_isPcfGenerator_of_two_succ_lt {ι : Type u} {a : ι 
         (∀ x, f x (prev k₀ hk₀ x) y < uy) ∧
         (∃ β < uy, {z : ι | z ∈ B₀ y ∧ ¬ prev k₀ hk₀ z < f y β z} ∈ pcfLtIdeal a (a y)) ∧
         (∀ (m : Set.Iio k₀) (x : ι),
-          gClos (fun x' ↦ {z | prev m.1 (m.2.trans hk₀) z < f x' (prev k₀ hk₀ x') z}) x y <
+          gClos (fun x' ↦ {z | prev m.val (m.property.trans hk₀) z < f x' (prev k₀ hk₀ x') z}) x y <
             uy) := fun y ↦ by
       obtain ⟨β_y, hβ_y⟩ := (isScaleOn_iff.mp (hf y)).2 (prev k₀ hk₀)
       let idx : Type u := ULift Bool ⊕ ι ⊕ ι ⊕ (Set.Iio k₀ × ι)
@@ -326,7 +326,7 @@ private lemma exists_smooth_isPcfGenerator_of_two_succ_lt {ι : Type u} {a : ι 
         | Sum.inr (Sum.inl x) => g₀ x y
         | Sum.inr (Sum.inr (Sum.inl x)) => f x (prev k₀ hk₀ x) y
         | Sum.inr (Sum.inr (Sum.inr ⟨m, x⟩)) =>
-            gClos (fun x' ↦ {z | prev m.1 (m.2.trans hk₀) z < f x' (prev k₀ hk₀ x') z}) x y
+            gClos (fun x' ↦ {z | prev m.val (m.property.trans hk₀) z < f x' (prev k₀ hk₀ x') z}) x y
       have hcard : #idx < a y := by
         have hbool : #(ULift.{u} Bool) = 2 := by simp
         have hprod : #(Set.Iio k₀ × ι) < δ := by
@@ -351,7 +351,7 @@ private lemma exists_smooth_isPcfGenerator_of_two_succ_lt {ι : Type u} {a : ι 
     fun k ih ↦
       if hne : (Set.Iio k).Nonempty then
         if hlim : Order.IsSuccLimit k then
-          fun y ↦ wfSup (Set.range fun r : Set.Iio k ↦ ih r.1 r.2 y)
+          fun y ↦ wfSup (Set.range fun r : Set.Iio k ↦ ih r.val r.property y)
         else
           have hmax : ∃ k₀ < k, ∀ r < k, r ≤ k₀ := by
             by_contra! hall
@@ -362,10 +362,10 @@ private lemma exists_smooth_isPcfGenerator_of_two_succ_lt {ι : Type u} {a : ι 
   let χ : δ.ord.ToType → ∀ y, (a y).ord.ToType := WellFounded.fix wellFounded_lt step
   have hχ_eq : ∀ k, χ k = step k (fun r _ ↦ χ r) := fun k ↦ WellFounded.fix_eq wellFounded_lt step k
   have hχ_lim : ∀ k : δ.ord.ToType, (Set.Iio k).Nonempty → Order.IsSuccLimit k →
-      ∀ y, IsLUB (Set.range fun r : Set.Iio k ↦ χ r.1 y) (χ k y) := fun k hne hlim y ↦ by
-    have hbdd : BddAbove (Set.range fun r : Set.Iio k ↦ χ r.1 y) := by
+      ∀ y, IsLUB (Set.range fun r : Set.Iio k ↦ χ r.val y) (χ k y) := fun k hne hlim y ↦ by
+    have hbdd : BddAbove (Set.range fun r : Set.Iio k ↦ χ r.val y) := by
       obtain ⟨u, hu⟩ := exists_ge_of_card_lt (ha.isRegular y)
-        (fun r : Set.Iio k ↦ χ r.1 y) ((mk_Iio_toType_lt k).trans (hδ_lt_a y))
+        (fun r : Set.Iio k ↦ χ r.val y) ((mk_Iio_toType_lt k).trans (hδ_lt_a y))
       exact ⟨u, by rintro _ ⟨r, rfl⟩; exact hu r⟩
     rw [hχ_eq k]; dsimp only [step]; simp only [hne, hlim, ↓reduceDIte]
     exact isLUB_wfSup hbdd
@@ -377,7 +377,7 @@ private lemma exists_smooth_isPcfGenerator_of_two_succ_lt {ι : Type u} {a : ι 
       (∀ y, ∃ β < χ k' y,
         {z : ι | z ∈ B₀ y ∧ ¬ χ k z < f y β z} ∈ pcfLtIdeal a (a y)) ∧
       (∀ y (m : Set.Iio k) (x : ι),
-        gClos (fun x' ↦ {z | χ m.1 z < f x' (χ k x') z}) x y < χ k' y) := fun k ↦ by
+        gClos (fun x' ↦ {z | χ m.val z < f x' (χ k x') z}) x y < χ k' y) := fun k ↦ by
     obtain ⟨k', hkk', hk'_max⟩ := exists_succ_in_toType hδ_reg k
     have hne' : (Set.Iio k').Nonempty := ⟨k, hkk'⟩
     have hnotlim' : ¬ Order.IsSuccLimit k' := fun hlim' ↦ by
@@ -493,10 +493,11 @@ private lemma exists_smooth_isPcfGenerator_of_two_succ_lt {ι : Type u} {a : ι 
             obtain ⟨s, hs⟩ := hnotub
             push Not at hs
             exact (hχ_strict hs.2 x).le.trans (hub ⟨s, hs.1, rfl⟩)
-          exact hC_club.1 (Set.image_subset_iff.mpr hS) (hSne.image e) (.of_linearOrder _) hlub_e
+          exact hC_club.dirSupClosed (Set.image_subset_iff.mpr hS) (hSne.image e)
+              (.of_linearOrder _) hlub_e
       · intro k
         have hcof_ne : Order.cof (Set.Iio (χ_δ x)) ≠ ℵ₀ := hcof_x ▸ hδ_unc.ne'
-        obtain ⟨α, ⟨hαC, ⟨j, hj_eq⟩⟩, hle_α⟩ := (hC_club.inter hcof_ne hclub_e).2 (e k)
+        obtain ⟨α, ⟨hαC, ⟨j, hj_eq⟩⟩, hle_α⟩ := (hC_club.inter hcof_ne hclub_e).isCofinal (e k)
         have hj_eq' : e j = α := hj_eq
         refine ⟨j, ?_, he_strict.le_iff_le.mp (hj_eq'.symm ▸ hle_α)⟩
         change e j ∈ C
@@ -526,7 +527,7 @@ private lemma exists_smooth_isPcfGenerator_of_two_succ_lt {ι : Type u} {a : ι 
     IsClub.sInter hcof_δ_ne
       ((Cardinal.mk_range_le.trans_lt hι_lt_δ).trans_eq hcof_δ.symm)
       (by rintro _ ⟨x, rfl⟩; exact hD_club x)
-  obtain ⟨j, hjD, hk'j⟩ := hD_inter.2 k'
+  obtain ⟨j, hjD, hk'j⟩ := hD_inter.isCofinal k'
   have hmj : m < j := hmk'.trans_le hk'j
   let b₀ : ι → Set ι := fun x ↦ {y : ι | χ m y < f x (χ j x) y}
   let B : ι → Set ι := bClos b₀
@@ -587,7 +588,7 @@ theorem exists_smooth_isPcfGenerator_of_isProgressiveRegularFamily {ι : Type u}
       (∀ x y : ι, y ∈ B x → B y ⊆ B x) := by
   classical
   by_cases hfin : #ι < ℵ₀
-  · have : Finite ι := Cardinal.lt_aleph0_iff_finite.mp hfin
+  · have : Finite ι := mk_lt_aleph0_iff.mp hfin
     refine ⟨fun x ↦ {x}, fun x ↦ ?_, fun x y hy ↦ by rw [Set.mem_singleton_iff.mp hy]⟩
     have hx_le : ({x} : Set ι) ∈ pcfLeIdeal a (a x) := by
       rw [mem_pcfLeIdeal_iff_pcfSetOn]
@@ -626,10 +627,10 @@ theorem exists_smooth_isPcfGenerator_of_isProgressiveRegularFamily {ι : Type u}
     have hsmall_fin : #↑(S_bigᶜ) < ℵ₀ := by
       have h1 : #{i : ι | a i = θ} ≤ 1 := by
         rw [Cardinal.le_one_iff_subsingleton]
-        exact ⟨fun x y ↦ Subtype.ext (ha_inj (x.2.trans y.2.symm))⟩
+        exact ⟨fun x y ↦ Subtype.ext (ha_inj (x.property.trans y.property.symm))⟩
       have h2 : #{i : ι | a i = δ} ≤ 1 := by
         rw [Cardinal.le_one_iff_subsingleton]
-        exact ⟨fun x y ↦ Subtype.ext (ha_inj (x.2.trans y.2.symm))⟩
+        exact ⟨fun x y ↦ Subtype.ext (ha_inj (x.property.trans y.property.symm))⟩
       have hle : #↑(S_bigᶜ) ≤ 1 + 1 :=
         (Cardinal.mk_le_mk_of_subset hsmall_sub).trans
           ((Cardinal.mk_union_le _ _).trans (add_le_add h1 h2))
@@ -642,12 +643,12 @@ theorem exists_smooth_isPcfGenerator_of_isProgressiveRegularFamily {ι : Type u}
           _ = #↑(S_big ∪ S_bigᶜ) := by rw [hEq]
           _ ≤ #S_big + #↑(S_bigᶜ) := Cardinal.mk_union_le S_big S_bigᶜ
       exact hinf.not_gt (htot.trans_lt (Cardinal.add_lt_aleph0 hlt hsmall_fin))
-    let a_big : S_big → Cardinal.{u} := fun i ↦ a i.1
+    let a_big : S_big → Cardinal.{u} := fun i ↦ a i.val
     have ha_big : IsProgressiveRegularFamily a_big :=
       isProgressiveRegularFamily_iff.mpr fun i ↦
-        ⟨ha.isRegular i.1, (Cardinal.mk_set_le S_big).trans_lt (ha.card_lt i.1)⟩
+        ⟨ha.isRegular i.val, (Cardinal.mk_set_le S_big).trans_lt (ha.card_lt i.val)⟩
     have hδ_big : ∀ i : S_big, Order.succ (Order.succ #S_big) < a_big i := fun i ↦
-      (Order.succ_le_succ (Order.succ_le_succ (Cardinal.mk_set_le S_big))).trans_lt i.2
+      (Order.succ_le_succ (Order.succ_le_succ (Cardinal.mk_set_le S_big))).trans_lt i.property
     obtain ⟨B_big, hB_big_gen, hB_big_sm⟩ :=
       exists_smooth_isPcfGenerator_of_two_succ_lt ha_big hinf_big hδ_big
     let B : ι → Set ι := fun x ↦ if hx : x ∈ S_big then Subtype.val '' B_big ⟨x, hx⟩ else {x}

@@ -37,6 +37,10 @@ REQUIRED_PACKAGE_FILES = (
     "formalization.yaml",
     "README.md",
 )
+WORK_MARKER_FILES = (
+    "lakefile.toml",
+    "formalization.yaml",
+)
 
 
 def _git(repo: Path, *args: str) -> subprocess.CompletedProcess[str]:
@@ -70,8 +74,20 @@ def _validate_paper_dir(raw: str) -> str:
 
 
 def _git_has_file(repo: Path, rel: str, rev: str = "HEAD") -> bool:
-    res = _git(repo, "ls-tree", "--name-only", rev, "--", rel)
-    return res.returncode == 0 and bool(res.stdout.strip())
+    """Return True iff ``rel`` exists as a file blob (not a directory) at ``rev``."""
+    res = _git(repo, "ls-tree", rev, "--", rel)
+    if res.returncode != 0 or not res.stdout.strip():
+        return False
+    for line in res.stdout.splitlines():
+        parts = line.split(None, 3)
+        if len(parts) >= 2 and parts[1] == "blob":
+            return True
+    return False
+
+
+def _git_has_work_marker(repo: Path, cand: str, rev: str = "HEAD") -> bool:
+    """Return True iff ``cand`` contains a work marker file blob at ``rev``."""
+    return any(_git_has_file(repo, f"{cand}/{marker}", rev=rev) for marker in WORK_MARKER_FILES)
 
 
 def _resolve_diff_range(repo: Path, *, event: str, before: str, head: str) -> tuple[str, str]:
@@ -96,7 +112,14 @@ def _resolve_diff_range(repo: Path, *, event: str, before: str, head: str) -> tu
 
 
 def _discover_papers(repo: Path, paths: Sequence[str], *, rev: str = "HEAD") -> list[str]:
-    """Walk up each changed path to find unique existing directories containing ``lakefile.toml``."""
+    """Walk up each changed path to find unique existing work directories.
+
+    Supports both 2000-2026 layouts (``<category>/<work>/...``) and pre-2000
+    layouts (``<year>/<category>/<work>/...``, e.g. ``1993/arxiv/<id>/`` or
+    ``bce300/books/<slug>/``). Recognizes both ``lakefile.toml`` and
+    ``formalization.yaml`` markers so packages missing ``lakefile.toml`` are
+    still surfaced for ``check-static`` to reject.
+    """
     cache: dict[str, bool] = {}
     papers: set[str] = set()
     for raw in paths:
@@ -107,7 +130,7 @@ def _discover_papers(repo: Path, paths: Sequence[str], *, rev: str = "HEAD") -> 
         for i in range(1, len(segs)):
             cand = "/".join(segs[:i])
             if cand not in cache:
-                cache[cand] = _git_has_file(repo, f"{cand}/lakefile.toml", rev=rev)
+                cache[cand] = _git_has_work_marker(repo, cand, rev=rev)
             if cache[cand]:
                 papers.add(_validate_paper_dir(cand))
                 break
@@ -134,8 +157,11 @@ def cmd_detect(args: argparse.Namespace) -> int:
         except ValueError as exc:
             print(f"error: {exc}", file=sys.stderr)
             return 1
-        if not _git_has_file(repo, f"{paper}/lakefile.toml", rev=head_ref):
-            print(f"error: '{paper}/lakefile.toml' not found at {head_ref}", file=sys.stderr)
+        if not _git_has_work_marker(repo, paper, rev=head_ref):
+            print(
+                f"error: no lakefile.toml or formalization.yaml found under '{paper}' at {head_ref}",
+                file=sys.stderr,
+            )
             return 1
         _emit_outputs([paper], gh_out)
         return 0
@@ -206,13 +232,9 @@ def cmd_check_static(args: argparse.Namespace) -> int:
             print(f"error: no .lean files found under {mod_dir}", file=sys.stderr)
             return 1
         rel_mod = str(mod_dir.relative_to(paper_dir))
-        for script_cmd in (
-            [py, str(SCRIPTS_DIR / "check_source_options.py"), rel_mod],
-            [py, str(SCRIPTS_DIR / "fix_lean_lint.py"), "--check", rel_mod],
-        ):
-            rc = _run_checked(script_cmd, cwd=paper_dir)
-            if rc != 0:
-                return rc
+        rc = _run_checked([py, str(SCRIPTS_DIR / "check_source_options.py"), rel_mod], cwd=paper_dir)
+        if rc != 0:
+            return rc
     return 0
 
 

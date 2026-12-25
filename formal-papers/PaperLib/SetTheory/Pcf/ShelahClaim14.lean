@@ -61,15 +61,15 @@ unbounded regressive obstacle for `lam` if for every choice of lower bounds `μ 
 the tail union `⋃ x : Λ, [μ x, x)` admits no regressive domination family of size `≤ lam⁺`. -/
 @[expose] def HasUnboundedRegObstacle (lam : Cardinal.{u}) (Λ : Set lam.ord.ToType) : Prop :=
   Λ.Countable ∧ (∀ x ∈ Λ, IsHighCofLimitIdx x) ∧
-  ∀ (μ : Λ → lam.ord.ToType), (∀ x : Λ, μ x < x.1) →
-    ¬ HasRegDomFamilyOn lam (⋃ x : Λ, {y : lam.ord.ToType | μ x ≤ y ∧ y < x.1}) (Order.succ lam)
+  ∀ (μ : Λ → lam.ord.ToType), (∀ x : Λ, μ x < x.val) →
+    ¬ HasRegDomFamilyOn lam (⋃ x : Λ, {y : lam.ord.ToType | μ x ≤ y ∧ y < x.val}) (Order.succ lam)
 
 /-- Definitional unfolding of `HasUnboundedRegObstacle`. -/
 theorem hasUnboundedRegObstacle_def (lam : Cardinal.{u}) (Λ : Set lam.ord.ToType) :
     HasUnboundedRegObstacle lam Λ =
       (Λ.Countable ∧ (∀ x ∈ Λ, IsHighCofLimitIdx x) ∧
-       ∀ (μ : Λ → lam.ord.ToType), (∀ x : Λ, μ x < x.1) →
-         ¬ HasRegDomFamilyOn lam (⋃ x : Λ, {y : lam.ord.ToType | μ x ≤ y ∧ y < x.1})
+       ∀ (μ : Λ → lam.ord.ToType), (∀ x : Λ, μ x < x.val) →
+         ¬ HasRegDomFamilyOn lam (⋃ x : Λ, {y : lam.ord.ToType | μ x ≤ y ∧ y < x.val})
            (Order.succ lam)) :=
   rfl
 
@@ -199,29 +199,29 @@ private lemma exists_regDom_everywhere_of_countable
       ∀ g : lam.ord.ToType → lam.ord.ToType, (∀ x ∈ R, g x < x) →
         ∃ f ∈ 𝒢, ∀ x ∈ R, g x < f x := by
   classical
-  let a : R → Cardinal.{u} := fun x ↦ cardIdx x.1
+  let a : R → Cardinal.{u} := fun x ↦ cardIdx x.val
   have hR_le : #R ≤ ℵ₀ := Cardinal.mk_le_aleph0_iff.mpr hR_cnt.to_subtype
   have ha : ∀ x : R, (a x).IsRegular ∧ ℵ₀ < a x ∧ a x ≤ lam := fun x ↦
-    ⟨(hR_reg x.1 x.2).2.1, (hR_reg x.1 x.2).2.2, (cardIdx_lt x.1).le⟩
+    ⟨(hR_reg x.val x.property).2.1, (hR_reg x.val x.property).2.2, (cardIdx_lt x.val).le⟩
   obtain ⟨P, hP_cof, hP_card⟩ := Order.exists_cof_eq (∀ x : R, (a x).ord.ToType)
   have hP_le : #P ≤ Order.succ lam :=
     hP_card.trans_le (cof_pi_le_succ_of_ssh_of_countable hssh hR_le ha)
   choose xR embR hxR_ord _ hembR_mono hembR_lt hembR_surj using
-    fun x : R ↦ exists_embed_toType (cardIdx_lt x.1)
-  have hxR_eq : ∀ x : R, xR x = x.1 := fun x ↦
+    fun x : R ↦ exists_embed_toType (cardIdx_lt x.val)
+  have hxR_eq : ∀ x : R, xR x = x.val := fun x ↦
     (Ordinal.typein_inj (· < · : lam.ord.ToType → lam.ord.ToType → Prop)).mp
-      ((hxR_ord x).trans (hR_reg x.1 x.2).1)
+      ((hxR_ord x).trans (hR_reg x.val x.property).1)
   let G : P → lam.ord.ToType → lam.ord.ToType := fun p x ↦
-    if hx : x ∈ R then embR ⟨x, hx⟩ (p.1 ⟨x, hx⟩) else regBound0 x
+    if hx : x ∈ R then embR ⟨x, hx⟩ (p.val ⟨x, hx⟩) else regBound0 x
   refine ⟨Set.range G, Cardinal.mk_range_le.trans hP_le, ?_, ?_⟩
   · rintro _ ⟨p, rfl⟩ x hx
     dsimp only [G]
     split_ifs with hxR
-    · exact (hembR_lt ⟨x, hxR⟩ (p.1 ⟨x, hxR⟩)).trans_eq (hxR_eq ⟨x, hxR⟩)
+    · exact (hembR_lt ⟨x, hxR⟩ (p.val ⟨x, hxR⟩)).trans_eq (hxR_eq ⟨x, hxR⟩)
     · exact regBound0_lt hx
   · intro g hg
     let g' : ∀ x : R, (a x).ord.ToType := fun x ↦
-      if h : g x.1 < xR x then Classical.choose (hembR_surj x (g x.1) h)
+      if h : g x.val < xR x then Classical.choose (hembR_surj x (g x.val) h)
       else Classical.choice (nonempty_toType (ha x).1.pos)
     have hnomax_a : ∀ x : R, NoMaxOrder (a x).ord.ToType := fun x ↦
       Cardinal.noMaxOrder (ha x).1.aleph0_le
@@ -297,10 +297,10 @@ theorem exists_hasUnboundedRegObstacle_of_not_hasRegDomFamilyOn
       ∃ D : Set lam.ord.ToType, D ⊆ Set.Iio x ∧ #D ≤ ℵ₁ ∧
         ∀ y < x, ∃ d ∈ D, y ≤ d := fun x hle ↦ by
     obtain ⟨D₀, hD₀_cof, hD₀_card⟩ := Order.exists_cof_eq (Set.Iio x)
-    refine ⟨Subtype.val '' D₀, by rintro _ ⟨d, _, rfl⟩; exact d.2,
+    refine ⟨Subtype.val '' D₀, by rintro _ ⟨d, _, rfl⟩; exact d.property,
       Cardinal.mk_image_le.trans (hD₀_card.trans_le hle), fun y hy ↦ ?_⟩
     obtain ⟨d, hd, hyd⟩ := hD₀_cof ⟨y, hy⟩
-    exact ⟨d.1, ⟨d, hd, rfl⟩, hyd⟩
+    exact ⟨d.val, ⟨d, hd, rfl⟩, hyd⟩
   let cofSet : lam.ord.ToType → Set lam.ord.ToType := fun x ↦
     if h : Order.cof (Set.Iio x) ≤ ℵ₁ then Classical.choose (hcofSet_ex x h) else ∅
   have hcofSet_card : ∀ x, #(cofSet x) ≤ ℵ₁ := fun x ↦ by
@@ -314,8 +314,8 @@ theorem exists_hasUnboundedRegObstacle_of_not_hasRegDomFamilyOn
   have hno_obs' : ∀ Λ : Set lam.ord.ToType, ¬ HasUnboundedRegObstacle lam Λ := fun Λ h ↦
     hno_obs ⟨Λ, h⟩
   have hnot_obs_ex : ∀ Λ : Set lam.ord.ToType, Λ.Countable → (∀ x ∈ Λ, IsHighCofLimitIdx x) →
-      ∃ (μ : Λ → lam.ord.ToType), (∀ x : Λ, μ x < x.1) ∧
-        HasRegDomFamilyOn lam (⋃ x : Λ, {y : lam.ord.ToType | μ x ≤ y ∧ y < x.1})
+      ∃ (μ : Λ → lam.ord.ToType), (∀ x : Λ, μ x < x.val) ∧
+        HasRegDomFamilyOn lam (⋃ x : Λ, {y : lam.ord.ToType | μ x ≤ y ∧ y < x.val})
           (Order.succ lam) := fun Λ hcnt hlim ↦ by
     have hn := hno_obs' Λ
     rw [HasUnboundedRegObstacle] at hn
@@ -333,9 +333,9 @@ theorem exists_hasUnboundedRegObstacle_of_not_hasRegDomFamilyOn
             (F_lim G_reg : Set (lam.ord.ToType → lam.ord.ToType)),
             (∀ x ∈ K, IsHighCofLimitIdx x → x ∈ Λc) ∧
             (∀ x ∈ K, IsRegIdx x → x ∈ Rc) ∧
-            (∀ x : Λc, μ x < x.1 ∧ μ x ∈ N') ∧
+            (∀ x : Λc, μ x < x.val ∧ μ x ∈ N') ∧
             (∀ (S : Set lam.ord.ToType) (g : lam.ord.ToType → lam.ord.ToType),
-              S ⊆ (⋃ x : Λc, {y : lam.ord.ToType | μ x ≤ y ∧ y < x.1}) → S.Countable →
+              S ⊆ (⋃ x : Λc, {y : lam.ord.ToType | μ x ≤ y ∧ y < x.val}) → S.Countable →
               (∀ x ∈ S, IsRegIdx x → g x < x) →
               ∃ f₁ ∈ F_lim, ∃ b : lam.ord.ToType,
                 ∀ x ∈ S, b ≤ x → IsRegIdx x → g x < f₁ x) ∧
@@ -354,7 +354,8 @@ theorem exists_hasUnboundedRegObstacle_of_not_hasRegDomFamilyOn
       {x ∈ c ζ | IsRegIdx x}
     have hc_cnt : ∀ ζ, (c ζ).Countable := fun ζ ↦ by
       refine Cardinal.mk_le_aleph0_iff.mp ?_
-      have hinj : Function.Injective (fun x : c ζ ↦ (⟨emb ⟨x.1, x.2.1⟩, x.2.2⟩ : Set.Iio ζ)) :=
+      have hinj : Function.Injective (fun x : c ζ ↦
+          (⟨emb ⟨x.val, x.property.1⟩, x.property.2⟩ : Set.Iio ζ)) :=
         fun x₁ x₂ heq ↦ Subtype.ext (Subtype.mk.inj (emb.injective (Subtype.ext_iff.mp heq)))
       exact (Cardinal.mk_le_of_injective hinj).trans (mk_Iio_aleph_one_le_aleph0 ζ)
     choose μc hμc_lt hdom_lim using fun ζ ↦
@@ -364,19 +365,19 @@ theorem exists_hasUnboundedRegObstacle_of_not_hasRegDomFamilyOn
       exists_regDom_everywhere_of_countable hssh (R := Rc ζ)
         ((hc_cnt ζ).mono (fun _ h ↦ h.1)) (fun _ h ↦ h.2)
     let N_new : Set lam.ord.ToType :=
-      N ∪ (initIdx '' N) ∪ (predIdx '' N) ∪ (⋃ x : N, cofSet x.1) ∪
+      N ∪ (initIdx '' N) ∪ (predIdx '' N) ∪ (⋃ x : N, cofSet x.val) ∪
         (⋃ ζ : (ℵ₁ : Cardinal.{u}).ord.ToType, Set.range (μc ζ))
     let F_new : Set (lam.ord.ToType → lam.ord.ToType) :=
       ⋃ ζ : (ℵ₁ : Cardinal.{u}).ord.ToType,
-        Set.range (fun p : F_lim ζ × G_reg ζ ↦ fun z ↦ max (p.1.1 z) (p.2.1 z))
+        Set.range (fun p : F_lim ζ × G_reg ζ ↦ fun z ↦ max (p.1.val z) (p.2.val z))
     refine ⟨N_new, F_new, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · have h1 : #(initIdx '' N) ≤ ℵ₁ := Cardinal.mk_image_le.trans hN
       have h2 : #(predIdx '' N) ≤ ℵ₁ := Cardinal.mk_image_le.trans hN
-      have h3 : #(⋃ x : N, cofSet x.1) ≤ ℵ₁ := by
-        calc #(⋃ x : N, cofSet x.1) ≤ Cardinal.sum (fun x : N ↦ #(cofSet x.1)) :=
+      have h3 : #(⋃ x : N, cofSet x.val) ≤ ℵ₁ := by
+        calc #(⋃ x : N, cofSet x.val) ≤ Cardinal.sum (fun x : N ↦ #(cofSet x.val)) :=
               Cardinal.mk_iUnion_le_sum_mk
-          _ ≤ #N * ⨆ x : N, #(cofSet x.1) := Cardinal.sum_le_mk_mul_iSup _
-          _ ≤ ℵ₁ * ℵ₁ := mul_le_mul' hN (ciSup_le' fun x ↦ hcofSet_card x.1)
+          _ ≤ #N * ⨆ x : N, #(cofSet x.val) := Cardinal.sum_le_mk_mul_iSup _
+          _ ≤ ℵ₁ * ℵ₁ := mul_le_mul' hN (ciSup_le' fun x ↦ hcofSet_card x.val)
           _ = ℵ₁ := Cardinal.mul_eq_self Cardinal.isRegular_aleph_one.aleph0_le
       have h4 : #(⋃ ζ : (ℵ₁ : Cardinal.{u}).ord.ToType, Set.range (μc ζ)) ≤ ℵ₁ := by
         calc #(⋃ ζ : (ℵ₁ : Cardinal.{u}).ord.ToType, Set.range (μc ζ))
@@ -397,15 +398,15 @@ theorem exists_hasUnboundedRegObstacle_of_not_hasRegDomFamilyOn
       exact hadd (hadd (hadd (hadd hN h1) h2) h3) h4
     · calc #F_new
           ≤ Cardinal.sum (fun ζ : (ℵ₁ : Cardinal.{u}).ord.ToType ↦
-              #(Set.range (fun p : F_lim ζ × G_reg ζ ↦ fun z ↦ max (p.1.1 z) (p.2.1 z)))) :=
+              #(Set.range (fun p : F_lim ζ × G_reg ζ ↦ fun z ↦ max (p.1.val z) (p.2.val z)))) :=
             Cardinal.mk_iUnion_le_sum_mk
         _ ≤ #(ℵ₁ : Cardinal.{u}).ord.ToType *
               ⨆ ζ : (ℵ₁ : Cardinal.{u}).ord.ToType,
-                #(Set.range (fun p : F_lim ζ × G_reg ζ ↦ fun z ↦ max (p.1.1 z) (p.2.1 z))) :=
+                #(Set.range (fun p : F_lim ζ × G_reg ζ ↦ fun z ↦ max (p.1.val z) (p.2.val z))) :=
             Cardinal.sum_le_mk_mul_iSup _
         _ ≤ ℵ₁ * Order.succ lam := by
             refine mul_le_mul' (mk_ord_toType ℵ₁).le (ciSup_le' fun ζ ↦ ?_)
-            calc #(Set.range (fun p : F_lim ζ × G_reg ζ ↦ fun z ↦ max (p.1.1 z) (p.2.1 z)))
+            calc #(Set.range (fun p : F_lim ζ × G_reg ζ ↦ fun z ↦ max (p.1.val z) (p.2.val z)))
                 ≤ #(F_lim ζ × G_reg ζ) := Cardinal.mk_range_le
               _ = #(F_lim ζ) * #(G_reg ζ) := by
                   rw [Cardinal.mk_prod, Cardinal.lift_id, Cardinal.lift_id]
@@ -415,14 +416,14 @@ theorem exists_hasUnboundedRegObstacle_of_not_hasRegDomFamilyOn
             Cardinal.isRegular_aleph_one.ne_zero
     · intro f hf x hx
       obtain ⟨ζ, p, rfl⟩ := Set.mem_iUnion.mp hf
-      exact max_lt (hF_reg ζ p.1.1 p.1.2 x hx) (hG_reg ζ p.2.1 p.2.2 x hx)
+      exact max_lt (hF_reg ζ p.1.val p.1.property x hx) (hG_reg ζ p.2.val p.2.property x hx)
     · exact fun x hx ↦ Or.inl (Or.inl (Or.inl (Or.inl hx)))
     · exact fun x hx ↦ Or.inl (Or.inl (Or.inl (Or.inr ⟨x, hx, rfl⟩)))
     · exact fun x hx ↦ Or.inl (Or.inl (Or.inr ⟨x, hx, rfl⟩))
     · exact fun x hx d hd ↦ Or.inl (Or.inr (Set.mem_iUnion.mpr ⟨⟨x, hx⟩, hd⟩))
     · intro K hKN hKcnt
       obtain ⟨ζ, hζ⟩ := exists_gt_of_card_lt Cardinal.isRegular_aleph_one
-        (fun z : K ↦ emb ⟨z.1, hKN z.2⟩)
+        (fun z : K ↦ emb ⟨z.val, hKN z.property⟩)
         ((Cardinal.mk_le_aleph0_iff.mpr hKcnt.to_subtype).trans_lt Cardinal.aleph0_lt_aleph_one)
       refine ⟨Λc ζ, Rc ζ, μc ζ, F_lim ζ, G_reg ζ,
         fun x hxK hlim ↦ ⟨⟨hKN hxK, hζ ⟨x, hxK⟩⟩, hlim⟩,
@@ -438,17 +439,17 @@ theorem exists_hasUnboundedRegObstacle_of_not_hasRegDomFamilyOn
       {p : Set lam.ord.ToType × Set (lam.ord.ToType → lam.ord.ToType) //
         #p.1 ≤ ℵ₁ ∧ #p.2 ≤ Order.succ lam ∧ ∀ f ∈ p.2, ∀ x, IsRegIdx x → f x < x} :=
     fun β ih ↦
-      let N_prev : Set lam.ord.ToType := C_lam ∪ ⋃ r : Set.Iio β, (ih r.1 r.2).1.1
+      let N_prev : Set lam.ord.ToType := C_lam ∪ ⋃ r : Set.Iio β, (ih r.val r.property).val.1
       have hN_prev : #N_prev ≤ ℵ₁ := by
-        have hu : #(⋃ r : Set.Iio β, (ih r.1 r.2).1.1) ≤ ℵ₁ := by
-          calc #(⋃ r : Set.Iio β, (ih r.1 r.2).1.1)
-              ≤ Cardinal.sum (fun r : Set.Iio β ↦ #((ih r.1 r.2).1.1)) :=
+        have hu : #(⋃ r : Set.Iio β, (ih r.val r.property).val.1) ≤ ℵ₁ := by
+          calc #(⋃ r : Set.Iio β, (ih r.val r.property).val.1)
+              ≤ Cardinal.sum (fun r : Set.Iio β ↦ #((ih r.val r.property).val.1)) :=
                 Cardinal.mk_iUnion_le_sum_mk
-            _ ≤ #(Set.Iio β) * ⨆ r : Set.Iio β, #((ih r.1 r.2).1.1) :=
+            _ ≤ #(Set.Iio β) * ⨆ r : Set.Iio β, #((ih r.val r.property).val.1) :=
                 Cardinal.sum_le_mk_mul_iSup _
             _ ≤ ℵ₁ * ℵ₁ := mul_le_mul'
                 ((mk_Iio_aleph_one_le_aleph0 β).trans Cardinal.aleph0_lt_aleph_one.le)
-                (ciSup_le' fun r ↦ (ih r.1 r.2).2.1)
+                (ciSup_le' fun r ↦ (ih r.val r.property).property.1)
             _ = ℵ₁ := Cardinal.mul_eq_self Cardinal.isRegular_aleph_one.aleph0_le
         exact (Cardinal.mk_union_le _ _).trans
           ((add_le_add hC_le hu).trans_eq
@@ -459,19 +460,19 @@ theorem exists_hasUnboundedRegObstacle_of_not_hasRegDomFamilyOn
       have hsp := Classical.choose_spec (Classical.choose_spec hs)
       ⟨(N', F'), hsp.1, hsp.2.1, hsp.2.2.1⟩
   let seq := WellFounded.fix wellFounded_lt recStep
-  let N : (ℵ₁ : Cardinal.{u}).ord.ToType → Set lam.ord.ToType := fun β ↦ (seq β).1.1
+  let N : (ℵ₁ : Cardinal.{u}).ord.ToType → Set lam.ord.ToType := fun β ↦ (seq β).val.1
   let F : (ℵ₁ : Cardinal.{u}).ord.ToType → Set (lam.ord.ToType → lam.ord.ToType) :=
-    fun β ↦ (seq β).1.2
+    fun β ↦ (seq β).val.2
   let N_prev_at : (ℵ₁ : Cardinal.{u}).ord.ToType → Set lam.ord.ToType := fun β ↦
-    C_lam ∪ ⋃ r : Set.Iio β, N r.1
+    C_lam ∪ ⋃ r : Set.Iio β, N r.val
   have hN_prev_card : ∀ β, #(N_prev_at β) ≤ ℵ₁ := fun β ↦ by
-    have hu : #(⋃ r : Set.Iio β, N r.1) ≤ ℵ₁ := by
-      calc #(⋃ r : Set.Iio β, N r.1) ≤ Cardinal.sum (fun r : Set.Iio β ↦ #(N r.1)) :=
+    have hu : #(⋃ r : Set.Iio β, N r.val) ≤ ℵ₁ := by
+      calc #(⋃ r : Set.Iio β, N r.val) ≤ Cardinal.sum (fun r : Set.Iio β ↦ #(N r.val)) :=
             Cardinal.mk_iUnion_le_sum_mk
-        _ ≤ #(Set.Iio β) * ⨆ r : Set.Iio β, #(N r.1) := Cardinal.sum_le_mk_mul_iSup _
+        _ ≤ #(Set.Iio β) * ⨆ r : Set.Iio β, #(N r.val) := Cardinal.sum_le_mk_mul_iSup _
         _ ≤ ℵ₁ * ℵ₁ := mul_le_mul'
             ((mk_Iio_aleph_one_le_aleph0 β).trans Cardinal.aleph0_lt_aleph_one.le)
-            (ciSup_le' fun r ↦ (seq r.1).2.1)
+            (ciSup_le' fun r ↦ (seq r.val).property.1)
         _ = ℵ₁ := Cardinal.mul_eq_self Cardinal.isRegular_aleph_one.aleph0_le
     exact (Cardinal.mk_union_le _ _).trans
       ((add_le_add hC_le hu).trans_eq (Cardinal.add_eq_self Cardinal.isRegular_aleph_one.aleph0_le))
@@ -483,9 +484,9 @@ theorem exists_hasUnboundedRegObstacle_of_not_hasRegDomFamilyOn
           (F_lim G_reg : Set (lam.ord.ToType → lam.ord.ToType)),
           (∀ x ∈ K, IsHighCofLimitIdx x → x ∈ Λc) ∧
           (∀ x ∈ K, IsRegIdx x → x ∈ Rc) ∧
-          (∀ x : Λc, μ x < x.1 ∧ μ x ∈ N β) ∧
+          (∀ x : Λc, μ x < x.val ∧ μ x ∈ N β) ∧
           (∀ (S : Set lam.ord.ToType) (g : lam.ord.ToType → lam.ord.ToType),
-            S ⊆ (⋃ x : Λc, {y : lam.ord.ToType | μ x ≤ y ∧ y < x.1}) → S.Countable →
+            S ⊆ (⋃ x : Λc, {y : lam.ord.ToType | μ x ≤ y ∧ y < x.val}) → S.Countable →
             (∀ x ∈ S, IsRegIdx x → g x < x) →
             ∃ f₁ ∈ F_lim, ∃ b : lam.ord.ToType,
               ∀ x ∈ S, b ≤ x → IsRegIdx x → g x < f₁ x) ∧
@@ -496,9 +497,9 @@ theorem exists_hasUnboundedRegObstacle_of_not_hasRegDomFamilyOn
     have hsp := Classical.choose_spec
       (Classical.choose_spec (hnext_ex (N_prev_at β) (hN_prev_card β)))
     have hNeq : N β = Classical.choose (hnext_ex (N_prev_at β) (hN_prev_card β)) :=
-      congrArg (fun q ↦ q.1.1) hfix
+      congrArg (fun q ↦ q.val.1) hfix
     have hFeq : F β = Classical.choose (Classical.choose_spec
-        (hnext_ex (N_prev_at β) (hN_prev_card β))) := congrArg (fun q ↦ q.1.2) hfix
+        (hnext_ex (N_prev_at β) (hN_prev_card β))) := congrArg (fun q ↦ q.val.2) hfix
     rw [hNeq, hFeq]
     exact hsp.2.2.2
   have hN_mono : Monotone N := fun β₁ β₂ hle ↦ by
@@ -530,12 +531,12 @@ theorem exists_hasUnboundedRegObstacle_of_not_hasRegDomFamilyOn
       _ ≤ #(ℵ₁ : Cardinal.{u}).ord.ToType *
             ⨆ β : (ℵ₁ : Cardinal.{u}).ord.ToType, #(F β) := Cardinal.sum_le_mk_mul_iSup _
       _ ≤ ℵ₁ * Order.succ lam := mul_le_mul' (mk_ord_toType ℵ₁).le
-          (ciSup_le' fun β ↦ (seq β).2.2.1)
+          (ciSup_le' fun β ↦ (seq β).property.2.1)
       _ = Order.succ lam := Cardinal.mul_eq_right hlam_succ_inf hℵ₁_le_succ
           Cardinal.isRegular_aleph_one.ne_zero
   have hF_top_reg : ∀ f ∈ F_top, ∀ x, IsRegIdx x → f x < x := fun f hf x hx ↦ by
     obtain ⟨β, hfβ⟩ := Set.mem_iUnion.mp hf
-    exact (seq β).2.2.2 f hfβ x hx
+    exact (seq β).property.2.2 f hfβ x hx
   -- Since `¬ HasRegDomFamilyOn lam Set.univ (Order.succ lam)`, `F_top` misses some `(S, g)`.
   have hmiss : ∃ (S : Set lam.ord.ToType) (g : lam.ord.ToType → lam.ord.ToType),
       S.Countable ∧ (∀ x ∈ S, IsRegIdx x) ∧ (∀ x ∈ S, g x < x) ∧
@@ -655,7 +656,7 @@ theorem exists_hasUnboundedRegObstacle_of_not_hasRegDomFamilyOn
     · exact hzN
     · exact hxOf_mem y
   have hβ_ex : ∃ β : (ℵ₁ : Cardinal.{u}).ord.ToType, K ⊆ N β := by
-    choose βOf hβOf using fun z : K ↦ Set.mem_iUnion.mp (hK_sub z.2)
+    choose βOf hβOf using fun z : K ↦ Set.mem_iUnion.mp (hK_sub z.property)
     obtain ⟨β, hβ⟩ := exists_gt_of_card_lt Cardinal.isRegular_aleph_one βOf
       ((Cardinal.mk_le_aleph0_iff.mpr hK_cnt.to_subtype).trans_lt Cardinal.aleph0_lt_aleph_one)
     exact ⟨β, fun z hzK ↦ hN_mono (hβ ⟨z, hzK⟩).le (hβOf ⟨z, hzK⟩)⟩
@@ -667,7 +668,7 @@ theorem exists_hasUnboundedRegObstacle_of_not_hasRegDomFamilyOn
   obtain ⟨Λc, Rc, μc, F_lim, G_reg, hK_Λ, hK_R, hμc_spec, hF_lim_dom, hG_reg_dom, hmax_Fβ'⟩ :=
     (hseq_spec β').2.2.2.2 K hK_prev hK_cnt
   -- Every `y ∈ S_out` lies in `[μc (xOf y), xOf y)`.
-  have hSout_sub : S_out ⊆ ⋃ x : Λc, {y : lam.ord.ToType | μc x ≤ y ∧ y < x.1} := fun y hy ↦ by
+  have hSout_sub : S_out ⊆ ⋃ x : Λc, {y : lam.ord.ToType | μc x ≤ y ∧ y < x.val} := fun y hy ↦ by
     have hx_mem : xOf y ∈ Λc := hK_Λ (xOf y) (Or.inr ⟨y, hy, rfl⟩) (hxOf_lim y hy)
     refine Set.mem_iUnion.mpr ⟨⟨xOf y, hx_mem⟩, ?_, hxOf_gt y⟩
     exact hxOf_min y _ (Set.mem_iUnion.mpr ⟨β', (hμc_spec ⟨xOf y, hx_mem⟩).2⟩)

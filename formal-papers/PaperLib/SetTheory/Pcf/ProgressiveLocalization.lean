@@ -48,7 +48,7 @@ private lemma mk_Iio_toType_lt {κ : Cardinal.{u}} (x : κ.ord.ToType) : #(Set.I
 
 private lemma pcfSetOn_subtype_eq {ι : Type u} {a : ι → Cardinal.{u}} (ha_pos : ∀ i, 0 < a i)
     (S : Set ι) (T : Set S) :
-    pcfSetOn (fun i : S ↦ a i.1) T = pcfSetOn a (Subtype.val '' T) := by
+    pcfSetOn (fun i : S ↦ a i.val) T = pcfSetOn a (Subtype.val '' T) := by
   classical
   have : ∀ i, Nonempty (a i).ord.ToType := fun i ↦ nonempty_toType (ha_pos i)
   ext μ
@@ -69,19 +69,19 @@ private lemma pcfSetOn_subtype_eq {ι : Type u} {a : ι → Cardinal.{u}} (ha_po
         have h1 := mem_ultrafilterDualIdeal_iff.mp (Order.Ideal.idealLt_iff.mp (hf_inc hαβ))
         refine U.sets_of_superset h1 fun i hi ↦ ?_
         simp only [Set.mem_preimage, Set.mem_compl_iff, Set.mem_ofPred_eq, not_not] at hi ⊢
-        simp only [f', i.2, ↓reduceDIte]
+        simp only [f', i.property, ↓reduceDIte]
         exact hi
-      · obtain ⟨α, hα⟩ := hf_cof (fun i : S ↦ g i.1)
+      · obtain ⟨α, hα⟩ := hf_cof (fun i : S ↦ g i.val)
         refine ⟨α, ?_⟩
         rw [Order.Ideal.idealLt_iff, mem_ultrafilterDualIdeal_iff]
         have h1 := mem_ultrafilterDualIdeal_iff.mp (Order.Ideal.idealLt_iff.mp hα)
         refine U.sets_of_superset h1 fun i hi ↦ ?_
         simp only [Set.mem_preimage, Set.mem_compl_iff, Set.mem_ofPred_eq, not_not] at hi ⊢
-        simp only [f', i.2, ↓reduceDIte]
+        simp only [f', i.property, ↓reduceDIte]
         exact hi
   · intro hμ
     obtain ⟨U, hTU, hU⟩ := mem_pcfSetOn_iff.mp hμ
-    have hSU : S ∈ U := U.sets_of_superset hTU (by rintro _ ⟨x, _, rfl⟩; exact x.2)
+    have hSU : S ∈ U := U.sets_of_superset hTU (by rintro _ ⟨x, _, rfl⟩; exact x.property)
     rw [mem_pcfSetOn_iff]
     let U₂ : Ultrafilter S := Ultrafilter.ofComplNotMemIff
       { sets := {R : Set S | Subtype.val '' R ∈ U}
@@ -110,9 +110,9 @@ private lemma pcfSetOn_subtype_eq {ι : Type u} {a : ι → Cardinal.{u}} (ha_po
     rw [hasUltrafilterTrueCofinality_iff]
     refine ⟨isProper_ultrafilterDualIdeal _, hU.isRegular, ?_⟩
     obtain ⟨_, _, f, hf_inc, hf_cof⟩ := hasUltrafilterTrueCofinality_iff.mp hU
-    refine ⟨fun α i ↦ f α i.1, fun α β hαβ ↦ ?_, fun g ↦ ?_⟩
+    refine ⟨fun α i ↦ f α i.val, fun α β hαβ ↦ ?_, fun g ↦ ?_⟩
     · rw [Order.Ideal.idealLt_iff, mem_ultrafilterDualIdeal_iff]
-      change Subtype.val '' {i : S | ¬ f α i.1 < f β i.1}ᶜ ∈ U
+      change Subtype.val '' {i : S | ¬ f α i.val < f β i.val}ᶜ ∈ U
       have h1 := mem_ultrafilterDualIdeal_iff.mp (Order.Ideal.idealLt_iff.mp (hf_inc hαβ))
       refine U.sets_of_superset (U.inter_sets hSU h1) fun x ⟨hxS, hlt⟩ ↦ ⟨⟨x, hxS⟩, ?_, rfl⟩
       simp only [Set.mem_compl_iff, Set.mem_ofPred_eq, not_not] at hlt ⊢
@@ -122,7 +122,7 @@ private lemma pcfSetOn_subtype_eq {ι : Type u} {a : ι → Cardinal.{u}} (ha_po
       obtain ⟨α, hα⟩ := hf_cof g'
       refine ⟨α, ?_⟩
       rw [Order.Ideal.idealLt_iff, mem_ultrafilterDualIdeal_iff]
-      change Subtype.val '' {i : S | ¬ g i < f α i.1}ᶜ ∈ U
+      change Subtype.val '' {i : S | ¬ g i < f α i.val}ᶜ ∈ U
       have h1 := mem_ultrafilterDualIdeal_iff.mp (Order.Ideal.idealLt_iff.mp hα)
       refine U.sets_of_superset (U.inter_sets hSU h1) fun x ⟨hxS, hlt⟩ ↦ ⟨⟨x, hxS⟩, ?_, rfl⟩
       simp only [Set.mem_compl_iff, Set.mem_ofPred_eq, not_not] at hlt ⊢
@@ -148,7 +148,7 @@ theorem exists_subset_card_le_mem_pcfSetOn_of_subset_pcfSet {ι κ : Type u}
     obtain ⟨i, _⟩ := U.nonempty_of_mem U.univ_sets
     exact ⟨i⟩
   by_cases hfin : #ι < ℵ₀
-  · have : Finite ι := Cardinal.lt_aleph0_iff_finite.mp hfin
+  · have : Finite ι := Cardinal.mk_lt_aleph0_iff.mp hfin
     have hex_i : ∀ j : κ, ∃ i : ι, a i = b j := fun j ↦ by
       obtain ⟨U, hU⟩ := mem_pcfSet_iff.mp (hb_mem j)
       obtain ⟨i, rfl⟩ := Ultrafilter.eq_pure_of_finite U
@@ -193,25 +193,25 @@ theorem exists_subset_card_le_mem_pcfSetOn_of_subset_pcfSet {ι κ : Type u}
         -- Universe-safe `belowSup T := sup (pcfSetOn b T ∩ Iio ν)` indexed over `ν.ord.ToType`.
         let belowSup : Set κ → Cardinal.{u} := fun T ↦
           ⨆ x : ν.ord.ToType,
-            if (Ordinal.ToType.toOrd x).1.card ∈ pcfSetOn b T then
-              (Ordinal.ToType.toOrd x).1.card
+            if (Ordinal.ToType.toOrd x).val.card ∈ pcfSetOn b T then
+              (Ordinal.ToType.toOrd x).val.card
             else 0
         have hle_belowSup : ∀ (T : Set κ) (μ : Cardinal.{u}),
             μ ∈ pcfSetOn b T → μ < ν → μ ≤ belowSup T := fun T μ hμT hμν ↦ by
           let x : ν.ord.ToType := Ordinal.ToType.mk ⟨μ.ord, Cardinal.ord_lt_ord.mpr hμν⟩
-          have hx_card : (Ordinal.ToType.toOrd x).1.card = μ := by
+          have hx_card : (Ordinal.ToType.toOrd x).val.card = μ := by
             simp only [x, OrderIso.symm_apply_apply, Cardinal.card_ord]
-          have hval : (if (Ordinal.ToType.toOrd x).1.card ∈ pcfSetOn b T then
-              (Ordinal.ToType.toOrd x).1.card else 0) = μ := by
+          have hval : (if (Ordinal.ToType.toOrd x).val.card ∈ pcfSetOn b T then
+              (Ordinal.ToType.toOrd x).val.card else 0) = μ := by
             simp only [hx_card, hμT, ↓reduceIte]
           exact hval ▸ le_ciSup (Cardinal.bddAbove_of_small) x
         have hbelowSup_le : ∀ (T : Set κ) (ρ : Cardinal.{u}),
             (∀ μ ∈ pcfSetOn b T, μ < ν → μ ≤ ρ) → belowSup T ≤ ρ := fun T ρ hle ↦
           ciSup_le' fun x ↦ by
             split_ifs with hmem
-            · have hlt : (Ordinal.ToType.toOrd x).1.card < ν := by
+            · have hlt : (Ordinal.ToType.toOrd x).val.card < ν := by
                 by_contra! hge
-                exact (Ordinal.ToType.toOrd x).2.not_ge (Cardinal.ord_le.mpr hge)
+                exact (Ordinal.ToType.toOrd x).property.not_ge (Cardinal.ord_le.mpr hge)
               exact hle _ hmem hlt
             · exact zero_le
         have hmin_ne :
@@ -289,7 +289,8 @@ theorem exists_subset_card_le_mem_pcfSetOn_of_subset_pcfSet {ι κ : Type u}
           let step : ∀ ξ : θ.ord.ToType, (∀ ζ < ξ, Option Cardinal.{u}) → Option Cardinal.{u} :=
             fun ξ prev ↦
               if hall : ∀ ζ (hζξ : ζ < ξ), (prev ζ hζξ).isSome then
-                let f_prev : Set.Iio ξ → Cardinal.{u} := fun ζ ↦ (prev ζ.1 ζ.2).get (hall ζ.1 ζ.2)
+                let f_prev : Set.Iio ξ → Cardinal.{u} := fun ζ ↦
+                  (prev ζ.val ζ.property).get (hall ζ.val ζ.property)
                 if hlt : ∃ ρ < ν', ∀ μ ∈ pcfSet f_prev, μ ≤ ρ then
                   some (Classical.choose (hcof_below (Classical.choose hlt)
                     (Classical.choose_spec hlt).1))
@@ -307,13 +308,15 @@ theorem exists_subset_card_le_mem_pcfSetOn_of_subset_pcfSet {ι κ : Type u}
             let lamSeq : θ.ord.ToType → Cardinal.{u} := fun ξ ↦ (seq ξ).get (hsome ξ)
             have hlam_spec : ∀ ξ : θ.ord.ToType,
                 lamSeq ξ ∈ pcfSetOn b S₃ ∧ lamSeq ξ < ν' ∧
-                ∀ μ ∈ pcfSet (fun ζ : Set.Iio ξ ↦ lamSeq ζ.1), μ < lamSeq ξ := fun ξ ↦ by
+                ∀ μ ∈ pcfSet (fun ζ : Set.Iio ξ ↦ lamSeq ζ.val), μ < lamSeq ξ := fun ξ ↦ by
               have heq := hseq_eq ξ
               dsimp only [step] at heq
               have hall_ξ : ∀ ζ (hζξ : ζ < ξ), (seq ζ).isSome := fun ζ _ ↦ hsome ζ
               rw [dite_eq_left_of_eq_true (eq_true hall_ξ)] at heq
               by_cases hlt : ∃ ρ < ν',
-                  ∀ μ ∈ pcfSet (fun ζ : Set.Iio ξ ↦ (seq ζ.1).get (hall_ξ ζ.1 ζ.2)), μ ≤ ρ
+                  ∀ μ ∈ pcfSet
+                    (fun ζ : Set.Iio ξ ↦ (seq ζ.val).get (hall_ξ ζ.val ζ.property)),
+                    μ ≤ ρ
               · rw [dite_eq_left_of_eq_true (eq_true hlt)] at heq
                 have hval : lamSeq ξ = Classical.choose
                     (hcof_below (Classical.choose hlt) (Classical.choose_spec hlt).1) := by
@@ -336,14 +339,18 @@ theorem exists_subset_card_le_mem_pcfSetOn_of_subset_pcfSet {ι κ : Type u}
             cases h : seq ζ with
             | none => exact False.elim (hnot (by simp [h]))
             | some _ => rfl
-          let prev : Set.Iio ξ₀ → Cardinal.{u} := fun ζ ↦ (seq ζ.1).get (hall_lt ζ.1 ζ.2)
+          let prev : Set.Iio ξ₀ → Cardinal.{u} := fun ζ ↦
+            (seq ζ.val).get (hall_lt ζ.val ζ.property)
           have hprev_spec : ∀ ζ : Set.Iio ξ₀, prev ζ ∈ pcfSetOn b S₃ ∧ prev ζ < ν' := fun ζ ↦ by
-            have heq := hseq_eq ζ.1
+            have heq := hseq_eq ζ.val
             dsimp only [step] at heq
-            have hall_ζ : ∀ z (hz : z < ζ.1), (seq z).isSome := fun z hz ↦ hall_lt z (hz.trans ζ.2)
+            have hall_ζ : ∀ z (hz : z < ζ.val), (seq z).isSome :=
+              fun z hz ↦ hall_lt z (hz.trans ζ.property)
             rw [dite_eq_left_of_eq_true (eq_true hall_ζ)] at heq
             by_cases hlt : ∃ ρ < ν',
-                ∀ μ ∈ pcfSet (fun z : Set.Iio ζ.1 ↦ (seq z.1).get (hall_ζ z.1 z.2)), μ ≤ ρ
+                ∀ μ ∈ pcfSet
+                  (fun z : Set.Iio ζ.val ↦ (seq z.val).get (hall_ζ z.val z.property)),
+                  μ ≤ ρ
             · rw [dite_eq_left_of_eq_true (eq_true hlt)] at heq
               have hval : prev ζ = Classical.choose
                   (hcof_below (Classical.choose hlt) (Classical.choose_spec hlt).1) := by
@@ -353,7 +360,7 @@ theorem exists_subset_card_le_mem_pcfSetOn_of_subset_pcfSet {ι κ : Type u}
               exact ⟨hval ▸ hsp.1, hval ▸ hsp.2.2⟩
             · rw [dite_eq_right_of_eq_false (eq_false hlt)] at heq
               exact False.elim (by
-                have := hall_lt ζ.1 ζ.2; rw [heq] at this; exact Bool.false_ne_true this)
+                have := hall_lt ζ.val ζ.property; rw [heq] at this; exact Bool.false_ne_true this)
           have hnot_bdd : ¬ ∃ ρ < ν', ∀ μ ∈ pcfSet prev, μ ≤ ρ := by
             intro hlt
             have heq := hseq_eq ξ₀
@@ -390,10 +397,10 @@ theorem exists_subset_card_le_mem_pcfSetOn_of_subset_pcfSet {ι κ : Type u}
             calc #c ≤ #(Set.Iio ξ₀) * ⨆ ζ : Set.Iio ξ₀, #(c_ζ ζ) := Cardinal.mk_iUnion_le _
               _ ≤ #ι * #ι := mul_le_mul' hprev_card (ciSup_le' hc_ζ_card)
               _ = #ι := Cardinal.mul_eq_self hinf
-          let b_c : c → Cardinal.{u} := fun j ↦ b j.1
+          let b_c : c → Cardinal.{u} := fun j ↦ b j.val
           have hb_c_prog : IsProgressiveRegularFamily b_c :=
             isProgressiveRegularFamily_iff.mpr fun j ↦
-              ⟨hb_reg j.1, hc_card.trans_lt (ha.card_lt_of_mem_pcfSet (hb_mem j.1))⟩
+              ⟨hb_reg j.val, hc_card.trans_lt (ha.card_lt_of_mem_pcfSet (hb_mem j.val))⟩
           have hpcf_bc : pcfSet b_c = pcfSetOn b c := by
             rw [← pcfSetOn_univ, pcfSetOn_subtype_eq (fun j ↦ (hb_reg j).pos) c Set.univ,
               Subtype.coe_image_univ]
@@ -403,7 +410,7 @@ theorem exists_subset_card_le_mem_pcfSetOn_of_subset_pcfSet {ι κ : Type u}
           have hμ_in_c : μ_max ∈ pcfSetOn b c := by
             rw [← hpcf_bc]
             exact pcfSet_subset_of_subset_pcfSet_of_card_lt hb_c_prog hprev_in_bc
-              (fun j ↦ hprev_card.trans_lt (ha.card_lt_of_mem_pcfSet (hb_mem j.1))) hμ_max_mem
+              (fun j ↦ hprev_card.trans_lt (ha.card_lt_of_mem_pcfSet (hb_mem j.val))) hμ_max_mem
           have hμ_in_S₃ : μ_max ∈ pcfSetOn b S₃ := pcfSetOn_mono hc_sub_S₃ hμ_in_c
           have hμ_le_ν : μ_max ≤ ν := hS₁_le μ_max (pcfSetOn_mono hS₃_sub hμ_in_S₃)
           have hμ_eq_ν : μ_max = ν := hμ_le_ν.eq_or_lt.resolve_right fun hlt ↦

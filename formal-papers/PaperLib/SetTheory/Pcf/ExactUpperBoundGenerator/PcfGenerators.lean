@@ -288,14 +288,14 @@ private lemma exists_strictMono_cofinal_regular_linear {Q : Type u}
     Cardinal.mk_range_le.trans_lt <| (Cardinal.mk_Iio_lt x (by
       rw [Cardinal.mk_ord_toType, Ordinal.type_toType])).trans_eq (Cardinal.mk_ord_toType κ)
   let step : ∀ x : κ.ord.ToType, (∀ y < x, Q) → Q := fun x ih ↦
-    let hex := exists_gt_range_of_lt_cof (fun y : Set.Iio x ↦ ih y.1 y.2) (hbound x _)
-    Classical.choose (exists_gt (max (Classical.choose hex) (e x).1))
+    let hex := exists_gt_range_of_lt_cof (fun y : Set.Iio x ↦ ih y.val y.property) (hbound x _)
+    Classical.choose (exists_gt (max (Classical.choose hex) (e x).val))
   let q : κ.ord.ToType → Q := WellFounded.fix wellFounded_lt step
-  have hq_spec : ∀ x : κ.ord.ToType, (∀ y < x, q y < q x) ∧ (e x).1 < q x := fun x ↦ by
+  have hq_spec : ∀ x : κ.ord.ToType, (∀ y < x, q y < q x) ∧ (e x).val < q x := fun x ↦ by
     have hfix : q x = step x (fun y _ ↦ q y) := WellFounded.fix_eq wellFounded_lt step x
-    have hex := exists_gt_range_of_lt_cof (fun y : Set.Iio x ↦ q y.1) (hbound x _)
-    have hgt := Classical.choose_spec (exists_gt (max (Classical.choose hex) (e x).1))
-    rw [show Classical.choose (exists_gt (max (Classical.choose hex) (e x).1)) =
+    have hex := exists_gt_range_of_lt_cof (fun y : Set.Iio x ↦ q y.val) (hbound x _)
+    have hgt := Classical.choose_spec (exists_gt (max (Classical.choose hex) (e x).val))
+    rw [show Classical.choose (exists_gt (max (Classical.choose hex) (e x).val)) =
         step x (fun y _ ↦ q y) from rfl, ← hfix] at hgt
     exact ⟨fun y hyx ↦ (Classical.choose_spec hex ⟨y, hyx⟩).trans
       ((le_max_left _ _).trans_lt hgt), (le_max_right _ _).trans_lt hgt⟩
@@ -303,7 +303,7 @@ private lemma exists_strictMono_cofinal_regular_linear {Q : Type u}
   have hq_cof : IsCofinal (Set.range q) := fun z ↦ by
     obtain ⟨s, hs, hzs⟩ := hScof z
     let x := e.symm ⟨s, hs⟩
-    have hxs : (e x).1 = s := by simp [x]
+    have hxs : (e x).val = s := by simp [x]
     exact ⟨q x, Set.mem_range_self x, hzs.trans (hxs ▸ (hq_spec x).2.le)⟩
   have hκ_reg : κ.IsRegular := ⟨Order.aleph0_le_cof, by
     have hc := Order.cof_congr_of_strictMono hq_mono hq_cof
@@ -795,8 +795,8 @@ theorem isTrueCofinality_of_isExactUpperBoundModIdeal {J : Order.Ideal (Set ι)}
           simp only [F, h1.trans h2, h2, ↓reduceDIte]; exact Ordinal.ToType.mk.strictMono h1
       · exact Or.inr h2
     · exact Or.inl h1
-  · let h' : ι → Ordinal.{u} := fun i ↦ (Ordinal.ToType.toOrd (h i)).1
-    obtain ⟨x, hx⟩ := hg_eub.2 h' (J.idealLt_of_lt fun i ↦ (Ordinal.ToType.toOrd (h i)).2)
+  · let h' : ι → Ordinal.{u} := fun i ↦ (Ordinal.ToType.toOrd (h i)).val
+    obtain ⟨x, hx⟩ := hg_eub.2 h' (J.idealLt_of_lt fun i ↦ (Ordinal.ToType.toOrd (h i)).property)
     refine ⟨x, J.lower (fun i hi ↦ ?_) (J.sup_mem hx (hg_eub.1 x))⟩
     by_cases h1 : h' i < f x i
     · by_cases h2 : f x i < g i
@@ -831,9 +831,9 @@ theorem exists_strictMono_isExactUpperBoundModIdeal_of_isTrueCofinality
         IsExactUpperBoundModIdeal J f (fun i ↦ (a i).ord) := by
   classical
   obtain ⟨_, hlam, F, hF_inc, hF_cof⟩ := htcf
-  let f : lam.ord.ToType → ι → Ordinal.{u} := fun x i ↦ (Ordinal.ToType.toOrd (F x i)).1
+  let f : lam.ord.ToType → ι → Ordinal.{u} := fun x i ↦ (Ordinal.ToType.toOrd (F x i)).val
   refine ⟨f, fun x y hxy ↦ ?_,
-    fun x ↦ J.idealLt_of_lt fun i ↦ (Ordinal.ToType.toOrd (F x i)).2, fun h hh ↦ ?_⟩
+    fun x ↦ J.idealLt_of_lt fun i ↦ (Ordinal.ToType.toOrd (F x i)).property, fun h hh ↦ ?_⟩
   · refine J.lower (fun i hi ↦ ?_) (hF_inc hxy)
     exact fun hlt ↦ hi (Ordinal.ToType.mk.symm.strictMono hlt)
   · obtain ⟨x₀⟩ := nonempty_toType_of_pos hlam.pos
@@ -934,7 +934,7 @@ theorem isPcfGenerator_iff {a : ι → Cardinal.{u}} {lam : Cardinal.{u}} {B : S
 /-- Every PCF generator for `lam` belongs to `pcfLeIdeal a lam`. -/
 theorem IsPcfGenerator.mem_pcfLeIdeal {a : ι → Cardinal.{u}} {lam : Cardinal.{u}} {B : Set ι}
     (hB : IsPcfGenerator a lam B) : B ∈ pcfLeIdeal a lam := by
-  rw [hB]; exact IsConcreteLE.le_iff.mp le_sup_right Order.Ideal.mem_principal_self
+  rw [hB]; exact le_iff_mem_imp_mem.mp le_sup_right Order.Ideal.mem_principal_self
 
 /-- Membership in `pcfLeIdeal a lam` via a generator `B`: `X ∈ J_{≤λ}` iff `X ⊆ C ∪ B` for some
 `C ∈ J_{<λ}`. -/
@@ -1006,9 +1006,9 @@ theorem exists_finset_generator_cover {a : ι → Cardinal.{u}}
     intro t ht_sub ht_fin
     by_contra hempty
     rw [Set.not_nonempty_iff_eq_empty] at hempty
-    choose idx hidx using fun s : t ↦ ht_sub s.2
+    choose idx hidx using fun s : t ↦ ht_sub s.property
     let S : Finset Cardinal.{u} := ht_fin.toFinset.attach.image fun s ↦
-      idx ⟨s.1, ht_fin.mem_toFinset.mp s.2⟩
+      idx ⟨s.val, ht_fin.mem_toFinset.mp s.property⟩
     refine hno S ?_ (Set.eq_univ_iff_forall.mpr fun i ↦ ?_)
     · intro lam hlam
       simp only [Finset.mem_coe, Finset.mem_image, Finset.mem_attach, true_and,
@@ -1083,20 +1083,20 @@ theorem pcfSetOn_subset_pcfSet_of_card_lt {ι κ : Type u}
   obtain ⟨_, hlam_reg, g, hg_inc, hg_cof⟩ := hU
   obtain ⟨j₀, hj₀⟩ := U.nonempty_of_mem hYU
   have hD_ex : ∀ j : Y, ∃ (D : Ultrafilter ι)
-      (f : (b j.1).ord.ToType → ∀ i : ι, (a i).ord.ToType),
-      (∀ ⦃α β : (b j.1).ord.ToType⦄, α < β →
+      (f : (b j.val).ord.ToType → ∀ i : ι, (a i).ord.ToType),
+      (∀ ⦃α β : (b j.val).ord.ToType⦄, α < β →
         (ultrafilterDualIdeal D).IdealLt (f α) (f β)) ∧
-      (∀ φ : ∀ i : ι, (a i).ord.ToType, ∃ α : (b j.1).ord.ToType,
+      (∀ φ : ∀ i : ι, (a i).ord.ToType, ∃ α : (b j.val).ord.ToType,
         (ultrafilterDualIdeal D).IdealLt φ (f α)) := fun j ↦ by
-    obtain ⟨D, _, _, f, hf_inc, hf_cof⟩ := hb j.1 j.2
+    obtain ⟨D, _, _, f, hf_inc, hf_cof⟩ := hb j.val j.property
     exact ⟨D, f, hf_inc, hf_cof⟩
   choose D_sub f_sub hf_inc hf_cof using hD_ex
   let D : κ → Ultrafilter ι := fun j ↦
     if hj : j ∈ Y then D_sub ⟨j, hj⟩ else D_sub ⟨j₀, hj₀⟩
   let W : Ultrafilter ι := U.bind D
   have hΦ_ex : ∀ (h : ∀ j : κ, (b j).ord.ToType) (i : ι),
-      ∃ u : (a i).ord.ToType, ∀ j : Y, f_sub j (h j.1) i ≤ u := fun h i ↦ by
-    obtain ⟨u, hu⟩ := exists_gt_range_of_lt_cof (fun j : Y ↦ f_sub j (h j.1) i) <| by
+      ∃ u : (a i).ord.ToType, ∀ j : Y, f_sub j (h j.val) i ≤ u := fun h i ↦ by
+    obtain ⟨u, hu⟩ := exists_gt_range_of_lt_cof (fun j : Y ↦ f_sub j (h j.val) i) <| by
       rw [Ordinal.cof_toType, (ha i).cof_ord]; exact Cardinal.mk_range_le.trans_lt (hprog i)
     exact ⟨u, fun j ↦ (hu j).le⟩
   choose Φ hΦ using hΦ_ex
@@ -1181,7 +1181,7 @@ theorem pcfSet_const_punit {κ : Cardinal.{u}} (hκ : κ.IsRegular) :
     ext μ; simp only [Set.mem_range, Set.mem_singleton_iff, exists_const, eq_comm]
   · rw [isPcfGenerator_iff]
     refine le_antisymm (fun B _ ↦
-        IsConcreteLE.le_iff.mp le_sup_right (Order.Ideal.mem_principal.mpr (Set.subset_univ B)))
+        le_iff_mem_imp_mem.mp le_sup_right (Order.Ideal.mem_principal.mpr (Set.subset_univ B)))
       (sup_le (pcfLtIdeal_le_pcfLeIdeal _ _) ?_)
     rw [Order.Ideal.principal_le_iff, mem_pcfLeIdeal_iff_pcfSetOn, pcfSetOn_univ,
       pcfSet_eq_range_of_finite (fun _ ↦ hκ)]
@@ -1219,7 +1219,7 @@ theorem witnesses_fin_two_aleph :
   have hgen0 : IsPcfGenerator a (ℵ₀ : Cardinal.{u}) {⟨0⟩} := by
     rw [isPcfGenerator_iff]; apply le_antisymm
     · intro B hB
-      refine IsConcreteLE.le_iff.mp le_sup_right (Order.Ideal.mem_principal.mpr ?_)
+      refine le_iff_mem_imp_mem.mp le_sup_right (Order.Ideal.mem_principal.mpr ?_)
       rintro ⟨i⟩ hiB
       match i with
       | ⟨0, _⟩ => exact Set.mem_singleton _
@@ -1236,7 +1236,7 @@ theorem witnesses_fin_two_aleph :
   have hgen1 : IsPcfGenerator a (ℵ_ 1 : Cardinal.{u}) Set.univ := by
     rw [isPcfGenerator_iff]
     refine le_antisymm (fun B _ ↦
-        IsConcreteLE.le_iff.mp le_sup_right (Order.Ideal.mem_principal.mpr (Set.subset_univ B)))
+        le_iff_mem_imp_mem.mp le_sup_right (Order.Ideal.mem_principal.mpr (Set.subset_univ B)))
       (sup_le (pcfLtIdeal_le_pcfLeIdeal a _) ?_)
     rw [Order.Ideal.principal_le_iff, mem_pcfLeIdeal_iff_pcfSetOn, pcfSetOn_univ, hpcf]
     rintro μ (rfl | rfl); exacts [h0_lt_1.le, le_rfl]
@@ -1249,9 +1249,10 @@ theorem witnesses_fin_two_aleph :
 -/
 theorem isExactUpperBoundModIdeal_id_bot_punit {κ : Cardinal.{u}} (hκ : κ.IsRegular) :
     IsExactUpperBoundModIdeal (⊥ : Order.Ideal (Set PUnit.{u + 1}))
-      (fun (x : κ.ord.ToType) (_ : PUnit.{u + 1}) ↦ (Ordinal.ToType.toOrd x).1)
+      (fun (x : κ.ord.ToType) (_ : PUnit.{u + 1}) ↦ (Ordinal.ToType.toOrd x).val)
       (fun _ : PUnit.{u + 1} ↦ κ.ord) := by
-  refine ⟨fun x ↦ Order.Ideal.idealLt_of_lt _ fun _ ↦ (Ordinal.ToType.toOrd x).2, fun h hh ↦ ?_⟩
+  refine ⟨fun x ↦ Order.Ideal.idealLt_of_lt _ fun _ ↦
+      (Ordinal.ToType.toOrd x).property, fun h hh ↦ ?_⟩
   have hlt : h PUnit.unit < κ.ord := by
     rw [Order.Ideal.idealLt_iff, ← Order.Ideal.principal_bot, Order.Ideal.mem_principal] at hh
     exact not_not.mp fun hn ↦ hh hn

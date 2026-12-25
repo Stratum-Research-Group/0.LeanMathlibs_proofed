@@ -41,7 +41,6 @@ open SetTheory.WadgeMeasurablePcfGen
 universe u
 
 namespace PaperLib.SetTheory.Pcf
-
 section JumpingBound
 
 private lemma nonempty_toType {κ : Cardinal.{u}} (hκ : 0 < κ) : Nonempty κ.ord.ToType :=
@@ -92,7 +91,7 @@ private lemma exists_succ_in_toType {κ : Cardinal.{u}} (hκ : κ.IsRegular) (x 
 
 private lemma pcfSetOn_subtype_eq {ι : Type u} {a : ι → Cardinal.{u}} (ha_pos : ∀ i, 0 < a i)
     (S : Set ι) (T : Set S) :
-    pcfSetOn (fun i : S ↦ a i.1) T = pcfSetOn a (Subtype.val '' T) := by
+    pcfSetOn (fun i : S ↦ a i.val) T = pcfSetOn a (Subtype.val '' T) := by
   classical
   have : ∀ i, Nonempty (a i).ord.ToType := fun i ↦ nonempty_toType (ha_pos i)
   ext μ
@@ -113,19 +112,19 @@ private lemma pcfSetOn_subtype_eq {ι : Type u} {a : ι → Cardinal.{u}} (ha_po
         have h1 := mem_ultrafilterDualIdeal_iff.mp (Order.Ideal.idealLt_iff.mp (hf_inc hαβ))
         refine U.sets_of_superset h1 fun i hi ↦ ?_
         simp only [Set.mem_preimage, Set.mem_compl_iff, Set.mem_ofPred_eq, not_not] at hi ⊢
-        simp only [f', i.2, ↓reduceDIte]
+        simp only [f', i.property, ↓reduceDIte]
         exact hi
-      · obtain ⟨α, hα⟩ := hf_cof (fun i : S ↦ g i.1)
+      · obtain ⟨α, hα⟩ := hf_cof (fun i : S ↦ g i.val)
         refine ⟨α, ?_⟩
         rw [Order.Ideal.idealLt_iff, mem_ultrafilterDualIdeal_iff]
         have h1 := mem_ultrafilterDualIdeal_iff.mp (Order.Ideal.idealLt_iff.mp hα)
         refine U.sets_of_superset h1 fun i hi ↦ ?_
         simp only [Set.mem_preimage, Set.mem_compl_iff, Set.mem_ofPred_eq, not_not] at hi ⊢
-        simp only [f', i.2, ↓reduceDIte]
+        simp only [f', i.property, ↓reduceDIte]
         exact hi
   · intro hμ
     obtain ⟨U, hTU, hU⟩ := mem_pcfSetOn_iff.mp hμ
-    have hSU : S ∈ U := U.sets_of_superset hTU (by rintro _ ⟨x, _, rfl⟩; exact x.2)
+    have hSU : S ∈ U := U.sets_of_superset hTU (by rintro _ ⟨x, _, rfl⟩; exact x.property)
     rw [mem_pcfSetOn_iff]
     let U₂ : Ultrafilter S := Ultrafilter.ofComplNotMemIff
       { sets := {R : Set S | Subtype.val '' R ∈ U}
@@ -154,9 +153,9 @@ private lemma pcfSetOn_subtype_eq {ι : Type u} {a : ι → Cardinal.{u}} (ha_po
     rw [hasUltrafilterTrueCofinality_iff]
     refine ⟨isProper_ultrafilterDualIdeal _, hU.isRegular, ?_⟩
     obtain ⟨_, _, f, hf_inc, hf_cof⟩ := hasUltrafilterTrueCofinality_iff.mp hU
-    refine ⟨fun α i ↦ f α i.1, fun α β hαβ ↦ ?_, fun g ↦ ?_⟩
+    refine ⟨fun α i ↦ f α i.val, fun α β hαβ ↦ ?_, fun g ↦ ?_⟩
     · rw [Order.Ideal.idealLt_iff, mem_ultrafilterDualIdeal_iff]
-      change Subtype.val '' {i : S | ¬ f α i.1 < f β i.1}ᶜ ∈ U
+      change Subtype.val '' {i : S | ¬ f α i.val < f β i.val}ᶜ ∈ U
       have h1 := mem_ultrafilterDualIdeal_iff.mp (Order.Ideal.idealLt_iff.mp (hf_inc hαβ))
       refine U.sets_of_superset (U.inter_sets hSU h1) fun x ⟨hxS, hlt⟩ ↦ ⟨⟨x, hxS⟩, ?_, rfl⟩
       simp only [Set.mem_compl_iff, Set.mem_ofPred_eq, not_not] at hlt ⊢
@@ -166,7 +165,7 @@ private lemma pcfSetOn_subtype_eq {ι : Type u} {a : ι → Cardinal.{u}} (ha_po
       obtain ⟨α, hα⟩ := hf_cof g'
       refine ⟨α, ?_⟩
       rw [Order.Ideal.idealLt_iff, mem_ultrafilterDualIdeal_iff]
-      change Subtype.val '' {i : S | ¬ g i < f α i.1}ᶜ ∈ U
+      change Subtype.val '' {i : S | ¬ g i < f α i.val}ᶜ ∈ U
       have h1 := mem_ultrafilterDualIdeal_iff.mp (Order.Ideal.idealLt_iff.mp hα)
       refine U.sets_of_superset (U.inter_sets hSU h1) fun x ⟨hxS, hlt⟩ ↦ ⟨⟨x, hxS⟩, ?_, rfl⟩
       simp only [Set.mem_compl_iff, Set.mem_ofPred_eq, not_not] at hlt ⊢
@@ -230,7 +229,7 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
     (hδ_lt_a : ∀ i, Order.succ (Order.succ #ι) < a i)
     (lamSeq : (Order.succ #ι).ord.ToType → Cardinal.{u})
     (hmem : ∀ ξ, lamSeq ξ ∈ pcfSet a)
-    (hjump : ∀ ξ, ∀ μ ∈ pcfSet (fun ζ : Set.Iio ξ ↦ lamSeq ζ.1), μ < lamSeq ξ) : False := by
+    (hjump : ∀ ξ, ∀ μ ∈ pcfSet (fun ζ : Set.Iio ξ ↦ lamSeq ζ.val), μ < lamSeq ξ) : False := by
   classical
   let θ : Cardinal.{u} := Order.succ #ι
   let δ : Cardinal.{u} := Order.succ θ
@@ -251,7 +250,7 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
     if h : ρ < m then some (Ordinal.ToType.mk ⟨ρ.ord, Cardinal.ord_lt_ord.mpr h⟩) else none
   let dec : PcfIdx → Cardinal.{u} := fun p ↦
     match p with
-    | some x => (Ordinal.ToType.toOrd x).1.card
+    | some x => (Ordinal.ToType.toOrd x).val.card
     | none => m
   have hdec_enc : ∀ ρ (hρ : ρ ∈ pcfSet a), dec (enc ρ hρ) = ρ := fun ρ hρ ↦ by
     dsimp only [enc, dec]
@@ -273,19 +272,19 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
       exact ⟨B, f, g, hB, hf, hg⟩
   choose B_a f_a g_a hB_a hf_a hg_a using hgen_a
   -- Step 2: For each `ξ : θ.ord.ToType`, set up `c ξ := lamSeq ↾ Set.Iio ξ`.
-  let c : ∀ ξ : θ.ord.ToType, Set.Iio ξ → Cardinal.{u} := fun _ ζ ↦ lamSeq ζ.1
+  let c : ∀ ξ : θ.ord.ToType, Set.Iio ξ → Cardinal.{u} := fun _ ζ ↦ lamSeq ζ.val
   have hc_card : ∀ ξ : θ.ord.ToType, #(Set.Iio ξ) ≤ #ι := fun ξ ↦
     Order.le_of_lt_succ (mk_Iio_toType_lt ξ)
   have hc_prog : ∀ ξ : θ.ord.ToType, IsProgressiveRegularFamily (c ξ) := fun ξ ↦
     isProgressiveRegularFamily_iff.mpr fun ζ ↦
-      ⟨isRegular_of_mem_pcfSet (hmem ζ.1),
-        (hc_card ξ).trans_lt (ha.card_lt_of_mem_pcfSet (hmem ζ.1))⟩
+      ⟨isRegular_of_mem_pcfSet (hmem ζ.val),
+        (hc_card ξ).trans_lt (ha.card_lt_of_mem_pcfSet (hmem ζ.val))⟩
   have hc_ne : ∀ ξ (ζ : Set.Iio ξ), Nonempty (c ξ ζ).ord.ToType := fun ξ ζ ↦
     nonempty_toType ((hc_prog ξ).pos ζ)
   have hc_pcf_sub : ∀ ξ : θ.ord.ToType, pcfSet (c ξ) ⊆ pcfSet a := fun ξ ↦
-    pcfSet_subset_of_subset_pcfSet_of_card_lt ha (fun ζ ↦ hmem ζ.1)
+    pcfSet_subset_of_subset_pcfSet_of_card_lt ha (fun ζ ↦ hmem ζ.val)
       (fun i ↦ (hc_card ξ).trans_lt (ha.card_lt i))
-  have hc_δ_lt : ∀ ξ (ζ : Set.Iio ξ), δ < c ξ ζ := fun _ ζ ↦ hδ_lt_pcf _ (hmem ζ.1)
+  have hc_δ_lt : ∀ ξ (ζ : Set.Iio ξ), δ < c ξ ζ := fun _ ζ ↦ hδ_lt_pcf _ (hmem ζ.val)
   have hgen_c : ∀ (ξ : θ.ord.ToType) (ρ : Cardinal.{u}) (hρ : ρ ∈ pcfSet (c ξ)),
       ∃ (B : Set (Set.Iio ξ))
         (f : ρ.ord.ToType → ∀ ζ : Set.Iio ξ, (c ξ ζ).ord.ToType)
@@ -310,12 +309,12 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
   let gEval (ξ : θ.ord.ToType) (F : ∀ ζ : Set.Iio ξ, (c ξ ζ).ord.ToType) (i : ι) :
       (a i).ord.ToType :=
     Classical.choose (exists_ge_of_card_lt (ha.isRegular i)
-      (fun ζ : Set.Iio ξ ↦ fStarGen δ (f_a (lamSeq ζ.1) (hmem ζ.1)) (F ζ) i)
+      (fun ζ : Set.Iio ξ ↦ fStarGen δ (f_a (lamSeq ζ.val) (hmem ζ.val)) (F ζ) i)
       ((hc_card ξ).trans_lt (ha.card_lt i)))
   have hgEval_ge : ∀ ξ F (ζ : Set.Iio ξ) i,
-      fStarGen δ (f_a (lamSeq ζ.1) (hmem ζ.1)) (F ζ) i ≤ gEval ξ F i := fun ξ F ζ i ↦
+      fStarGen δ (f_a (lamSeq ζ.val) (hmem ζ.val)) (F ζ) i ≤ gEval ξ F i := fun ξ F ζ i ↦
     Classical.choose_spec (exists_ge_of_card_lt (ha.isRegular i)
-      (fun ζ' : Set.Iio ξ ↦ fStarGen δ (f_a (lamSeq ζ'.1) (hmem ζ'.1)) (F ζ') i)
+      (fun ζ' : Set.Iio ξ ↦ fStarGen δ (f_a (lamSeq ζ'.val) (hmem ζ'.val)) (F ζ') i)
       ((hc_card ξ).trans_lt (ha.card_lt i))) ζ
   let Spec (ξ : θ.ord.ToType) : Type u := List (Set (Set.Iio ξ) × PcfIdx)
   let evalTuple (ξ : θ.ord.ToType) (L : Spec ξ)
@@ -383,11 +382,11 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
   have hmax_c : ∀ (ξ : θ.ord.ToType) (t : Set (Set.Iio ξ)), t.Nonempty →
       ∃ ν : Cardinal.{u}, IsGreatest (pcfSetOn (c ξ) t) ν := fun ξ t ht ↦ by
     have : Nonempty t := ht.to_subtype
-    have hat : IsProgressiveRegularFamily (fun ζ : t ↦ c ξ ζ.1) :=
+    have hat : IsProgressiveRegularFamily (fun ζ : t ↦ c ξ ζ.val) :=
       isProgressiveRegularFamily_iff.mpr fun ζ ↦
-        ⟨(hc_prog ξ).isRegular ζ.1, (Cardinal.mk_set_le t).trans_lt ((hc_prog ξ).card_lt ζ.1)⟩
+        ⟨(hc_prog ξ).isRegular ζ.val, (Cardinal.mk_set_le t).trans_lt ((hc_prog ξ).card_lt ζ.val)⟩
     obtain ⟨ν, hν⟩ := exists_isGreatest_pcfSet_of_isProgressiveRegularFamily hat
-    have heq : pcfSet (fun ζ : t ↦ c ξ ζ.1) = pcfSetOn (c ξ) t := by
+    have heq : pcfSet (fun ζ : t ↦ c ξ ζ.val) = pcfSetOn (c ξ) t := by
       rw [← pcfSetOn_univ, pcfSetOn_subtype_eq (hc_prog ξ).pos t Set.univ, Subtype.coe_image_univ]
     exact ⟨ν, heq ▸ hν⟩
   -- Step 4: Construct the coupled `δ`-chain by well-founded recursion on `k : δ.ord.ToType`.
@@ -446,58 +445,60 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
   have hsucc_state : ∀ (k : δ.ord.ToType) (prev : ∀ r < k, State) (k₀ : δ.ord.ToType)
       (hk₀ : k₀ < k),
       ∃ st : State,
-        (∀ i, (prev k₀ hk₀).1.1 i < st.1.1 i) ∧
-        (∀ i, ∀ p (hp : p ∈ (prev k₀ hk₀).1.2.2.2),
-          g_a (dec p) ((prev k₀ hk₀).2.2.1 p hp) i < st.1.1 i ∧
-          f_a (dec p) ((prev k₀ hk₀).2.2.1 p hp)
-            ((prev k₀ hk₀).1.2.1 (dec p) ((prev k₀ hk₀).2.2.1 p hp)) i < st.1.1 i) ∧
-        (∀ ρ (hρ : ρ ∈ pcfSet a), (prev k₀ hk₀).1.2.1 ρ hρ ≤ st.1.2.1 ρ hρ) ∧
-        (∀ ρ (hρ : ρ ∈ pcfSet a), enc ρ hρ ∈ (prev k₀ hk₀).1.2.2.2 →
-          (prev k₀ hk₀).1.2.1 ρ hρ < st.1.2.1 ρ hρ ∧
-          (∃ β < st.1.2.1 ρ hρ,
-            {i : ι | i ∈ B_a ρ hρ ∧ ¬ (prev k₀ hk₀).1.1 i < f_a ρ hρ β i} ∈
+        (∀ i, (prev k₀ hk₀).val.1 i < st.val.1 i) ∧
+        (∀ i, ∀ p (hp : p ∈ (prev k₀ hk₀).val.2.2.2),
+          g_a (dec p) ((prev k₀ hk₀).property.2.1 p hp) i < st.val.1 i ∧
+          f_a (dec p) ((prev k₀ hk₀).property.2.1 p hp)
+            ((prev k₀ hk₀).val.2.1 (dec p) ((prev k₀ hk₀).property.2.1 p hp)) i < st.val.1 i) ∧
+        (∀ ρ (hρ : ρ ∈ pcfSet a), (prev k₀ hk₀).val.2.1 ρ hρ ≤ st.val.2.1 ρ hρ) ∧
+        (∀ ρ (hρ : ρ ∈ pcfSet a), enc ρ hρ ∈ (prev k₀ hk₀).val.2.2.2 →
+          (prev k₀ hk₀).val.2.1 ρ hρ < st.val.2.1 ρ hρ ∧
+          (∃ β < st.val.2.1 ρ hρ,
+            {i : ι | i ∈ B_a ρ hρ ∧ ¬ (prev k₀ hk₀).val.1 i < f_a ρ hρ β i} ∈
               pcfLtIdeal a ρ) ∧
-          (∀ (ξ : θ.ord.ToType) (ζ : Set.Iio ξ) (heq : lamSeq ζ.1 = ρ)
-              (p : PcfIdx) (hp : p ∈ (prev k₀ hk₀).1.2.2.2) (hpc : dec p ∈ pcfSet (c ξ)),
-            g_c ξ (dec p) hpc ζ < castOrd heq.symm (st.1.2.1 ρ hρ) ∧
-            f_c ξ (dec p) hpc ((prev k₀ hk₀).1.2.1 (dec p) ((prev k₀ hk₀).2.2.1 p hp)) ζ <
-              castOrd heq.symm (st.1.2.1 ρ hρ)) ∧
+          (∀ (ξ : θ.ord.ToType) (ζ : Set.Iio ξ) (heq : lamSeq ζ.val = ρ)
+              (p : PcfIdx) (hp : p ∈ (prev k₀ hk₀).val.2.2.2) (hpc : dec p ∈ pcfSet (c ξ)),
+            g_c ξ (dec p) hpc ζ < castOrd heq.symm (st.val.2.1 ρ hρ) ∧
+            f_c ξ (dec p) hpc ((prev k₀ hk₀).val.2.1 (dec p) ((prev k₀ hk₀).property.2.1 p hp)) ζ <
+              castOrd heq.symm (st.val.2.1 ρ hρ)) ∧
           (∀ (ξ : θ.ord.ToType) (hρc : ρ ∈ pcfSet (c ξ)),
-            ∃ β < st.1.2.1 ρ hρ,
+            ∃ β < st.val.2.1 ρ hρ,
               {ζ : Set.Iio ξ | ζ ∈ B_c ξ ρ hρc ∧
-                ¬ (prev k₀ hk₀).1.2.1 (lamSeq ζ.1) (hmem ζ.1) < f_c ξ ρ hρc β ζ} ∈
+                ¬ (prev k₀ hk₀).val.2.1 (lamSeq ζ.val) (hmem ζ.val) < f_c ξ ρ hρc β ζ} ∈
               pcfLtIdeal (c ξ) ρ) ∧
           (∀ (ξ : θ.ord.ToType) (heq : lamSeq ξ = ρ) (L : Spec ξ),
-            (∀ q ∈ L, q.1 ∈ (prev k₀ hk₀).1.2.2.1 ξ ∧ q.2 ∈ (prev k₀ hk₀).1.2.2.2) →
-            βTuple ξ L < heq.symm ▸ st.1.2.1 ρ hρ)) ∧
-        (∀ ξ, (prev k₀ hk₀).1.2.2.1 ξ ⊆ st.1.2.2.1 ξ) ∧
-        (∀ ξ, ∀ t ∈ (prev k₀ hk₀).1.2.2.1 ξ, ∀ (m : Set.Iio k) (j : Set.Iio k)
-            (p : PcfIdx) (hp : p ∈ (prev k₀ hk₀).1.2.2.2) (hpc : dec p ∈ pcfSet (c ξ)),
+            (∀ q ∈ L, q.1 ∈ (prev k₀ hk₀).val.2.2.1 ξ ∧ q.2 ∈ (prev k₀ hk₀).val.2.2.2) →
+            βTuple ξ L < heq.symm ▸ st.val.2.1 ρ hρ)) ∧
+        (∀ ξ, (prev k₀ hk₀).val.2.2.1 ξ ⊆ st.val.2.2.1 ξ) ∧
+        (∀ ξ, ∀ t ∈ (prev k₀ hk₀).val.2.2.1 ξ, ∀ (m : Set.Iio k) (j : Set.Iio k)
+            (p : PcfIdx) (hp : p ∈ (prev k₀ hk₀).val.2.2.2) (hpc : dec p ∈ pcfSet (c ξ)),
           {ζ : Set.Iio ξ | ζ ∈ t ∧
-            ¬ (prev m.1 m.2).1.2.1 (lamSeq ζ.1) (hmem ζ.1) <
-              f_c ξ (dec p) hpc ((prev j.1 j.2).1.2.1 (dec p) ((prev k₀ hk₀).2.2.1 p hp)) ζ} ∈
-            st.1.2.2.1 ξ) ∧
-        (prev k₀ hk₀).1.2.2.2 ⊆ st.1.2.2.2 ∧
-        (∀ ξ, ∀ t ∈ st.1.2.2.1 ξ, ∀ (τ : Cardinal.{u}) (hτ : τ ∈ pcfSet a),
-          IsGreatest (pcfSetOn (c ξ) t) τ → enc τ hτ ∈ st.1.2.2.2) := by
+            ¬ (prev m.val m.property).val.2.1 (lamSeq ζ.val) (hmem ζ.val) <
+              f_c ξ (dec p) hpc ((prev j.val j.property).val.2.1 (dec p)
+                  ((prev k₀ hk₀).property.2.1 p hp)) ζ} ∈
+            st.val.2.2.1 ξ) ∧
+        (prev k₀ hk₀).val.2.2.2 ⊆ st.val.2.2.2 ∧
+        (∀ ξ, ∀ t ∈ st.val.2.2.1 ξ, ∀ (τ : Cardinal.{u}) (hτ : τ ∈ pcfSet a),
+          IsGreatest (pcfSetOn (c ξ) t) τ → enc τ hτ ∈ st.val.2.2.2) := by
     intro k prev k₀ hk₀
     let st₀ := prev k₀ hk₀
-    let Λ₀' : Set PcfIdx := st₀.1.2.2.2
-    have hΛ₀'_sub := st₀.2.2.1
-    have hΛ₀'_card := st₀.2.2.2
+    let Λ₀' : Set PcfIdx := st₀.val.2.2.2
+    have hΛ₀'_sub := st₀.property.2.1
+    have hΛ₀'_card := st₀.property.2.2
     -- 1. Build `χ'`.
     have hχ'_ex : ∀ i : ι, ∃ u : (a i).ord.ToType,
-        st₀.1.1 i < u ∧
+        st₀.val.1 i < u ∧
         ∀ p (hp : p ∈ Λ₀'),
           g_a (dec p) (hΛ₀'_sub p hp) i < u ∧
-          f_a (dec p) (hΛ₀'_sub p hp) (st₀.1.2.1 (dec p) (hΛ₀'_sub p hp)) i < u := fun i ↦ by
+          f_a (dec p) (hΛ₀'_sub p hp) (st₀.val.2.1 (dec p) (hΛ₀'_sub p hp)) i < u := fun i ↦ by
       let idx : Type u := PUnit ⊕ Λ₀' ⊕ Λ₀'
       let vals : idx → (a i).ord.ToType := fun x ↦
         match x with
-        | Sum.inl PUnit.unit => st₀.1.1 i
-        | Sum.inr (Sum.inl p) => g_a (dec p.1) (hΛ₀'_sub p.1 p.2) i
+        | Sum.inl PUnit.unit => st₀.val.1 i
+        | Sum.inr (Sum.inl p) => g_a (dec p.val) (hΛ₀'_sub p.val p.property) i
         | Sum.inr (Sum.inr p) =>
-            f_a (dec p.1) (hΛ₀'_sub p.1 p.2) (st₀.1.2.1 (dec p.1) (hΛ₀'_sub p.1 p.2)) i
+            f_a (dec p.val) (hΛ₀'_sub p.val p.property) (st₀.val.2.1 (dec p.val)
+                (hΛ₀'_sub p.val p.property)) i
       have hcard : #idx < a i := by
         have h1 : #idx = 1 + (#Λ₀' + #Λ₀') := by
           simp only [idx, Cardinal.mk_sum, Cardinal.mk_punit, Cardinal.lift_id]
@@ -510,34 +511,34 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
     choose χ' hχ'_gt hχ'_bd using hχ'_ex
     -- 2. Build `η'`.
     have hη'_ex : ∀ ρ (hρ : ρ ∈ pcfSet a), ∃ u : ρ.ord.ToType,
-        st₀.1.2.1 ρ hρ ≤ u ∧
+        st₀.val.2.1 ρ hρ ≤ u ∧
         (enc ρ hρ ∈ Λ₀' →
-          st₀.1.2.1 ρ hρ < u ∧
+          st₀.val.2.1 ρ hρ < u ∧
           (∃ β < u,
-            {i : ι | i ∈ B_a ρ hρ ∧ ¬ st₀.1.1 i < f_a ρ hρ β i} ∈ pcfLtIdeal a ρ) ∧
-          (∀ (ξ : θ.ord.ToType) (ζ : Set.Iio ξ) (heq : lamSeq ζ.1 = ρ)
+            {i : ι | i ∈ B_a ρ hρ ∧ ¬ st₀.val.1 i < f_a ρ hρ β i} ∈ pcfLtIdeal a ρ) ∧
+          (∀ (ξ : θ.ord.ToType) (ζ : Set.Iio ξ) (heq : lamSeq ζ.val = ρ)
               (p : PcfIdx) (hp : p ∈ Λ₀') (hpc : dec p ∈ pcfSet (c ξ)),
             g_c ξ (dec p) hpc ζ < castOrd heq.symm u ∧
-            f_c ξ (dec p) hpc (st₀.1.2.1 (dec p) (hΛ₀'_sub p hp)) ζ < castOrd heq.symm u) ∧
+            f_c ξ (dec p) hpc (st₀.val.2.1 (dec p) (hΛ₀'_sub p hp)) ζ < castOrd heq.symm u) ∧
           (∀ (ξ : θ.ord.ToType) (hρc : ρ ∈ pcfSet (c ξ)),
             ∃ β < u,
               {ζ : Set.Iio ξ | ζ ∈ B_c ξ ρ hρc ∧
-                ¬ st₀.1.2.1 (lamSeq ζ.1) (hmem ζ.1) < f_c ξ ρ hρc β ζ} ∈
+                ¬ st₀.val.2.1 (lamSeq ζ.val) (hmem ζ.val) < f_c ξ ρ hρc β ζ} ∈
               pcfLtIdeal (c ξ) ρ) ∧
           (∀ (ξ : θ.ord.ToType) (heq : lamSeq ξ = ρ) (L : Spec ξ),
-            (∀ q ∈ L, q.1 ∈ st₀.1.2.2.1 ξ ∧ q.2 ∈ Λ₀') →
+            (∀ q ∈ L, q.1 ∈ st₀.val.2.2.1 ξ ∧ q.2 ∈ Λ₀') →
             βTuple ξ L < heq.symm ▸ u)) := fun ρ hρ ↦ by
       by_cases hρΛ : enc ρ hρ ∈ Λ₀'
       · have hρ_reg : ρ.IsRegular := isRegular_of_mem_pcfSet hρ
         have hδ_lt_ρ : δ < ρ := hδ_lt_pcf ρ hρ
         have hρ_ne' : Nonempty ρ.ord.ToType := hρ_ne ρ hρ
-        obtain ⟨β_a, hβ_a⟩ := (isScaleOn_iff.mp (hf_a ρ hρ)).2 st₀.1.1
-        let T_B : Type u := (Σ ξ : θ.ord.ToType, {ζ : Set.Iio ξ // lamSeq ζ.1 = ρ}) × Λ₀'
+        obtain ⟨β_a, hβ_a⟩ := (isScaleOn_iff.mp (hf_a ρ hρ)).2 st₀.val.1
+        let T_B : Type u := (Σ ξ : θ.ord.ToType, {ζ : Set.Iio ξ // lamSeq ζ.val = ρ}) × Λ₀'
         have hTB_card : #T_B < δ := by
-          have h1 : #(Σ ξ : θ.ord.ToType, {ζ : Set.Iio ξ // lamSeq ζ.1 = ρ}) < δ := by
+          have h1 : #(Σ ξ : θ.ord.ToType, {ζ : Set.Iio ξ // lamSeq ζ.val = ρ}) < δ := by
             rw [Cardinal.mk_sigma]
             refine (Cardinal.sum_le_mk_mul_iSup _).trans_lt ?_
-            have hle_iSup : ⨆ ξ : θ.ord.ToType, #{ζ : Set.Iio ξ // lamSeq ζ.1 = ρ} ≤ #ι :=
+            have hle_iSup : ⨆ ξ : θ.ord.ToType, #{ζ : Set.Iio ξ // lamSeq ζ.val = ρ} ≤ #ι :=
               ciSup_le' fun ξ ↦ (Cardinal.mk_subtype_le _).trans (hc_card ξ)
             exact (mul_le_mul' (mk_ord_toType θ).le hle_iSup).trans_lt
               (Cardinal.mul_lt_of_lt hδ_reg.aleph0_le hθ_lt_δ hι_lt_δ)
@@ -548,48 +549,50 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
           else @Classical.arbitrary _ hρ_ne'
         let valB₂ : T_B → ρ.ord.ToType := fun ⟨⟨ξ, ⟨ζ, heq⟩⟩, ⟨p, hp⟩⟩ ↦
           if hpc : dec p ∈ pcfSet (c ξ) then
-            castOrd heq (f_c ξ (dec p) hpc (st₀.1.2.1 (dec p) (hΛ₀'_sub p hp)) ζ)
+            castOrd heq (f_c ξ (dec p) hpc (st₀.val.2.1 (dec p) (hΛ₀'_sub p hp)) ζ)
           else @Classical.arbitrary _ hρ_ne'
         let valC : θ.ord.ToType → ρ.ord.ToType := fun ξ ↦
           if hρc : ρ ∈ pcfSet (c ξ) then
             Classical.choose ((isScaleOn_iff.mp (hf_c ξ ρ hρc)).2
-              (fun ζ : Set.Iio ξ ↦ st₀.1.2.1 (lamSeq ζ.1) (hmem ζ.1)))
+              (fun ζ : Set.Iio ξ ↦ st₀.val.2.1 (lamSeq ζ.val) (hmem ζ.val)))
           else @Classical.arbitrary _ hρ_ne'
         let T_D : Type u :=
-          Σ q : {ξ : θ.ord.ToType // lamSeq ξ = ρ}, List (st₀.1.2.2.1 q.1 × Λ₀')
+          Σ q : {ξ : θ.ord.ToType // lamSeq ξ = ρ}, List (st₀.val.2.2.1 q.val × Λ₀')
         have hTD_card : #T_D < δ := by
           have hsub_le : #{ξ : θ.ord.ToType // lamSeq ξ = ρ} ≤ 1 := by
             rw [Cardinal.le_one_iff_subsingleton]
-            exact ⟨fun x y ↦ Subtype.ext (hlam_strict.injective (x.2.trans y.2.symm))⟩
+            exact ⟨fun x y ↦ Subtype.ext (hlam_strict.injective (x.property.trans y.property.symm))⟩
           rw [Cardinal.mk_sigma]
           refine (Cardinal.sum_le_mk_mul_iSup _).trans_lt ?_
           have hsup_lt : ⨆ q : {ξ : θ.ord.ToType // lamSeq ξ = ρ},
-              #(List (st₀.1.2.2.1 q.1 × Λ₀')) < δ := by
+              #(List (st₀.val.2.2.1 q.val × Λ₀')) < δ := by
             by_cases hex : Nonempty {ξ : θ.ord.ToType // lamSeq ξ = ρ}
             · obtain ⟨q₀⟩ := hex
               have hle : (⨆ q : {ξ : θ.ord.ToType // lamSeq ξ = ρ},
-                  #(List (st₀.1.2.2.1 q.1 × Λ₀'))) ≤ #(List (st₀.1.2.2.1 q₀.1 × Λ₀')) :=
+                  #(List (st₀.val.2.2.1 q.val × Λ₀'))) ≤ #(List (st₀.val.2.2.1 q₀.val × Λ₀')) :=
                 ciSup_le' fun q ↦ by
-                  have hq : q = q₀ := Subtype.ext (hlam_strict.injective (q.2.trans q₀.2.symm))
+                  have hq : q = q₀ :=
+                      Subtype.ext (hlam_strict.injective (q.property.trans q₀.property.symm))
                   rw [hq]
               refine hle.trans_lt ?_
-              have hpair_lt : #(st₀.1.2.2.1 q₀.1 × Λ₀') < δ := by
+              have hpair_lt : #(st₀.val.2.2.1 q₀.val × Λ₀') < δ := by
                 rw [Cardinal.mk_prod, Cardinal.lift_id, Cardinal.lift_id]
-                exact Cardinal.mul_lt_of_lt hδ_reg.aleph0_le (st₀.2.1 q₀.1) hΛ₀'_card
+                exact Cardinal.mul_lt_of_lt hδ_reg.aleph0_le (st₀.property.1 q₀.val) hΛ₀'_card
               exact (Cardinal.mk_list_le_max _).trans_lt (max_lt hδ_unc hpair_lt)
             · have : IsEmpty {ξ : θ.ord.ToType // lamSeq ξ = ρ} := not_nonempty_iff.mp hex
-              rw [ciSup_of_empty]
+              rw [iSup_of_empty]
               exact hδ_reg.pos
           exact (mul_le_mul' hsub_le le_rfl).trans_lt
             (Cardinal.mul_lt_of_lt hδ_reg.aleph0_le (Cardinal.one_lt_aleph0.trans hδ_unc) hsup_lt)
         let liftSpec (q : {ξ : θ.ord.ToType // lamSeq ξ = ρ})
-            (L : List (st₀.1.2.2.1 q.1 × Λ₀')) : Spec q.1 :=
-          L.map fun x ↦ (x.1.1, x.2.1)
-        let valD : T_D → ρ.ord.ToType := fun x ↦ castOrd x.1.2 (βTuple x.1.1 (liftSpec x.1 x.2))
+            (L : List (st₀.val.2.2.1 q.val × Λ₀')) : Spec q.val :=
+          L.map fun x ↦ (x.1.val, x.2.val)
+        let valD : T_D → ρ.ord.ToType :=
+            fun x ↦ castOrd x.1.property (βTuple x.1.val (liftSpec x.1 x.2))
         let All : Type u := ULift Bool ⊕ T_B ⊕ T_B ⊕ θ.ord.ToType ⊕ T_D
         let vals : All → ρ.ord.ToType := fun x ↦
           match x with
-          | Sum.inl (ULift.up false) => st₀.1.2.1 ρ hρ
+          | Sum.inl (ULift.up false) => st₀.val.2.1 ρ hρ
           | Sum.inl (ULift.up true) => β_a
           | Sum.inr (Sum.inl x) => valB₁ x
           | Sum.inr (Sum.inr (Sum.inl x)) => valB₂ x
@@ -620,9 +623,9 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
           dsimp only [vals, valC] at h1
           simp only [hρc, ↓reduceDIte] at h1
           exact ⟨_, h1, Classical.choose_spec ((isScaleOn_iff.mp (hf_c ξ ρ hρc)).2
-            (fun ζ : Set.Iio ξ ↦ st₀.1.2.1 (lamSeq ζ.1) (hmem ζ.1)))⟩
+            (fun ζ : Set.Iio ξ ↦ st₀.val.2.1 (lamSeq ζ.val) (hmem ζ.val)))⟩
         · intro ξ heq L hL
-          let L' : List (st₀.1.2.2.1 ξ × Λ₀') :=
+          let L' : List (st₀.val.2.2.1 ξ × Λ₀') :=
             L.attach.map fun ⟨x, hx⟩ ↦ (⟨x.1, (hL x hx).1⟩, ⟨x.2, (hL x hx).2⟩)
           have hL'_eq : liftSpec ⟨ξ, heq⟩ L' = L := by
             apply List.ext_getElem
@@ -634,28 +637,30 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
           rw [hL'_eq] at h1
           subst heq
           exact h1
-      · exact ⟨st₀.1.2.1 ρ hρ, le_rfl, fun h ↦ False.elim (hρΛ h)⟩
+      · exact ⟨st₀.val.2.1 ρ hρ, le_rfl, fun h ↦ False.elim (hρΛ h)⟩
     choose η' hη'_le hη'_spec using hη'_ex
     -- 3. Build `S'` and `Λ'`.
     let S' : ∀ ξ : θ.ord.ToType, Set (Set (Set.Iio ξ)) := fun ξ ↦
-      st₀.1.2.2.1 ξ ∪
-      Set.range fun q : st₀.1.2.2.1 ξ × Set.Iio k × Set.Iio k ×
+      st₀.val.2.2.1 ξ ∪
+      Set.range fun q : st₀.val.2.2.1 ξ × Set.Iio k × Set.Iio k ×
           {p : PcfIdx // p ∈ Λ₀' ∧ dec p ∈ pcfSet (c ξ)} ↦
-        {ζ : Set.Iio ξ | ζ ∈ q.1.1 ∧
-          ¬ (prev q.2.1.1 q.2.1.2).1.2.1 (lamSeq ζ.1) (hmem ζ.1) <
-            f_c ξ (dec q.2.2.2.1) q.2.2.2.2.2
-              ((prev q.2.2.1.1 q.2.2.1.2).1.2.1 (dec q.2.2.2.1) (hΛ₀'_sub q.2.2.2.1 q.2.2.2.2.1))
+        {ζ : Set.Iio ξ | ζ ∈ q.1.val ∧
+          ¬ (prev q.2.1.val q.2.1.property).val.2.1 (lamSeq ζ.val) (hmem ζ.val) <
+            f_c ξ (dec q.2.2.2.val) q.2.2.2.property.2
+              ((prev q.2.2.1.val q.2.2.1.property).val.2.1 (dec q.2.2.2.val)
+                  (hΛ₀'_sub q.2.2.2.val q.2.2.2.property.1))
               ζ}
     have hS'_card : ∀ ξ : θ.ord.ToType, #(S' ξ) < δ := fun ξ ↦ by
       refine (Cardinal.mk_union_le _ _).trans_lt
-        (Cardinal.add_lt_of_lt hδ_reg.aleph0_le (st₀.2.1 ξ) ?_)
+        (Cardinal.add_lt_of_lt hδ_reg.aleph0_le (st₀.property.1 ξ) ?_)
       refine Cardinal.mk_range_le.trans_lt ?_
       have hp_lt : #{p : PcfIdx // p ∈ Λ₀' ∧ dec p ∈ pcfSet (c ξ)} < δ :=
         (Cardinal.mk_le_of_injective
-          (f := fun x : {p : PcfIdx // p ∈ Λ₀' ∧ dec p ∈ pcfSet (c ξ)} ↦ (⟨x.1, x.2.1⟩ : Λ₀'))
+          (f := fun x : {p : PcfIdx // p ∈ Λ₀' ∧
+              dec p ∈ pcfSet (c ξ)} ↦ (⟨x.val, x.property.1⟩ : Λ₀'))
           fun _ _ h ↦ Subtype.ext (Subtype.mk.inj h)).trans_lt hΛ₀'_card
       simp only [Cardinal.mk_prod, Cardinal.lift_id]
-      exact Cardinal.mul_lt_of_lt hδ_reg.aleph0_le (st₀.2.1 ξ)
+      exact Cardinal.mul_lt_of_lt hδ_reg.aleph0_le (st₀.property.1 ξ)
         (Cardinal.mul_lt_of_lt hδ_reg.aleph0_le (mk_Iio_toType_lt k)
           (Cardinal.mul_lt_of_lt hδ_reg.aleph0_le (mk_Iio_toType_lt k) hp_lt))
     let Λ' : Set PcfIdx :=
@@ -669,11 +674,11 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
       refine (Cardinal.mk_union_le _ _).trans_lt
         (Cardinal.add_lt_of_lt hδ_reg.aleph0_le hΛ₀'_card ?_)
       let φ : (Σ ξ : θ.ord.ToType, S' ξ) → PcfIdx := fun ⟨ξ, t⟩ ↦
-        if h : t.1.Nonempty then
-          let ν := Classical.choose (hmax_c ξ t.1 h)
+        if h : t.val.Nonempty then
+          let ν := Classical.choose (hmax_c ξ t.val h)
           have hν : ν ∈ pcfSet a :=
             hc_pcf_sub ξ (pcfSetOn_univ (c ξ) ▸
-              pcfSetOn_mono (Set.subset_univ t.1) (Classical.choose_spec (hmax_c ξ t.1 h)).1)
+              pcfSetOn_mono (Set.subset_univ t.val) (Classical.choose_spec (hmax_c ξ t.val h)).1)
           enc ν hν
         else none
       have hsub : {p : PcfIdx | ∃ ξ, ∃ t ∈ S' ξ, ∃ h : dec p ∈ pcfSet a,
@@ -706,26 +711,27 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
     if hne : (Set.Iio k).Nonempty then
       if hlim : Order.IsSuccLimit k then
         let χ_lim : ∀ i, (a i).ord.ToType := fun i ↦
-          wfSup (Set.range fun r : Set.Iio k ↦ (ih r.1 r.2).1.1 i)
+          wfSup (Set.range fun r : Set.Iio k ↦ (ih r.val r.property).val.1 i)
         let η_lim : ∀ ρ (hρ : ρ ∈ pcfSet a), ρ.ord.ToType := fun ρ hρ ↦
-          @wfSup _ _ _ (hρ_ne ρ hρ) (Set.range fun r : Set.Iio k ↦ (ih r.1 r.2).1.2.1 ρ hρ)
+          @wfSup _ _ _ (hρ_ne ρ hρ) (Set.range fun r : Set.Iio k ↦
+              (ih r.val r.property).val.2.1 ρ hρ)
         let S_lim : ∀ ξ : θ.ord.ToType, Set (Set (Set.Iio ξ)) := fun ξ ↦
-          ⋃ r : Set.Iio k, (ih r.1 r.2).1.2.2.1 ξ
-        let Λ_lim : Set PcfIdx := ⋃ r : Set.Iio k, (ih r.1 r.2).1.2.2.2
+          ⋃ r : Set.Iio k, (ih r.val r.property).val.2.2.1 ξ
+        let Λ_lim : Set PcfIdx := ⋃ r : Set.Iio k, (ih r.val r.property).val.2.2.2
         have hS_lim_card : ∀ ξ, #(S_lim ξ) < δ := fun ξ ↦
           (Cardinal.mk_iUnion_le_sum_mk).trans_lt
             (Cardinal.sum_lt_lift_of_isRegular (by simpa only [Cardinal.lift_id] using hδ_reg)
               (by rw [Cardinal.lift_id]; exact mk_Iio_toType_lt k)
-              (fun r ↦ (ih r.1 r.2).2.1 ξ))
+              (fun r ↦ (ih r.val r.property).property.1 ξ))
         have hΛ_lim_sub : ∀ p ∈ Λ_lim, dec p ∈ pcfSet a := by
           rintro p hp
           obtain ⟨r, hr⟩ := Set.mem_iUnion.mp hp
-          exact (ih r.1 r.2).2.2.1 p hr
+          exact (ih r.val r.property).property.2.1 p hr
         have hΛ_lim_card : #Λ_lim < δ :=
           (Cardinal.mk_iUnion_le_sum_mk).trans_lt
             (Cardinal.sum_lt_lift_of_isRegular (by simpa only [Cardinal.lift_id] using hδ_reg)
               (by rw [Cardinal.lift_id]; exact mk_Iio_toType_lt k)
-              (fun r ↦ (ih r.1 r.2).2.2.2))
+              (fun r ↦ (ih r.val r.property).property.2.2))
         ⟨(χ_lim, η_lim, S_lim, Λ_lim), hS_lim_card, hΛ_lim_sub, hΛ_lim_card⟩
       else
         have hmax : ∃ k₀ < k, ∀ r < k, r ≤ k₀ := by
@@ -739,19 +745,19 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
   have hseq_eq : ∀ k, seq k = step k (fun r _ ↦ seq r) := fun k ↦
     WellFounded.fix_eq wellFounded_lt step k
   have hseq_lim : ∀ k : δ.ord.ToType, (Set.Iio k).Nonempty → Order.IsSuccLimit k →
-      (∀ i, IsLUB (Set.range fun r : Set.Iio k ↦ (seq r.1).1.1 i) ((seq k).1.1 i)) ∧
+      (∀ i, IsLUB (Set.range fun r : Set.Iio k ↦ (seq r.val).val.1 i) ((seq k).val.1 i)) ∧
       (∀ ρ (hρ : ρ ∈ pcfSet a),
-        IsLUB (Set.range fun r : Set.Iio k ↦ (seq r.1).1.2.1 ρ hρ) ((seq k).1.2.1 ρ hρ)) ∧
-      (∀ ξ, (seq k).1.2.2.1 ξ = ⋃ r : Set.Iio k, (seq r.1).1.2.2.1 ξ) ∧
-      (seq k).1.2.2.2 = ⋃ r : Set.Iio k, (seq r.1).1.2.2.2 := fun k hne hlim ↦ by
-    have hbdd_χ : ∀ i, BddAbove (Set.range fun r : Set.Iio k ↦ (seq r.1).1.1 i) := fun i ↦ by
+        IsLUB (Set.range fun r : Set.Iio k ↦ (seq r.val).val.2.1 ρ hρ) ((seq k).val.2.1 ρ hρ)) ∧
+      (∀ ξ, (seq k).val.2.2.1 ξ = ⋃ r : Set.Iio k, (seq r.val).val.2.2.1 ξ) ∧
+      (seq k).val.2.2.2 = ⋃ r : Set.Iio k, (seq r.val).val.2.2.2 := fun k hne hlim ↦ by
+    have hbdd_χ : ∀ i, BddAbove (Set.range fun r : Set.Iio k ↦ (seq r.val).val.1 i) := fun i ↦ by
       obtain ⟨u, hu⟩ := exists_ge_of_card_lt (ha.isRegular i)
-        (fun r : Set.Iio k ↦ (seq r.1).1.1 i) ((mk_Iio_toType_lt k).trans (hδ_lt_a i))
+        (fun r : Set.Iio k ↦ (seq r.val).val.1 i) ((mk_Iio_toType_lt k).trans (hδ_lt_a i))
       exact ⟨u, by rintro _ ⟨r, rfl⟩; exact hu r⟩
     have hbdd_η : ∀ ρ (hρ : ρ ∈ pcfSet a),
-        BddAbove (Set.range fun r : Set.Iio k ↦ (seq r.1).1.2.1 ρ hρ) := fun ρ hρ ↦ by
+        BddAbove (Set.range fun r : Set.Iio k ↦ (seq r.val).val.2.1 ρ hρ) := fun ρ hρ ↦ by
       obtain ⟨u, hu⟩ := exists_ge_of_card_lt (isRegular_of_mem_pcfSet hρ)
-        (fun r : Set.Iio k ↦ (seq r.1).1.2.1 ρ hρ) ((mk_Iio_toType_lt k).trans (hδ_lt_pcf ρ hρ))
+        (fun r : Set.Iio k ↦ (seq r.val).val.2.1 ρ hρ) ((mk_Iio_toType_lt k).trans (hδ_lt_pcf ρ hρ))
       exact ⟨u, by rintro _ ⟨r, rfl⟩; exact hu r⟩
     refine ⟨fun i ↦ ?_, fun ρ hρ ↦ ?_, fun ξ ↦ ?_, ?_⟩
     · rw [hseq_eq k]; dsimp only [step]; simp only [hne, hlim, ↓reduceDIte]
@@ -762,39 +768,39 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
     · rw [hseq_eq k]; dsimp only [step]; simp only [hne, hlim, ↓reduceDIte]
   have hseq_succ : ∀ k : δ.ord.ToType, ∃ k' : δ.ord.ToType,
       k < k' ∧ (∀ r < k', r ≤ k) ∧
-      (∀ i, (seq k).1.1 i < (seq k').1.1 i) ∧
-      (∀ i, ∀ p (hp : p ∈ (seq k).1.2.2.2),
-        g_a (dec p) ((seq k).2.2.1 p hp) i < (seq k').1.1 i ∧
-        f_a (dec p) ((seq k).2.2.1 p hp)
-          ((seq k).1.2.1 (dec p) ((seq k).2.2.1 p hp)) i < (seq k').1.1 i) ∧
-      (∀ ρ (hρ : ρ ∈ pcfSet a), (seq k).1.2.1 ρ hρ ≤ (seq k').1.2.1 ρ hρ) ∧
-      (∀ ρ (hρ : ρ ∈ pcfSet a), enc ρ hρ ∈ (seq k).1.2.2.2 →
-        (seq k).1.2.1 ρ hρ < (seq k').1.2.1 ρ hρ ∧
-        (∃ β < (seq k').1.2.1 ρ hρ,
-          {i : ι | i ∈ B_a ρ hρ ∧ ¬ (seq k).1.1 i < f_a ρ hρ β i} ∈ pcfLtIdeal a ρ) ∧
-        (∀ (ξ : θ.ord.ToType) (ζ : Set.Iio ξ) (heq : lamSeq ζ.1 = ρ)
-            (p : PcfIdx) (hp : p ∈ (seq k).1.2.2.2) (hpc : dec p ∈ pcfSet (c ξ)),
-          g_c ξ (dec p) hpc ζ < castOrd heq.symm ((seq k').1.2.1 ρ hρ) ∧
-          f_c ξ (dec p) hpc ((seq k).1.2.1 (dec p) ((seq k).2.2.1 p hp)) ζ <
-            castOrd heq.symm ((seq k').1.2.1 ρ hρ)) ∧
+      (∀ i, (seq k).val.1 i < (seq k').val.1 i) ∧
+      (∀ i, ∀ p (hp : p ∈ (seq k).val.2.2.2),
+        g_a (dec p) ((seq k).property.2.1 p hp) i < (seq k').val.1 i ∧
+        f_a (dec p) ((seq k).property.2.1 p hp)
+          ((seq k).val.2.1 (dec p) ((seq k).property.2.1 p hp)) i < (seq k').val.1 i) ∧
+      (∀ ρ (hρ : ρ ∈ pcfSet a), (seq k).val.2.1 ρ hρ ≤ (seq k').val.2.1 ρ hρ) ∧
+      (∀ ρ (hρ : ρ ∈ pcfSet a), enc ρ hρ ∈ (seq k).val.2.2.2 →
+        (seq k).val.2.1 ρ hρ < (seq k').val.2.1 ρ hρ ∧
+        (∃ β < (seq k').val.2.1 ρ hρ,
+          {i : ι | i ∈ B_a ρ hρ ∧ ¬ (seq k).val.1 i < f_a ρ hρ β i} ∈ pcfLtIdeal a ρ) ∧
+        (∀ (ξ : θ.ord.ToType) (ζ : Set.Iio ξ) (heq : lamSeq ζ.val = ρ)
+            (p : PcfIdx) (hp : p ∈ (seq k).val.2.2.2) (hpc : dec p ∈ pcfSet (c ξ)),
+          g_c ξ (dec p) hpc ζ < castOrd heq.symm ((seq k').val.2.1 ρ hρ) ∧
+          f_c ξ (dec p) hpc ((seq k).val.2.1 (dec p) ((seq k).property.2.1 p hp)) ζ <
+            castOrd heq.symm ((seq k').val.2.1 ρ hρ)) ∧
         (∀ (ξ : θ.ord.ToType) (hρc : ρ ∈ pcfSet (c ξ)),
-          ∃ β < (seq k').1.2.1 ρ hρ,
+          ∃ β < (seq k').val.2.1 ρ hρ,
             {ζ : Set.Iio ξ | ζ ∈ B_c ξ ρ hρc ∧
-              ¬ (seq k).1.2.1 (lamSeq ζ.1) (hmem ζ.1) < f_c ξ ρ hρc β ζ} ∈
+              ¬ (seq k).val.2.1 (lamSeq ζ.val) (hmem ζ.val) < f_c ξ ρ hρc β ζ} ∈
             pcfLtIdeal (c ξ) ρ) ∧
         (∀ (ξ : θ.ord.ToType) (heq : lamSeq ξ = ρ) (L : Spec ξ),
-          (∀ q ∈ L, q.1 ∈ (seq k).1.2.2.1 ξ ∧ q.2 ∈ (seq k).1.2.2.2) →
-          βTuple ξ L < heq.symm ▸ (seq k').1.2.1 ρ hρ)) ∧
-      (∀ ξ, (seq k).1.2.2.1 ξ ⊆ (seq k').1.2.2.1 ξ) ∧
-      (∀ ξ, ∀ t ∈ (seq k).1.2.2.1 ξ, ∀ (m : Set.Iio k') (j : Set.Iio k')
-          (p : PcfIdx) (hp : p ∈ (seq k).1.2.2.2) (hpc : dec p ∈ pcfSet (c ξ)),
+          (∀ q ∈ L, q.1 ∈ (seq k).val.2.2.1 ξ ∧ q.2 ∈ (seq k).val.2.2.2) →
+          βTuple ξ L < heq.symm ▸ (seq k').val.2.1 ρ hρ)) ∧
+      (∀ ξ, (seq k).val.2.2.1 ξ ⊆ (seq k').val.2.2.1 ξ) ∧
+      (∀ ξ, ∀ t ∈ (seq k).val.2.2.1 ξ, ∀ (m : Set.Iio k') (j : Set.Iio k')
+          (p : PcfIdx) (hp : p ∈ (seq k).val.2.2.2) (hpc : dec p ∈ pcfSet (c ξ)),
         {ζ : Set.Iio ξ | ζ ∈ t ∧
-          ¬ (seq m.1).1.2.1 (lamSeq ζ.1) (hmem ζ.1) <
-            f_c ξ (dec p) hpc ((seq j.1).1.2.1 (dec p) ((seq k).2.2.1 p hp)) ζ} ∈
-          (seq k').1.2.2.1 ξ) ∧
-      (seq k).1.2.2.2 ⊆ (seq k').1.2.2.2 ∧
-      (∀ ξ, ∀ t ∈ (seq k').1.2.2.1 ξ, ∀ (τ : Cardinal.{u}) (hτ : τ ∈ pcfSet a),
-        IsGreatest (pcfSetOn (c ξ) t) τ → enc τ hτ ∈ (seq k').1.2.2.2) := fun k ↦ by
+          ¬ (seq m.val).val.2.1 (lamSeq ζ.val) (hmem ζ.val) <
+            f_c ξ (dec p) hpc ((seq j.val).val.2.1 (dec p) ((seq k).property.2.1 p hp)) ζ} ∈
+          (seq k').val.2.2.1 ξ) ∧
+      (seq k).val.2.2.2 ⊆ (seq k').val.2.2.2 ∧
+      (∀ ξ, ∀ t ∈ (seq k').val.2.2.1 ξ, ∀ (τ : Cardinal.{u}) (hτ : τ ∈ pcfSet a),
+        IsGreatest (pcfSetOn (c ξ) t) τ → enc τ hτ ∈ (seq k').val.2.2.2) := fun k ↦ by
     obtain ⟨k', hkk', hk'_max⟩ := exists_succ_in_toType hδ_reg k
     have hne' : (Set.Iio k').Nonempty := ⟨k, hkk'⟩
     have hnotlim' : ¬ Order.IsSuccLimit k' := fun hlim' ↦ by
@@ -817,10 +823,10 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
     subst heq_k
     exact hspec
   have hmono : ∀ ⦃k₁ k₂ : δ.ord.ToType⦄, k₁ ≤ k₂ →
-      (∀ i, (seq k₁).1.1 i ≤ (seq k₂).1.1 i) ∧
-      (∀ ρ (hρ : ρ ∈ pcfSet a), (seq k₁).1.2.1 ρ hρ ≤ (seq k₂).1.2.1 ρ hρ) ∧
-      (∀ ξ, (seq k₁).1.2.2.1 ξ ⊆ (seq k₂).1.2.2.1 ξ) ∧
-      (seq k₁).1.2.2.2 ⊆ (seq k₂).1.2.2.2 := by
+      (∀ i, (seq k₁).val.1 i ≤ (seq k₂).val.1 i) ∧
+      (∀ ρ (hρ : ρ ∈ pcfSet a), (seq k₁).val.2.1 ρ hρ ≤ (seq k₂).val.2.1 ρ hρ) ∧
+      (∀ ξ, (seq k₁).val.2.2.1 ξ ⊆ (seq k₂).val.2.2.1 ξ) ∧
+      (seq k₁).val.2.2.2 ⊆ (seq k₂).val.2.2.2 := by
     intro k₁ k₂ hle
     induction k₂ using WellFoundedLT.induction with
     | ind k₂ ih₂ =>
@@ -832,8 +838,8 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
           refine ⟨fun i ↦ (hL1 i).1 (Set.mem_range_self (⟨k₁, hlt⟩ : Set.Iio k₂)),
             fun ρ hρ ↦ (hL2 ρ hρ).1 (Set.mem_range_self (⟨k₁, hlt⟩ : Set.Iio k₂)),
             fun ξ ↦ hL3 ξ ▸
-              Set.subset_iUnion (fun r : Set.Iio k₂ ↦ (seq r.1).1.2.2.1 ξ) ⟨k₁, hlt⟩,
-            hL4 ▸ Set.subset_iUnion (fun r : Set.Iio k₂ ↦ (seq r.1).1.2.2.2) ⟨k₁, hlt⟩⟩
+              Set.subset_iUnion (fun r : Set.Iio k₂ ↦ (seq r.val).val.2.2.1 ξ) ⟨k₁, hlt⟩,
+            hL4 ▸ Set.subset_iUnion (fun r : Set.Iio k₂ ↦ (seq r.val).val.2.2.2) ⟨k₁, hlt⟩⟩
         · have hmax : ∃ k₀ < k₂, ∀ r < k₂, r ≤ k₀ := by
             by_contra! hall
             exact hlim₂ (Order.isLimitElement_iff_isSuccLimit.mp ⟨hne₂, fun x hx ↦ by
@@ -860,22 +866,23 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
   have hbase_le : ∀ k : δ.ord.ToType, k_zero ≤ k := fun k ↦
     le_of_not_gt (hk_zero_min k (Set.mem_univ k))
   -- Step 5: Limit functions `χ_δ`, `η_δ`, and tail re-indexing `htail_iso`.
-  have hbdd_χ_all : ∀ i, BddAbove (Set.range fun k : δ.ord.ToType ↦ (seq k).1.1 i) := fun i ↦ by
+  have hbdd_χ_all : ∀ i, BddAbove (Set.range fun k : δ.ord.ToType ↦ (seq k).val.1 i) := fun i ↦ by
     obtain ⟨u, hu⟩ := exists_ge_of_card_lt (ha.isRegular i)
-      (fun k : δ.ord.ToType ↦ (seq k).1.1 i) ((mk_ord_toType δ).trans_lt (hδ_lt_a i))
+      (fun k : δ.ord.ToType ↦ (seq k).val.1 i) ((mk_ord_toType δ).trans_lt (hδ_lt_a i))
     exact ⟨u, by rintro _ ⟨k, rfl⟩; exact hu k⟩
   have hbdd_η_all : ∀ ρ (hρ : ρ ∈ pcfSet a),
-      BddAbove (Set.range fun k : δ.ord.ToType ↦ (seq k).1.2.1 ρ hρ) := fun ρ hρ ↦ by
+      BddAbove (Set.range fun k : δ.ord.ToType ↦ (seq k).val.2.1 ρ hρ) := fun ρ hρ ↦ by
     obtain ⟨u, hu⟩ := exists_ge_of_card_lt (isRegular_of_mem_pcfSet hρ)
-      (fun k : δ.ord.ToType ↦ (seq k).1.2.1 ρ hρ) ((mk_ord_toType δ).trans_lt (hδ_lt_pcf ρ hρ))
+      (fun k : δ.ord.ToType ↦ (seq k).val.2.1 ρ hρ) ((mk_ord_toType δ).trans_lt (hδ_lt_pcf ρ hρ))
     exact ⟨u, by rintro _ ⟨k, rfl⟩; exact hu k⟩
-  let χ_δ : ∀ i, (a i).ord.ToType := fun i ↦ wfSup (Set.range fun k : δ.ord.ToType ↦ (seq k).1.1 i)
-  have hχ_δ_lub : ∀ i, IsLUB (Set.range fun k : δ.ord.ToType ↦ (seq k).1.1 i) (χ_δ i) := fun i ↦
+  let χ_δ : ∀ i, (a i).ord.ToType :=
+      fun i ↦ wfSup (Set.range fun k : δ.ord.ToType ↦ (seq k).val.1 i)
+  have hχ_δ_lub : ∀ i, IsLUB (Set.range fun k : δ.ord.ToType ↦ (seq k).val.1 i) (χ_δ i) := fun i ↦
     isLUB_wfSup (hbdd_χ_all i)
   let η_δ : ∀ ρ (hρ : ρ ∈ pcfSet a), ρ.ord.ToType := fun ρ hρ ↦
-    @wfSup _ _ _ (hρ_ne ρ hρ) (Set.range fun k : δ.ord.ToType ↦ (seq k).1.2.1 ρ hρ)
+    @wfSup _ _ _ (hρ_ne ρ hρ) (Set.range fun k : δ.ord.ToType ↦ (seq k).val.2.1 ρ hρ)
   have hη_δ_lub : ∀ ρ (hρ : ρ ∈ pcfSet a),
-      IsLUB (Set.range fun k : δ.ord.ToType ↦ (seq k).1.2.1 ρ hρ) (η_δ ρ hρ) := fun ρ hρ ↦
+      IsLUB (Set.range fun k : δ.ord.ToType ↦ (seq k).val.2.1 ρ hρ) (η_δ ρ hρ) := fun ρ hρ ↦
     @isLUB_wfSup _ _ _ (hρ_ne ρ hρ) _ (hbdd_η_all ρ hρ)
   have htail_iso : ∀ k₀ : δ.ord.ToType,
       ∃ shift : δ.ord.ToType → δ.ord.ToType,
@@ -883,15 +890,15 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
         (∀ x, k₀ ≤ shift x) ∧
         (∀ k, ∃ x, k ≤ shift x) ∧
         (∀ x, (Set.Iio x).Nonempty → Order.IsSuccLimit x →
-          IsLUB (Set.range fun y : Set.Iio x ↦ shift y.1) (shift x)) := fun k₀ ↦ by
+          IsLUB (Set.range fun y : Set.Iio x ↦ shift y.val) (shift x)) := fun k₀ ↦ by
     have hstep_s : ∀ (x : δ.ord.ToType) (prev : ∀ y < x, δ.ord.ToType),
         ∃ u : δ.ord.ToType,
           ((Set.Iio x).Nonempty → Order.IsSuccLimit x →
-            IsLUB (Set.range fun y : Set.Iio x ↦ prev y.1 y.2) u) ∧
+            IsLUB (Set.range fun y : Set.Iio x ↦ prev y.val y.property) u) ∧
           (¬ ((Set.Iio x).Nonempty ∧ Order.IsSuccLimit x) →
             k₀ ≤ u ∧ x ≤ u ∧ ∀ y (hyx : y < x), prev y hyx < u) := fun x prev ↦ by
-      have hbdd : BddAbove (Set.range fun y : Set.Iio x ↦ prev y.1 y.2) := by
-        obtain ⟨v, hv⟩ := exists_ge_of_card_lt hδ_reg (fun y : Set.Iio x ↦ prev y.1 y.2)
+      have hbdd : BddAbove (Set.range fun y : Set.Iio x ↦ prev y.val y.property) := by
+        obtain ⟨v, hv⟩ := exists_ge_of_card_lt hδ_reg (fun y : Set.Iio x ↦ prev y.val y.property)
           (mk_Iio_toType_lt x)
         exact ⟨v, by rintro _ ⟨y, rfl⟩; exact hv y⟩
       by_cases hlim : (Set.Iio x).Nonempty ∧ Order.IsSuccLimit x
@@ -909,7 +916,7 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
     let shift : δ.ord.ToType → δ.ord.ToType := WellFounded.fix wellFounded_lt stepS
     have hs_spec : ∀ x : δ.ord.ToType,
         ((Set.Iio x).Nonempty → Order.IsSuccLimit x →
-          IsLUB (Set.range fun y : Set.Iio x ↦ shift y.1) (shift x)) ∧
+          IsLUB (Set.range fun y : Set.Iio x ↦ shift y.val) (shift x)) ∧
         (¬ ((Set.Iio x).Nonempty ∧ Order.IsSuccLimit x) →
           k₀ ≤ shift x ∧ x ≤ shift x ∧ ∀ y < x, shift y < shift x) := fun x ↦ by
       have hfix : shift x = stepS x (fun y _ ↦ shift y) :=
@@ -941,51 +948,51 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
       exact ⟨y, hky.le.trans ((hs_spec y).2 hynlim).2.1⟩
     exact ⟨shift, hs_strict, hs_ge_k₀, hs_cof, fun x h1 h2 ↦ (hs_spec x).1 h1 h2⟩
   have hη_chain_props : ∀ (ρ : Cardinal.{u}) (hρ : ρ ∈ pcfSet a) (k₀ : δ.ord.ToType),
-      enc ρ hρ ∈ (seq k₀).1.2.2.2 →
+      enc ρ hρ ∈ (seq k₀).val.2.2.2 →
       ∃ shift : δ.ord.ToType → δ.ord.ToType,
         StrictMono shift ∧ (∀ x, k₀ ≤ shift x) ∧ (∀ k, ∃ x, k ≤ shift x) ∧
-        StrictMono (fun x ↦ (seq (shift x)).1.2.1 ρ hρ) ∧
+        StrictMono (fun x ↦ (seq (shift x)).val.2.1 ρ hρ) ∧
         (∀ x, (Set.Iio x).Nonempty → Order.IsSuccLimit x →
-          IsLUB (Set.range fun y : Set.Iio x ↦ (seq (shift y.1)).1.2.1 ρ hρ)
-            ((seq (shift x)).1.2.1 ρ hρ)) ∧
-        IsLUB (Set.range fun x ↦ (seq (shift x)).1.2.1 ρ hρ) (η_δ ρ hρ) := fun ρ hρ k₀ hρk₀ ↦ by
+          IsLUB (Set.range fun y : Set.Iio x ↦ (seq (shift y.val)).val.2.1 ρ hρ)
+            ((seq (shift x)).val.2.1 ρ hρ)) ∧
+        IsLUB (Set.range fun x ↦ (seq (shift x)).val.2.1 ρ hρ) (η_δ ρ hρ) := fun ρ hρ k₀ hρk₀ ↦ by
     obtain ⟨shift, hs_strict, hs_ge, hs_cof, hs_cont⟩ := htail_iso k₀
-    have hstrict_η : StrictMono (fun x ↦ (seq (shift x)).1.2.1 ρ hρ) := fun x y hxy ↦ by
+    have hstrict_η : StrictMono (fun x ↦ (seq (shift x)).val.2.1 ρ hρ) := fun x y hxy ↦ by
       obtain ⟨k', hsk', hk'_max, hsp⟩ := hseq_succ (shift x)
-      have hρ_sx : enc ρ hρ ∈ (seq (shift x)).1.2.2.2 := (hmono (hs_ge x)).2.2.2 hρk₀
-      have hlt1 : (seq (shift x)).1.2.1 ρ hρ < (seq k').1.2.1 ρ hρ :=
+      have hρ_sx : enc ρ hρ ∈ (seq (shift x)).val.2.2.2 := (hmono (hs_ge x)).2.2.2 hρk₀
+      have hlt1 : (seq (shift x)).val.2.1 ρ hρ < (seq k').val.2.1 ρ hρ :=
         (hsp.2.2.2.1 ρ hρ hρ_sx).1
       have hle2 : k' ≤ shift y := by
         by_contra hgt
         exact (hk'_max (shift y) (not_le.mp hgt)).not_gt (hs_strict hxy)
       exact hlt1.trans_le ((hmono hle2).2.1 ρ hρ)
     have hcont_η : ∀ x, (Set.Iio x).Nonempty → Order.IsSuccLimit x →
-        IsLUB (Set.range fun y : Set.Iio x ↦ (seq (shift y.1)).1.2.1 ρ hρ)
-          ((seq (shift x)).1.2.1 ρ hρ) := fun x hne hlim ↦ by
+        IsLUB (Set.range fun y : Set.Iio x ↦ (seq (shift y.val)).val.2.1 ρ hρ)
+          ((seq (shift x)).val.2.1 ρ hρ) := fun x hne hlim ↦ by
       have hslub := hs_cont x hne hlim
       have hne_sx : (Set.Iio (shift x)).Nonempty := by
         obtain ⟨y, hyx⟩ := hne
         exact ⟨shift y, hs_strict hyx⟩
       have hlim_sx : Order.IsSuccLimit (shift x) :=
         Order.isLimitElement_iff_isSuccLimit.mp ⟨hne_sx, fun r hr ↦ by
-          have hnotub : ¬ r ∈ upperBounds (Set.range fun y : Set.Iio x ↦ shift y.1) :=
+          have hnotub : ¬ r ∈ upperBounds (Set.range fun y : Set.Iio x ↦ shift y.val) :=
             fun hub ↦ hr.not_ge (hslub.2 hub)
           rw [upperBounds, Set.mem_ofPred_eq] at hnotub
           push Not at hnotub
           obtain ⟨_, ⟨y, rfl⟩, hlt_r⟩ := hnotub
-          exact ⟨shift y.1, hlt_r, hs_strict y.2⟩⟩
+          exact ⟨shift y.val, hlt_r, hs_strict y.property⟩⟩
       have hL := (hseq_lim (shift x) hne_sx hlim_sx).2.1 ρ hρ
       refine ⟨?_, fun u hu ↦ hL.2 ?_⟩
       · rintro _ ⟨y, rfl⟩
-        exact (hmono (hs_strict y.2).le).2.1 ρ hρ
+        exact (hmono (hs_strict y.property).le).2.1 ρ hρ
       · rintro _ ⟨⟨r, hr⟩, rfl⟩
-        have hnotub : ¬ r ∈ upperBounds (Set.range fun y : Set.Iio x ↦ shift y.1) :=
+        have hnotub : ¬ r ∈ upperBounds (Set.range fun y : Set.Iio x ↦ shift y.val) :=
           fun hub ↦ hr.not_ge (hslub.2 hub)
         rw [upperBounds, Set.mem_ofPred_eq] at hnotub
         push Not at hnotub
         obtain ⟨_, ⟨y, rfl⟩, hlt_r⟩ := hnotub
         exact ((hmono hlt_r.le).2.1 ρ hρ).trans (hu (Set.mem_range_self y))
-    have hlub_η : IsLUB (Set.range fun x ↦ (seq (shift x)).1.2.1 ρ hρ) (η_δ ρ hρ) := by
+    have hlub_η : IsLUB (Set.range fun x ↦ (seq (shift x)).val.2.1 ρ hρ) (η_δ ρ hρ) := by
       refine ⟨?_, fun u hu ↦ (hη_δ_lub ρ hρ).2 ?_⟩
       · rintro _ ⟨x, rfl⟩
         exact (hη_δ_lub ρ hρ).1 (Set.mem_range_self (shift x))
@@ -1000,11 +1007,11 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
       Order.cof (Set.Iio (η_δ (lamSeq ξ) (hmem ξ))) = δ ∧
       (∀ i, clubMinSup (f_a (lamSeq ξ) (hmem ξ)) (η_δ (lamSeq ξ) (hmem ξ)) i ≤ χ_δ i) ∧
       IsPcfGenerator a (lamSeq ξ) (b_gen ξ) := fun ξ ↦ by
-    have hρk₀ : enc (lamSeq ξ) (hmem ξ) ∈ (seq k_zero).1.2.2.2 := by
+    have hρk₀ : enc (lamSeq ξ) (hmem ξ) ∈ (seq k_zero).val.2.2.2 := by
       rw [hseq_zero]; exact Or.inl (Set.mem_range_self ξ)
     obtain ⟨shift, hs_strict, hs_ge, hs_cof, hη_strict, hη_cont, hη_lub⟩ :=
       hη_chain_props (lamSeq ξ) (hmem ξ) k_zero hρk₀
-    have hχ_lub_s : ∀ i, IsLUB (Set.range fun x ↦ (seq (shift x)).1.1 i) (χ_δ i) := fun i ↦ by
+    have hχ_lub_s : ∀ i, IsLUB (Set.range fun x ↦ (seq (shift x)).val.1 i) (χ_δ i) := fun i ↦ by
       refine ⟨?_, fun u hu ↦ (hχ_δ_lub i).2 ?_⟩
       · rintro _ ⟨x, rfl⟩; exact (hχ_δ_lub i).1 (Set.mem_range_self (shift x))
       · rintro _ ⟨k, rfl⟩
@@ -1016,7 +1023,7 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
       rintro _ _ rfl _ _ _; rfl
     have hcongr_fa : ∀ (ρ₁ ρ₂ : Cardinal.{u}) (_ : ρ₁ = ρ₂) (h₁ : ρ₁ ∈ pcfSet a)
         (h₂ : ρ₂ ∈ pcfSet a) (k : δ.ord.ToType) (i : ι),
-        f_a ρ₁ h₁ ((seq k).1.2.1 ρ₁ h₁) i = f_a ρ₂ h₂ ((seq k).1.2.1 ρ₂ h₂) i := by
+        f_a ρ₁ h₁ ((seq k).val.2.1 ρ₁ h₁) i = f_a ρ₂ h₂ ((seq k).val.2.1 ρ₂ h₂) i := by
       rintro _ _ rfl _ _ _ _; rfl
     have h1 := isPcfGenerator_clubMinSup_eq ha hδ_reg hδ_unc hι_lt_δ hδ_lt_a (hmem ξ)
       (hB_a (lamSeq ξ) (hmem ξ)) (hf_a (lamSeq ξ) (hmem ξ)) (hg_a (lamSeq ξ) (hmem ξ))
@@ -1031,7 +1038,7 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
         obtain ⟨k', hsk', _, hsp⟩ := hseq_succ (shift x)
         obtain ⟨x', hx'⟩ := hs_cof k'
         have hxx' : x < x' := hs_strict.lt_iff_lt.mp (hsk'.trans_le hx')
-        have hρ_sx : enc (lamSeq ξ) (hmem ξ) ∈ (seq (shift x)).1.2.2.2 :=
+        have hρ_sx : enc (lamSeq ξ) (hmem ξ) ∈ (seq (shift x)).val.2.2.2 :=
           (hmono (hs_ge x)).2.2.2 hρk₀
         refine ⟨x', hxx', fun i ↦ ?_⟩
         have hf1 := (hsp.2.1 i (enc (lamSeq ξ) (hmem ξ)) hρ_sx).2
@@ -1041,7 +1048,7 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
         obtain ⟨k', hsk', _, hsp⟩ := hseq_succ (shift x)
         obtain ⟨x', hx'⟩ := hs_cof k'
         have hxx' : x < x' := hs_strict.lt_iff_lt.mp (hsk'.trans_le hx')
-        have hρ_sx : enc (lamSeq ξ) (hmem ξ) ∈ (seq (shift x)).1.2.2.2 :=
+        have hρ_sx : enc (lamSeq ξ) (hmem ξ) ∈ (seq (shift x)).val.2.2.2 :=
           (hmono (hs_ge x)).2.2.2 hρk₀
         obtain ⟨β, hβ_lt, hβ_dom⟩ := (hsp.2.2.2.1 (lamSeq ξ) (hmem ξ) hρ_sx).2.1
         exact ⟨x', β, hxx', hβ_lt.trans_le ((hmono hx').2.1 (lamSeq ξ) (hmem ξ)), hβ_dom⟩)
@@ -1049,90 +1056,90 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
   -- Step 7: Lemma 26 on `c ξ` for fixed `ξ : θ.ord.ToType`.
   have hdecomp : ∀ ξ : θ.ord.ToType,
       ∃ (L : Spec ξ) (k_L : δ.ord.ToType),
-        (∀ q ∈ L, dec q.2 ∈ pcfSet (c ξ) ∧ q.1 ∈ (seq k_L).1.2.2.1 ξ ∧
-          q.2 ∈ (seq k_L).1.2.2.2) ∧
+        (∀ q ∈ L, dec q.2 ∈ pcfSet (c ξ) ∧ q.1 ∈ (seq k_L).val.2.2.1 ξ ∧
+          q.2 ∈ (seq k_L).val.2.2.2) ∧
         ∀ (hvalid : ∀ q ∈ L, dec q.2 ∈ pcfSet (c ξ)) (ζ : Set.Iio ξ),
           evalTuple ξ L (fun r ↦ η_δ (dec (L.get r).2)
             (hc_pcf_sub ξ (hvalid (L.get r) (List.get_mem L r)))) ζ =
-            η_δ (lamSeq ζ.1) (hmem ζ.1) := fun ξ ↦ by
+            η_δ (lamSeq ζ.val) (hmem ζ.val) := fun ξ ↦ by
     have hcongr_gc : ∀ (ρ₁ ρ₂ : Cardinal.{u}) (_ : ρ₁ = ρ₂) (h₁ : ρ₁ ∈ pcfSet (c ξ))
         (h₂ : ρ₂ ∈ pcfSet (c ξ)) (ζ : Set.Iio ξ), g_c ξ ρ₁ h₁ ζ = g_c ξ ρ₂ h₂ ζ := by
       rintro _ _ rfl _ _ _; rfl
     have hcongr_fc : ∀ (ρ₁ ρ₂ : Cardinal.{u}) (_ : ρ₁ = ρ₂) (h₁ : ρ₁ ∈ pcfSet (c ξ))
         (h₂ : ρ₂ ∈ pcfSet (c ξ)) (k : δ.ord.ToType) (ζ : Set.Iio ξ),
-        f_c ξ ρ₁ h₁ ((seq k).1.2.1 ρ₁ (hc_pcf_sub ξ h₁)) ζ =
-        f_c ξ ρ₂ h₂ ((seq k).1.2.1 ρ₂ (hc_pcf_sub ξ h₂)) ζ := by
+        f_c ξ ρ₁ h₁ ((seq k).val.2.1 ρ₁ (hc_pcf_sub ξ h₁)) ζ =
+        f_c ξ ρ₂ h₂ ((seq k).val.2.1 ρ₂ (hc_pcf_sub ξ h₂)) ζ := by
       rintro _ _ rfl _ _ _ _; rfl
     have hL24_c : ∀ (τ : Cardinal.{u}) (hτc : τ ∈ pcfSet (c ξ)) (k₀ : δ.ord.ToType),
-        enc τ (hc_pcf_sub ξ hτc) ∈ (seq k₀).1.2.2.2 →
+        enc τ (hc_pcf_sub ξ hτc) ∈ (seq k₀).val.2.2.2 →
         Order.cof (Set.Iio (η_δ τ (hc_pcf_sub ξ hτc))) = δ ∧
         ∃ (m j : δ.ord.ToType), k₀ ≤ m ∧ m < j ∧
-          {ζ : Set.Iio ξ | (seq m).1.2.1 (lamSeq ζ.1) (hmem ζ.1) <
-              f_c ξ τ hτc ((seq j).1.2.1 τ (hc_pcf_sub ξ hτc)) ζ} ⊆
+          {ζ : Set.Iio ξ | (seq m).val.2.1 (lamSeq ζ.val) (hmem ζ.val) <
+              f_c ξ τ hτc ((seq j).val.2.1 τ (hc_pcf_sub ξ hτc)) ζ} ⊆
             {ζ : Set.Iio ξ | clubMinSup (f_c ξ τ hτc) (η_δ τ (hc_pcf_sub ξ hτc)) ζ =
-              η_δ (lamSeq ζ.1) (hmem ζ.1)} ∧
+              η_δ (lamSeq ζ.val) (hmem ζ.val)} ∧
           IsPcfGenerator (c ξ) τ
-            {ζ : Set.Iio ξ | (seq m).1.2.1 (lamSeq ζ.1) (hmem ζ.1) <
-              f_c ξ τ hτc ((seq j).1.2.1 τ (hc_pcf_sub ξ hτc)) ζ} := fun τ hτc k₀ hτk₀ ↦ by
+            {ζ : Set.Iio ξ | (seq m).val.2.1 (lamSeq ζ.val) (hmem ζ.val) <
+              f_c ξ τ hτc ((seq j).val.2.1 τ (hc_pcf_sub ξ hτc)) ζ} := fun τ hτc k₀ hτk₀ ↦ by
       have hτa : τ ∈ pcfSet a := hc_pcf_sub ξ hτc
       have hdec_τ : dec (enc τ hτa) = τ := hdec_enc τ hτa
       obtain ⟨shift, hs_strict, hs_ge, hs_cof, hη_strict, hη_cont, hη_lub⟩ :=
         hη_chain_props τ hτa k₀ hτk₀
       have hχc_lub : ∀ ζ : Set.Iio ξ,
-          IsLUB (Set.range fun x ↦ (seq (shift x)).1.2.1 (lamSeq ζ.1) (hmem ζ.1))
-            (η_δ (lamSeq ζ.1) (hmem ζ.1)) := fun ζ ↦ by
-        refine ⟨?_, fun u hu ↦ (hη_δ_lub (lamSeq ζ.1) (hmem ζ.1)).2 ?_⟩
+          IsLUB (Set.range fun x ↦ (seq (shift x)).val.2.1 (lamSeq ζ.val) (hmem ζ.val))
+            (η_δ (lamSeq ζ.val) (hmem ζ.val)) := fun ζ ↦ by
+        refine ⟨?_, fun u hu ↦ (hη_δ_lub (lamSeq ζ.val) (hmem ζ.val)).2 ?_⟩
         · rintro _ ⟨x, rfl⟩
-          exact (hη_δ_lub (lamSeq ζ.1) (hmem ζ.1)).1 (Set.mem_range_self (shift x))
+          exact (hη_δ_lub (lamSeq ζ.val) (hmem ζ.val)).1 (Set.mem_range_self (shift x))
         · rintro _ ⟨k, rfl⟩
           obtain ⟨x, hkx⟩ := hs_cof k
-          exact ((hmono hkx).2.1 (lamSeq ζ.1) (hmem ζ.1)).trans (hu (Set.mem_range_self x))
+          exact ((hmono hkx).2.1 (lamSeq ζ.val) (hmem ζ.val)).trans (hu (Set.mem_range_self x))
       have h24 := isPcfGenerator_clubMinSup_eq (hc_prog ξ) hδ_reg hδ_unc
         ((hc_card ξ).trans_lt hι_lt_δ) (hc_δ_lt ξ) hτc
         (hB_c ξ τ hτc) (hf_c ξ τ hτc) (hg_c ξ τ hτc)
-        (fun x₁ x₂ hx ζ ↦ (hmono (hs_strict.monotone hx)).2.1 (lamSeq ζ.1) (hmem ζ.1)) hχc_lub
+        (fun x₁ x₂ hx ζ ↦ (hmono (hs_strict.monotone hx)).2.1 (lamSeq ζ.val) (hmem ζ.val)) hχc_lub
         hη_strict hη_cont hη_lub
         (fun ζ ↦ by
           obtain ⟨k', _, _, hsp⟩ := hseq_succ k₀
-          have hζΛ : enc (lamSeq ζ.1) (hmem ζ.1) ∈ (seq k₀).1.2.2.2 :=
-            (hmono (hbase_le k₀)).2.2.2 (by rw [hseq_zero]; exact Or.inl (Set.mem_range_self ζ.1))
-          have h1 := ((hsp.2.2.2.1 (lamSeq ζ.1) (hmem ζ.1) hζΛ).2.2.1 ξ ζ rfl
+          have hζΛ : enc (lamSeq ζ.val) (hmem ζ.val) ∈ (seq k₀).val.2.2.2 :=
+            (hmono (hbase_le k₀)).2.2.2 (by rw [hseq_zero]; exact Or.inl (Set.mem_range_self ζ.val))
+          have h1 := ((hsp.2.2.2.1 (lamSeq ζ.val) (hmem ζ.val) hζΛ).2.2.1 ξ ζ rfl
             (enc τ hτa) hτk₀ (hdec_τ.symm ▸ hτc)).1
           rw [hcongr_gc _ _ hdec_τ _ hτc ζ] at h1
-          exact h1.trans_le ((hη_δ_lub (lamSeq ζ.1) (hmem ζ.1)).1 (Set.mem_range_self k')))
+          exact h1.trans_le ((hη_δ_lub (lamSeq ζ.val) (hmem ζ.val)).1 (Set.mem_range_self k')))
         (fun x ↦ by
           obtain ⟨k', hsk', _, hsp⟩ := hseq_succ (shift x)
           obtain ⟨x', hx'⟩ := hs_cof k'
           have hxx' : x < x' := hs_strict.lt_iff_lt.mp (hsk'.trans_le hx')
-          have hτ_sx : enc τ hτa ∈ (seq (shift x)).1.2.2.2 := (hmono (hs_ge x)).2.2.2 hτk₀
+          have hτ_sx : enc τ hτa ∈ (seq (shift x)).val.2.2.2 := (hmono (hs_ge x)).2.2.2 hτk₀
           refine ⟨x', hxx', fun ζ ↦ ?_⟩
-          have hζΛ : enc (lamSeq ζ.1) (hmem ζ.1) ∈ (seq (shift x)).1.2.2.2 :=
+          have hζΛ : enc (lamSeq ζ.val) (hmem ζ.val) ∈ (seq (shift x)).val.2.2.2 :=
             (hmono (hbase_le (shift x))).2.2.2 (by
-              rw [hseq_zero]; exact Or.inl (Set.mem_range_self ζ.1))
-          have h1 := ((hsp.2.2.2.1 (lamSeq ζ.1) (hmem ζ.1) hζΛ).2.2.1 ξ ζ rfl
+              rw [hseq_zero]; exact Or.inl (Set.mem_range_self ζ.val))
+          have h1 := ((hsp.2.2.2.1 (lamSeq ζ.val) (hmem ζ.val) hζΛ).2.2.1 ξ ζ rfl
             (enc τ hτa) hτ_sx (hdec_τ.symm ▸ hτc)).2
           rw [hcongr_fc _ _ hdec_τ _ hτc (shift x) ζ] at h1
-          exact h1.trans_le ((hmono hx').2.1 (lamSeq ζ.1) (hmem ζ.1)))
+          exact h1.trans_le ((hmono hx').2.1 (lamSeq ζ.val) (hmem ζ.val)))
         (fun x ↦ by
           obtain ⟨k', hsk', _, hsp⟩ := hseq_succ (shift x)
           obtain ⟨x', hx'⟩ := hs_cof k'
           have hxx' : x < x' := hs_strict.lt_iff_lt.mp (hsk'.trans_le hx')
-          have hτ_sx : enc τ hτa ∈ (seq (shift x)).1.2.2.2 := (hmono (hs_ge x)).2.2.2 hτk₀
+          have hτ_sx : enc τ hτa ∈ (seq (shift x)).val.2.2.2 := (hmono (hs_ge x)).2.2.2 hτk₀
           obtain ⟨β, hβ_lt, hβ_dom⟩ := (hsp.2.2.2.1 τ hτa hτ_sx).2.2.2.1 ξ hτc
           exact ⟨x', β, hxx', hβ_lt.trans_le ((hmono hx').2.1 τ hτa), hβ_dom⟩)
       obtain ⟨x₀, hx₀⟩ := h24.2.2.2
       obtain ⟨x_j, hx₀j, hsub, hgen⟩ := hx₀ x₀ le_rfl
       exact ⟨h24.1, shift x₀, shift x_j, hs_ge x₀, hs_strict hx₀j, hsub, hgen⟩
     have haux : ∀ (n : Cardinal.{u}) (t : Set (Set.Iio ξ)) (k_t : δ.ord.ToType),
-        t ∈ (seq k_t).1.2.2.1 ξ → (∀ ρ ∈ pcfSetOn (c ξ) t, ρ ≤ n) →
+        t ∈ (seq k_t).val.2.2.1 ξ → (∀ ρ ∈ pcfSetOn (c ξ) t, ρ ≤ n) →
         ∃ (L : Spec ξ) (k_L : δ.ord.ToType),
           (∀ q ∈ L, q.1 ⊆ t ∧ dec q.2 ∈ pcfSet (c ξ) ∧
-            q.1 ∈ (seq k_L).1.2.2.1 ξ ∧ q.2 ∈ (seq k_L).1.2.2.2) ∧
+            q.1 ∈ (seq k_L).val.2.2.1 ξ ∧ q.2 ∈ (seq k_L).val.2.2.2) ∧
           (∀ ζ ∈ t, ∃ r : Fin L.length, ζ ∈ (L.get r).1) ∧
           ∀ (hvalid : ∀ q ∈ L, dec q.2 ∈ pcfSet (c ξ)) (ζ : Set.Iio ξ), ζ ∈ t →
             evalTuple ξ L (fun r ↦ η_δ (dec (L.get r).2)
               (hc_pcf_sub ξ (hvalid (L.get r) (List.get_mem L r)))) ζ =
-              η_δ (lamSeq ζ.1) (hmem ζ.1) := by
+              η_δ (lamSeq ζ.val) (hmem ζ.val) := by
       intro n
       induction n using WellFoundedLT.induction with
       | ind n ih =>
@@ -1141,31 +1148,32 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
         · exact ⟨[], k_t, fun _ h ↦ False.elim (List.not_mem_nil h),
             fun _ h ↦ False.elim (by rw [hte] at h; exact h),
             fun _ _ h ↦ False.elim (by rw [hte] at h; exact h)⟩
-        · obtain ⟨τ, hτ_mem, hτ_max⟩ := hmax_c ξ t (Set.nonempty_iff_ne_empty.mpr hte)
+        · obtain ⟨τ, hτ_mem, hτ_max⟩ := hmax_c ξ t (Set.ne_empty_iff_nonempty.mp hte)
           have hτ_le : τ ≤ n := hmax_le τ hτ_mem
           have hτc : τ ∈ pcfSet (c ξ) :=
             pcfSetOn_univ (c ξ) ▸ pcfSetOn_mono (Set.subset_univ t) hτ_mem
           have hτa : τ ∈ pcfSet a := hc_pcf_sub ξ hτc
           have hdec_τ : dec (enc τ hτa) = τ := hdec_enc τ hτa
           obtain ⟨k₁, _, _, hsp₁⟩ := hseq_succ k_t
-          have ht₁ : t ∈ (seq k₁).1.2.2.1 ξ := hsp₁.2.2.2.2.1 ξ ht
-          have hτ₁ : enc τ hτa ∈ (seq k₁).1.2.2.2 :=
+          have ht₁ : t ∈ (seq k₁).val.2.2.1 ξ := hsp₁.2.2.2.2.1 ξ ht
+          have hτ₁ : enc τ hτa ∈ (seq k₁).val.2.2.2 :=
             hsp₁.2.2.2.2.2.2.2 ξ t ht₁ τ hτa ⟨hτ_mem, hτ_max⟩
           obtain ⟨hcof_τ, m, j, hk₁m, hmj, hG_sub, hG_gen⟩ := hL24_c τ hτc k₁ hτ₁
-          let G : Set (Set.Iio ξ) := {ζ : Set.Iio ξ | (seq m).1.2.1 (lamSeq ζ.1) (hmem ζ.1) <
-            f_c ξ τ hτc ((seq j).1.2.1 τ hτa) ζ}
+          let G : Set (Set.Iio ξ) := {ζ : Set.Iio ξ | (seq m).val.2.1 (lamSeq ζ.val) (hmem ζ.val) <
+            f_c ξ τ hτc ((seq j).val.2.1 τ hτa) ζ}
           let t' : Set (Set.Iio ξ) := {ζ : Set.Iio ξ | ζ ∈ t ∧
-            ¬ (seq m).1.2.1 (lamSeq ζ.1) (hmem ζ.1) < f_c ξ τ hτc ((seq j).1.2.1 τ hτa) ζ}
+            ¬ (seq m).val.2.1 (lamSeq ζ.val) (hmem ζ.val) < f_c ξ τ hτc ((seq j).val.2.1 τ hτa) ζ}
           obtain ⟨k₂, hjk₂, _, hsp₂⟩ := hseq_succ j
-          have ht_j : t ∈ (seq j).1.2.2.1 ξ := (hmono (hk₁m.trans hmj.le)).2.2.1 ξ ht₁
-          have hτ_j : enc τ hτa ∈ (seq j).1.2.2.2 := (hmono (hk₁m.trans hmj.le)).2.2.2 hτ₁
-          have ht'_mem : t' ∈ (seq k₂).1.2.2.1 ξ := by
+          have ht_j : t ∈ (seq j).val.2.2.1 ξ := (hmono (hk₁m.trans hmj.le)).2.2.1 ξ ht₁
+          have hτ_j : enc τ hτa ∈ (seq j).val.2.2.2 := (hmono (hk₁m.trans hmj.le)).2.2.2 hτ₁
+          have ht'_mem : t' ∈ (seq k₂).val.2.2.1 ξ := by
             have h1 := hsp₂.2.2.2.2.2.1 ξ t ht_j ⟨m, hmj.trans hjk₂⟩ ⟨j, hjk₂⟩
               (enc τ hτa) hτ_j (hdec_τ.symm ▸ hτc)
             have hset_eq : {ζ : Set.Iio ξ | ζ ∈ t ∧
-                ¬ (seq m).1.2.1 (lamSeq ζ.1) (hmem ζ.1) <
+                ¬ (seq m).val.2.1 (lamSeq ζ.val) (hmem ζ.val) <
                   f_c ξ (dec (enc τ hτa)) (hdec_τ.symm ▸ hτc)
-                    ((seq j).1.2.1 (dec (enc τ hτa)) ((seq j).2.2.1 (enc τ hτa) hτ_j)) ζ} = t' := by
+                    ((seq j).val.2.1 (dec (enc τ hτa)) ((seq j).property.2.1
+                        (enc τ hτa) hτ_j)) ζ} = t' := by
               ext ζ
               simp only [t', Set.mem_ofPred_eq, hcongr_fc _ _ hdec_τ (hdec_τ.symm ▸ hτc) hτc j ζ]
             exact hset_eq ▸ h1
@@ -1178,7 +1186,7 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
           have heval_at_τ : ∀ (p_τ : PcfIdx) (hp_eq : dec p_τ = τ) (hp_c : dec p_τ ∈ pcfSet (c ξ))
               (ζ : Set.Iio ξ), ζ ∈ G →
               fStarGen δ (f_c ξ (dec p_τ) hp_c) (η_δ (dec p_τ) (hc_pcf_sub ξ hp_c)) ζ =
-                η_δ (lamSeq ζ.1) (hmem ζ.1) := fun p_τ hp_eq hp_c ζ hζG ↦ by
+                η_δ (lamSeq ζ.val) (hmem ζ.val) := fun p_τ hp_eq hp_c ζ hζG ↦ by
             revert hp_c
             rw [hp_eq]
             intro hp_c
@@ -1209,7 +1217,7 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
               rw [dite_eq_left_of_eq_true (eq_true hρ0)]
               have hdec0 : dec (L.get r₀).2 = τ := by rw [hr0]; exact hdec_τ
               exact heval_at_τ (L.get r₀).2 hdec0 hρ0 ζ hζG
-          · obtain ⟨n', hn'_mem, hn'_max⟩ := hmax_c ξ t' (Set.nonempty_iff_ne_empty.mpr ht'e)
+          · obtain ⟨n', hn'_mem, hn'_max⟩ := hmax_c ξ t' (Set.ne_empty_iff_nonempty.mp ht'e)
             have hn'_lt : n' < n :=
               (mem_pcfLtIdeal_iff_pcfSetOn.mp ht'_lt_id n' hn'_mem).trans_le hτ_le
             obtain ⟨L', k_L', hL'_mem, hL'_cov, hL'_eq⟩ := ih n' hn'_lt t' k₂ ht'_mem hn'_max
@@ -1290,7 +1298,7 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
                 exact heval_at_τ (L.get r_max).2 hdec0 hρ0 ζ hζG
     by_cases huniv : (Set.univ : Set (Set.Iio ξ)).Nonempty
     · obtain ⟨m', _, hm'_max⟩ := hmax_c ξ Set.univ huniv
-      have hmem0 : (Set.univ : Set (Set.Iio ξ)) ∈ (seq k_zero).1.2.2.1 ξ := by
+      have hmem0 : (Set.univ : Set (Set.Iio ξ)) ∈ (seq k_zero).val.2.2.1 ξ := by
         rw [hseq_zero]; exact Set.mem_singleton _
       obtain ⟨L, k_L, hL_mem, _, hL_eq⟩ := haux m' Set.univ k_zero hmem0 hm'_max
       exact ⟨L, k_L, fun q hq ↦ ⟨(hL_mem q hq).2.1, (hL_mem q hq).2.2.1, (hL_mem q hq).2.2.2⟩,
@@ -1302,9 +1310,9 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
     obtain ⟨L, k_L, hL_mem, hL_eq⟩ := hdecomp ξ
     have hL_valid : ∀ q ∈ L, dec q.2 ∈ pcfSet (c ξ) := fun q hq ↦ (hL_mem q hq).1
     obtain ⟨k', _, _, hsp⟩ := hseq_succ k_L
-    have hξΛ : enc (lamSeq ξ) (hmem ξ) ∈ (seq k_L).1.2.2.2 := (hmono (hbase_le k_L)).2.2.2 (by
+    have hξΛ : enc (lamSeq ξ) (hmem ξ) ∈ (seq k_L).val.2.2.2 := (hmono (hbase_le k_L)).2.2.2 (by
       rw [hseq_zero]; exact Or.inl (Set.mem_range_self ξ))
-    have hβ₀_lt : βTuple ξ L < (seq k').1.2.1 (lamSeq ξ) (hmem ξ) :=
+    have hβ₀_lt : βTuple ξ L < (seq k').val.2.1 (lamSeq ξ) (hmem ξ) :=
       (hsp.2.2.2.1 (lamSeq ξ) (hmem ξ) hξΛ).2.2.2.2 ξ rfl L
         (fun q hq ↦ ⟨(hL_mem q hq).2.1, (hL_mem q hq).2.2⟩)
     let αs : ∀ r : Fin L.length, (dec (L.get r).2).ord.ToType :=
@@ -1314,22 +1322,22 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
       (hβ_lt.trans hβ₀_lt).trans_le ((hη_δ_lub (lamSeq ξ) (hmem ξ)).1 (Set.mem_range_self k'))
     obtain ⟨C, hC_club, hC_le⟩ := exists_isClub_forall_le_clubMinSup hδ_reg hδ_unc hι_lt_δ
       ha.isRegular hδ_lt_a (f_a (lamSeq ξ) (hmem ξ)) (hb_gen_props ξ).1
-    have hβ'_ex : ∃ β' : Set.Iio (η_δ (lamSeq ξ) (hmem ξ)), β < β'.1 := by
+    have hβ'_ex : ∃ β' : Set.Iio (η_δ (lamSeq ξ) (hmem ξ)), β < β'.val := by
       have hnotub : ¬ β ∈ upperBounds (Set.range fun k : δ.ord.ToType ↦
-          (seq k).1.2.1 (lamSeq ξ) (hmem ξ)) :=
+          (seq k).val.2.1 (lamSeq ξ) (hmem ξ)) :=
         fun hub ↦ hβ_lt_δ.not_ge ((hη_δ_lub (lamSeq ξ) (hmem ξ)).2 hub)
       rw [upperBounds, Set.mem_ofPred_eq] at hnotub
       push Not at hnotub
       obtain ⟨_, ⟨k₁, rfl⟩, hlt_β⟩ := hnotub
       obtain ⟨k₂, _, _, hsp₂⟩ := hseq_succ k₁
-      have hξk₁ : enc (lamSeq ξ) (hmem ξ) ∈ (seq k₁).1.2.2.2 := (hmono (hbase_le k₁)).2.2.2 (by
+      have hξk₁ : enc (lamSeq ξ) (hmem ξ) ∈ (seq k₁).val.2.2.2 := (hmono (hbase_le k₁)).2.2.2 (by
         rw [hseq_zero]; exact Or.inl (Set.mem_range_self ξ))
-      exact ⟨⟨(seq k₁).1.2.1 (lamSeq ξ) (hmem ξ),
+      exact ⟨⟨(seq k₁).val.2.1 (lamSeq ξ) (hmem ξ),
         (hsp₂.2.2.2.1 (lamSeq ξ) (hmem ξ) hξk₁).1.trans_le
           ((hη_δ_lub (lamSeq ξ) (hmem ξ)).1 (Set.mem_range_self k₂))⟩, hlt_β⟩
     obtain ⟨β', hββ'⟩ := hβ'_ex
-    obtain ⟨α₁, hα₁C, hβ'α₁⟩ := hC_club.2 β'
-    have hβα₁ : β < α₁.1 := hββ'.trans_le hβ'α₁
+    obtain ⟨α₁, hα₁C, hβ'α₁⟩ := hC_club.isCofinal β'
+    have hβα₁ : β < α₁.val := hββ'.trans_le hβ'α₁
     have hinc := (isScaleOn_iff.mp (hf_a (lamSeq ξ) (hmem ξ))).1 hβα₁
     have hdiff_lt : b_gen ξ \ B_a (lamSeq ξ) (hmem ξ) ∈ pcfLtIdeal a (lamSeq ξ) := by
       have hsym := (hb_gen_props ξ).2.2.symmDiff_mem_pcfLtIdeal (hB_a (lamSeq ξ) (hmem ξ))
@@ -1340,7 +1348,7 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
       ({i : ι | i ∈ B_a (lamSeq ξ) (hmem ξ) ∧
         ¬ gEval ξ (evalTuple ξ L αs) i < f_a (lamSeq ξ) (hmem ξ) β i} ∪
       {i : ι | i ∈ B_a (lamSeq ξ) (hmem ξ) ∧
-        ¬ f_a (lamSeq ξ) (hmem ξ) β i < f_a (lamSeq ξ) (hmem ξ) α₁.1 i})
+        ¬ f_a (lamSeq ξ) (hmem ξ) β i < f_a (lamSeq ξ) (hmem ξ) α₁.val i})
     have hbad_lt : bad ∈ pcfLtIdeal a (lamSeq ξ) :=
       (pcfLtIdeal a (lamSeq ξ)).sup_mem hdiff_lt ((pcfLtIdeal a (lamSeq ξ)).sup_mem hβ_dom hinc)
     have hne : (b_gen ξ \ bad).Nonempty := by
@@ -1352,7 +1360,7 @@ private lemma not_exists_strictly_jumping_pcf_seq_of_two_succ_lt {ι : Type u}
     have hi_Ba : i ∈ B_a (lamSeq ξ) (hmem ξ) := by_contra fun h ↦ hi_nbad (Or.inl ⟨hi_b, h⟩)
     have h1 : gEval ξ (evalTuple ξ L αs) i < f_a (lamSeq ξ) (hmem ξ) β i :=
       by_contra fun h ↦ hi_nbad (Or.inr (Or.inl ⟨hi_Ba, h⟩))
-    have h2 : f_a (lamSeq ξ) (hmem ξ) β i < f_a (lamSeq ξ) (hmem ξ) α₁.1 i :=
+    have h2 : f_a (lamSeq ξ) (hmem ξ) β i < f_a (lamSeq ξ) (hmem ξ) α₁.val i :=
       by_contra fun h ↦ hi_nbad (Or.inr (Or.inr ⟨hi_Ba, h⟩))
     have hg_lt : gEval ξ (evalTuple ξ L αs) i < χ_δ i :=
       (h1.trans h2).trans_le ((hC_le α₁ hα₁C i).trans_eq hi_b)
@@ -1376,17 +1384,17 @@ theorem not_exists_strictly_jumping_pcf_seq {ι : Type u} {a : ι → Cardinal.{
     (ha : IsProgressiveRegularFamily a)
     (lamSeq : (Order.succ #ι).ord.ToType → Cardinal.{u})
     (hmem : ∀ ξ, lamSeq ξ ∈ pcfSet a)
-    (hjump : ∀ ξ, ∀ μ ∈ pcfSet (fun ζ : Set.Iio ξ ↦ lamSeq ζ.1), μ < lamSeq ξ) : False := by
+    (hjump : ∀ ξ, ∀ μ ∈ pcfSet (fun ζ : Set.Iio ξ ↦ lamSeq ζ.val), μ < lamSeq ξ) : False := by
   classical
   have hlam_strict : StrictMono lamSeq := fun ζ ξ hζξ ↦ by
     have hreg : (lamSeq ζ).IsRegular := isRegular_of_mem_pcfSet (hmem ζ)
-    have hmem_c : lamSeq ζ ∈ pcfSet (fun x : Set.Iio ξ ↦ lamSeq x.1) :=
+    have hmem_c : lamSeq ζ ∈ pcfSet (fun x : Set.Iio ξ ↦ lamSeq x.val) :=
       mem_pcfSet_iff.mpr ⟨pure ⟨ζ, hζξ⟩,
         hasUltrafilterTrueCofinality_pure
-          (fun x : Set.Iio ξ ↦ (isRegular_of_mem_pcfSet (hmem x.1)).pos) hreg⟩
+          (fun x : Set.Iio ξ ↦ (isRegular_of_mem_pcfSet (hmem x.val)).pos) hreg⟩
     exact hjump ξ (lamSeq ζ) hmem_c
   by_cases hfin : #ι < ℵ₀
-  · have : Finite ι := Cardinal.lt_aleph0_iff_finite.mp hfin
+  · have : Finite ι := mk_lt_aleph0_iff.mp hfin
     have hex_i : ∀ ξ, ∃ i : ι, a i = lamSeq ξ := fun ξ ↦ by
       obtain ⟨U, hU⟩ := mem_pcfSet_iff.mp (hmem ξ)
       obtain ⟨i, rfl⟩ := Ultrafilter.eq_pure_of_finite U
@@ -1423,7 +1431,7 @@ theorem not_exists_strictly_jumping_pcf_seq {ι : Type u} {a : ι → Cardinal.{
         (hlam_strict h12)).trans_le (hlam_strict.monotone hle)
     have hstep_s : ∀ (x : θ.ord.ToType) (prev : ∀ y < x, θ.ord.ToType),
         ∃ u : θ.ord.ToType, ξ₂ ≤ u ∧ ∀ y (hyx : y < x), prev y hyx < u := fun x prev ↦ by
-      obtain ⟨v, hv⟩ := exists_gt_of_card_lt hθ_reg (fun y : Set.Iio x ↦ prev y.1 y.2)
+      obtain ⟨v, hv⟩ := exists_gt_of_card_lt hθ_reg (fun y : Set.Iio x ↦ prev y.val y.property)
         (mk_Iio_toType_lt x)
       exact ⟨max ξ₂ v, le_max_left _ _, fun y hyx ↦ (hv ⟨y, hyx⟩).trans_le (le_max_right _ _)⟩
     let stepS : ∀ x : θ.ord.ToType, (∀ y < x, θ.ord.ToType) → θ.ord.ToType :=
@@ -1435,10 +1443,10 @@ theorem not_exists_strictly_jumping_pcf_seq {ι : Type u} {a : ι → Cardinal.{
       rw [hfix]
       exact Classical.choose_spec (hstep_s x (fun y _ ↦ shift y))
     have hs_strict : StrictMono shift := fun x y hxy ↦ (hs_spec y).2 x hxy
-    let a_big : S_big → Cardinal.{u} := fun i ↦ a i.1
+    let a_big : S_big → Cardinal.{u} := fun i ↦ a i.val
     have ha_big : IsProgressiveRegularFamily a_big :=
       isProgressiveRegularFamily_iff.mpr fun i ↦
-        ⟨ha.isRegular i.1, (Cardinal.mk_set_le S_big).trans_lt (ha.card_lt i.1)⟩
+        ⟨ha.isRegular i.val, (Cardinal.mk_set_le S_big).trans_lt (ha.card_lt i.val)⟩
     have hpcf_big : pcfSet a_big = pcfSetOn a S_big := by
       rw [← pcfSetOn_univ, pcfSetOn_subtype_eq ha.pos S_big Set.univ, Subtype.coe_image_univ]
     have hmem_big : ∀ x : θ.ord.ToType, lamSeq (shift x) ∈ pcfSet a_big := fun x ↦ by
@@ -1449,14 +1457,14 @@ theorem not_exists_strictly_jumping_pcf_seq {ι : Type u} {a : ι → Cardinal.{
       exact h1.resolve_left fun hsm ↦
         (hξ₂_gt (shift x) (hs_spec x).1).not_ge (hsmall_pcf _ hsm)
     have hjump_big : ∀ x : θ.ord.ToType,
-        ∀ μ ∈ pcfSet (fun y : Set.Iio x ↦ lamSeq (shift y.1)), μ < lamSeq (shift x) :=
+        ∀ μ ∈ pcfSet (fun y : Set.Iio x ↦ lamSeq (shift y.val)), μ < lamSeq (shift x) :=
       fun x μ hμ ↦ hjump (shift x) μ (pcfSet_map_injective
-        (f := fun z : Set.Iio (shift x) ↦ lamSeq z.1)
-        (fun z ↦ (isRegular_of_mem_pcfSet (hmem z.1)).pos)
-        (e := fun y : Set.Iio x ↦ (⟨shift y.1, hs_strict y.2⟩ : Set.Iio (shift x)))
+        (f := fun z : Set.Iio (shift x) ↦ lamSeq z.val)
+        (fun z ↦ (isRegular_of_mem_pcfSet (hmem z.val)).pos)
+        (e := fun y : Set.Iio x ↦ (⟨shift y.val, hs_strict y.property⟩ : Set.Iio (shift x)))
         (fun _ _ h ↦ Subtype.ext (hs_strict.injective (congrArg Subtype.val h))) hμ)
     by_cases hfin_big : #S_big < ℵ₀
-    · have : Finite S_big := Cardinal.lt_aleph0_iff_finite.mp hfin_big
+    · have : Finite S_big := mk_lt_aleph0_iff.mp hfin_big
       have hex_i : ∀ x : θ.ord.ToType, ∃ i : S_big, a_big i = lamSeq (shift x) := fun x ↦ by
         obtain ⟨U, hU⟩ := mem_pcfSet_iff.mp (hmem_big x)
         obtain ⟨i, rfl⟩ := Ultrafilter.eq_pure_of_finite U
@@ -1471,21 +1479,20 @@ theorem not_exists_strictly_jumping_pcf_seq {ι : Type u} {a : ι → Cardinal.{
       exact (hfin_big.trans_le (hinf.trans (Order.le_succ #ι))).not_ge hle
     · have hinf_big : ℵ₀ ≤ #S_big := not_lt.mp hfin_big
       have hδ_big : ∀ i : S_big, Order.succ (Order.succ #S_big) < a_big i := fun i ↦
-        (Order.succ_le_succ (Order.succ_le_succ (Cardinal.mk_set_le S_big))).trans_lt i.2
+        (Order.succ_le_succ (Order.succ_le_succ (Cardinal.mk_set_le S_big))).trans_lt i.property
       have hθ_le : Order.succ #S_big ≤ θ := Order.succ_le_succ (Cardinal.mk_set_le S_big)
       let embθ : (Order.succ #S_big).ord.ToType → θ.ord.ToType := fun x ↦
-        Ordinal.ToType.mk ⟨(Ordinal.ToType.toOrd x).1,
-          (Ordinal.ToType.toOrd x).2.trans_le (Cardinal.ord_le_ord.mpr hθ_le)⟩
+        Ordinal.ToType.mk ⟨(Ordinal.ToType.toOrd x).val,
+          (Ordinal.ToType.toOrd x).property.trans_le (Cardinal.ord_le_ord.mpr hθ_le)⟩
       have hembθ_strict : StrictMono embθ := fun _ _ hxy ↦
         Ordinal.ToType.mk.strictMono (Ordinal.ToType.mk.symm.strictMono hxy)
       exact not_exists_strictly_jumping_pcf_seq_of_two_succ_lt ha_big hinf_big hδ_big
         (fun x ↦ lamSeq (shift (embθ x))) (fun x ↦ hmem_big (embθ x)) fun x μ hμ ↦
         hjump_big (embθ x) μ (pcfSet_map_injective
-          (f := fun z : Set.Iio (embθ x) ↦ lamSeq (shift z.1))
-          (fun z ↦ (isRegular_of_mem_pcfSet (hmem (shift z.1))).pos)
-          (e := fun y : Set.Iio x ↦ (⟨embθ y.1, hembθ_strict y.2⟩ : Set.Iio (embθ x)))
+          (f := fun z : Set.Iio (embθ x) ↦ lamSeq (shift z.val))
+          (fun z ↦ (isRegular_of_mem_pcfSet (hmem (shift z.val))).pos)
+          (e := fun y : Set.Iio x ↦ (⟨embθ y.val, hembθ_strict y.property⟩ : Set.Iio (embθ x)))
           (fun _ _ h ↦ Subtype.ext (hembθ_strict.injective (congrArg Subtype.val h))) hμ)
 
 end JumpingBound
-
 end PaperLib.SetTheory.Pcf

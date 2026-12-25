@@ -60,6 +60,11 @@ establishes unconditional ZFC base cases and sharpness witnesses:
   `Cardinal.cof_fun_nat_finset_of_ssh_of_cof_ord_eq_aleph0`,
   `Cardinal.cof_fun_nat_finset_eq_of_ssh_of_cof_le`,
   `Cardinal.cof_countableSubsetPoset_of_gch`, `Cardinal.cof_fun_nat_finset_of_gch`
+
+## References
+
+* Xuan Gong, Dekui Peng, *Cofinal types of topological groups*, arXiv:2605.25445 (2026) (source
+  licensed under CC BY 4.0).
 -/
 
 @[expose] public section

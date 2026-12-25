@@ -28,11 +28,14 @@ Complements `scripts/check_source_options.py`, `lake build`, `lake exe module-sy
   such as `simp`/`norm_num`, or through module-local `private`/auxiliary helpers) rely on
   unambiguous Lean/Mathlib totalization junk-value lemmas (e.g., `div_zero`, `integral_undef`,
   `deriv_zero_of_not_differentiableAt`, `Real.sSup_empty`, `riemannZeta_one`)
+- public non-`@[expose]` definitions in strict-`module` `PaperLib.*` content modules that are not
+  referenced in any public theorem or lemma signature of the module (including bundled equivalences
+  and definitions mentioned only in unreferenced abbreviations or private bodies)
 - newly minted axioms or megatheorems (when `--forbid-new-axioms` is passed)
 - deletions, signature edits, visibility reductions, or non-proof definition/opaque body edits to
   pre-existing public declarations (when `--baseline <Mod> <Base.lean>` is passed).
 
-Baseline elaboration mirrors `FormalPapers` `lakefile.toml` `[leanOptions]`. Reducibility and
+Baseline elaboration mirrors `PaperLib` `lakefile.toml` `[leanOptions]`. Reducibility and
 attributes (`abbrev` vs `@[expose] def`, `@[simp]`, `@[instance]`, `@[ext]`) and indirect `private`
 helper edits are intentionally not compared.
 
@@ -204,6 +207,8 @@ private def isDigitsOnly (s : String) : Bool :=
 private def isCompilerAuxSegment (s : String) : Bool :=
   s == "eq_def" || s == "eq_unfold" || s == "eq_spec" ||
     s == "congr_simp" || s == "splitter" ||
+    s == "induct" || s == "induct_unfolding" ||
+    s == "fun_cases" || s == "fun_cases_unfolding" || s == "mutual_induct" ||
     (s.startsWith "eq_" && isDigitsOnly (s.drop 3).toString) ||
     (s.startsWith "match_" && isDigitsOnly (s.drop 6).toString) ||
     (s.startsWith "proof_" && isDigitsOnly (s.drop 6).toString) ||
@@ -214,6 +219,95 @@ private def isCompilerAuxName (n : Name) : Bool :=
     | .str _ s => isCompilerAuxSegment s
     | .num (.str _ "_auxLemma") _ => true
     | _ => false
+
+/-- True for non-`Meta`, non-root `PaperLib.*` content modules subject to the opacity gate. -/
+private def isCheckedPaperLibMod (mod : Name) : Bool :=
+  (`PaperLib).isPrefixOf mod && mod != `PaperLib && mod != `PaperLib.SmokeTest &&
+    !(`PaperLib.Meta).isPrefixOf mod
+
+/-- True for auto-generated constructor `.inj`, `.injEq`, and `.sizeOf_spec` theorems. -/
+private def isCtorBoilerplateThm (env : Environment) : Name → Bool
+  | .str parent s =>
+    (s == "inj" || s == "injEq" || s == "sizeOf_spec") &&
+      (env.checked.get.find? parent matches some (.ctorInfo _))
+  | _ => false
+
+/-- True when `n` or an enclosing parent name is a registered global or scoped instance
+(covering both `@[no_expose] instance` declarations and `deriving` helpers like `instBEqT.beq`). -/
+private def hasInstanceAncestor (instNames : NameSet) : Name → Bool
+  | .anonymous => false
+  | n@(.str parent _) => instNames.contains n || hasInstanceAncestor instNames parent
+  | n@(.num parent _) => instNames.contains n || hasInstanceAncestor instNames parent
+
+/-- Finds public non-`@[expose]` definitions in a `PaperLib.*` `module` (present in `expMd` with
+`hasValue = false` and in `privEnv` as `.defnInfo`) that are not referenced in any public
+theorem/lemma signature of `mod` (transitively unfolding module-local exposed definitions such as
+`abbrev`s). Runs in a `@[noinline]` frame so `expMd`'s region can be freed immediately after. -/
+@[noinline] private def findOpaquePublicDefIssues
+    (mod : Name) (expMd : ModuleData) (privEnv : Environment) (modIdx : ModuleIdx)
+    (modData : ModuleData) (baseLocal : PHashMap Name ConstantInfo) : BaseIO (Array String) := do
+  if !expMd.isModule then return #[]
+  let mut expHasValue : NameMap Bool := {}
+  for c in expMd.constants do
+    expHasValue := expHasValue.insert c.name c.hasValue
+  let mut instNames : NameSet := {}
+  for entry in Meta.instanceExtension.ext.getModuleEntries privEnv modIdx do
+    let gn? := match entry with
+      | .scoped _ se => se.globalName?
+      | .global ge => ge.globalName?
+    if let some gn := gn? then
+      instNames := instNames.insert gn
+  let mut pubThmUsed : NameSet := {}
+  for name in modData.constNames do
+    if !isPrivateName name && !isCompilerAuxName name && !isCtorBoilerplateThm privEnv name &&
+        !privEnv.isProjectionFn name && expHasValue.contains name then
+      if let some (.thmInfo tv) := privEnv.checked.get.find? name then
+        for c in tv.type.getUsedConstants do
+          pubThmUsed := pubThmUsed.insert c
+  let mut worklist := pubThmUsed.toArray
+  let mut head : Nat := 0
+  while head < worklist.size do
+    let cur := worklist[head]!
+    head := head + 1
+    if expHasValue.find? cur == some true then
+      if let some (.defnInfo dv) := privEnv.checked.get.find? cur then
+        for c in dv.type.getUsedConstants do
+          if !pubThmUsed.contains c then
+            pubThmUsed := pubThmUsed.insert c
+            worklist := worklist.push c
+        for c in dv.value.getUsedConstants do
+          if !pubThmUsed.contains c then
+            pubThmUsed := pubThmUsed.insert c
+            worklist := worklist.push c
+  let mut opaqueDefs : Array Name := #[]
+  for name in modData.constNames do
+    if !isPrivateName name && !isCompilerAuxName name && !baseLocal.contains name &&
+        expHasValue.find? name == some false then
+      if privEnv.checked.get.find? name matches some (.defnInfo _) then
+        if !isMarkedMeta privEnv name && !hasInstanceAncestor instNames name &&
+            !privEnv.isProjectionFn name && !isAuxRecursor privEnv name &&
+            !isNoConfusion privEnv name && !pubThmUsed.contains name then
+          opaqueDefs := opaqueDefs.push name
+  let sorted := opaqueDefs.qsort Name.lt
+  return sorted.map fun name =>
+    let lineTag := match declRangeExt.find? privEnv name with
+      | some r => s!" (line {r.range.pos.line})"
+      | none => ""
+    s!"{mod}: {name}{lineTag}: public non-`@[expose]` def is not referenced in any public \
+      theorem/lemma signature (mark `@[expose]`, add a public specification/unfolding theorem, \
+      or make it `private`)"
+
+/-- Checks `mod`'s exported `.olean` for unreferenced opaque public definitions in `PaperLib.*`. -/
+private unsafe def checkPaperLibOpaquePublicDefs
+    (mod : Name) (privEnv : Environment) (modIdx : ModuleIdx) (modData : ModuleData)
+    (baseLocal : PHashMap Name ConstantInfo) : IO (Array String) := do
+  if !isCheckedPaperLibMod mod then return #[]
+  let oleanPath ← try findOLean mod catch _ => return #[]
+  if !(← oleanPath.pathExists) then return #[]
+  let (expMd, expReg) ← readModuleData oleanPath
+  let msgs ← findOpaquePublicDefIssues mod expMd privEnv modIdx modData baseLocal
+  expReg.free
+  return msgs
 
 /-- True for user-authored public or private theorem names denoting a disproof, refutation,
 counterexample, or erratum (excluding `irrefut*` and compiler-synthesized auxiliary constants). -/
@@ -308,6 +402,8 @@ private unsafe def checkModule
     if hasInitAttr privEnv name || isIOUnitInitFn privEnv name
         || (getInitFnNameFor? privEnv name).isSome then
       issues := issues.push (note s!"{name}: initialize/@[init] is forbidden")
+  issues := issues ++
+    (← checkPaperLibOpaquePublicDefs mod privEnv modIdx modData baseLocal)
   if let (some baseEnv, some pubEnv) := (baseEnv?, pubEnv?) then
     let basePub := baseEnv.setExporting true
     let basePriv := baseEnv.setExporting false

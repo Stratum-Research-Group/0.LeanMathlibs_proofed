@@ -244,13 +244,13 @@ private lemma exists_enum_of_isClubInIio {α : Type u} [LinearOrder α] [WellFou
   have hteq : Ordinal.type ((· < ·) : κ.ord.ToType → κ.ord.ToType → Prop) =
       Ordinal.type ((· < ·) : C → C → Prop) := by rw [Ordinal.type_toType, htype]
   let e : κ.ord.ToType ≃o C := OrderIso.ofRelIsoLT (Ordinal.type_eq.mp hteq).some
-  let f : κ.ord.ToType → α := fun i ↦ (e i).1
+  let f : κ.ord.ToType → α := fun i ↦ (e i).val
   have hf_mono : StrictMono f := fun _ _ h ↦ e.strictMono h
   have hf_range : Set.range f = C := by
     ext x
     simp only [Set.mem_range, f]
-    exact ⟨fun ⟨i, hi⟩ ↦ hi ▸ (e i).2, fun hx ↦ ⟨e.symm ⟨x, hx⟩, by simp⟩⟩
-  have hf_lt : ∀ i, f i < δ := fun i ↦ hC.subset_Iio (e i).2
+    exact ⟨fun ⟨i, hi⟩ ↦ hi ▸ (e i).property, fun hx ↦ ⟨e.symm ⟨x, hx⟩, by simp⟩⟩
+  have hf_lt : ∀ i, f i < δ := fun i ↦ hC.subset_Iio (e i).property
   have hf_lub : IsLUB (Set.range f) δ := by
     refine ⟨by rintro _ ⟨i, rfl⟩; exact (hf_lt i).le, fun u hu ↦ ?_⟩
     by_contra! hu_lt
@@ -266,7 +266,8 @@ private lemma exists_enum_of_isClubInIio {α : Type u} [LinearOrder α] [WellFou
     have hslub : IsLUB (f '' Set.Iio j) s := isLUB_wfSup hbdd
     have hs_le_fj : s ≤ f j := hslub.2 (by rintro _ ⟨i, hij, rfl⟩; exact (hf_mono hij).le)
     have hs_lt_δ : s < δ := hs_le_fj.trans_lt (hf_lt j)
-    have hs_mem : s ∈ C := hC.isLUB_mem (by rintro _ ⟨i, _, rfl⟩; exact (e i).2) hAne hs_lt_δ hslub
+    have hs_mem : s ∈ C :=
+        hC.isLUB_mem (by rintro _ ⟨i, _, rfl⟩; exact (e i).property) hAne hs_lt_δ hslub
     obtain ⟨k, hk⟩ : ∃ k, f k = s := by rw [← hf_range] at hs_mem; exact hs_mem
     have hjk : j ≤ k := by
       by_contra hkj
@@ -345,7 +346,7 @@ theorem exists_shelahDiamond {κ lam : Cardinal.{u}} (hκ : κ.IsRegular) (hlam 
   · -- Verify cardinality `< lam`, containment in `Set.Iio γ`, and `#A < κ`
     intro γ
     refine ⟨?_, ?_⟩
-    · let idx := {β : Set.Iic γ // β.1 ∈ Cardinal.cofSet lam μ} ×
+    · let idx := {β : Set.Iic γ // β.val ∈ Cardinal.cofSet lam μ} ×
         {α : μ.ord.ToType // α ∈ Cardinal.cofSet μ κ} × κ.ord.ToType × κ.ord.ToType
       let φ : idx → Set lam.ord.ToType :=
         fun ⟨⟨⟨β, _⟩, hβ⟩, ⟨α, hα⟩, σ₀, σ⟩ ↦ tailSeg β hβ α hα σ₀ σ
@@ -363,7 +364,7 @@ theorem exists_shelahDiamond {κ lam : Cardinal.{u}} (hκ : κ.IsRegular) (hlam 
           (Cardinal.add_lt_of_lt hlam.aleph0_le hIio_lt
             (by rw [Cardinal.mk_singleton]; exact Cardinal.one_lt_aleph0.trans_le hlam.aleph0_le))
       have hidx_lt : #idx < lam := by
-        have h1 : #{β : Set.Iic γ // β.1 ∈ Cardinal.cofSet lam μ} < lam :=
+        have h1 : #{β : Set.Iic γ // β.val ∈ Cardinal.cofSet lam μ} < lam :=
           (Cardinal.mk_subtype_le _).trans_lt hIic_lt
         have h2 : #{α : μ.ord.ToType // α ∈ Cardinal.cofSet μ κ} < lam :=
           (Cardinal.mk_subtype_le _).trans_lt (by rw [mk_ord_toType]; exact hμ_lt_lam)
@@ -411,19 +412,20 @@ theorem exists_shelahDiamond {κ lam : Cardinal.{u}} (hκ : κ.IsRegular) (hlam 
     -- Named witness set for successor steps in the recursion
     let stepSet : ∀ (ρ : μ.ord.ToType), (∀ ξ < ρ, lam.ord.ToType) → Set lam.ord.ToType :=
       fun ρ ih ↦
-        (Set.range fun ξ : Set.Iio ρ ↦ ih ξ.1 ξ.2) ∪
+        (Set.range fun ξ : Set.Iio ρ ↦ ih ξ.val ξ.property) ∪
         Set.range fun p : {α : μ.ord.ToType // α ∈ Cardinal.cofSet μ κ} ×
             κ.ord.ToType × κ.ord.ToType ↦
-          if hdom : ∀ τ : κ.ord.ToType, p.2.1 ≤ τ → τ < p.2.2 → f p.1.1 p.1.2 τ < ρ then
+          if hdom : ∀ τ : κ.ord.ToType, p.2.1 ≤ τ → τ < p.2.2 → f p.1.val p.1.property τ < ρ then
             if hex : ∃ (β : lam.ord.ToType) (hβ : β ∈ Cardinal.cofSet lam μ),
                 ∀ (τ : κ.ord.ToType) (h1 : p.2.1 ≤ τ) (h2 : τ < p.2.2),
-                  g β hβ (f p.1.1 p.1.2 τ) = ih (f p.1.1 p.1.2 τ) (hdom τ h1 h2) then
+                  g β hβ (f p.1.val p.1.property τ) =
+                      ih (f p.1.val p.1.property τ) (hdom τ h1 h2) then
               Classical.choose hex
             else arbLam
           else arbLam
     have hstepSet_lt : ∀ (ρ : μ.ord.ToType) (ih : ∀ ξ < ρ, lam.ord.ToType),
         #(stepSet ρ ih) < lam := fun ρ ih ↦ by
-      have h1 : #(Set.range fun ξ : Set.Iio ρ ↦ ih ξ.1 ξ.2) < lam :=
+      have h1 : #(Set.range fun ξ : Set.Iio ρ ↦ ih ξ.val ξ.property) < lam :=
         Cardinal.mk_range_le.trans_lt
           (((Cardinal.mk_Iio_lt ρ (by rw [mk_ord_toType, Ordinal.type_toType])).trans_eq
             (mk_ord_toType μ)).trans hμ_lt_lam)
@@ -440,7 +442,7 @@ theorem exists_shelahDiamond {κ lam : Cardinal.{u}} (hκ : κ.IsRegular) (hlam 
     -- Transfinite recursion defining `h : μ.ord.ToType → lam.ord.ToType`
     let stepFun : ∀ ρ : μ.ord.ToType, (∀ ξ < ρ, lam.ord.ToType) → lam.ord.ToType := fun ρ ih ↦
       if Order.IsSuccLimit ρ then
-        wfSup (Set.range fun ξ : Set.Iio ρ ↦ ih ξ.1 ξ.2)
+        wfSup (Set.range fun ξ : Set.Iio ρ ↦ ih ξ.val ξ.property)
       else if (Set.Iio ρ).Nonempty then
         Classical.choose (exists_mem_C_above (stepSet ρ ih) (hstepSet_lt ρ ih))
       else
@@ -454,7 +456,7 @@ theorem exists_shelahDiamond {κ lam : Cardinal.{u}} (hκ : κ.IsRegular) (hlam 
         (((Cardinal.mk_Iio_lt ρ (by rw [mk_ord_toType, Ordinal.type_toType])).trans_eq
           (mk_ord_toType μ)).trans hμ_lt_lam)
     have hh_img_eq : ∀ ρ : μ.ord.ToType,
-        (Set.range fun ξ : Set.Iio ρ ↦ h ξ.1) = h '' Set.Iio ρ := fun ρ ↦ by
+        (Set.range fun ξ : Set.Iio ρ ↦ h ξ.val) = h '' Set.Iio ρ := fun ρ ↦ by
       ext y; simp [Set.mem_image]
     -- Show `h ρ ∈ C`, `StrictMono h`, and limit-continuity by well-founded induction
     have hh_props : ∀ ρ : μ.ord.ToType,
@@ -624,15 +626,15 @@ theorem exists_shelahDiamond {κ lam : Cardinal.{u}} (hκ : κ.IsRegular) (hlam 
       exact ⟨τ_sup, hσ₀_le, hxlub.unique hAx⟩
     have hD_type : Ordinal.type ((· < ·) : D → D → Prop) = κ.ord := by
       let eD : Set.Ici σ₀ ≃o D :=
-        { toFun := fun τ ↦ ⟨h (f α₀ hα₀ τ.1), ⟨τ.1, τ.2, rfl⟩⟩
+        { toFun := fun τ ↦ ⟨h (f α₀ hα₀ τ.val), ⟨τ.val, τ.property, rfl⟩⟩
           invFun := fun y ↦
-            let τ := Classical.choose y.2
-            ⟨τ, (Classical.choose_spec y.2).1⟩
+            let τ := Classical.choose y.property
+            ⟨τ, (Classical.choose_spec y.property).1⟩
           left_inv := fun τ ↦ Subtype.ext (hhf_mono.injective
-            (Classical.choose_spec (⟨τ.1, τ.2, rfl⟩ : h (f α₀ hα₀ τ.1) ∈ D)).2)
-          right_inv := fun y ↦ Subtype.ext (Classical.choose_spec y.2).2
+            (Classical.choose_spec (⟨τ.val, τ.property, rfl⟩ : h (f α₀ hα₀ τ.val) ∈ D)).2)
+          right_inv := fun y ↦ Subtype.ext (Classical.choose_spec y.property).2
           map_rel_iff' := fun {a b} ↦ by
-            change h (f α₀ hα₀ a.1) ≤ h (f α₀ hα₀ b.1) ↔ a.1 ≤ b.1
+            change h (f α₀ hα₀ a.val) ≤ h (f α₀ hα₀ b.val) ↔ a.val ≤ b.val
             exact hhf_mono.le_iff_le }
       rw [← Ordinal.type_eq.mpr ⟨eD.toRelIsoLT⟩, type_Ici_ord_toType hκ.aleph0_le σ₀]
     have hα_star_cofSet : α_star ∈ Cardinal.cofSet lam κ := by
@@ -641,7 +643,7 @@ theorem exists_shelahDiamond {κ lam : Cardinal.{u}} (hκ : κ.IsRegular) (hlam 
           ⟨⟨h (f α₀ hα₀ σ₀), hhf_lt σ₀⟩, fun y hy ↦ ?_⟩
         obtain ⟨z, hzD, hyz⟩ := hD_cof y hy
         exact ⟨z, hyz, hD_sub_Iio hzD⟩
-      · let ιD : Set.Ici σ₀ → Set.Iio α_star := fun τ ↦ ⟨h (f α₀ hα₀ τ.1), hhf_lt τ.1⟩
+      · let ιD : Set.Ici σ₀ → Set.Iio α_star := fun τ ↦ ⟨h (f α₀ hα₀ τ.val), hhf_lt τ.val⟩
         have hιD_mono : StrictMono ιD := fun _ _ hlt' ↦ hhf_mono hlt'
         have hιD_cof : IsCofinal (Set.range ιD) := fun ⟨y, hy⟩ ↦ by
           obtain ⟨z, ⟨τ, hτ, rfl⟩, hyz⟩ := hD_cof y hy

@@ -78,7 +78,7 @@ private lemma isProper_ultrafilterDualIdeal {ι : Type u} (U : Ultrafilter ι) :
 
 private lemma pcfSetOn_subtype_eq {ι : Type u} {a : ι → Cardinal.{u}} (ha_pos : ∀ i, 0 < a i)
     (S : Set ι) (T : Set S) :
-    pcfSetOn (fun i : S ↦ a i.1) T = pcfSetOn a (Subtype.val '' T) := by
+    pcfSetOn (fun i : S ↦ a i.val) T = pcfSetOn a (Subtype.val '' T) := by
   classical
   have : ∀ i, Nonempty (a i).ord.ToType := fun i ↦ nonempty_toType (ha_pos i)
   ext μ
@@ -101,7 +101,7 @@ private lemma pcfSetOn_subtype_eq {ι : Type u} {a : ι → Cardinal.{u}} (ha_po
         simp only [Set.mem_compl_iff, Set.mem_ofPred_eq, not_not] at hnot
         simp only [Set.mem_preimage, Set.mem_compl_iff, Set.mem_ofPred_eq, not_not, hi, ↓reduceDIte]
         exact hnot
-      · obtain ⟨α, hα⟩ := hcof (fun i : S ↦ g i.1)
+      · obtain ⟨α, hα⟩ := hcof (fun i : S ↦ g i.val)
         refine ⟨α, ?_⟩
         rw [Order.Ideal.idealLt_iff, mem_ultrafilterDualIdeal_iff] at hα ⊢
         change Subtype.val ⁻¹' _ ∈ U
@@ -139,7 +139,7 @@ private lemma pcfSetOn_subtype_eq {ι : Type u} {a : ι → Cardinal.{u}} (ha_po
     rw [hasUltrafilterTrueCofinality_iff]
     obtain ⟨_, hreg, f, hinc, hcof⟩ := hasUltrafilterTrueCofinality_iff.mp hU
     refine ⟨isProper_ultrafilterDualIdeal _,
-      hreg, fun α i ↦ f α i.1, fun α β hαβ ↦ ?_, fun g ↦ ?_⟩
+      hreg, fun α i ↦ f α i.val, fun α β hαβ ↦ ?_, fun g ↦ ?_⟩
     · have h1 := hinc hαβ
       rw [Order.Ideal.idealLt_iff, mem_ultrafilterDualIdeal_iff] at h1 ⊢
       change Subtype.val '' _ ∈ U
@@ -184,24 +184,24 @@ theorem regInterval_def (θ μ : Cardinal.{u}) :
   rfl
 
 private lemma cardIdx_regInterval_injective {θ μ : Cardinal.{u}} :
-    Function.Injective (fun x : RegInterval θ μ ↦ cardIdx x.1) := by
+    Function.Injective (fun x : RegInterval θ μ ↦ cardIdx x.val) := by
   intro x y hxy
   dsimp only at hxy
   apply Subtype.ext
   have ht : Ordinal.typein (· < · : (Order.succ μ).ord.ToType → (Order.succ μ).ord.ToType → Prop)
-      x.1 =
+      x.val =
       Ordinal.typein (· < · : (Order.succ μ).ord.ToType → (Order.succ μ).ord.ToType → Prop)
-      y.1 := by
-    rw [← x.2.1.1, ← y.2.1.1, hxy]
+      y.val := by
+    rw [← x.property.1.1, ← y.property.1.1, hxy]
   exact (Ordinal.typein_inj _).mp ht
 
 private lemma cardIdx_regInterval_le {θ μ : Cardinal.{u}} (x : RegInterval θ μ) :
-    cardIdx x.1 ≤ μ :=
-  Order.le_of_lt_succ (cardIdx_lt x.1)
+    cardIdx x.val ≤ μ :=
+  Order.le_of_lt_succ (cardIdx_lt x.val)
 
 private lemma exists_regInterval_of_isRegular {θ μ κ : Cardinal.{u}} (hθ : ℵ₀ ≤ θ)
     (hκ_reg : κ.IsRegular) (hθκ : θ < κ) (hκμ : κ ≤ μ) :
-    ∃ x : RegInterval θ μ, cardIdx x.1 = κ := by
+    ∃ x : RegInterval θ μ, cardIdx x.val = κ := by
   obtain ⟨x, hx_type, hx_card⟩ := exists_idx_of_card_lt (Order.lt_succ_of_le hκμ)
   refine ⟨⟨x, ⟨?_, hx_card ▸ hκ_reg, hx_card ▸ hθ.trans_lt hθκ⟩, hx_card ▸ hθκ⟩, hx_card⟩
   rw [hx_card, hx_type]
@@ -258,18 +258,19 @@ private lemma pcfSet_map_injective {α β : Type u} {f : β → Cardinal.{u}}
 
 private lemma regInterval_embed {θ ν μ : Cardinal.{u}} (hθ : ℵ₀ ≤ θ) (hνμ : ν ≤ μ) :
     ∃ e : RegInterval θ ν → RegInterval θ μ,
-      Function.Injective e ∧ ∀ x, cardIdx (e x).1 = cardIdx x.1 := by
+      Function.Injective e ∧ ∀ x, cardIdx (e x).val = cardIdx x.val := by
   choose e he using fun x : RegInterval θ ν ↦
-    exists_regInterval_of_isRegular hθ x.2.1.2.1 x.2.2 ((cardIdx_regInterval_le x).trans hνμ)
+    exists_regInterval_of_isRegular hθ x.property.1.2.1 x.property.2
+        ((cardIdx_regInterval_le x).trans hνμ)
   exact ⟨e, fun x y hxy ↦ cardIdx_regInterval_injective ((he x).symm.trans
-    ((congrArg (fun z : RegInterval θ μ ↦ cardIdx z.1) hxy).trans (he y))), he⟩
+    ((congrArg (fun z : RegInterval θ μ ↦ cardIdx z.val) hxy).trans (he y))), he⟩
 
 private lemma isTrueCofinality_restrict_of_mem {ι : Type u} {a : ι → Cardinal.{u}}
     {U : Ultrafilter ι} {κ : Cardinal.{u}} (hU : HasUltrafilterTrueCofinality a U κ)
     {S : Set ι} (hS : S ∈ U) (ha_pos : ∀ i, 0 < a i) :
     ∃ (J : Order.Ideal (Set S)),
       (∀ t : Set S, t ∈ J ↔ (Subtype.val '' t)ᶜ ∈ U) ∧
-      Cardinal.IsTrueCofinality J (fun i : S ↦ (a i.1).ord.ToType) κ := by
+      Cardinal.IsTrueCofinality J (fun i : S ↦ (a i.val).ord.ToType) κ := by
   classical
   have : ∀ i, Nonempty (a i).ord.ToType := fun i ↦ nonempty_toType (ha_pos i)
   let V : Ultrafilter S := Ultrafilter.ofComplNotMemIff
@@ -307,7 +308,7 @@ private lemma isTrueCofinality_restrict_of_mem {ι : Type u} {a : ι → Cardina
       fun h ↦ U.inter_sets hS h⟩, ?_⟩
   obtain ⟨_, hreg, f, hinc, hcof⟩ := hasUltrafilterTrueCofinality_iff.mp hU
   refine ⟨isProper_ultrafilterDualIdeal _,
-    hreg, fun α i ↦ f α i.1, fun α β hαβ ↦ ?_, fun g ↦ ?_⟩
+    hreg, fun α i ↦ f α i.val, fun α β hαβ ↦ ?_, fun g ↦ ?_⟩
   · have h1 := hinc hαβ
     rw [Order.Ideal.idealLt_iff, mem_ultrafilterDualIdeal_iff] at h1 ⊢
     change Subtype.val '' _ ∈ U
@@ -355,15 +356,15 @@ infinite `θ` and every `μ` with `#(RegInterval θ μ) ≤ θ`, every element o
 theorem le_succ_of_mem_pcfSet_regInterval_of_ssh
     (hssh : Cardinal.ShelahStrongHypothesis.{u})
     {θ μ : Cardinal.{u}} (hθ : ℵ₀ ≤ θ) (hcard : #(RegInterval θ μ) ≤ θ)
-    {lam : Cardinal.{u}} (hlam : lam ∈ pcfSet (fun x : RegInterval θ μ ↦ cardIdx x.1)) :
+    {lam : Cardinal.{u}} (hlam : lam ∈ pcfSet (fun x : RegInterval θ μ ↦ cardIdx x.val)) :
     lam ≤ Order.succ μ := by
   classical
   induction μ using WellFoundedLT.induction generalizing lam with
   | ind μ ih =>
-    let a : RegInterval θ μ → Cardinal.{u} := fun x ↦ cardIdx x.1
-    have ha_reg : ∀ x, (a x).IsRegular := fun x ↦ x.2.1.2.1
+    let a : RegInterval θ μ → Cardinal.{u} := fun x ↦ cardIdx x.val
+    have ha_reg : ∀ x, (a x).IsRegular := fun x ↦ x.property.1.2.1
     have ha_pos : ∀ x, 0 < a x := fun x ↦ (ha_reg x).pos
-    have ha_gt : ∀ x, θ < a x := fun x ↦ x.2.2
+    have ha_gt : ∀ x, θ < a x := fun x ↦ x.property.2
     have ha_le : ∀ x, a x ≤ μ := fun x ↦ cardIdx_regInterval_le x
     by_cases hμθ : μ ≤ θ
     · obtain ⟨U, _⟩ := mem_pcfSet_iff.mp hlam
@@ -385,26 +386,26 @@ theorem le_succ_of_mem_pcfSet_regInterval_of_ssh
         · obtain ⟨e_νμ, he_inj, _⟩ := regInterval_embed hθ hν_lt.le
           have hν_card : #(RegInterval θ ν) ≤ θ := (Cardinal.mk_le_of_injective he_inj).trans hcard
           choose f_emb hf_emb using fun x : X ↦
-            exists_regInterval_of_isRegular hθ (ha_reg x.1) (ha_gt x.1) (hX_le x.1 x.2)
+            exists_regInterval_of_isRegular hθ (ha_reg x.val) (ha_gt x.val) (hX_le x.val x.property)
           have hf_inj : Function.Injective f_emb := fun x y hxy ↦
             Subtype.ext (cardIdx_regInterval_injective ((hf_emb x).symm.trans
-              ((congrArg (fun z : RegInterval θ ν ↦ cardIdx z.1) hxy).trans (hf_emb y))))
-          have hε_sub : ε ∈ pcfSet (fun x : X ↦ a x.1) := by
+              ((congrArg (fun z : RegInterval θ ν ↦ cardIdx z.val) hxy).trans (hf_emb y))))
+          have hε_sub : ε ∈ pcfSet (fun x : X ↦ a x.val) := by
             rw [← pcfSetOn_univ, pcfSetOn_subtype_eq ha_pos X Set.univ, Subtype.coe_image_univ]
             exact mem_pcfSetOn_iff.mpr ⟨U, hXU, hU⟩
-          have hε_ν : ε ∈ pcfSet (fun z : RegInterval θ ν ↦ cardIdx z.1) := by
-            have heq : (fun x : X ↦ a x.1) = (fun z : RegInterval θ ν ↦ cardIdx z.1) ∘ f_emb :=
+          have hε_ν : ε ∈ pcfSet (fun z : RegInterval θ ν ↦ cardIdx z.val) := by
+            have heq : (fun x : X ↦ a x.val) = (fun z : RegInterval θ ν ↦ cardIdx z.val) ∘ f_emb :=
               funext fun x ↦ (hf_emb x).symm
             rw [heq] at hε_sub
-            exact pcfSet_map_injective (fun z ↦ z.2.1.2.1.pos) hf_inj hε_sub
+            exact pcfSet_map_injective (fun z ↦ z.property.1.2.1.pos) hf_inj hε_sub
           exact (ih ν hν_lt hν_card hε_ν).trans (Order.succ_le_succ hν_lt.le)
         · subst hν_eq
           obtain ⟨J, hJ_iff, htcf⟩ := isTrueCofinality_restrict_of_mem hU hXU ha_pos
           have hX_le_cof : #X ≤ ν.ord.cof := (Cardinal.mk_le_mk_of_subset hXS).trans hS_card
-          have hlim : ∀ ρ < ν, {x : X | a x.1 ≤ ρ} ∈ J := fun ρ hρ ↦ by
+          have hlim : ∀ ρ < ν, {x : X | a x.val ≤ ρ} ∈ J := fun ρ hρ ↦ by
             rw [hJ_iff]
             by_contra hnot
-            have hmem : Subtype.val '' {x : X | a x.1 ≤ ρ} ∈ U :=
+            have hmem : Subtype.val '' {x : X | a x.val ≤ ρ} ∈ U :=
               Ultrafilter.compl_notMem_iff.mp hnot
             refine hν_min ρ ⟨_, hmem, ?_, ?_⟩ hρ
             · rintro _ ⟨⟨x, hxX⟩, _, rfl⟩; exact hXS hxX
@@ -412,7 +413,7 @@ theorem le_succ_of_mem_pcfSet_regInterval_of_ssh
           have hε_le : ε ≤ Cardinal.pseudoPower ν :=
             le_pseudoPower_of_witness hμ_sing hX_le_cof
               (hX_le_cof.trans_lt hμ_sing.cof_ord_lt)
-              (fun x ↦ ⟨ha_reg x.1, hS_lt x.1 (hXS x.2)⟩) hlim htcf
+              (fun x ↦ ⟨ha_reg x.val, hS_lt x.val (hXS x.property)⟩) hlim htcf
           rwa [hssh.pseudoPower_eq hμ_sing] at hε_le
       by_cases hμ_sing : μ.IsSingular
       · -- Singular `μ > θ`: smooth generators on `RegInterval θ (Order.succ μ)`.
@@ -427,7 +428,7 @@ theorem le_succ_of_mem_pcfSet_regInterval_of_ssh
         have hR_lt : ∀ x : RegInterval θ μ, a x < μ := fun x ↦
           (ha_le x).lt_of_ne fun heq ↦ hμ_sing.not_isRegular (heq ▸ ha_reg x)
         let Rplus := RegInterval θ (Order.succ μ)
-        let aPlus : Rplus → Cardinal.{u} := fun x ↦ cardIdx x.1
+        let aPlus : Rplus → Cardinal.{u} := fun x ↦ cardIdx x.val
         have hRplus_card : #Rplus ≤ θ := by
           let S_lt : Set Rplus := {x : Rplus | aPlus x ≤ μ}
           let S_eq : Set Rplus := {x : Rplus | aPlus x = Order.succ μ}
@@ -439,21 +440,23 @@ theorem le_succ_of_mem_pcfSet_regInterval_of_ssh
             · exact Or.inr h1
             · exact Or.inl (Order.le_of_lt_succ h1)
           choose g_lt hg_lt using fun x : S_lt ↦
-            exists_regInterval_of_isRegular hθ x.1.2.1.2.1 x.1.2.2 x.2
+            exists_regInterval_of_isRegular hθ x.val.property.1.2.1 x.val.property.2 x.property
           have hg_inj : Function.Injective g_lt := fun x y hxy ↦
             Subtype.ext (cardIdx_regInterval_injective ((hg_lt x).symm.trans
-              ((congrArg (fun z : RegInterval θ μ ↦ cardIdx z.1) hxy).trans (hg_lt y))))
+              ((congrArg (fun z : RegInterval θ μ ↦ cardIdx z.val) hxy).trans (hg_lt y))))
           have hS_lt_le : #S_lt ≤ θ := (Cardinal.mk_le_of_injective hg_inj).trans hcard
           have hS_eq_le : #S_eq ≤ 1 := by
             rw [Cardinal.le_one_iff_subsingleton]
-            exact ⟨fun x y ↦ Subtype.ext (cardIdx_regInterval_injective (x.2.trans y.2.symm))⟩
+            exact ⟨fun x y ↦ Subtype.ext (cardIdx_regInterval_injective
+                (x.property.trans y.property.symm))⟩
           calc #Rplus = #(Set.univ : Set Rplus) := (Cardinal.mk_univ (α := Rplus)).symm
             _ = #↑(S_lt ∪ S_eq) := by rw [hunion]
             _ ≤ #S_lt + #S_eq := Cardinal.mk_union_le S_lt S_eq
             _ ≤ θ + 1 := add_le_add hS_lt_le hS_eq_le
             _ = θ := Cardinal.add_eq_left hθ (Cardinal.one_le_aleph0.trans hθ)
         have haPlus_prog : IsProgressiveRegularFamily aPlus :=
-          isProgressiveRegularFamily_iff.mpr fun x ↦ ⟨x.2.1.2.1, hRplus_card.trans_lt x.2.2⟩
+          isProgressiveRegularFamily_iff.mpr fun x ↦ ⟨x.property.1.2.1, hRplus_card.trans_lt
+              x.property.2⟩
         obtain ⟨B, hB_gen, hB_smooth⟩ :=
           exists_smooth_isPcfGenerator_of_isProgressiveRegularFamily haPlus_prog
             cardIdx_regInterval_injective
@@ -462,13 +465,13 @@ theorem le_succ_of_mem_pcfSet_regInterval_of_ssh
         have hSmk : #S_cof = #η.ord.ToType := by
           rw [hScard, Ordinal.cof_toType, mk_ord_toType]
         obtain ⟨e_cof⟩ := Cardinal.eq.mp hSmk.symm
-        let μSeq : η.ord.ToType → Cardinal.{u} := fun ξ ↦ cardIdx (e_cof ξ).1
-        have hμSeq_lt : ∀ ξ, μSeq ξ < μ := fun ξ ↦ cardIdx_lt (e_cof ξ).1
+        let μSeq : η.ord.ToType → Cardinal.{u} := fun ξ ↦ cardIdx (e_cof ξ).val
+        have hμSeq_lt : ∀ ξ, μSeq ξ < μ := fun ξ ↦ cardIdx_lt (e_cof ξ).val
         have hμSeq_cof : ∀ κ < μ, ∃ ξ, κ ≤ μSeq ξ := fun κ hκ ↦ by
           obtain ⟨x, _, hx_card⟩ := exists_idx_of_card_lt hκ
           obtain ⟨y, hyS, hxy⟩ := hScof x
           refine ⟨e_cof.symm ⟨y, hyS⟩, ?_⟩
-          have h1 : (e_cof (e_cof.symm ⟨y, hyS⟩)).1 = y :=
+          have h1 : (e_cof (e_cof.symm ⟨y, hyS⟩)).val = y :=
             congrArg Subtype.val (e_cof.apply_symm_apply _)
           dsimp only [μSeq]; rw [h1, ← hx_card]
           exact cardIdx_mono hxy
@@ -499,32 +502,32 @@ theorem le_succ_of_mem_pcfSet_regInterval_of_ssh
             intro ρ hρ
             have hρ_reg : ρ.IsRegular :=
               isRegular_of_mem_pcfSet (pcfSetOn_univ aPlus ▸ pcfSetOn_mono (Set.subset_univ _) hρ)
-            have hρ_gt : θ < ρ := lt_of_forall_lt_of_mem_pcfSetOn (fun x ↦ x.2.1.2.1)
-              (fun x _ ↦ x.2.2) hρ
+            have hρ_gt : θ < ρ := lt_of_forall_lt_of_mem_pcfSetOn (fun x ↦ x.property.1.2.1)
+              (fun x _ ↦ x.property.2) hρ
             obtain ⟨e_ξ, he_inj, _⟩ := regInterval_embed hθ (hμSeq_lt ξ).le
             have hξ_card : #(RegInterval θ (μSeq ξ)) ≤ θ :=
               (Cardinal.mk_le_of_injective he_inj).trans hcard
             choose g_ξ hg_ξ using fun x : A ξ ↦
-              exists_regInterval_of_isRegular hθ x.1.2.1.2.1 x.1.2.2
-                (show cardIdx x.1.1 ≤ μSeq ξ from x.2)
+              exists_regInterval_of_isRegular hθ x.val.property.1.2.1 x.val.property.2
+                (show cardIdx x.val.val ≤ μSeq ξ from x.property)
             have hg_inj : Function.Injective g_ξ := fun x y hxy ↦
               Subtype.ext (cardIdx_regInterval_injective ((hg_ξ x).symm.trans
-                ((congrArg (fun z : RegInterval θ (μSeq ξ) ↦ cardIdx z.1) hxy).trans (hg_ξ y))))
-            have hρ_sub : ρ ∈ pcfSet (fun x : A ξ ↦ aPlus x.1) := by
+                ((congrArg (fun z : RegInterval θ (μSeq ξ) ↦ cardIdx z.val) hxy).trans (hg_ξ y))))
+            have hρ_sub : ρ ∈ pcfSet (fun x : A ξ ↦ aPlus x.val) := by
               rw [← pcfSetOn_univ, pcfSetOn_subtype_eq haPlus_prog.pos (A ξ) Set.univ,
                 Subtype.coe_image_univ]
               exact hρ
-            have hρ_in_ξ : ρ ∈ pcfSet (fun z : RegInterval θ (μSeq ξ) ↦ cardIdx z.1) := by
-              have heq : (fun x : A ξ ↦ aPlus x.1) =
-                  (fun z : RegInterval θ (μSeq ξ) ↦ cardIdx z.1) ∘ g_ξ :=
+            have hρ_in_ξ : ρ ∈ pcfSet (fun z : RegInterval θ (μSeq ξ) ↦ cardIdx z.val) := by
+              have heq : (fun x : A ξ ↦ aPlus x.val) =
+                  (fun z : RegInterval θ (μSeq ξ) ↦ cardIdx z.val) ∘ g_ξ :=
                 funext fun x ↦ (hg_ξ x).symm
               rw [heq] at hρ_sub
-              exact pcfSet_map_injective (fun z ↦ z.2.1.2.1.pos) hg_inj hρ_sub
+              exact pcfSet_map_injective (fun z ↦ z.property.1.2.1.pos) hg_inj hρ_sub
             have hρ_lt_μ : ρ < μ :=
               (ih (μSeq ξ) (hμSeq_lt ξ) hξ_card hρ_in_ξ).trans_lt (hμ_lim.succ_lt (hμSeq_lt ξ))
             obtain ⟨y, hy⟩ := exists_regInterval_of_isRegular hθ hρ_reg hρ_gt
               (hρ_lt_μ.le.trans (Order.le_succ μ))
-            exact ⟨y, show cardIdx y.1 < μ from hy.symm ▸ hρ_lt_μ, hy⟩
+            exact ⟨y, show cardIdx y.val < μ from hy.symm ▸ hρ_lt_μ, hy⟩
           obtain ⟨F_card, hF_sub, hA_cov⟩ :=
             exists_finset_generator_cover_of_isProgressiveRegularFamily haPlus_prog B_all hB_all_gen
               (A ξ)
@@ -568,32 +571,33 @@ theorem le_succ_of_mem_pcfSet_regInterval_of_ssh
             Cardinal.mk_iUnion_le_sum_mk
           refine h1.trans ((Cardinal.sum_le_mk_mul_iSup _).trans ?_)
           have hsup : (⨆ ξ : η.ord.ToType, #(F ξ : Set Rplus)) ≤ ℵ₀ :=
-            ciSup_le' fun ξ ↦ (Cardinal.lt_aleph0_of_finite (F ξ)).le
+            ciSup_le' fun ξ ↦ (mk_lt_aleph0 (F ξ)).le
           calc #η.ord.ToType * ⨆ ξ : η.ord.ToType, #(F ξ : Set Rplus)
               ≤ η * ℵ₀ := mul_le_mul' (mk_ord_toType η).le hsup
             _ = η := Cardinal.mul_eq_left hη_inf hη_inf (Cardinal.aleph0_pos.ne')
         have hC_pcf : ∀ ε ∈ pcfSetOn aPlus C, ∃ z : Rplus, aPlus z = ε := fun ε hε ↦ by
           have hε_reg : ε.IsRegular :=
             isRegular_of_mem_pcfSet (pcfSetOn_univ aPlus ▸ pcfSetOn_mono (Set.subset_univ _) hε)
-          have hε_gt : θ < ε := lt_of_forall_lt_of_mem_pcfSetOn (fun x ↦ x.2.1.2.1)
-            (fun x _ ↦ x.2.2) hε
+          have hε_gt : θ < ε := lt_of_forall_lt_of_mem_pcfSetOn (fun x ↦ x.property.1.2.1)
+            (fun x _ ↦ x.property.2) hε
           choose g_C hg_C using fun y : C ↦
-            exists_regInterval_of_isRegular hθ y.1.2.1.2.1 y.1.2.2 (hC_sub y.2).le
+            exists_regInterval_of_isRegular hθ y.val.property.1.2.1 y.val.property.2
+                (hC_sub y.property).le
           have hg_inj : Function.Injective g_C := fun x y hxy ↦
             Subtype.ext (cardIdx_regInterval_injective ((hg_C x).symm.trans
-              ((congrArg (fun z : RegInterval θ μ ↦ cardIdx z.1) hxy).trans (hg_C y))))
+              ((congrArg (fun z : RegInterval θ μ ↦ cardIdx z.val) hxy).trans (hg_C y))))
           let C' : Set (RegInterval θ μ) := Set.range g_C
           have hC'_card : #C' ≤ η := Cardinal.mk_range_le.trans hC_card
           have hε_sub : ε ∈ pcfSetOn a C' := by
-            have h1 : ε ∈ pcfSet (fun y : C ↦ aPlus y.1) := by
+            have h1 : ε ∈ pcfSet (fun y : C ↦ aPlus y.val) := by
               rw [← pcfSetOn_univ, pcfSetOn_subtype_eq haPlus_prog.pos C Set.univ,
                 Subtype.coe_image_univ]
               exact hε
-            have heq : (fun y : C ↦ aPlus y.1) = (fun z : C' ↦ a z.1) ∘
+            have heq : (fun y : C ↦ aPlus y.val) = (fun z : C' ↦ a z.val) ∘
                 (fun y : C ↦ (⟨g_C y, Set.mem_range_self y⟩ : C')) :=
               funext fun y ↦ (hg_C y).symm
             rw [heq] at h1
-            have h2 := pcfSet_map_injective (fun z : C' ↦ ha_pos z.1)
+            have h2 := pcfSet_map_injective (fun z : C' ↦ ha_pos z.val)
               (fun _ _ h ↦ hg_inj (congrArg Subtype.val h)) h1
             rwa [← pcfSetOn_univ, pcfSetOn_subtype_eq ha_pos C' Set.univ,
               Subtype.coe_image_univ] at h2
@@ -648,12 +652,12 @@ theorem le_succ_of_mem_pcfSet_regInterval_of_ssh
         obtain ⟨e_sub, he_inj, he_card⟩ := regInterval_embed hθ (Order.le_succ μ)
         have hlam_Rsub : lam ∈ pcfSetOn aPlus R_sub := by
           let e' : RegInterval θ μ → R_sub := fun x ↦
-            ⟨e_sub x, show cardIdx (e_sub x).1 < μ from (he_card x).symm ▸ hR_lt x⟩
-          have h1 : lam ∈ pcfSet ((fun z : R_sub ↦ aPlus z.1) ∘ e') := by
-            have heq : (fun z : R_sub ↦ aPlus z.1) ∘ e' = a := funext he_card
+            ⟨e_sub x, show cardIdx (e_sub x).val < μ from (he_card x).symm ▸ hR_lt x⟩
+          have h1 : lam ∈ pcfSet ((fun z : R_sub ↦ aPlus z.val) ∘ e') := by
+            have heq : (fun z : R_sub ↦ aPlus z.val) ∘ e' = a := funext he_card
             rwa [heq]
-          have h2 : lam ∈ pcfSet (fun z : R_sub ↦ aPlus z.1) :=
-            pcfSet_map_injective (fun z : R_sub ↦ z.1.2.1.2.1.pos)
+          have h2 : lam ∈ pcfSet (fun z : R_sub ↦ aPlus z.val) :=
+            pcfSet_map_injective (fun z : R_sub ↦ z.val.property.1.2.1.pos)
               (fun _ _ h ↦ he_inj (congrArg Subtype.val h)) h1
           rwa [← pcfSetOn_univ, pcfSetOn_subtype_eq haPlus_prog.pos R_sub Set.univ,
             Subtype.coe_image_univ] at h2
@@ -672,28 +676,28 @@ theorem le_succ_of_mem_pcfSet_regInterval_of_ssh
         · have hlam_eq : lam = μ := hU.unique (hasUltrafilterTrueCofinality_eq_const ha_pos
             hμ_reg (hcard.trans_lt hθ_lt_μ) hEq)
           exact hlam_eq.trans_le (Order.le_succ μ)
-        · let ν : Cardinal.{u} := ⨆ x : S_lt, a x.1
+        · let ν : Cardinal.{u} := ⨆ x : S_lt, a x.val
           have hν_lt : ν < μ := by
-            refine Cardinal.iSup_lt_of_lt_cof_ord ?_ fun x ↦ x.2
+            refine Cardinal.iSup_lt_of_lt_cof_ord ?_ fun x ↦ x.property
             rw [hμ_reg.cof_ord]
             exact ((Cardinal.mk_set_le S_lt).trans hcard).trans_lt hθ_lt_μ
           obtain ⟨e_νμ, he_inj, _⟩ := regInterval_embed hθ hν_lt.le
           have hν_card : #(RegInterval θ ν) ≤ θ := (Cardinal.mk_le_of_injective he_inj).trans hcard
           choose f_emb hf_emb using fun x : S_lt ↦
-            exists_regInterval_of_isRegular hθ (ha_reg x.1) (ha_gt x.1)
-              (le_ciSup (f := fun z : S_lt ↦ a z.1) Cardinal.bddAbove_of_small x)
+            exists_regInterval_of_isRegular hθ (ha_reg x.val) (ha_gt x.val)
+              (le_ciSup (f := fun z : S_lt ↦ a z.val) Cardinal.bddAbove_of_small x)
           have hf_inj : Function.Injective f_emb := fun x y hxy ↦
             Subtype.ext (cardIdx_regInterval_injective ((hf_emb x).symm.trans
-              ((congrArg (fun z : RegInterval θ ν ↦ cardIdx z.1) hxy).trans (hf_emb y))))
-          have hlam_sub : lam ∈ pcfSet (fun x : S_lt ↦ a x.1) := by
+              ((congrArg (fun z : RegInterval θ ν ↦ cardIdx z.val) hxy).trans (hf_emb y))))
+          have hlam_sub : lam ∈ pcfSet (fun x : S_lt ↦ a x.val) := by
             rw [← pcfSetOn_univ, pcfSetOn_subtype_eq ha_pos S_lt Set.univ, Subtype.coe_image_univ]
             exact mem_pcfSetOn_iff.mpr ⟨U, hLt, hU⟩
-          have hlam_ν : lam ∈ pcfSet (fun z : RegInterval θ ν ↦ cardIdx z.1) := by
-            have heq : (fun x : S_lt ↦ a x.1) =
-                (fun z : RegInterval θ ν ↦ cardIdx z.1) ∘ f_emb :=
+          have hlam_ν : lam ∈ pcfSet (fun z : RegInterval θ ν ↦ cardIdx z.val) := by
+            have heq : (fun x : S_lt ↦ a x.val) =
+                (fun z : RegInterval θ ν ↦ cardIdx z.val) ∘ f_emb :=
               funext fun x ↦ (hf_emb x).symm
             rw [heq] at hlam_sub
-            exact pcfSet_map_injective (fun z ↦ z.2.1.2.1.pos) hf_inj hlam_sub
+            exact pcfSet_map_injective (fun z ↦ z.property.1.2.1.pos) hf_inj hlam_sub
           exact (ih ν hν_lt hν_card hlam_ν).trans (Order.succ_le_succ hν_lt.le)
 
 /-- Under `Cardinal.ShelahStrongHypothesis`, for every infinite `θ` and every `μ` with
@@ -702,17 +706,17 @@ theorem le_succ_of_mem_pcfSet_regInterval_of_ssh
 theorem cof_pi_regInterval_le_succ_of_ssh
     (hssh : Cardinal.ShelahStrongHypothesis.{u})
     {θ μ : Cardinal.{u}} (hθ : ℵ₀ ≤ θ) (hcard : #(RegInterval θ μ) ≤ θ) :
-    Order.cof (∀ x : RegInterval θ μ, (cardIdx x.1).ord.ToType) ≤ Order.succ μ := by
+    Order.cof (∀ x : RegInterval θ μ, (cardIdx x.val).ord.ToType) ≤ Order.succ μ := by
   by_cases hne : Nonempty (RegInterval θ μ)
-  · have hprog : IsProgressiveRegularFamily (fun x : RegInterval θ μ ↦ cardIdx x.1) :=
-      isProgressiveRegularFamily_iff.mpr fun x ↦ ⟨x.2.1.2.1, hcard.trans_lt x.2.2⟩
+  · have hprog : IsProgressiveRegularFamily (fun x : RegInterval θ μ ↦ cardIdx x.val) :=
+      isProgressiveRegularFamily_iff.mpr fun x ↦ ⟨x.property.1.2.1, hcard.trans_lt x.property.2⟩
     obtain ⟨m, hm⟩ := exists_isGreatest_pcfSet_of_isProgressiveRegularFamily hprog
     rw [cof_pi_eq_max_pcfSet_of_isProgressiveRegularFamily hprog hm]
     exact le_succ_of_mem_pcfSet_regInterval_of_ssh hssh hθ hcard hm.1
   · have : IsEmpty (RegInterval θ μ) := not_nonempty_iff.mp hne
-    have : Unique (∀ x : RegInterval θ μ, (cardIdx x.1).ord.ToType) :=
+    have : Unique (∀ x : RegInterval θ μ, (cardIdx x.val).ord.ToType) :=
       ⟨⟨fun x ↦ False.elim (IsEmpty.false x)⟩, fun _ ↦ funext fun x ↦ False.elim (IsEmpty.false x)⟩
-    have hcof : Order.cof (∀ x : RegInterval θ μ, (cardIdx x.1).ord.ToType) ≤ 1 := by
+    have hcof : Order.cof (∀ x : RegInterval θ μ, (cardIdx x.val).ord.ToType) ≤ 1 := by
       refine (Order.cof_le (s := Set.univ) fun f ↦ ⟨f, Set.mem_univ f, le_rfl⟩).trans ?_
       rw [Cardinal.mk_univ, Cardinal.mk_eq_one]
     exact hcof.trans (Cardinal.one_le_iff_ne_zero.mpr (Order.lt_succ_of_le zero_le).ne')
@@ -734,37 +738,37 @@ private lemma regInterval_card_le_of_aleph_eq {α : Ordinal.{u}} {θ : Cardinal.
     (hθ : ℵ₀ ≤ θ) (hα : α.card ≤ θ) :
     #(RegInterval θ (Cardinal.aleph α)) ≤ θ := by
   let enc : RegInterval θ (Cardinal.aleph α) → Option α.ToType := fun x ↦
-    let β := Classical.choose (exists_aleph_eq_of_aleph0_le x.2.1.2.1.aleph0_le)
+    let β := Classical.choose (exists_aleph_eq_of_aleph0_le x.property.1.2.1.aleph0_le)
     if h : β < α then some (Ordinal.ToType.mk ⟨β, h⟩) else none
   have henc_inj : Function.Injective enc := by
     intro x y hxy
     have hx_eq : Cardinal.aleph (Classical.choose
-        (exists_aleph_eq_of_aleph0_le x.2.1.2.1.aleph0_le)) = cardIdx x.1 :=
-      Classical.choose_spec (exists_aleph_eq_of_aleph0_le x.2.1.2.1.aleph0_le)
+        (exists_aleph_eq_of_aleph0_le x.property.1.2.1.aleph0_le)) = cardIdx x.val :=
+      Classical.choose_spec (exists_aleph_eq_of_aleph0_le x.property.1.2.1.aleph0_le)
     have hy_eq : Cardinal.aleph (Classical.choose
-        (exists_aleph_eq_of_aleph0_le y.2.1.2.1.aleph0_le)) = cardIdx y.1 :=
-      Classical.choose_spec (exists_aleph_eq_of_aleph0_le y.2.1.2.1.aleph0_le)
-    have hx_le : Classical.choose (exists_aleph_eq_of_aleph0_le x.2.1.2.1.aleph0_le) ≤ α :=
+        (exists_aleph_eq_of_aleph0_le y.property.1.2.1.aleph0_le)) = cardIdx y.val :=
+      Classical.choose_spec (exists_aleph_eq_of_aleph0_le y.property.1.2.1.aleph0_le)
+    have hx_le : Classical.choose (exists_aleph_eq_of_aleph0_le x.property.1.2.1.aleph0_le) ≤ α :=
       Cardinal.aleph_le_aleph.mp (hx_eq.trans_le (cardIdx_regInterval_le x))
-    have hy_le : Classical.choose (exists_aleph_eq_of_aleph0_le y.2.1.2.1.aleph0_le) ≤ α :=
+    have hy_le : Classical.choose (exists_aleph_eq_of_aleph0_le y.property.1.2.1.aleph0_le) ≤ α :=
       Cardinal.aleph_le_aleph.mp (hy_eq.trans_le (cardIdx_regInterval_le y))
     dsimp only [enc] at hxy
-    by_cases hxlt : Classical.choose (exists_aleph_eq_of_aleph0_le x.2.1.2.1.aleph0_le) < α
-    · by_cases hylt : Classical.choose (exists_aleph_eq_of_aleph0_le y.2.1.2.1.aleph0_le) < α
+    by_cases hxlt : Classical.choose (exists_aleph_eq_of_aleph0_le x.property.1.2.1.aleph0_le) < α
+    · by_cases hylt : Classical.choose (exists_aleph_eq_of_aleph0_le y.property.1.2.1.aleph0_le) < α
       · simp only [hxlt, hylt, ↓reduceDIte, Option.some.injEq] at hxy
-        have hβ : Classical.choose (exists_aleph_eq_of_aleph0_le x.2.1.2.1.aleph0_le) =
-            Classical.choose (exists_aleph_eq_of_aleph0_le y.2.1.2.1.aleph0_le) :=
-          congrArg (fun z : Set.Iio α ↦ z.1) (Ordinal.ToType.mk.injective hxy)
+        have hβ : Classical.choose (exists_aleph_eq_of_aleph0_le x.property.1.2.1.aleph0_le) =
+            Classical.choose (exists_aleph_eq_of_aleph0_le y.property.1.2.1.aleph0_le) :=
+          congrArg (fun z : Set.Iio α ↦ z.val) (Ordinal.ToType.mk.injective hxy)
         exact cardIdx_regInterval_injective
           (hx_eq.symm.trans ((congrArg Cardinal.aleph hβ).trans hy_eq))
       · simp only [hxlt, hylt, ↓reduceDIte] at hxy
         exact False.elim (Option.some_ne_none _ hxy)
-    · by_cases hylt : Classical.choose (exists_aleph_eq_of_aleph0_le y.2.1.2.1.aleph0_le) < α
+    · by_cases hylt : Classical.choose (exists_aleph_eq_of_aleph0_le y.property.1.2.1.aleph0_le) < α
       · simp only [hxlt, hylt, ↓reduceDIte] at hxy
         exact False.elim (Option.some_ne_none _ hxy.symm)
-      · have hxα : Classical.choose (exists_aleph_eq_of_aleph0_le x.2.1.2.1.aleph0_le) = α :=
+      · have hxα : Classical.choose (exists_aleph_eq_of_aleph0_le x.property.1.2.1.aleph0_le) = α :=
           le_antisymm hx_le (le_of_not_gt hxlt)
-        have hyα : Classical.choose (exists_aleph_eq_of_aleph0_le y.2.1.2.1.aleph0_le) = α :=
+        have hyα : Classical.choose (exists_aleph_eq_of_aleph0_le y.property.1.2.1.aleph0_le) = α :=
           le_antisymm hy_le (le_of_not_gt hylt)
         exact cardIdx_regInterval_injective
           (hx_eq.symm.trans ((congrArg Cardinal.aleph (hxα.trans hyα.symm)).trans hy_eq))
@@ -795,10 +799,10 @@ theorem cof_countableSubsetPoset_le_succ_of_ssh_of_lt_aleph_step
   have hθ_lt_τ : θ < τ := max_lt hτ_gt hα_card_lt
   have hR_card : #(RegInterval θ τ) ≤ θ :=
     hα ▸ regInterval_card_le_of_aleph_eq hθ_inf (le_max_right _ _)
-  have hcof_pi : Order.cof (∀ x : RegInterval θ τ, (cardIdx x.1).ord.ToType) ≤ Order.succ τ :=
+  have hcof_pi : Order.cof (∀ x : RegInterval θ τ, (cardIdx x.val).ord.ToType) ≤ Order.succ τ :=
     cof_pi_regInterval_le_succ_of_ssh hssh hθ_inf hR_card
   obtain ⟨𝒢, h𝒢_cof, h𝒢_card⟩ := Order.exists_cof_eq
-    (∀ x : RegInterval θ τ, (cardIdx x.1).ord.ToType)
+    (∀ x : RegInterval θ τ, (cardIdx x.val).ord.ToType)
   have h𝒢_le : #𝒢 ≤ Order.succ τ := h𝒢_card.trans_le hcof_pi
   have hτ_lim : Order.IsSuccLimit τ := by
     have hsing : τ.IsSingular := ⟨hτ_gt.le, (hτ_cof.trans_lt hτ_gt).ne⟩
@@ -807,31 +811,32 @@ theorem cof_countableSubsetPoset_le_succ_of_ssh_of_lt_aleph_step
   obtain ⟨b, _, hb_card⟩ := exists_idx_of_card_lt hθ_succ_lt
   have hτ_ne : Nonempty τ.ord.ToType := nonempty_toType (Cardinal.aleph0_pos.trans hτ_gt)
   obtain ⟨z₀⟩ := hτ_ne
-  let liftF : (∀ x : RegInterval θ τ, (cardIdx x.1).ord.ToType) →
+  let liftF : (∀ x : RegInterval θ τ, (cardIdx x.val).ord.ToType) →
       (τ.ord.ToType → τ.ord.ToType) := fun g x ↦
     if hx : IsRegIdx x ∧ θ < cardIdx x then
       let y : RegInterval θ τ :=
         Classical.choose (exists_regInterval_of_isRegular hθ_inf hx.1.2.1 hx.2 (cardIdx_lt x).le)
-      have hy_eq : cardIdx y.1 = cardIdx x :=
+      have hy_eq : cardIdx y.val = cardIdx x :=
         Classical.choose_spec
           (exists_regInterval_of_isRegular hθ_inf hx.1.2.1 hx.2 (cardIdx_lt x).le)
-      have hord_lt : (Ordinal.ToType.toOrd (g y)).1 <
+      have hord_lt : (Ordinal.ToType.toOrd (g y)).val <
           Ordinal.typein (· < · : τ.ord.ToType → τ.ord.ToType → Prop) x := by
         rw [← hx.1.1, ← hy_eq]
-        exact (Ordinal.ToType.toOrd (g y)).2
+        exact (Ordinal.ToType.toOrd (g y)).property
       Classical.choose (Ordinal.typein_surj (· < · : τ.ord.ToType → τ.ord.ToType → Prop)
         (hord_lt.trans (Ordinal.typein_lt_type _ x)))
     else if hlt : ∃ u < x, True then Classical.choose hlt else z₀
   have hlift_typein : ∀ g x (hx : IsRegIdx x ∧ θ < cardIdx x),
       Ordinal.typein (· < · : τ.ord.ToType → τ.ord.ToType → Prop) (liftF g x) =
         (Ordinal.ToType.toOrd (g (Classical.choose
-          (exists_regInterval_of_isRegular hθ_inf hx.1.2.1 hx.2 (cardIdx_lt x).le)))).1 := by
+          (exists_regInterval_of_isRegular hθ_inf hx.1.2.1 hx.2 (cardIdx_lt x).le)))).val := by
     intro g x hx
     dsimp only [liftF]
     rw [dite_eq_left_of_eq_true (eq_true hx)]
     exact Classical.choose_spec (Ordinal.typein_surj (· < · : τ.ord.ToType → τ.ord.ToType → Prop)
       (((Ordinal.ToType.toOrd (g (Classical.choose
-          (exists_regInterval_of_isRegular hθ_inf hx.1.2.1 hx.2 (cardIdx_lt x).le)))).2.trans_eq
+          (exists_regInterval_of_isRegular hθ_inf hx.1.2.1 hx.2
+              (cardIdx_lt x).le)))).property.trans_eq
         (by rw [Classical.choose_spec
           (exists_regInterval_of_isRegular hθ_inf hx.1.2.1 hx.2 (cardIdx_lt x).le), hx.1.1])).trans
         (Ordinal.typein_lt_type _ x)))
@@ -841,10 +846,10 @@ theorem cof_countableSubsetPoset_le_succ_of_ssh_of_lt_aleph_step
       rw [← Ordinal.typein_lt_typein (· < · : τ.ord.ToType → τ.ord.ToType → Prop)]
       rw [hlift_typein g x hcond]
       have hy_eq : cardIdx (Classical.choose
-          (exists_regInterval_of_isRegular hθ_inf hx.2.1 hθx (cardIdx_lt x).le)).1 = cardIdx x :=
+          (exists_regInterval_of_isRegular hθ_inf hx.2.1 hθx (cardIdx_lt x).le)).val = cardIdx x :=
         Classical.choose_spec
           (exists_regInterval_of_isRegular hθ_inf hx.2.1 hθx (cardIdx_lt x).le)
-      exact (Ordinal.ToType.toOrd _).2.trans_eq (by rw [hy_eq, hx.1])
+      exact (Ordinal.ToType.toOrd _).property.trans_eq (by rw [hy_eq, hx.1])
     · have hcond : ¬ (IsRegIdx x ∧ θ < cardIdx x) := fun h ↦ hθx h.2
       dsimp only [liftF]
       rw [dite_eq_right_of_eq_false (eq_false hcond)]
@@ -858,21 +863,22 @@ theorem cof_countableSubsetPoset_le_succ_of_ssh_of_lt_aleph_step
     refine ⟨liftF '' 𝒢, Cardinal.mk_image_le.trans h𝒢_le, ?_, ?_⟩
     · rintro _ ⟨g, _, rfl⟩ x hx; exact hlift_reg g x hx
     · intro S h _ _ hreg
-      let h' : ∀ y : RegInterval θ τ, (cardIdx y.1).ord.ToType := fun y ↦
-        if hy : cardIdx y.1 < τ then
+      let h' : ∀ y : RegInterval θ τ, (cardIdx y.val).ord.ToType := fun y ↦
+        if hy : cardIdx y.val < τ then
           let x := Classical.choose (exists_idx_of_card_lt hy)
           if hxS : x ∈ S ∧ IsRegIdx x then
             let hx_spec := Classical.choose_spec (exists_idx_of_card_lt hy)
             have hlt : Ordinal.typein (· < · : τ.ord.ToType → τ.ord.ToType → Prop) (h x) <
-                (cardIdx y.1).ord := by
+                (cardIdx y.val).ord := by
               rw [← hx_spec.2, hxS.2.1]
               exact (Ordinal.typein_lt_typein _).mpr (hreg x hxS.1 hxS.2)
             Ordinal.ToType.mk ⟨Ordinal.typein (· < · : τ.ord.ToType → τ.ord.ToType → Prop) (h x),
               hlt⟩
-          else @Classical.arbitrary _ (nonempty_toType y.2.1.2.1.pos)
-        else @Classical.arbitrary _ (nonempty_toType y.2.1.2.1.pos)
-      have hsucc' : ∀ y : RegInterval θ τ, ∃ u : (cardIdx y.1).ord.ToType, h' y < u := fun y ↦ by
-        have : NoMaxOrder (cardIdx y.1).ord.ToType := Cardinal.noMaxOrder y.2.1.2.1.aleph0_le
+          else @Classical.arbitrary _ (nonempty_toType y.property.1.2.1.pos)
+        else @Classical.arbitrary _ (nonempty_toType y.property.1.2.1.pos)
+      have hsucc' : ∀ y : RegInterval θ τ, ∃ u : (cardIdx y.val).ord.ToType, h' y < u := fun y ↦ by
+        have : NoMaxOrder (cardIdx y.val).ord.ToType :=
+            Cardinal.noMaxOrder y.property.1.2.1.aleph0_le
         exact exists_gt (h' y)
       choose h'' hh'' using hsucc'
       obtain ⟨g, hg𝒢, hle_g⟩ := h𝒢_cof h''
@@ -882,19 +888,19 @@ theorem cof_countableSubsetPoset_le_succ_of_ssh_of_lt_aleph_step
       have hcond : IsRegIdx x ∧ θ < cardIdx x := ⟨hxreg, hθx⟩
       let y : RegInterval θ τ :=
         Classical.choose (exists_regInterval_of_isRegular hθ_inf hxreg.2.1 hθx (cardIdx_lt x).le)
-      have hy_eq : cardIdx y.1 = cardIdx x :=
+      have hy_eq : cardIdx y.val = cardIdx x :=
         Classical.choose_spec
           (exists_regInterval_of_isRegular hθ_inf hxreg.2.1 hθx (cardIdx_lt x).le)
-      have hy_lt_τ : cardIdx y.1 < τ := hy_eq ▸ cardIdx_lt x
+      have hy_lt_τ : cardIdx y.val < τ := hy_eq ▸ cardIdx_lt x
       have hx_eq : Classical.choose (exists_idx_of_card_lt hy_lt_τ) = x := by
         have hsp := Classical.choose_spec (exists_idx_of_card_lt hy_lt_τ)
         exact (Ordinal.typein_inj _).mp (hsp.1.trans (hy_eq ▸ hxreg.1))
       have hlt_ord : Ordinal.typein (· < · : τ.ord.ToType → τ.ord.ToType → Prop) (h x) <
-          (Ordinal.ToType.toOrd (g y)).1 := by
+          (Ordinal.ToType.toOrd (g y)).val := by
         have h1 : h' y < g y := (hh'' y).trans_le (hle_g y)
-        have h1_ord : (Ordinal.ToType.toOrd (h' y)).1 < (Ordinal.ToType.toOrd (g y)).1 :=
+        have h1_ord : (Ordinal.ToType.toOrd (h' y)).val < (Ordinal.ToType.toOrd (g y)).val :=
           Ordinal.ToType.mk.symm.strictMono h1
-        have hh'_eq : (Ordinal.ToType.toOrd (h' y)).1 =
+        have hh'_eq : (Ordinal.ToType.toOrd (h' y)).val =
             Ordinal.typein (· < · : τ.ord.ToType → τ.ord.ToType → Prop) (h x) := by
           dsimp only [h']
           rw [dite_eq_left_of_eq_true (eq_true hy_lt_τ)]

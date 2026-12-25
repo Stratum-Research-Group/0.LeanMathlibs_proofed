@@ -55,7 +55,7 @@ def is_standalone_paper(repo_root: Path) -> bool:
   """Returns True when `repo_root` is a standalone `Papers/<id>` work package."""
   scripts_dir = repo_root / "scripts"
   has_real_hub_scripts = (
-      not scripts_dir.is_symlink() and (scripts_dir / "pre_commit.py").is_file()
+      not scripts_dir.is_symlink() and (scripts_dir / "reverse_cone_ci.py").is_file()
   )
   if has_real_hub_scripts or (repo_root / "PaperLib.lean").is_file():
     return False
@@ -169,6 +169,12 @@ def _sparse_skipped_lean(repo_root: Path, *, standalone: bool = False) -> set[st
   return {e[2:] for e in ls.stdout.split("\0") if e.startswith("S ") and e.endswith(".lean")}
 
 
+def _has_prebuilt_hub_olean(repo_root: Path, imp_rel: str) -> bool:
+  return imp_rel.endswith(".lean") and (
+      repo_root / ".lake/build/lib/lean" / f"{imp_rel[:-5]}.olean"
+  ).is_file()
+
+
 def _scan_project_imports(
     repo_root: Path,
 ) -> tuple[set[str], dict[str, list[str]], dict[str, set[str]], list[str]]:
@@ -206,7 +212,9 @@ def _scan_project_imports(
       elif imp_rel in file_set:
         deps.add(imp_rel)
         rev[imp_rel].add(rel)
-      elif imp_rel not in skipped:
+      elif imp_rel not in skipped and not (
+          not standalone and _has_prebuilt_hub_olean(repo_root, imp_rel)
+      ):
         errors.append(f"{rel}: missing imported module `{target_mod}` (`{imp_rel}` not found)")
     fwd[rel] = sorted(deps)
   if len(paper_ids) > 1:
@@ -265,7 +273,9 @@ def _validate_hub_file_imports(
       errors.append(f"{rel}: self-import `{target_mod}`")
     elif imp_rel not in deleted and (repo_root / imp_rel).is_file():
       deps.add(imp_rel)
-    elif imp_rel in deleted or imp_rel not in skipped:
+    elif imp_rel in deleted or (
+        imp_rel not in skipped and not _has_prebuilt_hub_olean(repo_root, imp_rel)
+    ):
       errors.append(f"{rel}: missing imported module `{target_mod}` (`{imp_rel}` not found)")
   return sorted(deps), errors
 
@@ -506,24 +516,29 @@ def run_build_and_lint(
     *,
     dag_already_checked: bool = False,
     seed_targets: set[str] | frozenset[str] | None = None,
+    with_axioms: bool = False,
+    no_build: bool = False,
 ) -> None:
   if not dag_already_checked and (dag_errors := verify_import_dag(repo_root)):
     raise SystemExit("\n".join(dag_errors))
   if not targets:
-    print("reverse_cone_ci: no PaperLib modules require compilation.")
+    if no_build:
+      print("reverse_cone_ci: no PaperLib modules in scope to audit.")
+    else:
+      print("reverse_cone_ci: no PaperLib modules require compilation.")
     return
 
   standalone = is_standalone_paper(repo_root)
-  compile_targets = list(targets)
   meta_root = repo_root / ".lake/packages/PaperLib" if standalone else repo_root
-  if (
-      (meta_root / "PaperLib/Meta/Linters.lean").is_file()
-      and not (meta_root / ".lake/build/lib/lean/PaperLib/Meta/Linters.olean").is_file()
-      and "PaperLib.Meta.Linters" not in compile_targets
-  ):
-    compile_targets.insert(0, "PaperLib.Meta.Linters")
-  for wave in _chunked(compile_targets, 16):
-    subprocess.run(["lake", "build", "--no-ansi", "-q", *wave], cwd=repo_root, check=True)
+  if not no_build:
+    compile_targets = list(targets)
+    if (
+        (meta_root / "PaperLib/Meta/Linters.lean").is_file()
+        and "PaperLib.Meta.Linters" not in compile_targets
+    ):
+      compile_targets.insert(0, "PaperLib.Meta.Linters")
+    for wave in _chunked(compile_targets, 16):
+      subprocess.run(["lake", "build", "--no-ansi", "-q", *wave], cwd=repo_root, check=True)
 
   if not (lint_targets := [t for t in targets if _is_lintable_module(t)]):
     print("reverse_cone_ci: no non-Meta content modules in scope to lint.")
@@ -550,7 +565,7 @@ def run_build_and_lint(
     cand = base / ".lake/build/bin/kernel-check"
     if cand.is_file() and os.access(cand, os.X_OK):
       try:
-        if b"totalization junk lemma" in cand.read_bytes():
+        if b"not referenced in any public theorem" in cand.read_bytes():
           kernel_bin = cand
           break
       except OSError:
@@ -567,6 +582,20 @@ def run_build_and_lint(
     for mod in kernel_mods:
       subprocess.run([*kernel_prefix, "--module", mod], cwd=repo_root, check=True)
 
+  if with_axioms:
+    axioms_bin = next(
+        (
+            cand
+            for base in linter_roots
+            if (cand := base / ".lake/build/bin/axioms").is_file() and os.access(cand, os.X_OK)
+        ),
+        None,
+    )
+    axioms_prefix = ["lake", "env", str(axioms_bin)] if axioms_bin is not None else ["lake", "exe", "axioms"]
+    for wave in _chunked(lint_targets, 16):
+      mod_args = [arg for mod in wave for arg in ("--module", mod)]
+      subprocess.run([*axioms_prefix, *mod_args], cwd=repo_root, check=True)
+
 
 def main() -> None:
   parser = argparse.ArgumentParser(description=__doc__)
@@ -575,6 +604,16 @@ def main() -> None:
   parser.add_argument("--check-dag-only", action="store_true")
   parser.add_argument("--dry-run", action="store_true")
   parser.add_argument("--execute", action="store_true")
+  parser.add_argument(
+      "--no-build",
+      action="store_true",
+      help="Skip `lake build` and run only scoped lint, kernel-check, and optional axiom audits.",
+  )
+  parser.add_argument(
+      "--with-axioms",
+      action="store_true",
+      help="Also run scoped `axioms --module ...` audits across linted modules.",
+  )
   parser.add_argument("files", nargs="*", help="Explicit `.lean` seed files.")
   args = parser.parse_args()
   repo_root = args.repo_root.resolve()
@@ -609,7 +648,14 @@ def main() -> None:
   for t in targets:
     print(f"  {t}")
   if args.execute and not args.dry_run:
-    run_build_and_lint(repo_root, targets, dag_already_checked=True, seed_targets=seed_mods)
+    run_build_and_lint(
+        repo_root,
+        targets,
+        dag_already_checked=True,
+        seed_targets=seed_mods,
+        with_axioms=args.with_axioms,
+        no_build=args.no_build,
+    )
 
 
 if __name__ == "__main__":

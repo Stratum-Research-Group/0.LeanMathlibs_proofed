@@ -71,7 +71,7 @@ private lemma isTrueCofinality_restrict_of_mem {ι : Type u} {a : ι → Cardina
     {S : Set ι} (hS : S ∈ U) (ha_pos : ∀ i, 0 < a i) :
     ∃ (J : Order.Ideal (Set S)),
       (∀ t : Set S, t ∈ J ↔ (Subtype.val '' t)ᶜ ∈ U) ∧
-      Cardinal.IsTrueCofinality J (fun i : S ↦ (a i.1).ord.ToType) κ := by
+      Cardinal.IsTrueCofinality J (fun i : S ↦ (a i.val).ord.ToType) κ := by
   classical
   have : ∀ i, Nonempty (a i).ord.ToType := fun i ↦ nonempty_toType (ha_pos i)
   let V : Ultrafilter S := Ultrafilter.ofComplNotMemIff
@@ -116,7 +116,7 @@ private lemma isTrueCofinality_restrict_of_mem {ι : Type u} {a : ι → Cardina
     rw [Subtype.coe_image_univ] at hmem
     exact U.empty_notMem (Set.inter_compl_self S ▸ U.inter_sets hS hmem)
   obtain ⟨_, hκ_reg, f, hf_inc, hf_cof⟩ := hasUltrafilterTrueCofinality_iff.mp hU
-  refine ⟨J, hJ_iff, hJ_proper, hκ_reg, fun x i ↦ f x i.1, ?_, ?_⟩
+  refine ⟨J, hJ_iff, hJ_proper, hκ_reg, fun x i ↦ f x i.val, ?_, ?_⟩
   · intro x y hxy
     rw [Order.Ideal.idealLt_iff, hJ_iff]
     have hlt := idealLt_ultrafilterDualIdeal_iff.mp (hf_inc hxy)
@@ -169,12 +169,12 @@ private lemma eq_of_const_mem_ultrafilter {ι : Type u} {a : ι → Cardinal.{u}
     exact (Cardinal.mk_ne_zero_iff.mpr hne) hmk
   obtain ⟨J, _, htcf⟩ := isTrueCofinality_restrict_of_mem hU hconst ha_pos
   have hconst_tcf :
-      Cardinal.IsTrueCofinality J (fun i : {i : ι | a i = μ} ↦ (a i.1).ord.ToType) μ := by
+      Cardinal.IsTrueCofinality J (fun i : {i : ι | a i = μ} ↦ (a i.val).ord.ToType) μ := by
     have hproper : J.IsProper := htcf.isProper
     let castIso : ∀ {c₁ c₂ : Cardinal.{u}}, c₁ = c₂ → c₁.ord.ToType ≃o c₂.ord.ToType :=
       fun h ↦ h ▸ OrderIso.refl _
-    let e : ∀ i : {i : ι | a i = μ}, μ.ord.ToType ≃o (a i.1).ord.ToType :=
-      fun i ↦ castIso i.2.symm
+    let e : ∀ i : {i : ι | a i = μ}, μ.ord.ToType ≃o (a i.val).ord.ToType :=
+      fun i ↦ castIso i.property.symm
     refine ⟨hproper, hμ_reg, fun x i ↦ e i x, fun x y hxy ↦ ?_, fun g ↦ ?_⟩
     · exact Order.Ideal.idealLt_of_lt J fun i ↦ (e i).strictMono hxy
     · obtain ⟨u, hu⟩ := exists_gt_of_card_lt hμ_reg (fun i ↦ (e i).symm (g i)) hcard
@@ -237,15 +237,15 @@ theorem le_succ_of_mem_pcfSet_of_ssh_of_countable
         exact (ha i).1)
     obtain ⟨J, hJ_iff, htcf⟩ := isTrueCofinality_restrict_of_mem hU hXU (fun i ↦ (ha i).1.pos)
     have hX_card : #X ≤ ℵ₀ := (Cardinal.mk_set_le X).trans hι
-    have hlim : ∀ ν < μ, {i : X | a i.1 ≤ ν} ∈ J := fun ν hν ↦ by
+    have hlim : ∀ ν < μ, {i : X | a i.val ≤ ν} ∈ J := fun ν hν ↦ by
       rw [hJ_iff]
       by_contra hnot
-      have hmem : Subtype.val '' {i : X | a i.1 ≤ ν} ∈ U :=
+      have hmem : Subtype.val '' {i : X | a i.val ≤ ν} ∈ U :=
         Ultrafilter.compl_notMem_iff.mp hnot
       exact hμ_min ν hν ⟨_, hmem, by rintro _ ⟨⟨i, _⟩, hi, rfl⟩; exact hi⟩
     have hκ_le : κ ≤ Cardinal.pseudoPower μ :=
       le_pseudoPower_of_witness hμ_sing (hX_card.trans (aleph0_le_cof_ord_of_isSingular hμ_sing))
-        (hX_card.trans_lt hℵ₀_lt_μ) (fun i ↦ ⟨(ha i.1).1, hX_lt i.1 i.2⟩) hlim htcf
+        (hX_card.trans_lt hℵ₀_lt_μ) (fun i ↦ ⟨(ha i.val).1, hX_lt i.val i.property⟩) hlim htcf
     rw [hssh.pseudoPower_eq hμ_sing] at hκ_le
     exact hκ_le.trans (Order.succ_le_succ hμ_le_τ)
   · have hμ_reg : μ.IsRegular := Cardinal.IsRegular.of_not_isSingular hℵ₀_lt_μ.le hμ_sing
@@ -261,9 +261,9 @@ theorem le_succ_of_mem_pcfSet_of_ssh_of_countable
       have hκ_eq : κ = μ := eq_of_const_mem_ultrafilter hU hμ_reg hconst hcard
       exact hκ_eq.trans_le (hμ_le_τ.trans (Order.le_succ τ))
     · let Y := {i ∈ X | a i < μ}
-      let ν : Cardinal.{u} := ⨆ i : Y, a i.1
+      let ν : Cardinal.{u} := ⨆ i : Y, a i.val
       have hν_lt : ν < μ := by
-        refine Cardinal.iSup_lt_of_lt_cof_ord ?_ fun i ↦ i.2.2
+        refine Cardinal.iSup_lt_of_lt_cof_ord ?_ fun i ↦ i.property.2
         rw [hμ_reg.cof_ord]
         exact (Cardinal.mk_set_le Y).trans_lt (hι.trans_lt hℵ₀_lt_μ)
       exact False.elim (hμ_min ν hν_lt ⟨Y, hlt_mem, fun i hi ↦
@@ -356,16 +356,16 @@ theorem le_succ_of_mem_pcfSet_of_ssh_of_strictMono_aleph_one
           exact (Cardinal.mk_Iio_lt β (by rw [mk_ord_toType, Ordinal.type_toType])).trans_eq
             (mk_ord_toType ℵ₁)
         exact (Cardinal.mk_le_mk_of_subset Set.inter_subset_right).trans (Order.le_of_lt_succ hlt)
-      have hlim : ∀ ν < μ, {i : S | a i.1 ≤ ν} ∈ J := fun ν hν ↦ by
+      have hlim : ∀ ν < μ, {i : S | a i.val ≤ ν} ∈ J := fun ν hν ↦ by
         rw [hJ_iff]
         by_contra hnot
-        have hmem : Subtype.val '' {i : S | a i.1 ≤ ν} ∈ U :=
+        have hmem : Subtype.val '' {i : S | a i.val ≤ ν} ∈ U :=
           Ultrafilter.compl_notMem_iff.mp hnot
         exact hμ_min ν hν ⟨_, hmem, by rintro _ ⟨⟨i, _⟩, hi, rfl⟩; exact hi⟩
       have hκ_le : κ ≤ Cardinal.pseudoPower μ :=
         le_pseudoPower_of_witness hμ_sing
           (hS_cnt.trans (aleph0_le_cof_ord_of_isSingular hμ_sing))
-          (hS_cnt.trans_lt hℵ₀_lt_μ) (fun i ↦ ⟨(ha i.1).1, hX_lt i.1 i.2.1⟩) hlim htcf
+          (hS_cnt.trans_lt hℵ₀_lt_μ) (fun i ↦ ⟨(ha i.val).1, hX_lt i.val i.property.1⟩) hlim htcf
       rw [hssh.pseudoPower_eq hμ_sing] at hκ_le
       exact hκ_le.trans (Order.succ_le_succ hμ_le_τ)
     · push Not at hseg
@@ -389,15 +389,15 @@ theorem le_succ_of_mem_pcfSet_of_ssh_of_strictMono_aleph_one
         cof_ord_eq_of_strictMono_iSup Cardinal.isRegular_aleph_one ha_mono ha_lt_μ ha_sup
       obtain ⟨J, hJ_iff, htcf⟩ := isTrueCofinality_restrict_of_mem hU hXU (fun i ↦ (ha i).1.pos)
       have hX_le_ℵ₁ : #X ≤ ℵ₁ := (Cardinal.mk_set_le X).trans_eq (mk_ord_toType ℵ₁)
-      have hlim : ∀ ν < μ, {i : X | a i.1 ≤ ν} ∈ J := fun ν hν ↦ by
+      have hlim : ∀ ν < μ, {i : X | a i.val ≤ ν} ∈ J := fun ν hν ↦ by
         rw [hJ_iff]
         by_contra hnot
-        have hmem : Subtype.val '' {i : X | a i.1 ≤ ν} ∈ U :=
+        have hmem : Subtype.val '' {i : X | a i.val ≤ ν} ∈ U :=
           Ultrafilter.compl_notMem_iff.mp hnot
         exact hμ_min ν hν ⟨_, hmem, by rintro _ ⟨⟨i, _⟩, hi, rfl⟩; exact hi⟩
       have hκ_le : κ ≤ Cardinal.pseudoPower μ :=
         le_pseudoPower_of_witness hμ_sing (hX_le_ℵ₁.trans_eq hcof_eq.symm)
-          (hX_le_ℵ₁.trans_lt hℵ₁_lt_μ) (fun i ↦ ⟨(ha i.1).1, hX_lt i.1 i.2⟩) hlim htcf
+          (hX_le_ℵ₁.trans_lt hℵ₁_lt_μ) (fun i ↦ ⟨(ha i.val).1, hX_lt i.val i.property⟩) hlim htcf
       rw [hssh.pseudoPower_eq hμ_sing] at hκ_le
       exact hκ_le.trans (Order.succ_le_succ hμ_le_τ)
   · have hμ_reg : μ.IsRegular := Cardinal.IsRegular.of_not_isSingular hℵ₀_lt_μ.le hμ_sing
@@ -413,9 +413,9 @@ theorem le_succ_of_mem_pcfSet_of_ssh_of_strictMono_aleph_one
       have hκ_eq : κ = μ := eq_of_const_mem_ultrafilter hU hμ_reg hconst hcard
       exact hκ_eq.trans_le (hμ_le_τ.trans (Order.le_succ τ))
     · let Y := {i ∈ X | a i < μ}
-      let ν : Cardinal.{u} := ⨆ i : Y, a i.1
+      let ν : Cardinal.{u} := ⨆ i : Y, a i.val
       have hν_lt : ν < μ := by
-        refine Cardinal.iSup_lt_of_lt_cof_ord ?_ fun i ↦ i.2.2
+        refine Cardinal.iSup_lt_of_lt_cof_ord ?_ fun i ↦ i.property.2
         rw [hμ_reg.cof_ord]
         exact ((Cardinal.mk_set_le Y).trans_eq (mk_ord_toType ℵ₁)).trans_lt hℵ₁_lt_μ
       exact False.elim (hμ_min ν hν_lt ⟨Y, hlt_mem, fun i hi ↦
@@ -472,25 +472,27 @@ theorem cof_countableSubsetPoset_le_of_hasCoveringFamily {η μ : Cardinal.{u}}
       Order.cof (PaperLib.Order.CountableSubsetPoset ν.ord.ToType) ≤ Order.succ ν) :
     Order.cof (PaperLib.Order.CountableSubsetPoset η.ord.ToType) ≤ μ := by
   obtain ⟨ℱ, hℱ_card, hℱ_lt, hℱ_cov⟩ := hcov
-  have hB_cof : ∀ B : ℱ, ∃ 𝒢 : Set (PaperLib.Order.CountableSubsetPoset B.1),
+  have hB_cof : ∀ B : ℱ, ∃ 𝒢 : Set (PaperLib.Order.CountableSubsetPoset B.val),
       IsCofinal 𝒢 ∧ #𝒢 ≤ η := fun B ↦ by
-    obtain ⟨𝒢, h𝒢_cof, h𝒢_card⟩ := Order.exists_cof_eq (PaperLib.Order.CountableSubsetPoset B.1)
+    obtain ⟨𝒢, h𝒢_cof, h𝒢_card⟩ := Order.exists_cof_eq (PaperLib.Order.CountableSubsetPoset B.val)
     refine ⟨𝒢, h𝒢_cof, h𝒢_card.trans_le ?_⟩
-    have hmk : #B.1 = #(#B.1).ord.ToType := (mk_ord_toType #B.1).symm
+    have hmk : #B.val = #(#B.val).ord.ToType := (mk_ord_toType #B.val).symm
     obtain ⟨e⟩ := Cardinal.eq.mp hmk
     have heq := (PaperLib.Order.CountableSubsetPoset.tukeyEquiv_of_equiv e).cof_congr
     rw [heq]
-    exact (hrec #B.1 (hℱ_lt B.1 B.2)).trans (Order.succ_le_of_lt (hℱ_lt B.1 B.2))
+    exact (hrec #B.val (hℱ_lt B.val B.property)).trans (Order.succ_le_of_lt
+        (hℱ_lt B.val B.property))
   choose 𝒢 h𝒢_cof h𝒢_card using hB_cof
   let 𝔓 : Set (PaperLib.Order.CountableSubsetPoset η.ord.ToType) :=
     ⋃ B : ℱ, (PaperLib.Order.CountableSubsetPoset.map Subtype.val) '' (𝒢 B)
   have h𝔓_cof : IsCofinal 𝔓 := by
     intro C
-    have hC_card : #(C : Set η.ord.ToType) ≤ ℵ₀ := Cardinal.mk_le_aleph0_iff.mpr C.2.to_subtype
+    have hC_card : #(C : Set η.ord.ToType) ≤ ℵ₀ :=
+        Cardinal.mk_le_aleph0_iff.mpr C.property.to_subtype
     obtain ⟨B, hBmem, hCB⟩ := hℱ_cov (C : Set η.ord.ToType) hC_card
     let C' : PaperLib.Order.CountableSubsetPoset B :=
       PaperLib.Order.CountableSubsetPoset.ofCountable (Subtype.val ⁻¹' (C : Set η.ord.ToType))
-        (C.2.preimage Subtype.val_injective)
+        (C.property.preimage Subtype.val_injective)
     obtain ⟨D, hDmem, hCD⟩ := h𝒢_cof ⟨B, hBmem⟩ C'
     refine ⟨PaperLib.Order.CountableSubsetPoset.map Subtype.val D,
       Set.mem_iUnion.mpr ⟨⟨B, hBmem⟩, D, hDmem, rfl⟩, fun x hx ↦ ?_⟩
@@ -573,7 +575,7 @@ theorem exists_lt_of_isRegIdx {lam : Cardinal.{u}} {x : lam.ord.ToType}
     (hcof ▸ Order.cof_le hc).not_gt (Cardinal.mk_range_le.trans_lt hα)
   rw [IsCofinal, not_forall] at hnc
   obtain ⟨u, hu⟩ := hnc
-  exact ⟨u.1, u.2, fun a ↦ lt_of_not_ge fun hle ↦ hu ⟨g' a, Set.mem_range_self a, hle⟩⟩
+  exact ⟨u.val, u.property, fun a ↦ lt_of_not_ge fun hle ↦ hu ⟨g' a, Set.mem_range_self a, hle⟩⟩
 
 private lemma exists_isLUB_of_bddAbove_toType {lam : Cardinal.{u}} {S : Set lam.ord.ToType}
     (hbdd : BddAbove S) : ∃ u : lam.ord.ToType, IsLUB S u := by
@@ -601,8 +603,8 @@ private lemma regBound_lt {lam : Cardinal.{u}} {x : lam.ord.ToType} {S : Set lam
     (hx : IsRegIdx x) (hS : #S < cardIdx x) : regBound x S < x := by
   classical
   have hex : ∃ u < x, ∀ y ∈ S, y < x → y < u := by
-    obtain ⟨u, hux, hu⟩ := exists_lt_of_isRegIdx hx (fun y : ↑(S ∩ Set.Iio x) ↦ y.1)
-      ((Cardinal.mk_le_mk_of_subset Set.inter_subset_left).trans_lt hS) (fun y ↦ y.2.2)
+    obtain ⟨u, hux, hu⟩ := exists_lt_of_isRegIdx hx (fun y : ↑(S ∩ Set.Iio x) ↦ y.val)
+      ((Cardinal.mk_le_mk_of_subset Set.inter_subset_left).trans_lt hS) (fun y ↦ y.property.2)
     exact ⟨u, hux, fun y hyS hyx ↦ hu ⟨y, hyS, hyx⟩⟩
   simp only [regBound, hex, ↓reduceDIte]
   exact (Classical.choose_spec hex).1
@@ -612,8 +614,8 @@ private lemma lt_regBound {lam : Cardinal.{u}} {x y : lam.ord.ToType} {S : Set l
     y < regBound x S := by
   classical
   have hex : ∃ u < x, ∀ z ∈ S, z < x → z < u := by
-    obtain ⟨u, hux, hu⟩ := exists_lt_of_isRegIdx hx (fun z : ↑(S ∩ Set.Iio x) ↦ z.1)
-      ((Cardinal.mk_le_mk_of_subset Set.inter_subset_left).trans_lt hS) (fun z ↦ z.2.2)
+    obtain ⟨u, hux, hu⟩ := exists_lt_of_isRegIdx hx (fun z : ↑(S ∩ Set.Iio x) ↦ z.val)
+      ((Cardinal.mk_le_mk_of_subset Set.inter_subset_left).trans_lt hS) (fun z ↦ z.property.2)
     exact ⟨u, hux, fun z hzS hzx ↦ hu ⟨z, hzS, hzx⟩⟩
   simp only [regBound, hex, ↓reduceDIte]
   exact (Classical.choose_spec hex).2 y hyS hyx
@@ -758,29 +760,29 @@ private lemma exists_continuous_cofinal_aleph_one {η : Cardinal.{u}}
     WellFounded.fix wellFounded_lt fun i ih ↦
       if hne : (Set.Iio i).Nonempty then
         if hlim : Order.IsLimitElement i then
-          wfSupToType (Set.range (fun k : Set.Iio i ↦ ih k.1 k.2))
+          wfSupToType (Set.range (fun k : Set.Iio i ↦ ih k.val k.property))
         else
           let j := Classical.choose (hpred_ex i hne hlim)
-          nextIdx (ih j (Classical.choose_spec (hpred_ex i hne hlim)).1) (eS j).1
+          nextIdx (ih j (Classical.choose_spec (hpred_ex i hne hlim)).1) (eS j).val
       else
-        nextIdx x₀ (eS i).1
+        nextIdx x₀ (eS i).val
   have hc_eq : ∀ i, c i =
       if hne : (Set.Iio i).Nonempty then
         if hlim : Order.IsLimitElement i then
-          wfSupToType (Set.range (fun k : Set.Iio i ↦ c k.1))
+          wfSupToType (Set.range (fun k : Set.Iio i ↦ c k.val))
         else
           let j := Classical.choose (hpred_ex i hne hlim)
-          nextIdx (c j) (eS j).1
+          nextIdx (c j) (eS j).val
       else
-        nextIdx x₀ (eS i).1 := fun i ↦ WellFounded.fix_eq wellFounded_lt _ i
+        nextIdx x₀ (eS i).val := fun i ↦ WellFounded.fix_eq wellFounded_lt _ i
   have hlim_lub : ∀ i, Order.IsLimitElement i → IsLUB (c '' Set.Iio i) (c i) := fun i hlim ↦ by
     have hne : (Set.Iio i).Nonempty := hlim.1
     rw [hc_eq i]
     simp only [hne, hlim, ↓reduceDIte]
-    have himg : c '' Set.Iio i = Set.range (fun k : Set.Iio i ↦ c k.1) := by
+    have himg : c '' Set.Iio i = Set.range (fun k : Set.Iio i ↦ c k.val) := by
       ext y; simp [Set.mem_image, Set.mem_range]
     rw [himg]
-    have hcard : #(Set.range (fun k : Set.Iio i ↦ c k.1)) < η.ord.cof := by
+    have hcard : #(Set.range (fun k : Set.Iio i ↦ c k.val)) < η.ord.cof := by
       rw [hη_cof]
       exact Cardinal.mk_range_le.trans_lt
         ((Cardinal.mk_Iio_lt i (by rw [mk_ord_toType, Ordinal.type_toType])).trans_eq
@@ -798,12 +800,12 @@ private lemma exists_continuous_cofinal_aleph_one {η : Cardinal.{u}}
         have hj_spec := Classical.choose_spec (hpred_ex b hne hlim)
         have haj : a ≤ j := hj_spec.2 a hab
         rcases haj.lt_or_eq with hlt | rfl
-        · exact (ih j hj_spec.1 a hlt).trans (hnext_spec (c j) (eS j).1).1
-        · exact (hnext_spec (c j) (eS j).1).1
+        · exact (ih j hj_spec.1 a hlt).trans (hnext_spec (c j) (eS j).val).1
+        · exact (hnext_spec (c j) (eS j).val).1
   have hc_mono : StrictMono c := fun a b hab ↦ hc_mono_aux b a hab
   have hc_succ_eq : ∀ i : (ℵ₁ : Cardinal.{u}).ord.ToType,
       ∃ s : (ℵ₁ : Cardinal.{u}).ord.ToType, i < s ∧ (∀ j, i < j → s ≤ j) ∧
-        c s = nextIdx (c i) (eS i).1 := fun i ↦ by
+        c s = nextIdx (c i) (eS i).val := fun i ↦ by
     have hnomax : NoMaxOrder (ℵ₁ : Cardinal.{u}).ord.ToType :=
       Cardinal.noMaxOrder Cardinal.isRegular_aleph_one.aleph0_le
     obtain ⟨s, his, hs_min⟩ := wellFounded_lt.has_min (Set.Ioi i) (exists_gt i)
@@ -825,28 +827,28 @@ private lemma exists_continuous_cofinal_aleph_one {η : Cardinal.{u}}
     obtain ⟨s, _, hs_le, hs_eq⟩ := hc_succ_eq i
     have h1 : Order.succ (cardIdx (c i)) < cardIdx (c s) := by
       rw [hs_eq]
-      exact (hnext_spec (c i) (eS i).1).2.2
+      exact (hnext_spec (c i) (eS i).val).2.2
     exact h1.trans_le (cardIdx_mono (hc_mono.monotone (hs_le j hij)))
   have hc_gt : ∀ i, ℵ₁ < cardIdx (c i) := fun i ↦ by
     obtain ⟨i₀, _, hi₀_min⟩ := wellFounded_lt.has_min Set.univ ⟨i, Set.mem_univ i⟩
     have hi₀_empty : ¬ (Set.Iio i₀).Nonempty := fun ⟨k, hk⟩ ↦ hi₀_min k (Set.mem_univ k) hk
-    have hc0 : c i₀ = nextIdx x₀ (eS i₀).1 := by
+    have hc0 : c i₀ = nextIdx x₀ (eS i₀).val := by
       rw [hc_eq i₀]
       simp only [hi₀_empty, ↓reduceDIte]
     have h0 : ℵ₁ < cardIdx (c i₀) := by
       rw [hc0]
       have hx0_gt : ℵ₁ < cardIdx x₀ := hx₀.symm ▸ Order.lt_succ ℵ₁
-      exact hx0_gt.trans ((Order.lt_succ _).trans (hnext_spec x₀ (eS i₀).1).2.2)
+      exact hx0_gt.trans ((Order.lt_succ _).trans (hnext_spec x₀ (eS i₀).val).2.2)
     have hi₀_le : i₀ ≤ i := le_of_not_gt (hi₀_min i (Set.mem_univ i))
     exact h0.trans_le (cardIdx_mono (hc_mono.monotone hi₀_le))
   have hc_cof : IsCofinal (Set.range c) := fun y ↦ by
     obtain ⟨s, hs, hys⟩ := hScof y
     let i := eS.symm ⟨s, hs⟩
-    have his : (eS i).1 = s := by simp [i]
+    have his : (eS i).val = s := by simp [i]
     obtain ⟨succ_i, _, _, hcs⟩ := hc_succ_eq i
     refine ⟨c succ_i, Set.mem_range_self succ_i, hys.trans ?_⟩
     rw [hcs, ← his]
-    exact (hnext_spec (c i) (eS i).1).2.1
+    exact (hnext_spec (c i) (eS i).val).2.1
   exact ⟨c, hc_mono, hc_cof, hc_gt, hc_succ, hlim_lub⟩
 
 /-- **Matet (2009), Proposition 3.3**: Under `Cardinal.ShelahStrongHypothesis` and the inductive
@@ -893,8 +895,8 @@ theorem hasCoveringFamily_of_cof_aleph_one_of_ssh
       exact ⟨⟨C, hCmem⟩⟩
     obtain ⟨emb⟩ := (Cardinal.le_def 𝒢 (a i).ord.ToType).mp h𝒢_le
     let surj : (a i).ord.ToType → 𝒢 := Function.invFun emb
-    refine ⟨fun α ↦ Subtype.val '' ((surj α).1 : Set (Set.Iio (c i))),
-      fun α ↦ (surj α).1.2.image Subtype.val, ?_⟩
+    refine ⟨fun α ↦ Subtype.val '' ((surj α).val : Set (Set.Iio (c i))),
+      fun α ↦ (surj α).val.property.image Subtype.val, ?_⟩
     intro A hA_cnt hA_sub
     let A' : PaperLib.Order.CountableSubsetPoset (Set.Iio (c i)) :=
       PaperLib.Order.CountableSubsetPoset.ofCountable (Subtype.val ⁻¹' A)
@@ -909,21 +911,21 @@ theorem hasCoveringFamily_of_cof_aleph_one_of_ssh
   -- For each `f ∈ F` and `i`, enumerate `{X i α | α < f i}` by `Set.Iio (c i)`.
   have ht_ex : ∀ (f : F) (i : (ℵ₁ : Cardinal.{u}).ord.ToType),
       ∃ t : Set.Iio (c i) → Set η.ord.ToType,
-        (∀ γ, (t γ).Countable) ∧ ∀ α < f.1 i, ∃ γ : Set.Iio (c i), X i α = t γ := fun f i ↦ by
-    have hcard_lt : #(Set.Iio (f.1 i)) < a i :=
-      (Cardinal.mk_Iio_lt (f.1 i) (by rw [mk_ord_toType, Ordinal.type_toType])).trans_eq
+        (∀ γ, (t γ).Countable) ∧ ∀ α < f.val i, ∃ γ : Set.Iio (c i), X i α = t γ := fun f i ↦ by
+    have hcard_lt : #(Set.Iio (f.val i)) < a i :=
+      (Cardinal.mk_Iio_lt (f.val i) (by rw [mk_ord_toType, Ordinal.type_toType])).trans_eq
         (mk_ord_toType (a i))
-    have hcard_le : #(Set.Iio (f.1 i)) ≤ #(Set.Iio (c i)) := Order.le_of_lt_succ hcard_lt
-    obtain ⟨emb⟩ := (Cardinal.le_def (Set.Iio (f.1 i)) (Set.Iio (c i))).mp hcard_le
+    have hcard_le : #(Set.Iio (f.val i)) ≤ #(Set.Iio (c i)) := Order.le_of_lt_succ hcard_lt
+    obtain ⟨emb⟩ := (Cardinal.le_def (Set.Iio (f.val i)) (Set.Iio (c i))).mp hcard_le
     let t : Set.Iio (c i) → Set η.ord.ToType := fun γ ↦
-      if h : ∃ α : Set.Iio (f.1 i), emb α = γ then X i (Classical.choose h).1 else ∅
+      if h : ∃ α : Set.Iio (f.val i), emb α = γ then X i (Classical.choose h).val else ∅
     refine ⟨t, fun γ ↦ ?_, fun α hα ↦ ?_⟩
     · dsimp only [t]
       split_ifs
       · exact hX_cnt i _
       · exact Set.countable_empty
     · refine ⟨emb ⟨α, hα⟩, ?_⟩
-      have hex : ∃ α' : Set.Iio (f.1 i), emb α' = emb ⟨α, hα⟩ := ⟨⟨α, hα⟩, rfl⟩
+      have hex : ∃ α' : Set.Iio (f.val i), emb α' = emb ⟨α, hα⟩ := ⟨⟨α, hα⟩, rfl⟩
       dsimp only [t]
       simp only [hex, ↓reduceDIte]
       have heq : Classical.choose hex = ⟨α, hα⟩ := emb.injective (Classical.choose_spec hex)
@@ -931,21 +933,21 @@ theorem hasCoveringFamily_of_cof_aleph_one_of_ssh
   choose t ht_cnt ht_cov using ht_ex
   let Y : F → (ℵ₁ : Cardinal.{u}).ord.ToType → Set η.ord.ToType := fun f k ↦
     ⋃ (i : (ℵ₁ : Cardinal.{u}).ord.ToType) (γ : Set.Iio (c i)),
-      if γ.1 < c k then t f i γ else ∅
+      if γ.val < c k then t f i γ else ∅
   have hY_lt : ∀ f k, #(Y f k) < η := fun f k ↦ by
     let Uf : (ℵ₁ : Cardinal.{u}).ord.ToType × Set.Iio (c k) → Set η.ord.ToType := fun p ↦
-      if h : p.2.1 < c p.1 then t f p.1 ⟨p.2.1, h⟩ else ∅
+      if h : p.2.val < c p.1 then t f p.1 ⟨p.2.val, h⟩ else ∅
     have hsub : Y f k ⊆ ⋃ p, Uf p := by
       intro x hx
       simp only [Y, Set.mem_iUnion] at hx
       rcases hx with ⟨i, γ, hx'⟩
-      by_cases hlt : γ.1 < c k
+      by_cases hlt : γ.val < c k
       · simp only [hlt, ↓reduceIte] at hx'
-        refine Set.mem_iUnion.mpr ⟨(i, ⟨γ.1, hlt⟩), ?_⟩
+        refine Set.mem_iUnion.mpr ⟨(i, ⟨γ.val, hlt⟩), ?_⟩
         dsimp only [Uf]
         split_ifs with h'
         · exact hx'
-        · exact False.elim (h' γ.2)
+        · exact False.elim (h' γ.property)
       · simp only [hlt, ↓reduceIte] at hx'
         exact False.elim hx'
     have hcard_le : #(Y f k) ≤
@@ -986,7 +988,7 @@ theorem hasCoveringFamily_of_cof_aleph_one_of_ssh
     · have hA_le : #A ≤ #(ℵ₁ : Cardinal.{u}).ord.ToType := by rw [mk_ord_toType]; exact hA_card
       obtain ⟨emb⟩ := (Cardinal.le_def A (ℵ₁ : Cardinal.{u}).ord.ToType).mp hA_le
       have : Nonempty A := hAne.to_subtype
-      let eA : (ℵ₁ : Cardinal.{u}).ord.ToType → η.ord.ToType := fun j ↦ (Function.invFun emb j).1
+      let eA : (ℵ₁ : Cardinal.{u}).ord.ToType → η.ord.ToType := fun j ↦ (Function.invFun emb j).val
       have hA_rng : A ⊆ Set.range eA := fun x hx ↦
         ⟨emb ⟨x, hx⟩, by
           dsimp only [eA]
@@ -1006,16 +1008,16 @@ theorem hasCoveringFamily_of_cof_aleph_one_of_ssh
       choose g' hg' using fun i ↦ exists_gt (g i)
       obtain ⟨f₀, hf₀mem, hf₀ge⟩ := hF_cof g'
       let f : F := ⟨f₀, hf₀mem⟩
-      have hgf : ∀ i, g i < f.1 i := fun i ↦ (hg' i).trans_le (hf₀ge i)
+      have hgf : ∀ i, g i < f.val i := fun i ↦ (hg' i).trans_le (hf₀ge i)
       choose γ hγ using fun i ↦ ht_cov f i (g i) (hgf i)
       let L : Set (ℵ₁ : Cardinal.{u}).ord.ToType := {i | Order.IsLimitElement i}
       have hr_ex : ∀ i, ∃ k : (ℵ₁ : Cardinal.{u}).ord.ToType,
-          Order.IsLimitElement i → k < i ∧ (γ i).1 < c k := fun i ↦ by
+          Order.IsLimitElement i → k < i ∧ (γ i).val < c k := fun i ↦ by
         by_cases hlim : Order.IsLimitElement i
         · have hlub := hc_lim i hlim
-          have hex : ∃ k < i, (γ i).1 < c k := by
+          have hex : ∃ k < i, (γ i).val < c k := by
             by_contra! hall
-            exact (γ i).2.not_ge (hlub.2 (by rintro _ ⟨k, hki, rfl⟩; exact hall k hki))
+            exact (γ i).property.not_ge (hlub.2 (by rintro _ ⟨k, hki, rfl⟩; exact hall k hki))
           obtain ⟨k, hki, hγk⟩ := hex
           exact ⟨k, fun _ ↦ ⟨hki, hγk⟩⟩
         · exact ⟨i, fun h ↦ False.elim (hlim h)⟩
@@ -1037,7 +1039,7 @@ theorem hasCoveringFamily_of_cof_aleph_one_of_ssh
       have hxci : eA j < c i := hxi₁.trans_lt (hc_mono hi₁i)
       have hxX : eA j ∈ X i (g i) := hg i ⟨hxci, ⟨j, hji, rfl⟩⟩
       rw [hγ i] at hxX
-      have hγk : (γ i).1 < c k := hrik ▸ (hr i hiL).2
+      have hγk : (γ i).val < c k := hrik ▸ (hr i hiL).2
       refine Set.mem_iUnion.mpr ⟨i, Set.mem_iUnion.mpr ⟨γ i, ?_⟩⟩
       simp only [hγk, ↓reduceIte]
       exact hxX
@@ -1079,8 +1081,8 @@ theorem exists_regDomScale_of_cof_aleph_one_of_ssh
     exact ⟨⟨B, hBmem⟩⟩
   have hℱ_le : #ℱ ≤ #(Order.succ η).ord.ToType := by rw [mk_ord_toType]; exact hℱ_card
   obtain ⟨embℱ⟩ := (Cardinal.le_def ℱ (Order.succ η).ord.ToType).mp hℱ_le
-  let H : (Order.succ η).ord.ToType → Set η.ord.ToType := fun α ↦ (Function.invFun embℱ α).1
-  have hH_lt : ∀ α, #(H α) < η := fun α ↦ hℱ_lt _ (Function.invFun embℱ α).2
+  let H : (Order.succ η).ord.ToType → Set η.ord.ToType := fun α ↦ (Function.invFun embℱ α).val
+  have hH_lt : ∀ α, #(H α) < η := fun α ↦ hℱ_lt _ (Function.invFun embℱ α).property
   have hH_cov : ∀ A : Set η.ord.ToType, #A ≤ ℵ₁ → ∃ α, A ⊆ H α := fun A hA ↦ by
     obtain ⟨B, hBmem, hAB⟩ := hℱ_cov A hA
     refine ⟨embℱ ⟨B, hBmem⟩, ?_⟩
@@ -1121,25 +1123,25 @@ theorem exists_regDomScale_of_cof_aleph_one_of_ssh
     intro α x hx hx₁_lt
     let Jx := {j : (ℵ₁ : Cardinal.{u}).ord.ToType | c j < x}
     have hsub : {β : Set.Iio α | ∃ j, c j < x ∧ eα α β < c j} ⊆
-        ⋃ j : Jx, {β : Set.Iio α | eα α β < c j.1} := by
+        ⋃ j : Jx, {β : Set.Iio α | eα α β < c j.val} := by
       rintro β ⟨j, hcjx, hβj⟩
       exact Set.mem_iUnion.mpr ⟨⟨j, hcjx⟩, hβj⟩
     have hJx_lt : #Jx < cardIdx x :=
       ((Cardinal.mk_set_le Jx).trans_eq (mk_ord_toType ℵ₁)).trans_lt hx₁_lt
-    have hsup_lt : (⨆ j : Jx, #{β : Set.Iio α | eα α β < c j.1}) < cardIdx x := by
+    have hsup_lt : (⨆ j : Jx, #{β : Set.Iio α | eα α β < c j.val}) < cardIdx x := by
       refine Cardinal.iSup_lt_of_lt_cof_ord (hx.2.1.cof_ord.symm ▸ hJx_lt) fun j ↦ ?_
-      have hle_j : #{β : Set.Iio α | eα α β < c j.1} ≤ cardIdx (c j.1) := by
+      have hle_j : #{β : Set.Iio α | eα α β < c j.val} ≤ cardIdx (c j.val) := by
         refine Cardinal.mk_le_of_injective
-          (f := fun β : ↑{β : Set.Iio α | eα α β < c j.1} ↦
-            (⟨eα α β.1, β.2⟩ : Set.Iio (c j.1))) ?_
+          (f := fun β : ↑{β : Set.Iio α | eα α β < c j.val} ↦
+            (⟨eα α β.val, β.property⟩ : Set.Iio (c j.val))) ?_
         intro b₁ b₂ heq
         exact Subtype.ext ((eα α).injective (Subtype.ext_iff.mp heq))
-      exact hle_j.trans_lt (cardIdx_lt_of_isRegIdx hx j.2)
+      exact hle_j.trans_lt (cardIdx_lt_of_isRegIdx hx j.property)
     calc #{β : Set.Iio α | ∃ j, c j < x ∧ eα α β < c j}
-      _ ≤ #(⋃ j : Jx, {β : Set.Iio α | eα α β < c j.1}) := Cardinal.mk_le_mk_of_subset hsub
-      _ ≤ Cardinal.sum (fun j : Jx ↦ #{β : Set.Iio α | eα α β < c j.1}) :=
+      _ ≤ #(⋃ j : Jx, {β : Set.Iio α | eα α β < c j.val}) := Cardinal.mk_le_mk_of_subset hsub
+      _ ≤ Cardinal.sum (fun j : Jx ↦ #{β : Set.Iio α | eα α β < c j.val}) :=
             Cardinal.mk_iUnion_le_sum_mk
-      _ ≤ #Jx * ⨆ j : Jx, #{β : Set.Iio α | eα α β < c j.1} := Cardinal.sum_le_mk_mul_iSup _
+      _ ≤ #Jx * ⨆ j : Jx, #{β : Set.Iio α | eα α β < c j.val} := Cardinal.sum_le_mk_mul_iSup _
       _ < cardIdx x := Cardinal.mul_lt_of_lt hx.2.1.aleph0_le hJx_lt hsup_lt
   -- Build `F` by well-founded recursion on `α : (Order.succ η).ord.ToType`.
   let stepF : ∀ α : (Order.succ η).ord.ToType,
@@ -1148,7 +1150,7 @@ theorem exists_regDomScale_of_cof_aleph_one_of_ssh
       if ℵ₁ < cardIdx x then
         let Sx := {β : Set.Iio α |
           ∃ j : (ℵ₁ : Cardinal.{u}).ord.ToType, c j < x ∧ eα α β < c j}
-        regBound x (insert (h α x) (Set.range fun β : Sx ↦ ih β.1.1 β.1.2 x))
+        regBound x (insert (h α x) (Set.range fun β : Sx ↦ ih β.val.val β.val.property x))
       else h α x
   let F : (Order.succ η).ord.ToType → η.ord.ToType → η.ord.ToType :=
     WellFounded.fix wellFounded_lt stepF
@@ -1157,10 +1159,10 @@ theorem exists_regDomScale_of_cof_aleph_one_of_ssh
   have hT_card : ∀ (α : (Order.succ η).ord.ToType) (x : η.ord.ToType),
       IsRegIdx x → ℵ₁ < cardIdx x →
       #((insert (h α x) (Set.range fun β : ↑{β : Set.Iio α |
-          ∃ j : (ℵ₁ : Cardinal.{u}).ord.ToType, c j < x ∧ eα α β < c j} ↦ F β.1.1 x)) :
+          ∃ j : (ℵ₁ : Cardinal.{u}).ord.ToType, c j < x ∧ eα α β < c j} ↦ F β.val.val x)) :
           Set η.ord.ToType) < cardIdx x := fun α x hx hx₁_lt ↦ by
     have h1 : #((insert (h α x) (Set.range fun β : ↑{β : Set.Iio α |
-          ∃ j : (ℵ₁ : Cardinal.{u}).ord.ToType, c j < x ∧ eα α β < c j} ↦ F β.1.1 x)) :
+          ∃ j : (ℵ₁ : Cardinal.{u}).ord.ToType, c j < x ∧ eα α β < c j} ↦ F β.val.val x)) :
           Set η.ord.ToType) ≤
         #{β : Set.Iio α | ∃ j : (ℵ₁ : Cardinal.{u}).ord.ToType, c j < x ∧ eα α β < c j} + 1 :=
       Cardinal.mk_insert_le.trans (by gcongr; exact Cardinal.mk_range_le)

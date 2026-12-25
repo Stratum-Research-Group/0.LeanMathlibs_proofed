@@ -32,6 +32,19 @@ arbitrary universe-polymorphic propositional variable carrier `α : Type u`.
   `PropForm.semanticEntails_singleton_iff_hilbertProves_empty_imp`,
   `PropForm.exists_craig_interpolant_of_semanticEntails`,
   `PropForm.exists_craig_interpolant_of_hilbertProves_imp`.
+
+## References
+
+* Enderton, H. B. (2001) / Mendelson, E. (2015), standard textbook presentations of classical
+  Hilbert calculus (K, S, DNE, MP), Deduction Theorem, compactness, and Lindenbaum completeness.
+* Gentzen, G. (1935) and Kleene, S. C. (1952) / Troelstra, A. S. & Schwichtenberg, H. (2000),
+  Basic Proof Theory, for LK, G3, and proof-system equivalences.
+* Craig, W. (1957), Linear reasoning. A new form of the Herbrand-Gentzen theorem, J. Symbolic
+  Logic 22(3), for propositional Craig interpolation.
+* Related mechanization: Isabelle/HOL — Julius Michaelis & Tobias Nipkow (2017), Formalized
+  Proof Systems for Propositional Logic (Archive of Formal Proofs)
+* Tatyana Ivanova, *Contact join-semilattices*, arXiv:2012.00148 (2020) (source licensed under
+  CC BY 4.0).
 -/
 
 @[expose] public section
@@ -356,7 +369,45 @@ theorem G3Deriv.sound {α : Type u} {Γ Δ : List (PropForm α)} (d : G3Deriv Γ
 
 /-- Every Gentzen $\mathfrak{LK}$-derivation `d : LKDeriv Γ Δ` is sound for `SequentValid`. -/
 theorem LKDeriv.sound {α : Type u} {Γ Δ : List (PropForm α)} (d : LKDeriv Γ Δ) :
-    PropForm.SequentValid Γ Δ := d.toG3Deriv.sound
+    PropForm.SequentValid Γ Δ := by
+  intro v hΓ
+  apply List.any_eq_true.mp
+  have h := List.all_eq_true.mpr hΓ
+  clear hΓ
+  revert h
+  -- Interpret the two finite contexts by their Boolean conjunction and disjunction.
+  induction d with
+  | id => simp
+  | botL => simp
+  | weakL _ _ ih =>
+    simp only [List.all_cons, Bool.and_eq_true]
+    exact fun h ↦ ih h.2
+  | weakR _ _ ih =>
+    simp only [List.any_cons, Bool.or_eq_true]
+    exact fun h ↦ Or.inr (ih h)
+  | contrL _ _ ih => simpa only [List.all_cons, ← Bool.and_assoc, Bool.and_self] using ih
+  | contrR _ _ ih => simpa only [List.any_cons, ← Bool.or_assoc, Bool.or_self] using ih
+  | exchL _ _ _ _ _ ih =>
+    simpa only [List.all_append, List.all_cons, Bool.and_left_comm] using ih
+  | exchR _ _ _ _ _ ih =>
+    simpa only [List.any_append, List.any_cons, Bool.or_left_comm] using ih
+  | impL φ ψ _ _ ih₁ ih₂ =>
+    simp only [List.all_cons, List.any_cons, List.any_append, Bool.and_eq_true, Bool.or_eq_true,
+      PropForm.eval_imp_eq_true_iff] at ih₁ ih₂ ⊢
+    rintro ⟨himp, hΓ⟩
+    exact (ih₁ hΓ).elim (fun hφ ↦ Or.inr (ih₂ ⟨himp hφ, hΓ⟩)) Or.inl
+  | impR φ ψ _ ih =>
+    simp only [List.all_cons, List.any_cons, Bool.and_eq_true, Bool.or_eq_true,
+      PropForm.eval_imp_eq_true_iff] at ih ⊢
+    intro hΓ
+    exact if hφ : φ.eval v = true then
+      (ih ⟨hφ, hΓ⟩).elim (fun hψ ↦ Or.inl fun _ ↦ hψ) Or.inr
+    else Or.inl fun h ↦ (hφ h).elim
+  | cut φ _ _ ih₁ ih₂ =>
+    simp only [List.all_cons, List.any_cons, List.any_append, Bool.and_eq_true, Bool.or_eq_true]
+      at ih₁ ih₂ ⊢
+    intro hΓ
+    exact (ih₁ hΓ).elim (fun hφ ↦ Or.inr (ih₂ ⟨hφ, hΓ⟩)) Or.inl
 
 namespace PropForm
 

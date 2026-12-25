@@ -146,13 +146,13 @@ private lemma false_of_strictly_growing_subsets {θ : Cardinal.{u}} (hθ : θ.Is
   let chain : θ.ord.ToType → θ.ord.ToType := WellFounded.fix wellFounded_lt fun γ ch ↦
     if hne : (Set.Iio γ).Nonempty then
       Classical.choose (exists_gt_of_card_lt hθ
-        (fun ξ : Set.Iio γ ↦ jump (ch ξ.1 ξ.2))
+        (fun ξ : Set.Iio γ ↦ jump (ch ξ.val ξ.property))
         ((Cardinal.mk_Iio_lt γ (by rw [mk_ord_toType, Ordinal.type_toType])).trans_eq
           (mk_ord_toType θ)))
     else Classical.arbitrary θ.ord.ToType
   have hchain_eq : ∀ γ, chain γ = if hne : (Set.Iio γ).Nonempty then
       Classical.choose (exists_gt_of_card_lt hθ
-        (fun ξ : Set.Iio γ ↦ jump (chain ξ.1))
+        (fun ξ : Set.Iio γ ↦ jump (chain ξ.val))
         ((Cardinal.mk_Iio_lt γ (by rw [mk_ord_toType, Ordinal.type_toType])).trans_eq
           (mk_ord_toType θ)))
     else Classical.arbitrary θ.ord.ToType := fun γ ↦
@@ -163,7 +163,7 @@ private lemma false_of_strictly_growing_subsets {θ : Cardinal.{u}} (hθ : θ.Is
     rw [hchain_eq γ₂]
     simp only [hne, ↓reduceDIte]
     exact Classical.choose_spec (exists_gt_of_card_lt hθ
-      (fun ξ : Set.Iio γ₂ ↦ jump (chain ξ.1))
+      (fun ξ : Set.Iio γ₂ ↦ jump (chain ξ.val))
       ((Cardinal.mk_Iio_lt γ₂ (by rw [mk_ord_toType, Ordinal.type_toType])).trans_eq
         (mk_ord_toType θ))) ⟨γ₁, hlt⟩
   let witness : θ.ord.ToType → ι := fun γ ↦
@@ -186,7 +186,7 @@ private lemma false_of_strictly_growing_subsets {θ : Cardinal.{u}} (hθ : θ.Is
 -/
 private lemma pcfSetOn_subtype_eq {a : ι → Cardinal.{u}} (ha_pos : ∀ i, 0 < a i)
     (S : Set ι) (T : Set S) :
-    pcfSetOn (fun i : S ↦ a i.1) T = pcfSetOn a (Subtype.val '' T) := by
+    pcfSetOn (fun i : S ↦ a i.val) T = pcfSetOn a (Subtype.val '' T) := by
   classical
   have : ∀ i, Nonempty (a i).ord.ToType := fun i ↦ nonempty_toType (ha_pos i)
   ext μ
@@ -206,20 +206,20 @@ private lemma pcfSetOn_subtype_eq {a : ι → Cardinal.{u}} (ha_pos : ∀ i, 0 <
       · rw [idealLt_ultrafilterDualIdeal_iff]
         have h1 := idealLt_ultrafilterDualIdeal_iff.mp (hf_inc hαβ)
         exact U.sets_of_superset h1 fun i hi ↦ by
-          change f' α i.1 < f' β i.1
-          simp only [f', i.2, ↓reduceDIte]
+          change f' α i.val < f' β i.val
+          simp only [f', i.property, ↓reduceDIte]
           exact hi
-      · obtain ⟨α, hα⟩ := hf_cof (fun i : S ↦ g i.1)
+      · obtain ⟨α, hα⟩ := hf_cof (fun i : S ↦ g i.val)
         refine ⟨α, ?_⟩
         rw [idealLt_ultrafilterDualIdeal_iff]
         have h1 := idealLt_ultrafilterDualIdeal_iff.mp hα
         exact U.sets_of_superset h1 fun i hi ↦ by
-          change g i.1 < f' α i.1
-          simp only [f', i.2, ↓reduceDIte]
+          change g i.val < f' α i.val
+          simp only [f', i.property, ↓reduceDIte]
           exact hi
   · intro hμ
     obtain ⟨U, hTU, hU⟩ := mem_pcfSetOn_iff.mp hμ
-    have hSU : S ∈ U := U.sets_of_superset hTU (by rintro _ ⟨x, _, rfl⟩; exact x.2)
+    have hSU : S ∈ U := U.sets_of_superset hTU (by rintro _ ⟨x, _, rfl⟩; exact x.property)
     rw [mem_pcfSetOn_iff]
     let U₂ : Ultrafilter S := Ultrafilter.ofComplNotMemIff
       { sets := {R : Set S | Subtype.val '' R ∈ U}
@@ -248,10 +248,10 @@ private lemma pcfSetOn_subtype_eq {a : ι → Cardinal.{u}} (ha_pos : ∀ i, 0 <
     rw [hasUltrafilterTrueCofinality_iff]
     refine ⟨isProper_ultrafilterDualIdeal _, hU.isRegular, ?_⟩
     obtain ⟨_, _, f, hf_inc, hf_cof⟩ := hasUltrafilterTrueCofinality_iff.mp hU
-    refine ⟨fun α i ↦ f α i.1, fun α β hαβ ↦ ?_, fun g ↦ ?_⟩
+    refine ⟨fun α i ↦ f α i.val, fun α β hαβ ↦ ?_, fun g ↦ ?_⟩
     · rw [idealLt_ultrafilterDualIdeal_iff]
       have h1 := idealLt_ultrafilterDualIdeal_iff.mp (hf_inc hαβ)
-      change Subtype.val '' {i : S | f α i.1 < f β i.1} ∈ U
+      change Subtype.val '' {i : S | f α i.val < f β i.val} ∈ U
       refine U.sets_of_superset (U.inter_sets h1 hSU) fun i ⟨hi1, hiS⟩ ↦ ⟨⟨i, hiS⟩, hi1, rfl⟩
     · let g' : ∀ i, (a i).ord.ToType := fun i ↦
         if hi : i ∈ S then g ⟨i, hi⟩ else Classical.arbitrary (a i).ord.ToType
@@ -259,7 +259,7 @@ private lemma pcfSetOn_subtype_eq {a : ι → Cardinal.{u}} (ha_pos : ∀ i, 0 <
       refine ⟨α, ?_⟩
       rw [idealLt_ultrafilterDualIdeal_iff]
       have h1 := idealLt_ultrafilterDualIdeal_iff.mp hα
-      change Subtype.val '' {i : S | g i < f α i.1} ∈ U
+      change Subtype.val '' {i : S | g i < f α i.val} ∈ U
       refine U.sets_of_superset (U.inter_sets h1 hSU) fun i ⟨hgi, hiS⟩ ↦ ?_
       refine ⟨⟨i, hiS⟩, ?_, rfl⟩
       change g' i < f α i at hgi
@@ -268,12 +268,12 @@ private lemma pcfSetOn_subtype_eq {a : ι → Cardinal.{u}} (ha_pos : ∀ i, 0 <
 
 private lemma mem_pcfLtIdeal_subtype_iff {a : ι → Cardinal.{u}} (ha_pos : ∀ i, 0 < a i)
     (S : Set ι) (lam : Cardinal.{u}) (T : Set S) :
-    T ∈ pcfLtIdeal (fun i : S ↦ a i.1) lam ↔ Subtype.val '' T ∈ pcfLtIdeal a lam := by
+    T ∈ pcfLtIdeal (fun i : S ↦ a i.val) lam ↔ Subtype.val '' T ∈ pcfLtIdeal a lam := by
   rw [mem_pcfLtIdeal_iff_pcfSetOn, mem_pcfLtIdeal_iff_pcfSetOn, pcfSetOn_subtype_eq ha_pos S T]
 
 private lemma mem_pcfLeIdeal_subtype_iff {a : ι → Cardinal.{u}} (ha_pos : ∀ i, 0 < a i)
     (S : Set ι) (lam : Cardinal.{u}) (T : Set S) :
-    T ∈ pcfLeIdeal (fun i : S ↦ a i.1) lam ↔ Subtype.val '' T ∈ pcfLeIdeal a lam := by
+    T ∈ pcfLeIdeal (fun i : S ↦ a i.val) lam ↔ Subtype.val '' T ∈ pcfLeIdeal a lam := by
   rw [mem_pcfLeIdeal_iff_pcfSetOn, mem_pcfLeIdeal_iff_pcfSetOn, pcfSetOn_subtype_eq ha_pos S T]
 
 end Helpers
@@ -337,10 +337,10 @@ theorem exists_obeysDiamond_above {a : ι → Cardinal.{u}} (ha_reg : ∀ i, (a 
   let fStep : ∀ γ : lam.ord.ToType, (∀ ξ < γ, ∀ i, (a i).ord.ToType) →
       ∀ i, (a i).ord.ToType := fun γ fih ↦
     let S : Set.Iio γ ⊕ 𝒞 γ → ∀ i, (a i).ord.ToType
-      | Sum.inl ξ => fih ξ.1 ξ.2
+      | Sum.inl ξ => fih ξ.val ξ.property
       | Sum.inr A =>
-        ptSup ha_reg (fun ξ : A.1 ↦ fih ξ.1 (((h𝒞1 γ).2 A.1 A.2).1 ξ.2))
-          (fun i ↦ ((h𝒞1 γ).2 A.1 A.2).2.trans (ha_min i))
+        ptSup ha_reg (fun ξ : A.val ↦ fih ξ.val (((h𝒞1 γ).2 A.val A.property).1 ξ.property))
+          (fun i ↦ ((h𝒞1 γ).2 A.val A.property).2.trans (ha_min i))
     have hS_lt : #(Set.Iio γ ⊕ 𝒞 γ) < lam := by
       rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
       have hIio : #(Set.Iio γ) < lam :=
@@ -357,10 +357,10 @@ theorem exists_obeysDiamond_above {a : ι → Cardinal.{u}} (ha_reg : ∀ i, (a 
   · rw [obeysDiamond_iff]
     have hspec : ∀ γ,
         let S : Set.Iio γ ⊕ 𝒞 γ → ∀ i, (a i).ord.ToType
-          | Sum.inl ξ => f ξ.1
+          | Sum.inl ξ => f ξ.val
           | Sum.inr A =>
-            ptSup ha_reg (fun ξ : A.1 ↦ f ξ.1)
-              (fun i ↦ ((h𝒞1 γ).2 A.1 A.2).2.trans (ha_min i))
+            ptSup ha_reg (fun ξ : A.val ↦ f ξ.val)
+              (fun i ↦ ((h𝒞1 γ).2 A.val A.property).2.trans (ha_min i))
         ∀ x : Set.Iio γ ⊕ 𝒞 γ, (pcfLtIdeal a lam).IdealLt (S x) (f γ) := fun γ x ↦ by
       have hS_lt : #(Set.Iio γ ⊕ 𝒞 γ) < lam := by
         rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
@@ -371,15 +371,15 @@ theorem exists_obeysDiamond_above {a : ι → Cardinal.{u}} (ha_reg : ∀ i, (a 
       have hsp := Classical.choose_spec
         (pcfLtIdeal_bounded ha_reg ha_max lam hS_lt
           (fun y : Set.Iio γ ⊕ 𝒞 γ ↦ match y with
-            | Sum.inl ξ => f ξ.1
-            | Sum.inr A => ptSup ha_reg (fun ξ : A.1 ↦ f ξ.1)
-                (fun i ↦ ((h𝒞1 γ).2 A.1 A.2).2.trans (ha_min i)))) x
+            | Sum.inl ξ => f ξ.val
+            | Sum.inr A => ptSup ha_reg (fun ξ : A.val ↦ f ξ.val)
+                (fun i ↦ ((h𝒞1 γ).2 A.val A.property).2.trans (ha_min i)))) x
       refine hsp.trans_idealLe (Order.Ideal.idealLe_of_le _ fun i ↦ ?_)
       rw [hf_eq γ]
       exact le_max_right _ _
     refine ⟨fun ξ γ hξγ ↦ hspec γ (Sum.inl ⟨ξ, hξγ⟩), fun γ A hA ↦ ?_⟩
-    refine ⟨ptSup ha_reg (fun ξ : A ↦ f ξ.1) (fun i ↦ ((h𝒞1 γ).2 A hA).2.trans (ha_min i)),
-      fun ξ hξA i ↦ le_ptSup ha_reg (fun y : A ↦ f y.1) _ ⟨ξ, hξA⟩ i,
+    refine ⟨ptSup ha_reg (fun ξ : A ↦ f ξ.val) (fun i ↦ ((h𝒞1 γ).2 A hA).2.trans (ha_min i)),
+      fun ξ hξA i ↦ le_ptSup ha_reg (fun y : A ↦ f y.val) _ ⟨ξ, hξA⟩ i,
       hspec γ (Sum.inr ⟨A, hA⟩)⟩
 
 /-- **Diamond Stabilization Lemma (Shelah)**: along any sequence `f` obeying a Shelah diamond `𝒞`
@@ -430,7 +430,7 @@ theorem exists_stabilize_levelSet_of_obeysDiamond {a : ι → Cardinal.{u}}
       let step : lam.ord.ToType → lam.ord.ToType := fun γ ↦
         max (Classical.choose (exists_gt γ))
           (Classical.choose (exists_gt_of_card_lt hlam_reg
-            (fun ξ : Set.Iio γ ↦ k ξ.1)
+            (fun ξ : Set.Iio γ ↦ k ξ.val)
             ((Cardinal.mk_Iio_lt γ (by rw [mk_ord_toType, Ordinal.type_toType])).trans_eq
               (mk_ord_toType lam))))
       let seq : ℕ → lam.ord.ToType := Nat.rec γ₀ fun _ cur ↦ step cur
@@ -438,7 +438,7 @@ theorem exists_stabilize_levelSet_of_obeysDiamond {a : ι → Cardinal.{u}}
         (Classical.choose_spec (exists_gt (seq n))).trans_le (le_max_left _ _)
       have hseq_k : ∀ n, ∀ ξ < seq n, k ξ < seq (n + 1) := fun n ξ hξ ↦
         (Classical.choose_spec (exists_gt_of_card_lt hlam_reg
-          (fun y : Set.Iio (seq n) ↦ k y.1)
+          (fun y : Set.Iio (seq n) ↦ k y.val)
           ((Cardinal.mk_Iio_lt (seq n) (by rw [mk_ord_toType, Ordinal.type_toType])).trans_eq
             (mk_ord_toType lam))) ⟨ξ, hξ⟩).trans_le (le_max_right _ _)
       have hseq_bdd : BddAbove (Set.range seq) := by
@@ -472,9 +472,9 @@ theorem exists_stabilize_levelSet_of_obeysDiamond {a : ι → Cardinal.{u}}
       Ordinal.type ((· < ·) : D → D → Prop) := by
     rw [Ordinal.type_toType, hD_type]
   obtain ⟨e⟩ := Ordinal.type_eq.mp htype
-  let δ : θ.ord.ToType → lam.ord.ToType := fun ν ↦ (e ν).1
+  let δ : θ.ord.ToType → lam.ord.ToType := fun ν ↦ (e ν).val
   have hδ_mono : StrictMono δ := fun _ _ hlt ↦ e.map_rel_iff.mpr hlt
-  have hδ_mem_D : ∀ ν, δ ν ∈ D := fun ν ↦ (e ν).2
+  have hδ_mem_D : ∀ ν, δ ν ∈ D := fun ν ↦ (e ν).property
   have hδ_lt_α : ∀ ν, δ ν < α := fun ν ↦ hD_club.1 (hδ_mem_D ν)
   -- Define pointwise-monotone upper bounds `h ν := ptSup (f ↾ (D ∩ Set.Iio (δ ν)))`
   have hD_card : ∀ ν, #(D ∩ Set.Iio (δ ν) : Set lam.ord.ToType) < θ := fun ν ↦ by
@@ -482,7 +482,7 @@ theorem exists_stabilize_levelSet_of_obeysDiamond {a : ι → Cardinal.{u}}
       intro x ⟨hxD, hxlt⟩
       refine ⟨e.symm ⟨x, hxD⟩, ?_, by simp only [δ, RelIso.apply_symm_apply]⟩
       have h1 : e (e.symm ⟨x, hxD⟩) < e ν := by
-        change (e (e.symm ⟨x, hxD⟩)).1 < (e ν).1
+        change (e (e.symm ⟨x, hxD⟩)).val < (e ν).val
         have hxlt' : x < δ ν := hxlt
         simpa only [δ, RelIso.apply_symm_apply] using hxlt'
       exact e.map_rel_iff.mp h1
@@ -491,13 +491,13 @@ theorem exists_stabilize_levelSet_of_obeysDiamond {a : ι → Cardinal.{u}}
         (mk_ord_toType θ)
     exact (Cardinal.mk_le_mk_of_subset hsub).trans_lt (Cardinal.mk_image_le.trans_lt hIio)
   let h : θ.ord.ToType → ∀ i, (a i).ord.ToType := fun ν ↦
-    ptSup ha_reg (fun ξ : (D ∩ Set.Iio (δ ν) : Set lam.ord.ToType) ↦ f ξ.1)
+    ptSup ha_reg (fun ξ : (D ∩ Set.Iio (δ ν) : Set lam.ord.ToType) ↦ f ξ.val)
       (fun i ↦ (hD_card ν).trans (ha_min i))
   let E : θ.ord.ToType → Set ι := fun ν ↦ {i : ι | g i < h ν i}
   have hE_mono : Monotone E := fun ν₁ ν₂ hle i hi ↦ by
     refine hi.trans_le (ptSup_le ha_reg _ _ (fun ξ j ↦ ?_) i)
-    exact le_ptSup ha_reg (fun y : (D ∩ Set.Iio (δ ν₂) : Set lam.ord.ToType) ↦ f y.1) _
-      ⟨ξ.1, ξ.2.1, ξ.2.2.trans_le (hδ_mono.monotone hle)⟩ j
+    exact le_ptSup ha_reg (fun y : (D ∩ Set.Iio (δ ν₂) : Set lam.ord.ToType) ↦ f y.val) _
+      ⟨ξ.val, ξ.property.1, ξ.property.2.trans_le (hδ_mono.monotone hle)⟩ j
   have hE_strict : ∀ ν : θ.ord.ToType, ∃ ν' : θ.ord.ToType, ν < ν' ∧
       ∃ i : ι, i ∈ E ν' ∧ i ∉ E ν := fun ν ↦ by
     obtain ⟨γ_ν, hγ_lt, hseg_mem⟩ := hD_seg (δ ν) (hδ_lt_α ν)
@@ -514,8 +514,8 @@ theorem exists_stabilize_levelSet_of_obeysDiamond {a : ι → Cardinal.{u}}
     have hh_lt_ν₁ : (pcfLtIdeal a lam).IdealLt (h ν) (f (δ ν₁)) := by
       have hle_u : (pcfLtIdeal a lam).IdealLe (h ν) u :=
         Order.Ideal.idealLe_of_le _ fun i ↦
-          ptSup_le ha_reg (fun ξ : (D ∩ Set.Iio (δ ν) : Set lam.ord.ToType) ↦ f ξ.1) _
-            (fun ξ j ↦ hu_ub ξ.1 ξ.2 j) i
+          ptSup_le ha_reg (fun ξ : (D ∩ Set.Iio (δ ν) : Set lam.ord.ToType) ↦ f ξ.val) _
+            (fun ξ j ↦ hu_ub ξ.val ξ.property j) i
       exact hle_u.trans_idealLt (hu_lt.trans (hf_inc hγ_lt_ν₁))
     have h1 : E ν \ b (δ ν₁) ∈ pcfLtIdeal a lam := by
       have hsub : E ν \ b (δ ν₁) ⊆ {i : ι | ¬ h ν i < f (δ ν₁) i} :=
@@ -527,7 +527,7 @@ theorem exists_stabilize_levelSet_of_obeysDiamond {a : ι → Cardinal.{u}}
         intro i ⟨hib, hnE⟩ hlt
         apply hnE
         have hle_h3 : f (δ ν₂) i ≤ h ν₃ i :=
-          le_ptSup ha_reg (fun y : (D ∩ Set.Iio (δ ν₃) : Set lam.ord.ToType) ↦ f y.1) _
+          le_ptSup ha_reg (fun y : (D ∩ Set.Iio (δ ν₃) : Set lam.ord.ToType) ↦ f y.val) _
             ⟨δ ν₂, hδ_mem_D ν₂, hδ_mono hν₂ν₃⟩ i
         exact (hib.trans hlt).trans_le hle_h3
       exact (pcfLtIdeal a lam).lower hsub (Order.Ideal.idealLt_iff.mp (hf_inc hk_lt_ν₂))
@@ -657,22 +657,22 @@ private lemma exists_isPcfGenerator_of_three_succ_lt {a : ι → Cardinal.{u}}
     let g := Classical.choose (Classical.choose_spec (Classical.choose_spec hex))
     ⟨(f, b, g), (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec hex))).2⟩
   let nextState (st : State) : State :=
-    let hex := succGood st.1.1 st.1.2.1 st.1.2.2 st.2
+    let hex := succGood st.val.1 st.val.2.1 st.val.2.2 st.property
     let f' := Classical.choose hex
     let b' := Classical.choose (Classical.choose_spec hex)
     let g' := Classical.choose (Classical.choose_spec (Classical.choose_spec hex))
     let hsp := Classical.choose_spec
       (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec hex)))
     ⟨(f', b', g'), hsp.2.1⟩
-  have hnext_ge : ∀ (st : State) α i, st.1.1 α i ≤ (nextState st).1.1 α i := fun st α i ↦ by
+  have hnext_ge : ∀ (st : State) α i, st.val.1 α i ≤ (nextState st).val.1 α i := fun st α i ↦ by
     dsimp only [nextState]
     exact (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
-      (Classical.choose_spec (succGood st.1.1 st.1.2.1 st.1.2.2 st.2))))).1 α i
+      (Classical.choose_spec (succGood st.val.1 st.val.2.1 st.val.2.2 st.property))))).1 α i
   let seqStep : ∀ β : θ.ord.ToType, (∀ ξ < β, State) → State := fun β ih ↦
     if hne : (Set.Iio β).Nonempty then
       if hlim : Order.IsSuccLimit β then
         let f₀ : lam.ord.ToType → ∀ i, (a i).ord.ToType := fun α ↦
-          ptSup ha_reg (fun ξ : Set.Iio β ↦ (ih ξ.1 ξ.2).1.1 α)
+          ptSup ha_reg (fun ξ : Set.Iio β ↦ (ih ξ.val ξ.property).val.1 α)
             (fun i ↦ ((Cardinal.mk_Iio_lt β
               (by rw [mk_ord_toType, Ordinal.type_toType])).trans_eq
               (mk_ord_toType θ)).trans (hθ_lt_a i))
@@ -696,7 +696,7 @@ private lemma exists_isPcfGenerator_of_three_succ_lt {a : ι → Cardinal.{u}}
     WellFounded.fix_eq wellFounded_lt seqStep β
   -- Pointwise monotonicity of `f β α i` in `β`
   have hf_mono : ∀ ⦃β₁ β₂ : θ.ord.ToType⦄, β₁ ≤ β₂ → ∀ α i,
-      (seq β₁).1.1 α i ≤ (seq β₂).1.1 α i := by
+      (seq β₁).val.1 α i ≤ (seq β₂).val.1 α i := by
     intro β₁ β₂ hle
     induction β₂ using WellFoundedLT.induction with
     | ind β₂ ih₂ =>
@@ -709,13 +709,13 @@ private lemma exists_isPcfGenerator_of_three_succ_lt {a : ι → Cardinal.{u}}
         simp only [hne, ↓reduceDIte]
         split_ifs with hlim
         · let f₀ : lam.ord.ToType → ∀ i, (a i).ord.ToType := fun α' ↦
-            ptSup ha_reg (fun ξ : Set.Iio β₂ ↦ (seq ξ.1).1.1 α')
+            ptSup ha_reg (fun ξ : Set.Iio β₂ ↦ (seq ξ.val).val.1 α')
               (fun j ↦ ((Cardinal.mk_Iio_lt β₂
                 (by rw [mk_ord_toType, Ordinal.type_toType])).trans_eq
                 (mk_ord_toType θ)).trans (hθ_lt_a j))
           have hge := (Classical.choose_spec (Classical.choose_spec
             (Classical.choose_spec (mkGood f₀)))).1 α i
-          exact (le_ptSup ha_reg (fun ξ : Set.Iio β₂ ↦ (seq ξ.1).1.1 α) _ ⟨β₁, hlt⟩ i).trans hge
+          exact (le_ptSup ha_reg (fun ξ : Set.Iio β₂ ↦ (seq ξ.val).val.1 α) _ ⟨β₁, hlt⟩ i).trans hge
         · have hmax : ∃ β₀ < β₂, ∀ ξ < β₂, ξ ≤ β₀ := by
             by_contra hnot
             push Not at hnot
@@ -726,15 +726,15 @@ private lemma exists_isPcfGenerator_of_three_succ_lt {a : ι → Cardinal.{u}}
           have hβ₀_spec := Classical.choose_spec hmax
           exact (ih₂ β₀ hβ₀_spec.1 (hβ₀_spec.2 β₁ hlt) α i).trans (hnext_ge (seq β₀) α i)
   -- Take pointwise supremum `G` of all `g β`
-  let G : ∀ i, (a i).ord.ToType := ptSup ha_reg (fun β : θ.ord.ToType ↦ (seq β).1.2.2)
+  let G : ∀ i, (a i).ord.ToType := ptSup ha_reg (fun β : θ.ord.ToType ↦ (seq β).val.2.2)
     (fun i ↦ by rw [mk_ord_toType]; exact hθ_lt_a i)
-  have hg_le_G : ∀ β i, (seq β).1.2.2 i ≤ G i := fun β i ↦
-    le_ptSup ha_reg (fun ξ : θ.ord.ToType ↦ (seq ξ).1.2.2) _ β i
+  have hg_le_G : ∀ β i, (seq β).val.2.2 i ≤ G i := fun β i ↦
+    le_ptSup ha_reg (fun ξ : θ.ord.ToType ↦ (seq ξ).val.2.2) _ β i
   -- At each `β`, find immediate successor `β'` and `αSeq β` where `f β'` beats `G` on `c β`
   have : NoMaxOrder θ.ord.ToType := Cardinal.noMaxOrder hθ_reg.aleph0_le
   have hsucc_prop : ∀ β : θ.ord.ToType, ∃ (β' : θ.ord.ToType) (c : Set ι) (α : lam.ord.ToType),
-      β < β' ∧ c \ (seq β).1.2.1 ∉ pcfLtIdeal a lam ∧
-      {i : ι | i ∈ c ∧ ¬ G i < (seq β').1.1 α i} ∈ pcfLtIdeal a lam := fun β ↦ by
+      β < β' ∧ c \ (seq β).val.2.1 ∉ pcfLtIdeal a lam ∧
+      {i : ι | i ∈ c ∧ ¬ G i < (seq β').val.1 α i} ∈ pcfLtIdeal a lam := fun β ↦ by
     obtain ⟨β', hββ', hβ'_min⟩ := wellFounded_lt.has_min (Set.Ioi β) (exists_gt β)
     have hne' : (Set.Iio β').Nonempty := ⟨β, hββ'⟩
     have hnotlim' : ¬ Order.IsSuccLimit β' := fun hlim' ↦ by
@@ -751,7 +751,7 @@ private lemma exists_isPcfGenerator_of_three_succ_lt {a : ι → Cardinal.{u}}
       dsimp only [seqStep]
       simp only [hne', hnotlim', ↓reduceDIte]
       exact congrArg (fun x ↦ nextState (seq x)) (hmax_eq _)
-    let hex := succGood (seq β).1.1 (seq β).1.2.1 (seq β).1.2.2 (seq β).2
+    let hex := succGood (seq β).val.1 (seq β).val.2.1 (seq β).val.2.2 (seq β).property
     let c := Classical.choose
       (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec hex)))
     have hsp := Classical.choose_spec
@@ -764,33 +764,33 @@ private lemma exists_isPcfGenerator_of_three_succ_lt {a : ι → Cardinal.{u}}
   obtain ⟨α_top, hα_top⟩ := exists_gt_of_card_lt hlam_reg αSeq
     (by rw [mk_ord_toType]; exact hθ_lt_lam)
   -- `A β := {i | G i < f β α_top i}` is monotone and strictly grows at every `β`
-  let A : θ.ord.ToType → Set ι := fun β ↦ {i : ι | G i < (seq β).1.1 α_top i}
+  let A : θ.ord.ToType → Set ι := fun β ↦ {i : ι | G i < (seq β).val.1 α_top i}
   have hA_mono : Monotone A := fun β₁ β₂ hle i hi ↦ hi.trans_le (hf_mono hle α_top i)
   have hA_strict : ∀ β : θ.ord.ToType, ∃ β' : θ.ord.ToType, β < β' ∧
       ∃ i : ι, i ∈ A β' ∧ i ∉ A β := fun β ↦ by
-    have h1 : {i : ι | i ∉ (seq β).1.2.1 ∧ (seq β).1.2.2 i < (seq β).1.1 α_top i} ∈
-        pcfLtIdeal a lam := (seq β).2.2.2 α_top
-    have h2 : {i : ι | i ∈ cSeq β ∧ ¬ G i < (seq (succIdx β)).1.1 (αSeq β) i} ∈
+    have h1 : {i : ι | i ∉ (seq β).val.2.1 ∧ (seq β).val.2.2 i < (seq β).val.1 α_top i} ∈
+        pcfLtIdeal a lam := (seq β).property.2.2 α_top
+    have h2 : {i : ι | i ∈ cSeq β ∧ ¬ G i < (seq (succIdx β)).val.1 (αSeq β) i} ∈
         pcfLtIdeal a lam := (hsucc_spec β).2.2
-    have h3 : {i : ι | ¬ (seq (succIdx β)).1.1 (αSeq β) i < (seq (succIdx β)).1.1 α_top i} ∈
-        pcfLtIdeal a lam := (obeysDiamond_iff.mp (seq (succIdx β)).2.1).1 (hα_top β)
-    let bad := {i : ι | i ∉ (seq β).1.2.1 ∧ (seq β).1.2.2 i < (seq β).1.1 α_top i} ∪
-      ({i : ι | i ∈ cSeq β ∧ ¬ G i < (seq (succIdx β)).1.1 (αSeq β) i} ∪
-        {i : ι | ¬ (seq (succIdx β)).1.1 (αSeq β) i < (seq (succIdx β)).1.1 α_top i})
+    have h3 : {i : ι | ¬ (seq (succIdx β)).val.1 (αSeq β) i < (seq (succIdx β)).val.1 α_top i} ∈
+        pcfLtIdeal a lam := (obeysDiamond_iff.mp (seq (succIdx β)).property.1).1 (hα_top β)
+    let bad := {i : ι | i ∉ (seq β).val.2.1 ∧ (seq β).val.2.2 i < (seq β).val.1 α_top i} ∪
+      ({i : ι | i ∈ cSeq β ∧ ¬ G i < (seq (succIdx β)).val.1 (αSeq β) i} ∪
+        {i : ι | ¬ (seq (succIdx β)).val.1 (αSeq β) i < (seq (succIdx β)).val.1 α_top i})
     have hbad_mem : bad ∈ pcfLtIdeal a lam :=
       (pcfLtIdeal a lam).sup_mem h1 ((pcfLtIdeal a lam).sup_mem h2 h3)
-    have hne : ((cSeq β \ (seq β).1.2.1) \ bad).Nonempty := by
+    have hne : ((cSeq β \ (seq β).val.2.1) \ bad).Nonempty := by
       by_contra hemp
       rw [Set.not_nonempty_iff_eq_empty, Set.sdiff_eq_empty] at hemp
       exact (hsucc_spec β).2.1 ((pcfLtIdeal a lam).lower hemp hbad_mem)
     obtain ⟨i, ⟨hic, hnb⟩, hnbad⟩ := hne
-    have hn1 : ¬ (i ∉ (seq β).1.2.1 ∧ (seq β).1.2.2 i < (seq β).1.1 α_top i) :=
+    have hn1 : ¬ (i ∉ (seq β).val.2.1 ∧ (seq β).val.2.2 i < (seq β).val.1 α_top i) :=
       fun h ↦ hnbad (Or.inl h)
-    have hn2 : ¬ (i ∈ cSeq β ∧ ¬ G i < (seq (succIdx β)).1.1 (αSeq β) i) :=
+    have hn2 : ¬ (i ∈ cSeq β ∧ ¬ G i < (seq (succIdx β)).val.1 (αSeq β) i) :=
       fun h ↦ hnbad (Or.inr (Or.inl h))
-    have hn3 : (seq (succIdx β)).1.1 (αSeq β) i < (seq (succIdx β)).1.1 α_top i :=
+    have hn3 : (seq (succIdx β)).val.1 (αSeq β) i < (seq (succIdx β)).val.1 α_top i :=
       not_not.mp fun h ↦ hnbad (Or.inr (Or.inr h))
-    have hG_lt : G i < (seq (succIdx β)).1.1 (αSeq β) i :=
+    have hG_lt : G i < (seq (succIdx β)).val.1 (αSeq β) i :=
       not_not.mp fun h ↦ hn2 ⟨hic, h⟩
     have hi_succ : i ∈ A (succIdx β) := hG_lt.trans hn3
     have hi_not : i ∉ A β := fun hmem ↦
@@ -910,7 +910,7 @@ theorem exists_isPcfGenerator_of_isProgressiveRegularFamily {a : ι → Cardinal
       rw [pcfSetOn_union] at h1
       exact h1.resolve_left fun hsmall ↦
         (mem_pcfLtIdeal_iff_pcfSetOn.mp h123 lam hsmall).false
-    let a₄ : S₄ → Cardinal.{u} := fun i ↦ a i.1
+    let a₄ : S₄ → Cardinal.{u} := fun i ↦ a i.val
     have hlam_a₄ : lam ∈ pcfSet a₄ := by
       rw [← pcfSetOn_univ, pcfSetOn_subtype_eq ha.pos S₄ Set.univ, Subtype.coe_image_univ]
       exact hlam_S₄
@@ -922,19 +922,20 @@ theorem exists_isPcfGenerator_of_isProgressiveRegularFamily {a : ι → Cardinal
           obtain ⟨i, rfl⟩ := Ultrafilter.eq_pure_of_finite U
           have hiB : a₄ i ≤ lam := hBU
           exact (hUμ.unique
-            (hasUltrafilterTrueCofinality_pure (fun j : S₄ ↦ ha.pos j.1)
-              (ha.isRegular i.1))).symm ▸ hiB
+            (hasUltrafilterTrueCofinality_pure (fun j : S₄ ↦ ha.pos j.val)
+              (ha.isRegular i.val))).symm ▸ hiB
         · intro X hX
           have hsub : X ⊆ {i : S₄ | a₄ i ≤ lam} := fun i hiX ↦
             (mem_pcfLeIdeal_iff.mp hX) (pure i) hiX (a₄ i)
-              (hasUltrafilterTrueCofinality_pure (fun j : S₄ ↦ ha.pos j.1) (ha.isRegular i.1))
+              (hasUltrafilterTrueCofinality_pure (fun j : S₄ ↦ ha.pos j.val) (ha.isRegular i.val))
           rw [Set.sdiff_eq_empty.mpr hsub]
           exact (pcfLtIdeal a₄ lam).bot_mem
       · have hinf₄ : ℵ₀ ≤ #S₄ := Cardinal.infinite_iff.mp (not_finite_iff_infinite.mp hfin₄)
         have hmin₄ : ∀ i : S₄, Order.succ (Order.succ (Order.succ #S₄)) < a₄ i := fun i ↦
           (Order.succ_le_succ (Order.succ_le_succ
-            (Order.succ_le_succ (Cardinal.mk_subtype_le _)))).trans_lt i.2
-        exact exists_isPcfGenerator_of_three_succ_lt (fun i ↦ ha.isRegular i.1) hinf₄ hmin₄ hlam_a₄
+            (Order.succ_le_succ (Cardinal.mk_subtype_le _)))).trans_lt i.property
+        exact exists_isPcfGenerator_of_three_succ_lt
+            (fun i ↦ ha.isRegular i.val) hinf₄ hmin₄ hlam_a₄
     obtain ⟨B₄, hB₄⟩ := hex_B₄
     refine ⟨Subtype.val '' B₄, isPcfGenerator_of_forall_sdiff_mem ?_ fun X hX ↦ ?_⟩
     · exact (mem_pcfLeIdeal_subtype_iff ha.pos S₄ lam B₄).mp hB₄.mem_pcfLeIdeal
@@ -1056,11 +1057,11 @@ theorem exists_isScaleOn_of_mem_pcfLeIdeal_of_isProgressiveRegularFamily
       (pcfLtIdeal a κ₁) hB_sub)
   · -- `κ₁ < lam`: `S₁ ∈ pcfLtIdeal a lam`, apply `mem_pcfLeIdeal_iff_exists_isScaleOn` on `S₂`
     have hS₁_lt : S₁ ∈ pcfLtIdeal a lam := pcfLeIdeal_le_pcfLtIdeal_of_lt hlam_gt₁ hS₁_le
-    let a₂ : S₂ → Cardinal.{u} := fun i ↦ a i.1
-    have ha₂_reg : ∀ i : S₂, (a₂ i).IsRegular := fun i ↦ ha.isRegular i.1
+    let a₂ : S₂ → Cardinal.{u} := fun i ↦ a i.val
+    have ha₂_reg : ∀ i : S₂, (a₂ i).IsRegular := fun i ↦ ha.isRegular i.val
     have ha₂_min : ∀ i : S₂, max ℵ₀ (Order.succ #S₂) < a₂ i := fun i ↦
       (max_le (hinf.trans (Order.le_succ #ι))
-        (Order.succ_le_succ (Cardinal.mk_subtype_le _))).trans_lt i.2
+        (Order.succ_le_succ (Cardinal.mk_subtype_le _))).trans_lt i.property
     let B₂ : Set S₂ := Subtype.val ⁻¹' B
     have hB₂_le : B₂ ∈ pcfLeIdeal a₂ lam := by
       rw [mem_pcfLeIdeal_subtype_iff ha.pos S₂ lam B₂]
@@ -1091,12 +1092,12 @@ theorem exists_isScaleOn_of_mem_pcfLeIdeal_of_isProgressiveRegularFamily
             simp only [f, hiS₂, ↓reduceDIte]
             exact hlt
         exact (pcfLtIdeal a lam).lower hsub ((pcfLtIdeal a lam).sup_mem hS₁_lt hbad₂)
-      · obtain ⟨α, hα⟩ := (isScaleOn_iff.mp hf₂).2 (fun i : S₂ ↦ g i.1)
+      · obtain ⟨α, hα⟩ := (isScaleOn_iff.mp hf₂).2 (fun i : S₂ ↦ g i.val)
         refine ⟨α, ?_⟩
-        have hbad₂ : Subtype.val '' {i : S₂ | i ∈ B₂ ∧ ¬ g i.1 < f₂ α i} ∈ pcfLtIdeal a lam :=
+        have hbad₂ : Subtype.val '' {i : S₂ | i ∈ B₂ ∧ ¬ g i.val < f₂ α i} ∈ pcfLtIdeal a lam :=
           (mem_pcfLtIdeal_subtype_iff ha.pos S₂ lam _).mp hα
         have hsub : {i : ι | i ∈ B ∧ ¬ g i < f α i} ⊆
-            S₁ ∪ Subtype.val '' {i : S₂ | i ∈ B₂ ∧ ¬ g i.1 < f₂ α i} := by
+            S₁ ∪ Subtype.val '' {i : S₂ | i ∈ B₂ ∧ ¬ g i.val < f₂ α i} := by
           intro i ⟨hiB, hnot⟩
           rcases (Order.succ_le_of_lt (ha.card_lt i)).eq_or_lt with h1 | h1
           · exact Or.inl h1.symm
@@ -1114,7 +1115,7 @@ theorem le_cof_pi_of_mem_pcfSet {a : ι → Cardinal.{u}} {μ : Cardinal.{u}} (h
   rw [Order.le_cof_iff]
   intro ℱ hℱ
   by_contra! hlt
-  choose idx hidx using fun g : ℱ ↦ hf_cof g.1
+  choose idx hidx using fun g : ℱ ↦ hf_cof g.val
   obtain ⟨β, hβ⟩ := exists_gt_of_card_lt hμ_reg idx hlt
   obtain ⟨g, hgmem, hfg⟩ := hℱ (f β)
   exact ((hidx ⟨g, hgmem⟩).trans (hf_inc (hβ ⟨g, hgmem⟩))).not_idealLe hJ
@@ -1133,15 +1134,15 @@ theorem cof_pi_eq_max_pcfSet_of_isProgressiveRegularFamily [Nonempty ι]
   -- Bound `#(pcfSet a) ≤ m` by mapping `κ < m` to `κ.ord < m.ord`
   have hex_surj : ∃ idxMap : m.ord.ToType → pcfSet a, Function.Surjective idxMap := by
     let φ : pcfSet a → Option m.ord.ToType := fun κ ↦
-      if h : κ.1 < m then some (Ordinal.ToType.mk ⟨κ.1.ord, Cardinal.ord_lt_ord.mpr h⟩)
+      if h : κ.val < m then some (Ordinal.ToType.mk ⟨κ.val.ord, Cardinal.ord_lt_ord.mpr h⟩)
       else none
     have hφ_inj : Function.Injective φ := by
       intro κ₁ κ₂ heq
-      have h1 : κ₁.1 ≤ m := hm.2 κ₁.2
-      have h2 : κ₂.1 ≤ m := hm.2 κ₂.2
+      have h1 : κ₁.val ≤ m := hm.2 κ₁.property
+      have h2 : κ₂.val ≤ m := hm.2 κ₂.property
       rcases h1.lt_or_eq with h1lt | h1eq <;> rcases h2.lt_or_eq with h2lt | h2eq
       · simp only [φ, h1lt, h2lt, ↓reduceDIte, Option.some.injEq] at heq
-        have hord : κ₁.1.ord = κ₂.1.ord :=
+        have hord : κ₁.val.ord = κ₂.val.ord :=
           congrArg Subtype.val (Ordinal.ToType.mk.injective heq)
         exact Subtype.ext (Cardinal.ord_injective hord)
       · simp only [φ, h1lt, h2eq, lt_irrefl, ↓reduceDIte] at heq
@@ -1175,17 +1176,17 @@ theorem cof_pi_eq_max_pcfSet_of_isProgressiveRegularFamily [Nonempty ι]
   have hmax_on : ∀ t : Set ι, t.Nonempty → ∃ ν : Cardinal.{u}, IsGreatest (pcfSetOn a t) ν :=
     fun t ht ↦ by
       have : Nonempty t := ht.to_subtype
-      have hat : IsProgressiveRegularFamily (fun i : t ↦ a i.1) :=
+      have hat : IsProgressiveRegularFamily (fun i : t ↦ a i.val) :=
         isProgressiveRegularFamily_iff.mpr fun i ↦
-          ⟨ha.isRegular i.1, (Cardinal.mk_subtype_le _).trans_lt (ha.card_lt i.1)⟩
+          ⟨ha.isRegular i.val, (Cardinal.mk_subtype_le _).trans_lt (ha.card_lt i.val)⟩
       obtain ⟨ν, hν⟩ := exists_isGreatest_pcfSet_of_isProgressiveRegularFamily hat
-      have heq : pcfSet (fun i : t ↦ a i.1) = pcfSetOn a t := by
+      have heq : pcfSet (fun i : t ↦ a i.val) = pcfSetOn a t := by
         rw [← pcfSetOn_univ, pcfSetOn_subtype_eq ha.pos t Set.univ, Subtype.coe_image_univ]
       exact ⟨ν, heq ▸ hν⟩
-  choose B f hB hf using fun x : m.ord.ToType ↦ hgen_scale (idxMap x).1 (idxMap x).2
-  let P : Type u := Σ x : m.ord.ToType, (idxMap x).1.ord.ToType
+  choose B f hB hf using fun x : m.ord.ToType ↦ hgen_scale (idxMap x).val (idxMap x).property
+  let P : Type u := Σ x : m.ord.ToType, (idxMap x).val.ord.ToType
   let evalFin : {F : Finset P // F.Nonempty} → (∀ i, (a i).ord.ToType) := fun F i ↦
-    F.1.sup' F.2 fun p ↦ f p.1 p.2 i
+    F.val.sup' F.property fun p ↦ f p.1 p.2 i
   have hcover : ∀ (n : Cardinal.{u}) (t : Set ι), (∀ κ ∈ pcfSetOn a t, κ ≤ n) →
       ∀ g : ∀ i, (a i).ord.ToType, ∃ F : Finset P, ∀ i ∈ t, ∃ p ∈ F, g i < f p.1 p.2 i := by
     intro n
@@ -1194,31 +1195,31 @@ theorem cof_pi_eq_max_pcfSet_of_isProgressiveRegularFamily [Nonempty ι]
       intro t ht g
       by_cases hte : t = ∅
       · exact ⟨∅, fun _ hi ↦ False.elim (by rw [hte] at hi; exact hi)⟩
-      · obtain ⟨ν, hν_mem, hν_max⟩ := hmax_on t (Set.nonempty_iff_ne_empty.mpr hte)
+      · obtain ⟨ν, hν_mem, hν_max⟩ := hmax_on t (Set.ne_empty_iff_nonempty.mp hte)
         have hν_le : ν ≤ n := ht ν hν_mem
         have hν_pcf : ν ∈ pcfSet a := by
           rw [← pcfSetOn_univ]; exact pcfSetOn_mono (Set.subset_univ t) hν_mem
         obtain ⟨x, hx⟩ := hsurj ⟨ν, hν_pcf⟩
-        have hx_val : (idxMap x).1 = ν := congrArg Subtype.val hx
-        have ht_le : t ∈ pcfLeIdeal a (idxMap x).1 := by
+        have hx_val : (idxMap x).val = ν := congrArg Subtype.val hx
+        have ht_le : t ∈ pcfLeIdeal a (idxMap x).val := by
           rw [hx_val, mem_pcfLeIdeal_iff_pcfSetOn]
           exact hν_max
         obtain ⟨C, hC_lt, ht_sub⟩ := (hB x).mem_pcfLeIdeal_iff.mp ht_le
-        have ht1 : t \ B x ∈ pcfLtIdeal a (idxMap x).1 :=
-          (pcfLtIdeal a (idxMap x).1).lower (fun i ⟨hit, hniB⟩ ↦ (ht_sub hit).resolve_right hniB)
+        have ht1 : t \ B x ∈ pcfLtIdeal a (idxMap x).val :=
+          (pcfLtIdeal a (idxMap x).val).lower (fun i ⟨hit, hniB⟩ ↦ (ht_sub hit).resolve_right hniB)
             hC_lt
         obtain ⟨α, hα⟩ := hf x g
         let t' : Set ι := (t \ B x) ∪ (t ∩ {i : ι | i ∈ B x ∧ ¬ g i < f x α i})
-        have ht'_lt : t' ∈ pcfLtIdeal a (idxMap x).1 :=
-          (pcfLtIdeal a (idxMap x).1).sup_mem ht1
-            ((pcfLtIdeal a (idxMap x).1).lower Set.inter_subset_right hα)
+        have ht'_lt : t' ∈ pcfLtIdeal a (idxMap x).val :=
+          (pcfLtIdeal a (idxMap x).val).sup_mem ht1
+            ((pcfLtIdeal a (idxMap x).val).lower Set.inter_subset_right hα)
         by_cases ht'e : t' = ∅
         · refine ⟨{⟨x, α⟩}, fun i hit ↦ ⟨⟨x, α⟩, Finset.mem_singleton_self _, ?_⟩⟩
           by_cases hiB : i ∈ B x
           · by_contra hng
             exact absurd (ht'e ▸ (Or.inr ⟨hit, hiB, hng⟩ : i ∈ t')) (Set.notMem_empty i)
           · exact False.elim (absurd (ht'e ▸ (Or.inl ⟨hit, hiB⟩ : i ∈ t')) (Set.notMem_empty i))
-        · obtain ⟨n', hn'_mem, hn'_max⟩ := hmax_on t' (Set.nonempty_iff_ne_empty.mpr ht'e)
+        · obtain ⟨n', hn'_mem, hn'_max⟩ := hmax_on t' (Set.ne_empty_iff_nonempty.mp ht'e)
           have hn'_lt : n' < n :=
             (hx_val ▸ (mem_pcfLtIdeal_iff_pcfSetOn.mp ht'_lt) n' hn'_mem).trans_le hν_le
           obtain ⟨F', hF'⟩ := ih n' hn'_lt t' hn'_max g
@@ -1239,11 +1240,12 @@ theorem cof_pi_eq_max_pcfSet_of_isProgressiveRegularFamily [Nonempty ι]
     obtain ⟨p, hpF, hpg⟩ := hF i (Set.mem_univ i)
     exact le_of_lt (lt_of_lt_of_le hpg (Finset.le_sup' (fun q : P ↦ f q.1 q.2 i) hpF))
   have hP_card : #P ≤ m := by
-    calc #P = Cardinal.sum (fun x : m.ord.ToType ↦ #(idxMap x).1.ord.ToType) := Cardinal.mk_sigma _
-      _ ≤ #m.ord.ToType * ⨆ x : m.ord.ToType, #(idxMap x).1.ord.ToType :=
+    calc #P = Cardinal.sum (fun x : m.ord.ToType ↦ #(idxMap x).val.ord.ToType) :=
+        Cardinal.mk_sigma _
+      _ ≤ #m.ord.ToType * ⨆ x : m.ord.ToType, #(idxMap x).val.ord.ToType :=
           Cardinal.sum_le_mk_mul_iSup _
       _ ≤ m * m := mul_le_mul' (mk_ord_toType m).le
-          (ciSup_le' fun x ↦ (mk_ord_toType (idxMap x).1).trans_le (hm.2 (idxMap x).2))
+          (ciSup_le' fun x ↦ (mk_ord_toType (idxMap x).val).trans_le (hm.2 (idxMap x).property))
       _ = m := Cardinal.mul_eq_self hm_reg.aleph0_le
   have hFin_card : #{F : Finset P // F.Nonempty} ≤ m := by
     refine (Cardinal.mk_subtype_le _).trans ?_
@@ -1251,7 +1253,7 @@ theorem cof_pi_eq_max_pcfSet_of_isProgressiveRegularFamily [Nonempty ι]
     · rw [Cardinal.mk_finset_of_infinite P]; exact hP_card
     · have : Finite P := not_infinite_iff_finite.mp hPinf
       have : Fintype P := Fintype.ofFinite P
-      exact (Cardinal.lt_aleph0_of_finite (Finset P)).le.trans hm_reg.aleph0_le
+      exact (mk_lt_aleph0 (Finset P)).le.trans hm_reg.aleph0_le
   exact (Order.cof_le hcof_range).trans (Cardinal.mk_range_le.trans hFin_card)
 
 end ProductCofinality

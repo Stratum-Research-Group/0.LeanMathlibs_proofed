@@ -165,7 +165,7 @@ private lemma exists_continuous_cardIdx_cofinal {lam : Cardinal.{u}} {x : lam.or
       (∀ ξ, h ξ < x) ∧
       (∀ y < x, ∃ ξ, y < h ξ) ∧
       (∀ ξ, (Set.Iio ξ).Nonempty → Order.IsSuccLimit ξ →
-        IsLUB (Set.range fun η : Set.Iio ξ ↦ h η.1) (h ξ)) ∧
+        IsLUB (Set.range fun η : Set.Iio ξ ↦ h η.val) (h ξ)) ∧
       (∀ ξ, (cardIdx (h ξ)).ord =
         Ordinal.typein (· < · : lam.ord.ToType → lam.ord.ToType → Prop) (h ξ)) ∧
       (∀ ξ, ℵ₁ < cardIdx (h ξ)) := by
@@ -216,7 +216,7 @@ private lemma exists_continuous_cardIdx_cofinal {lam : Cardinal.{u}} {x : lam.or
   let stepH : ∀ ξ : α.ord.ToType, (∀ η < ξ, lam.ord.ToType) → lam.ord.ToType := fun ξ ih ↦
     if hmin : IsMin ξ then z₀
     else if hlim : Order.IsSuccLimit ξ then
-      wfSup (Set.range fun η : Set.Iio ξ ↦ ih η.1 η.2)
+      wfSup (Set.range fun η : Set.Iio ξ ↦ ih η.val η.property)
     else
       have hne : (Set.Iio ξ).Nonempty := by
         by_contra h
@@ -224,7 +224,7 @@ private lemma exists_continuous_cardIdx_cofinal {lam : Cardinal.{u}} {x : lam.or
         exact hmin fun z _ ↦ le_of_not_gt fun hlt ↦ Set.notMem_empty z (h ▸ hlt)
       let ξ₀ := Classical.choose (exists_immPred hne hlim)
       have hξ₀ : ξ₀ < ξ := (Classical.choose_spec (exists_immPred hne hlim)).1
-      let u := max (ih ξ₀ hξ₀) (eC ξ₀).1.1
+      let u := max (ih ξ₀ hξ₀) (eC ξ₀).val.val
       if hu : u < x then Classical.choose (hnextCard_ex u hu) else z₀
   let h : α.ord.ToType → lam.ord.ToType := WellFounded.fix wellFounded_lt stepH
   have hh_eq : ∀ ξ, h ξ = stepH ξ (fun η _ ↦ h η) := fun ξ ↦
@@ -238,7 +238,7 @@ private lemma exists_continuous_cardIdx_cofinal {lam : Cardinal.{u}} {x : lam.or
       ℵ₁ < cardIdx (h ξ) ∧
       (∀ η < ξ, h η < h ξ) ∧
       ((Set.Iio ξ).Nonempty → Order.IsSuccLimit ξ →
-        IsLUB (Set.range fun η : Set.Iio ξ ↦ h η.1) (h ξ)) := by
+        IsLUB (Set.range fun η : Set.Iio ξ ↦ h η.val) (h ξ)) := by
     intro ξ
     induction ξ using WellFoundedLT.induction with
     | ind ξ ih =>
@@ -248,14 +248,14 @@ private lemma exists_continuous_cardIdx_cofinal {lam : Cardinal.{u}} {x : lam.or
         rw [heq]
         refine ⟨hz₀_lt_x, hz₀_card.symm ▸ hz₀_ord.symm, hz₀_card ▸ Order.lt_succ ℵ₁,
           fun η hη ↦ False.elim (hη.not_ge (hmin hη.le)),
-          fun _ hlim ↦ False.elim (hlim.1 hmin)⟩
+          fun _ hlim ↦ False.elim (hlim.not_isMin hmin)⟩
       · by_cases hlim : Order.IsSuccLimit ξ
-        · have heq : h ξ = wfSup (Set.range fun η : Set.Iio ξ ↦ h η.1) := by
+        · have heq : h ξ = wfSup (Set.range fun η : Set.Iio ξ ↦ h η.val) := by
             rw [hh_eq]; dsimp only [stepH]
             rw [dite_eq_right_of_eq_false (eq_false hmin),
               dite_eq_left_of_eq_true (eq_true hlim)]
-          have hbdd_x : ∃ w < x, ∀ η : Set.Iio ξ, h η.1 < w := by
-            let g' : Set.Iio ξ → Set.Iio x := fun η ↦ ⟨h η.1, (ih η.1 η.2).1⟩
+          have hbdd_x : ∃ w < x, ∀ η : Set.Iio ξ, h η.val < w := by
+            let g' : Set.Iio ξ → Set.Iio x := fun η ↦ ⟨h η.val, (ih η.val η.property).1⟩
             have hcard_lt : #(Set.range g') < Order.cof (Set.Iio x) := by
               rw [hcof_x]
               exact Cardinal.mk_range_le.trans_lt
@@ -264,17 +264,18 @@ private lemma exists_continuous_cardIdx_cofinal {lam : Cardinal.{u}} {x : lam.or
             have hnc : ¬ IsCofinal (Set.range g') := fun hc ↦ (Order.cof_le hc).not_gt hcard_lt
             rw [IsCofinal, not_forall] at hnc
             obtain ⟨w, hw⟩ := hnc
-            exact ⟨w.1, w.2, fun η ↦ lt_of_not_ge fun hle ↦ hw ⟨g' η, Set.mem_range_self η, hle⟩⟩
+            exact ⟨w.val, w.property, fun η ↦ lt_of_not_ge fun hle ↦ hw ⟨g' η, Set.mem_range_self
+                η, hle⟩⟩
           obtain ⟨w, hwx, hw_gt⟩ := hbdd_x
-          have hbdd : BddAbove (Set.range fun η : Set.Iio ξ ↦ h η.1) :=
+          have hbdd : BddAbove (Set.range fun η : Set.Iio ξ ↦ h η.val) :=
             ⟨w, by rintro _ ⟨η, rfl⟩; exact (hw_gt η).le⟩
-          have hlub : IsLUB (Set.range fun η : Set.Iio ξ ↦ h η.1) (h ξ) := by
+          have hlub : IsLUB (Set.range fun η : Set.Iio ξ ↦ h η.val) (h ξ) := by
             rw [heq]; exact isLUB_wfSup hbdd
           have hh_lt_x : h ξ < x := (hlub.2 (by rintro _ ⟨η, rfl⟩; exact (hw_gt η).le)).trans_lt hwx
           have hstrict : ∀ η < ξ, h η < h ξ := fun η hηξ ↦ by
             obtain ⟨η', hηη', hη'ξ⟩ : ∃ η', η < η' ∧ η' < ξ := by
               by_contra! hall
-              exact hlim.2 η ⟨hηξ, fun z hηz hzξ ↦ (hall z hηz).not_gt hzξ⟩
+              exact hlim.isSuccPrelimit η ⟨hηξ, fun z hηz hzξ ↦ (hall z hηz).not_gt hzξ⟩
             exact ((ih η' hη'ξ).2.2.2.1 η hηη').trans_le
               (hlub.1 (Set.mem_range_self (⟨η', hη'ξ⟩ : Set.Iio ξ)))
           have hne_ξ : (Set.Iio ξ).Nonempty := by
@@ -294,13 +295,13 @@ private lemma exists_continuous_cardIdx_cofinal {lam : Cardinal.{u}} {x : lam.or
               have hv_lt : v < h ξ :=
                 (Ordinal.typein_lt_typein (· < · : lam.ord.ToType → lam.ord.ToType → Prop)).mp
                   (hv_ord.symm ▸ hlt)
-              have hex_η : ∃ η : Set.Iio ξ, v < h η.1 := by
+              have hex_η : ∃ η : Set.Iio ξ, v < h η.val := by
                 by_contra! hall
                 exact hv_lt.not_ge (hlub.2 (by rintro _ ⟨η, rfl⟩; exact hall η))
               obtain ⟨⟨η, hηξ⟩, hvη⟩ := hex_η
               obtain ⟨η', hηη', hη'ξ⟩ : ∃ η', η < η' ∧ η' < ξ := by
                 by_contra! hall
-                exact hlim.2 η ⟨hηξ, fun z hηz hzξ ↦ (hall z hηz).not_gt hzξ⟩
+                exact hlim.isSuccPrelimit η ⟨hηξ, fun z hηz hzξ ↦ (hall z hηz).not_gt hzξ⟩
               have h1 : cardIdx (h ξ) ≤ cardIdx (h η) := hv_card ▸ cardIdx_mono hvη.le
               have h2 : cardIdx (h η) < cardIdx (h η') :=
                 cardIdx_lt_of_ord_eq (ih η' hη'ξ).2.1 ((ih η' hη'ξ).2.2.2.1 η hηη')
@@ -313,8 +314,8 @@ private lemma exists_continuous_cardIdx_cofinal {lam : Cardinal.{u}} {x : lam.or
           let ξ₀ := Classical.choose (exists_immPred hne_ξ hlim)
           have hξ₀_lt : ξ₀ < ξ := (Classical.choose_spec (exists_immPred hne_ξ hlim)).1
           have hξ₀_max : ∀ η < ξ, η ≤ ξ₀ := (Classical.choose_spec (exists_immPred hne_ξ hlim)).2
-          let u := max (h ξ₀) (eC ξ₀).1.1
-          have hu_lt : u < x := max_lt (ih ξ₀ hξ₀_lt).1 (eC ξ₀).1.2
+          let u := max (h ξ₀) (eC ξ₀).val.val
+          have hu_lt : u < x := max_lt (ih ξ₀ hξ₀_lt).1 (eC ξ₀).val.property
           have heq : h ξ = Classical.choose (hnextCard_ex u hu_lt) := by
             rw [hh_eq]; dsimp only [stepH]
             rw [dite_eq_right_of_eq_false (eq_false hmin),
@@ -337,13 +338,13 @@ private lemma exists_continuous_cardIdx_cofinal {lam : Cardinal.{u}} {x : lam.or
     obtain ⟨ξ, hξ₀ξ, hξ₀_max⟩ := exists_immSucc hα_reg.aleph0_le ξ₀
     have hmin : ¬ IsMin ξ := fun hm ↦ hξ₀ξ.not_ge (hm hξ₀ξ.le)
     have hlim : ¬ Order.IsSuccLimit ξ := fun hl ↦
-      hl.2 ξ₀ ⟨hξ₀ξ, fun z h1 h2 ↦ (hξ₀_max z h2).not_gt h1⟩
+      hl.isSuccPrelimit ξ₀ ⟨hξ₀ξ, fun z h1 h2 ↦ (hξ₀_max z h2).not_gt h1⟩
     have hne_ξ : (Set.Iio ξ).Nonempty := ⟨ξ₀, hξ₀ξ⟩
     have hpred_eq : Classical.choose (exists_immPred hne_ξ hlim) = ξ₀ := by
       have hs := Classical.choose_spec (exists_immPred hne_ξ hlim)
       exact le_antisymm (hξ₀_max _ hs.1) (hs.2 ξ₀ hξ₀ξ)
-    let u := max (h ξ₀) (eC ξ₀).1.1
-    have hu_lt : u < x := max_lt (hmain ξ₀).1 (eC ξ₀).1.2
+    let u := max (h ξ₀) (eC ξ₀).val.val
+    have hu_lt : u < x := max_lt (hmain ξ₀).1 (eC ξ₀).val.property
     have hh_ξ : h ξ = Classical.choose (hnextCard_ex u hu_lt) := by
       rw [hh_eq]; dsimp only [stepH]
       rw [dite_eq_right_of_eq_false (eq_false hmin),
@@ -351,8 +352,8 @@ private lemma exists_continuous_cardIdx_cofinal {lam : Cardinal.{u}} {x : lam.or
       simp only [hpred_eq, u, hu_lt, ↓reduceDIte]
     have hspec := Classical.choose_spec (hnextCard_ex u hu_lt)
     refine ⟨ξ, ?_⟩
-    have h1 : y ≤ (eC ξ₀).1.1 := by
-      have : (eC ξ₀).1 = c := congrArg Subtype.val (eC.apply_symm_apply ⟨c, hcC⟩)
+    have h1 : y ≤ (eC ξ₀).val.val := by
+      have : (eC ξ₀).val = c := congrArg Subtype.val (eC.apply_symm_apply ⟨c, hcC⟩)
       rw [this]; exact hyc
     exact h1.trans_lt ((le_max_right _ _).trans_lt (hh_ξ ▸ hspec.1))
   exact ⟨h, fun η ξ hlt ↦ (hmain ξ).2.2.2.1 η hlt, fun ξ ↦ (hmain ξ).1, hh_cof,
@@ -362,7 +363,7 @@ private lemma cof_ord_cardIdx_eq_aleph_one_of_cof_Iio
     {lam α : Cardinal.{u}} {h : α.ord.ToType → lam.ord.ToType}
     (hh_mono : StrictMono h)
     (hh_cont : ∀ ξ, (Set.Iio ξ).Nonempty → Order.IsSuccLimit ξ →
-      IsLUB (Set.range fun η : Set.Iio ξ ↦ h η.1) (h ξ))
+      IsLUB (Set.range fun η : Set.Iio ξ ↦ h η.val) (h ξ))
     (hh_ord : ∀ ξ, (cardIdx (h ξ)).ord =
       Ordinal.typein (· < · : lam.ord.ToType → lam.ord.ToType → Prop) (h ξ))
     {ξ : α.ord.ToType} (hcof : Order.cof (Set.Iio ξ) = ℵ₁) :
@@ -376,19 +377,19 @@ private lemma cof_ord_cardIdx_eq_aleph_one_of_cof_Iio
     by_contra hnlim
     obtain ⟨p, hpξ, hpmax⟩ := exists_immPred hne hnlim
     have htop : IsCofinal ({(⟨p, hpξ⟩ : Set.Iio ξ)} : Set (Set.Iio ξ)) := fun y ↦
-      ⟨⟨p, hpξ⟩, Set.mem_singleton _, hpmax y.1 y.2⟩
+      ⟨⟨p, hpξ⟩, Set.mem_singleton _, hpmax y.val y.property⟩
     have hle : Order.cof (Set.Iio ξ) ≤ 1 := (Order.cof_le htop).trans (by simp)
     rw [hcof] at hle
     exact (Cardinal.one_lt_aleph0.trans Cardinal.aleph0_lt_aleph_one).not_ge hle
-  have hlub : IsLUB (Set.range fun η : Set.Iio ξ ↦ h η.1) (h ξ) := hh_cont ξ hne hlim
-  let f : Set.Iio ξ → Set.Iio (h ξ) := fun η ↦ ⟨h η.1, hh_mono η.2⟩
+  have hlub : IsLUB (Set.range fun η : Set.Iio ξ ↦ h η.val) (h ξ) := hh_cont ξ hne hlim
+  let f : Set.Iio ξ → Set.Iio (h ξ) := fun η ↦ ⟨h η.val, hh_mono η.property⟩
   have hf_mono : StrictMono f := fun η₁ η₂ hlt ↦ hh_mono hlt
   have hf_cof : IsCofinal (Set.range f) := fun y ↦ by
     by_contra! hall
-    have hub : ∀ z ∈ Set.range (fun η : Set.Iio ξ ↦ h η.1), z ≤ y.1 := by
+    have hub : ∀ z ∈ Set.range (fun η : Set.Iio ξ ↦ h η.val), z ≤ y.val := by
       rintro _ ⟨η, rfl⟩
       exact le_of_not_gt fun hlt ↦ (hall (f η) (Set.mem_range_self η)).not_ge hlt.le
-    exact y.2.not_ge (hlub.2 hub)
+    exact y.property.not_ge (hlub.2 hub)
   have hcof_eq : Order.cof (Set.Iio (h ξ)) = Order.cof (Set.Iio ξ) :=
     (Order.cof_congr_of_strictMono hf_mono hf_cof).symm
   have htype : Ordinal.type (· < · : Set.Iio (h ξ) → Set.Iio (h ξ) → Prop) =
@@ -437,7 +438,7 @@ private lemma exists_shift_aleph_one (k₀ : (ℵ₁ : Cardinal.{u}).ord.ToType)
       (∀ x, k₀ ≤ shift x) ∧
       (∀ k, ∃ x, k ≤ shift x) ∧
       (∀ x, (Set.Iio x).Nonempty → Order.IsSuccLimit x →
-        IsLUB (Set.range fun y : Set.Iio x ↦ shift y.1) (shift x)) := by
+        IsLUB (Set.range fun y : Set.Iio x ↦ shift y.val) (shift x)) := by
   classical
   have hne₁ : Nonempty (ℵ₁ : Cardinal.{u}).ord.ToType :=
     nonempty_toType Cardinal.isRegular_aleph_one.pos
@@ -445,7 +446,7 @@ private lemma exists_shift_aleph_one (k₀ : (ℵ₁ : Cardinal.{u}).ord.ToType)
       (∀ y < x, (ℵ₁ : Cardinal.{u}).ord.ToType) → (ℵ₁ : Cardinal.{u}).ord.ToType := fun x ih ↦
     if hmin : IsMin x then k₀
     else if hlim : Order.IsSuccLimit x then
-      wfSup (Set.range fun y : Set.Iio x ↦ ih y.1 y.2)
+      wfSup (Set.range fun y : Set.Iio x ↦ ih y.val y.property)
     else
       have hne : (Set.Iio x).Nonempty := by
         by_contra h; rw [Set.not_nonempty_iff_eq_empty] at h
@@ -459,7 +460,7 @@ private lemma exists_shift_aleph_one (k₀ : (ℵ₁ : Cardinal.{u}).ord.ToType)
   have hmain : ∀ x : (ℵ₁ : Cardinal.{u}).ord.ToType,
       k₀ ≤ shift x ∧ x ≤ shift x ∧ (∀ y < x, shift y < shift x) ∧
       ((Set.Iio x).Nonempty → Order.IsSuccLimit x →
-        IsLUB (Set.range fun y : Set.Iio x ↦ shift y.1) (shift x)) := by
+        IsLUB (Set.range fun y : Set.Iio x ↦ shift y.val) (shift x)) := by
     intro x
     induction x using WellFoundedLT.induction with
     | ind x ih =>
@@ -468,22 +469,22 @@ private lemma exists_shift_aleph_one (k₀ : (ℵ₁ : Cardinal.{u}).ord.ToType)
           rw [hshift_eq]; dsimp only [stepS]; rw [dite_eq_left_of_eq_true (eq_true hmin)]
         rw [heq]
         refine ⟨le_rfl, ?_, fun y hy ↦ False.elim (hy.not_ge (hmin hy.le)),
-          fun _ hl ↦ False.elim (hl.1 hmin)⟩
+          fun _ hl ↦ False.elim (hl.not_isMin hmin)⟩
         exact le_of_not_gt fun hlt ↦ hlt.not_ge (hmin hlt.le)
       · by_cases hlim : Order.IsSuccLimit x
-        · have heq : shift x = wfSup (Set.range fun y : Set.Iio x ↦ shift y.1) := by
+        · have heq : shift x = wfSup (Set.range fun y : Set.Iio x ↦ shift y.val) := by
             rw [hshift_eq]; dsimp only [stepS]
             rw [dite_eq_right_of_eq_false (eq_false hmin),
               dite_eq_left_of_eq_true (eq_true hlim)]
           obtain ⟨u, hu⟩ := exists_gt_of_card_lt Cardinal.isRegular_aleph_one
-            (fun y : Set.Iio x ↦ shift y.1)
+            (fun y : Set.Iio x ↦ shift y.val)
             ((mk_Iio_aleph_one_le_aleph0 x).trans_lt Cardinal.aleph0_lt_aleph_one)
-          have hlub : IsLUB (Set.range fun y : Set.Iio x ↦ shift y.1) (shift x) := by
+          have hlub : IsLUB (Set.range fun y : Set.Iio x ↦ shift y.val) (shift x) := by
             rw [heq]; exact isLUB_wfSup ⟨u, by rintro _ ⟨y, rfl⟩; exact (hu y).le⟩
           have hstrict : ∀ y < x, shift y < shift x := fun y hyx ↦ by
             obtain ⟨y', hyy', hy'x⟩ : ∃ y', y < y' ∧ y' < x := by
               by_contra! hall
-              exact hlim.2 y ⟨hyx, fun z h1 h2 ↦ (hall z h1).not_gt h2⟩
+              exact hlim.isSuccPrelimit y ⟨hyx, fun z h1 h2 ↦ (hall z h1).not_gt h2⟩
             exact ((ih y' hy'x).2.2.1 y hyy').trans_le
               (hlub.1 (Set.mem_range_self (⟨y', hy'x⟩ : Set.Iio x)))
           have hne_x : (Set.Iio x).Nonempty := by
@@ -602,15 +603,15 @@ theorem not_exists_hasUnboundedRegObstacle_of_ssh
   -- Step 2: Progressive regular family `a i := (cardIdx i.1).ord.cof > ℵ₁` on `ι := Λ`.
   let ι : Type u := Λ
   have : Nonempty ι := hΛ_ne.to_subtype
-  let a : ι → Cardinal.{u} := fun i ↦ (cardIdx i.1).ord.cof
+  let a : ι → Cardinal.{u} := fun i ↦ (cardIdx i.val).ord.cof
   have hι_cnt : #ι ≤ ℵ₀ := Cardinal.mk_le_aleph0_iff.mpr hobs.1.to_subtype
   have hι_lt : #ι < ℵ₁ := hι_cnt.trans_lt Cardinal.aleph0_lt_aleph_one
-  have ha_gt₁ : ∀ i : ι, ℵ₁ < a i := fun i ↦ (hobs.2.1 i.1 i.2).2.2
+  have ha_gt₁ : ∀ i : ι, ℵ₁ < a i := fun i ↦ (hobs.2.1 i.val i.property).2.2
   have ha_reg : ∀ i : ι, (a i).IsRegular := fun i ↦ by
-    have hgt : ℵ₀ < cardIdx i.1 :=
+    have hgt : ℵ₀ < cardIdx i.val :=
       (Cardinal.aleph0_lt_aleph_one.trans (ha_gt₁ i)).trans_le (Ordinal.cof_ord_le _)
     exact Cardinal.isRegular_cof (Cardinal.isSuccLimit_ord hgt.le)
-  have ha_lt_lam : ∀ i : ι, a i < lam := fun i ↦ (Ordinal.cof_ord_le _).trans_lt (cardIdx_lt i.1)
+  have ha_lt_lam : ∀ i : ι, a i < lam := fun i ↦ (Ordinal.cof_ord_le _).trans_lt (cardIdx_lt i.val)
   have ha : IsProgressiveRegularFamily a :=
     isProgressiveRegularFamily_iff.mpr fun i ↦ ⟨ha_reg i, hι_lt.trans (ha_gt₁ i)⟩
   have hpcf_le_succ : ∀ σ ∈ pcfSet a, σ ≤ Order.succ lam := fun σ hσ ↦
@@ -620,7 +621,7 @@ theorem not_exists_hasUnboundedRegObstacle_of_ssh
     lt_of_forall_lt_of_mem_pcfSet ha_gt₁ ha_reg hσ
   -- Step 3: Continuous cardinal-index cofinal maps `h i : (a i).ord.ToType → lam.ord.ToType`.
   choose h hh_mono hh_lt hh_cof hh_cont hh_ord hh_gt₁ using
-    fun i : ι ↦ exists_continuous_cardIdx_cofinal (hobs.2.1 i.1 i.2)
+    fun i : ι ↦ exists_continuous_cardIdx_cofinal (hobs.2.1 i.val i.property)
   -- Step 4: Universe-safe encoding of `pcfSet a` into `PcfIdx := Option m.ord.ToType`.
   obtain ⟨m, hm_mem, hm_max⟩ :=
     exists_max_pcfSetOn_of_isProgressiveRegularFamily ha Set.univ Set.univ_nonempty
@@ -682,7 +683,7 @@ theorem not_exists_hasUnboundedRegObstacle_of_ssh
     fun p hp α ↦ {i : ι | Order.cof (Set.Iio (fStarGen ℵ₁ (f_a (dec p) hp) α i)) = ℵ₁}
   let L_cf : ∀ (p : PcfIdx) (hp : dec p ∈ pcfSet a) (α : (dec p).ord.ToType),
       T_cf p hp α → Cardinal.{u} :=
-    fun p hp α i ↦ cardIdx (h i.1 (fStarGen ℵ₁ (f_a (dec p) hp) α i.1))
+    fun p hp α i ↦ cardIdx (h i.val (fStarGen ℵ₁ (f_a (dec p) hp) α i.val))
   have h17_ex : ∀ (p : PcfIdx) (hp : dec p ∈ pcfSet a) (α : (dec p).ord.ToType),
       ∃ (β : T_cf p hp α → Cardinal.{u}), (∀ i, β i < L_cf p hp α i) ∧
         HasRegDomFamilyOn lam
@@ -690,8 +691,9 @@ theorem not_exists_hasUnboundedRegObstacle_of_ssh
           (Order.succ lam) := fun p hp α ↦
     hasRegDomFamilyOn_tail_union_of_cof_aleph_one hssh hlam_gt hrec
       ((Cardinal.mk_set_le _).trans hι_cnt) fun i ↦
-        ⟨hh_gt₁ i.1 _, cardIdx_lt _,
-          cof_ord_cardIdx_eq_aleph_one_of_cof_Iio (hh_mono i.1) (hh_cont i.1) (hh_ord i.1) i.2⟩
+        ⟨hh_gt₁ i.val _, cardIdx_lt _,
+          cof_ord_cardIdx_eq_aleph_one_of_cof_Iio (hh_mono i.val) (hh_cont i.val)
+              (hh_ord i.val) i.property⟩
   let β_17 : ∀ (p : PcfIdx) (hp : dec p ∈ pcfSet a) (α : (dec p).ord.ToType),
       T_cf p hp α → Cardinal.{u} := fun p hp α ↦ Classical.choose (h17_ex p hp α)
   let ℱ_17 : ∀ (p : PcfIdx) (hp : dec p ∈ pcfSet a) (α : (dec p).ord.ToType),
@@ -757,17 +759,17 @@ theorem not_exists_hasUnboundedRegObstacle_of_ssh
     rintro _ ⟨fs, rfl⟩ x hx
     exact maxList_reg _ (fun g hg ↦ by
       obtain ⟨g', _, rfl⟩ := List.mem_map.mp hg
-      exact hℱ_raw_reg g'.1 g'.2) x hx
+      exact hℱ_raw_reg g'.val g'.property) x hx
   -- Step 7: For every `χ : ∀ i, (a i).ord.ToType`, extract a bad pair `(badSet χ, badFun χ)`
   -- missed by `ℱ_M` on `⋃ i, [h i (χ i), i.1)`.
   have hbad_ex : ∀ χ : ∀ i : ι, (a i).ord.ToType,
       ∃ (S : Set lam.ord.ToType) (g : lam.ord.ToType → lam.ord.ToType),
-        S ⊆ (⋃ i : ι, {y : lam.ord.ToType | h i (χ i) ≤ y ∧ y < i.1}) ∧
+        S ⊆ (⋃ i : ι, {y : lam.ord.ToType | h i (χ i) ≤ y ∧ y < i.val}) ∧
         S.Countable ∧ (∀ y ∈ S, IsRegIdx y → g y < y) ∧
         ∀ f ∈ ℱ_M, ∀ b : lam.ord.ToType, ∃ y ∈ S, b ≤ y ∧ IsRegIdx y ∧ ¬ g y < f y := fun χ ↦ by
     have hnot := hobs.2.2 (fun i ↦ h i (χ i)) (fun i ↦ hh_lt i (χ i))
     have hnot' : ¬ ∀ (S : Set lam.ord.ToType) (g : lam.ord.ToType → lam.ord.ToType),
-        S ⊆ (⋃ i : ι, {y : lam.ord.ToType | h i (χ i) ≤ y ∧ y < i.1}) → S.Countable →
+        S ⊆ (⋃ i : ι, {y : lam.ord.ToType | h i (χ i) ≤ y ∧ y < i.val}) → S.Countable →
         (∀ y ∈ S, IsRegIdx y → g y < y) →
         ∃ f ∈ ℱ_M, ∃ b : lam.ord.ToType, ∀ y ∈ S, b ≤ y → IsRegIdx y → g y < f y := fun hall ↦
       hnot ⟨ℱ_M, hℱ_M_card, hℱ_M_reg, hall⟩
@@ -781,7 +783,7 @@ theorem not_exists_hasUnboundedRegObstacle_of_ssh
   let badFun : (∀ i : ι, (a i).ord.ToType) → lam.ord.ToType → lam.ord.ToType :=
     fun χ ↦ Classical.choose (Classical.choose_spec (hbad_ex χ))
   have hbad_spec : ∀ χ,
-      badSet χ ⊆ (⋃ i : ι, {y : lam.ord.ToType | h i (χ i) ≤ y ∧ y < i.1}) ∧
+      badSet χ ⊆ (⋃ i : ι, {y : lam.ord.ToType | h i (χ i) ≤ y ∧ y < i.val}) ∧
       (badSet χ).Countable ∧
       (∀ y ∈ badSet χ, IsRegIdx y → badFun χ y < y) ∧
       ∀ f ∈ ℱ_M, ∀ b : lam.ord.ToType,
@@ -803,7 +805,7 @@ theorem not_exists_hasUnboundedRegObstacle_of_ssh
           g_a (dec p) ((prev ζ₀ hζ₀).hP_sub p hp) i < st.χ i ∧
           f_a (dec p) ((prev ζ₀ hζ₀).hP_sub p hp)
             ((prev ζ₀ hζ₀).η (dec p) ((prev ζ₀ hζ₀).hP_sub p hp)) i < st.χ i) ∧
-        (∀ i : ι, ∀ y ∈ badSet (prev ζ₀ hζ₀).χ, y < i.1 → y < h i (st.χ i)) ∧
+        (∀ i : ι, ∀ y ∈ badSet (prev ζ₀ hζ₀).χ, y < i.val → y < h i (st.χ i)) ∧
         (∀ σ (hσ : σ ∈ pcfSet a), (prev ζ₀ hζ₀).η σ hσ < st.η σ hσ) ∧
         (∀ σ (hσ : σ ∈ pcfSet a), enc σ hσ ∈ (prev ζ₀ hζ₀).P →
           ∃ β < st.η σ hσ,
@@ -811,9 +813,9 @@ theorem not_exists_hasUnboundedRegObstacle_of_ssh
         (prev ζ₀ hζ₀).S ⊆ st.S ∧
         (∀ t ∈ (prev ζ₀ hζ₀).S, ∀ (m j : Set.Iio ζ),
           ∀ p (hp : p ∈ (prev ζ₀ hζ₀).P),
-            {i : ι | i ∈ t ∧ ¬ (prev m.1 m.2).χ i <
+            {i : ι | i ∈ t ∧ ¬ (prev m.val m.property).χ i <
               f_a (dec p) ((prev ζ₀ hζ₀).hP_sub p hp)
-                ((prev j.1 j.2).η (dec p) ((prev ζ₀ hζ₀).hP_sub p hp)) i} ∈ st.S) ∧
+                ((prev j.val j.property).η (dec p) ((prev ζ₀ hζ₀).hP_sub p hp)) i} ∈ st.S) ∧
         (prev ζ₀ hζ₀).P ⊆ st.P ∧
         (∀ t ∈ st.S, ∀ σ (hσ : σ ∈ pcfSet a),
           (σ ∈ pcfSetOn a t ∧ ∀ ρ ∈ pcfSetOn a t, ρ ≤ σ) → enc σ hσ ∈ st.P) := by
@@ -825,20 +827,21 @@ theorem not_exists_hasUnboundedRegObstacle_of_ssh
         (∀ p (hp : p ∈ s₀.P),
           g_a (dec p) (s₀.hP_sub p hp) i < u ∧
           f_a (dec p) (s₀.hP_sub p hp) (s₀.η (dec p) (s₀.hP_sub p hp)) i < u) ∧
-        (∀ y ∈ badSet s₀.χ, y < i.1 → y < h i u) := fun i ↦ by
+        (∀ y ∈ badSet s₀.χ, y < i.val → y < h i u) := fun i ↦ by
       obtain ⟨u₁, hu₁⟩ := exists_gt_of_card_lt (ha_reg i)
-        (fun p : s₀.P ↦ g_a (dec p.1) (s₀.hP_sub p.1 p.2) i) (s₀.hP_lt.trans (ha_gt₁ i))
+        (fun p : s₀.P ↦ g_a (dec p.val) (s₀.hP_sub p.val p.property) i) (s₀.hP_lt.trans (ha_gt₁ i))
       obtain ⟨u₂, hu₂⟩ := exists_gt_of_card_lt (ha_reg i)
-        (fun p : s₀.P ↦ f_a (dec p.1) (s₀.hP_sub p.1 p.2) (s₀.η (dec p.1) (s₀.hP_sub p.1 p.2)) i)
+        (fun p : s₀.P ↦ f_a (dec p.val) (s₀.hP_sub p.val p.property) (s₀.η (dec p.val)
+            (s₀.hP_sub p.val p.property)) i)
         (s₀.hP_lt.trans (ha_gt₁ i))
-      let Bi : Set lam.ord.ToType := {y ∈ badSet s₀.χ | y < i.1}
+      let Bi : Set lam.ord.ToType := {y ∈ badSet s₀.χ | y < i.val}
       have hBi_lt : #Bi < a i :=
         (Cardinal.mk_le_aleph0_iff.mpr
           (((hbad_spec s₀.χ).2.1.mono
             (show Bi ⊆ badSet s₀.χ from fun _ h ↦ h.1)).to_subtype)).trans_lt
             (Cardinal.aleph0_lt_aleph_one.trans (ha_gt₁ i))
       obtain ⟨u₃, hu₃⟩ := exists_gt_of_card_lt (ha_reg i)
-        (fun y : Bi ↦ Classical.choose (hh_cof i y.1 y.2.2)) hBi_lt
+        (fun y : Bi ↦ Classical.choose (hh_cof i y.val y.property.2)) hBi_lt
       have hnomax_ai : NoMaxOrder (a i).ord.ToType := Cardinal.noMaxOrder (ha_reg i).aleph0_le
       obtain ⟨u, hu⟩ := exists_gt (max (max (s₀.χ i) u₁) (max u₂ u₃))
       refine ⟨u, ((le_max_left _ _).trans (le_max_left _ _)).trans_lt hu, fun p hp ↦
@@ -868,9 +871,10 @@ theorem not_exists_hasUnboundedRegObstacle_of_ssh
     -- 8c. Next `S`: close under `t \ {i | χ_m i < f_p (η_j) i}`.
     let S_add : Set (Set ι) := Set.range
       (fun q : s₀.S × Set.Iio ζ × Set.Iio ζ × s₀.P ↦
-        {i : ι | i ∈ q.1.1 ∧ ¬ (prev q.2.1.1 q.2.1.2).χ i <
-          f_a (dec q.2.2.2.1) (s₀.hP_sub q.2.2.2.1 q.2.2.2.2)
-            ((prev q.2.2.1.1 q.2.2.1.2).η (dec q.2.2.2.1) (s₀.hP_sub q.2.2.2.1 q.2.2.2.2)) i})
+        {i : ι | i ∈ q.1.val ∧ ¬ (prev q.2.1.val q.2.1.property).χ i <
+          f_a (dec q.2.2.2.val) (s₀.hP_sub q.2.2.2.val q.2.2.2.property)
+            ((prev q.2.2.1.val q.2.2.1.property).η (dec q.2.2.2.val)
+                (s₀.hP_sub q.2.2.2.val q.2.2.2.property)) i})
     let S' : Set (Set ι) := s₀.S ∪ S_add
     have hIio_lt : #(Set.Iio ζ) < ℵ₁ :=
       (mk_Iio_aleph_one_le_aleph0 ζ).trans_lt Cardinal.aleph0_lt_aleph_one
@@ -884,11 +888,12 @@ theorem not_exists_hasUnboundedRegObstacle_of_ssh
       (Cardinal.add_lt_of_lt Cardinal.isRegular_aleph_one.aleph0_le s₀.hS_lt hS_add_lt)
     -- 8d. Next `P`: add `enc (max pcfOn a t)` for every nonempty `t ∈ S'`.
     let P_add : Set PcfIdx := Set.range
-      (fun t : {t : S' // t.1.Nonempty} ↦
-        let σ := Classical.choose (exists_max_pcfSetOn_of_isProgressiveRegularFamily ha t.1.1 t.2)
-        have hσ : σ ∈ pcfSet a := pcfSetOn_univ a ▸ pcfSetOn_mono (Set.subset_univ t.1.1)
+      (fun t : {t : S' // t.val.Nonempty} ↦
+        let σ := Classical.choose
+            (exists_max_pcfSetOn_of_isProgressiveRegularFamily ha t.val.val t.property)
+        have hσ : σ ∈ pcfSet a := pcfSetOn_univ a ▸ pcfSetOn_mono (Set.subset_univ t.val.val)
           (Classical.choose_spec
-            (exists_max_pcfSetOn_of_isProgressiveRegularFamily ha t.1.1 t.2)).1
+            (exists_max_pcfSetOn_of_isProgressiveRegularFamily ha t.val.val t.property)).1
         enc σ hσ)
     let P' : Set PcfIdx := s₀.P ∪ P_add
     have hP'_lt : #P' < ℵ₁ := by
@@ -901,10 +906,11 @@ theorem not_exists_hasUnboundedRegObstacle_of_ssh
       · exact s₀.hP_sub p hp
       · dsimp only
         have hσ_mem : Classical.choose
-            (exists_max_pcfSetOn_of_isProgressiveRegularFamily ha t.1.1 t.2) ∈ pcfSet a :=
-          pcfSetOn_univ a ▸ pcfSetOn_mono (Set.subset_univ t.1.1)
+            (exists_max_pcfSetOn_of_isProgressiveRegularFamily ha t.val.val t.property) ∈
+            pcfSet a :=
+          pcfSetOn_univ a ▸ pcfSetOn_mono (Set.subset_univ t.val.val)
             (Classical.choose_spec
-              (exists_max_pcfSetOn_of_isProgressiveRegularFamily ha t.1.1 t.2)).1
+              (exists_max_pcfSetOn_of_isProgressiveRegularFamily ha t.val.val t.property)).1
         rw [hdec_enc _ hσ_mem]
         exact hσ_mem
     refine ⟨⟨χ', η', S', P', hS'_lt, hP'_lt, hP'_sub⟩, hχ'_gt, fun p hp i ↦ hχ'_pf i p hp,
@@ -943,35 +949,35 @@ theorem not_exists_hasUnboundedRegObstacle_of_ssh
           exact Cardinal.one_lt_aleph0.trans Cardinal.aleph0_lt_aleph_one,
        by rintro _ rfl; rw [hdec_enc _ hm_mem]; exact hm_mem⟩
     else if hlim : Order.IsSuccLimit ζ then
-      let S_lim := ⋃ r : Set.Iio ζ, (ih r.1 r.2).S
-      let P_lim := ⋃ r : Set.Iio ζ, (ih r.1 r.2).P
+      let S_lim := ⋃ r : Set.Iio ζ, (ih r.val r.property).S
+      let P_lim := ⋃ r : Set.Iio ζ, (ih r.val r.property).P
       have hIio_le : #(Set.Iio ζ) ≤ ℵ₀ := mk_Iio_aleph_one_le_aleph0 ζ
       have hS_lim : #S_lim < ℵ₁ := by
         have hle : #S_lim ≤ ℵ₀ := by
-          calc #S_lim ≤ Cardinal.sum (fun r : Set.Iio ζ ↦ #((ih r.1 r.2).S)) :=
+          calc #S_lim ≤ Cardinal.sum (fun r : Set.Iio ζ ↦ #((ih r.val r.property).S)) :=
                 Cardinal.mk_iUnion_le_sum_mk
-            _ ≤ #(Set.Iio ζ) * ⨆ r : Set.Iio ζ, #((ih r.1 r.2).S) :=
+            _ ≤ #(Set.Iio ζ) * ⨆ r : Set.Iio ζ, #((ih r.val r.property).S) :=
                 Cardinal.sum_le_mk_mul_iSup _
             _ ≤ ℵ₀ * ℵ₀ := mul_le_mul' hIio_le (ciSup_le' fun r ↦ Order.le_of_lt_succ
-                (Cardinal.succ_aleph0.symm ▸ (ih r.1 r.2).hS_lt))
+                (Cardinal.succ_aleph0.symm ▸ (ih r.val r.property).hS_lt))
             _ = ℵ₀ := Cardinal.mul_eq_self le_rfl
         exact hle.trans_lt Cardinal.aleph0_lt_aleph_one
       have hP_lim : #P_lim < ℵ₁ := by
         have hle : #P_lim ≤ ℵ₀ := by
-          calc #P_lim ≤ Cardinal.sum (fun r : Set.Iio ζ ↦ #((ih r.1 r.2).P)) :=
+          calc #P_lim ≤ Cardinal.sum (fun r : Set.Iio ζ ↦ #((ih r.val r.property).P)) :=
                 Cardinal.mk_iUnion_le_sum_mk
-            _ ≤ #(Set.Iio ζ) * ⨆ r : Set.Iio ζ, #((ih r.1 r.2).P) :=
+            _ ≤ #(Set.Iio ζ) * ⨆ r : Set.Iio ζ, #((ih r.val r.property).P) :=
                 Cardinal.sum_le_mk_mul_iSup _
             _ ≤ ℵ₀ * ℵ₀ := mul_le_mul' hIio_le (ciSup_le' fun r ↦ Order.le_of_lt_succ
-                (Cardinal.succ_aleph0.symm ▸ (ih r.1 r.2).hP_lt))
+                (Cardinal.succ_aleph0.symm ▸ (ih r.val r.property).hP_lt))
             _ = ℵ₀ := Cardinal.mul_eq_self le_rfl
         exact hle.trans_lt Cardinal.aleph0_lt_aleph_one
-      ⟨fun i ↦ @wfSup _ _ _ (hne_a i) (Set.range fun r : Set.Iio ζ ↦ (ih r.1 r.2).χ i),
+      ⟨fun i ↦ @wfSup _ _ _ (hne_a i) (Set.range fun r : Set.Iio ζ ↦ (ih r.val r.property).χ i),
        fun σ hσ ↦ @wfSup _ _ _ (hne_pcf σ hσ)
-         (Set.range fun r : Set.Iio ζ ↦ (ih r.1 r.2).η σ hσ),
+         (Set.range fun r : Set.Iio ζ ↦ (ih r.val r.property).η σ hσ),
        S_lim, P_lim, hS_lim, hP_lim, fun p hp ↦ by
          obtain ⟨r, hpr⟩ := Set.mem_iUnion.mp hp
-         exact (ih r.1 r.2).hP_sub p hpr⟩
+         exact (ih r.val r.property).hP_sub p hpr⟩
     else
       have hne : (Set.Iio ζ).Nonempty := by
         by_contra h; rw [Set.not_nonempty_iff_eq_empty] at h
@@ -989,41 +995,41 @@ theorem not_exists_hasUnboundedRegObstacle_of_ssh
         (∀ σ (hσ : σ ∈ pcfSet a), (seq r).η σ hσ < (seq ζ).η σ hσ) ∧
         (seq r).S ⊆ (seq ζ).S ∧ (seq r).P ⊆ (seq ζ).P) ∧
       ((Set.Iio ζ).Nonempty → Order.IsSuccLimit ζ →
-        (∀ i, IsLUB (Set.range fun r : Set.Iio ζ ↦ (seq r.1).χ i) ((seq ζ).χ i)) ∧
+        (∀ i, IsLUB (Set.range fun r : Set.Iio ζ ↦ (seq r.val).χ i) ((seq ζ).χ i)) ∧
         (∀ σ (hσ : σ ∈ pcfSet a),
-          IsLUB (Set.range fun r : Set.Iio ζ ↦ (seq r.1).η σ hσ) ((seq ζ).η σ hσ))) := by
+          IsLUB (Set.range fun r : Set.Iio ζ ↦ (seq r.val).η σ hσ) ((seq ζ).η σ hσ))) := by
     intro ζ
     induction ζ using WellFoundedLT.induction with
     | ind ζ ih =>
       by_cases hmin : IsMin ζ
       · exact ⟨fun r hr ↦ False.elim (hr.not_ge (hmin hr.le)),
-          fun _ hl ↦ False.elim (hl.1 hmin)⟩
+          fun _ hl ↦ False.elim (hl.not_isMin hmin)⟩
       · by_cases hlim : Order.IsSuccLimit ζ
-        · have hχ_lub : ∀ i, IsLUB (Set.range fun r : Set.Iio ζ ↦ (seq r.1).χ i) ((seq ζ).χ i) :=
+        · have hχ_lub : ∀ i, IsLUB (Set.range fun r : Set.Iio ζ ↦ (seq r.val).χ i) ((seq ζ).χ i) :=
             fun i ↦ by
               rw [hseq_eq]; dsimp only [stepChain]
               rw [dite_eq_right_of_eq_false (eq_false hmin),
                 dite_eq_left_of_eq_true (eq_true hlim)]
               obtain ⟨u, hu⟩ := exists_gt_of_card_lt (ha_reg i)
-                (fun r : Set.Iio ζ ↦ (seq r.1).χ i)
+                (fun r : Set.Iio ζ ↦ (seq r.val).χ i)
                 ((mk_Iio_aleph_one_le_aleph0 ζ).trans_lt
                   (Cardinal.aleph0_lt_aleph_one.trans (ha_gt₁ i)))
               exact @isLUB_wfSup _ _ _ (hne_a i) _ ⟨u, by rintro _ ⟨r, rfl⟩; exact (hu r).le⟩
           have hη_lub : ∀ σ (hσ : σ ∈ pcfSet a),
-              IsLUB (Set.range fun r : Set.Iio ζ ↦ (seq r.1).η σ hσ) ((seq ζ).η σ hσ) :=
+              IsLUB (Set.range fun r : Set.Iio ζ ↦ (seq r.val).η σ hσ) ((seq ζ).η σ hσ) :=
             fun σ hσ ↦ by
               rw [hseq_eq]; dsimp only [stepChain]
               rw [dite_eq_right_of_eq_false (eq_false hmin),
                 dite_eq_left_of_eq_true (eq_true hlim)]
               obtain ⟨u, hu⟩ := exists_gt_of_card_lt (isRegular_of_mem_pcfSet hσ)
-                (fun r : Set.Iio ζ ↦ (seq r.1).η σ hσ)
+                (fun r : Set.Iio ζ ↦ (seq r.val).η σ hσ)
                 ((mk_Iio_aleph_one_le_aleph0 ζ).trans_lt
                   (Cardinal.aleph0_lt_aleph_one.trans (hpcf_gt₁ σ hσ)))
               exact @isLUB_wfSup _ _ _ (hne_pcf σ hσ) _ ⟨u, by rintro _ ⟨r, rfl⟩; exact (hu r).le⟩
           refine ⟨fun r hr ↦ ?_, fun _ _ ↦ ⟨hχ_lub, hη_lub⟩⟩
           obtain ⟨r', hrr', hr'ζ⟩ : ∃ r', r < r' ∧ r' < ζ := by
             by_contra! hall
-            exact hlim.2 r ⟨hr, fun z h1 h2 ↦ (hall z h1).not_gt h2⟩
+            exact hlim.isSuccPrelimit r ⟨hr, fun z h1 h2 ↦ (hall z h1).not_gt h2⟩
           refine ⟨fun i ↦ ((ih r' hr'ζ).1 r hrr').1 i |>.trans_le
               ((hχ_lub i).1 (Set.mem_range_self (⟨r', hr'ζ⟩ : Set.Iio ζ))),
             fun σ hσ ↦ ((ih r' hr'ζ).1 r hrr').2.1 σ hσ |>.trans_le
@@ -1071,22 +1077,22 @@ theorem not_exists_hasUnboundedRegObstacle_of_ssh
           g_a (dec p) ((seq ζ₀).hP_sub p hp) i < (seq ζ).χ i ∧
           f_a (dec p) ((seq ζ₀).hP_sub p hp)
             ((seq ζ₀).η (dec p) ((seq ζ₀).hP_sub p hp)) i < (seq ζ).χ i) ∧
-        (∀ i : ι, ∀ y ∈ badSet (seq ζ₀).χ, y < i.1 → y < h i ((seq ζ).χ i)) ∧
+        (∀ i : ι, ∀ y ∈ badSet (seq ζ₀).χ, y < i.val → y < h i ((seq ζ).χ i)) ∧
         (∀ σ (hσ : σ ∈ pcfSet a), enc σ hσ ∈ (seq ζ₀).P →
           ∃ β < (seq ζ).η σ hσ,
             {i : ι | i ∈ B_a σ hσ ∧ ¬ (seq ζ₀).χ i < f_a σ hσ β i} ∈ pcfLtIdeal a σ) ∧
         (∀ t ∈ (seq ζ₀).S, ∀ (m j : Set.Iio ζ),
           ∀ p (hp : p ∈ (seq ζ₀).P),
-            {i : ι | i ∈ t ∧ ¬ (seq m.1).χ i <
+            {i : ι | i ∈ t ∧ ¬ (seq m.val).χ i <
               f_a (dec p) ((seq ζ₀).hP_sub p hp)
-                ((seq j.1).η (dec p) ((seq ζ₀).hP_sub p hp)) i} ∈ (seq ζ).S) ∧
+                ((seq j.val).η (dec p) ((seq ζ₀).hP_sub p hp)) i} ∈ (seq ζ).S) ∧
         (∀ t ∈ (seq ζ).S, ∀ σ (hσ : σ ∈ pcfSet a),
           (σ ∈ pcfSetOn a t ∧ ∀ ρ ∈ pcfSetOn a t, ρ ≤ σ) → enc σ hσ ∈ (seq ζ).P) := by
     intro ζ₀
     obtain ⟨ζ, hζ₀ζ, hζ₀_max⟩ := exists_immSucc Cardinal.isRegular_aleph_one.aleph0_le ζ₀
     have hmin : ¬ IsMin ζ := fun hm ↦ hζ₀ζ.not_ge (hm hζ₀ζ.le)
     have hlim : ¬ Order.IsSuccLimit ζ := fun hl ↦
-      hl.2 ζ₀ ⟨hζ₀ζ, fun z h1 h2 ↦ (hζ₀_max z h2).not_gt h1⟩
+      hl.isSuccPrelimit ζ₀ ⟨hζ₀ζ, fun z h1 h2 ↦ (hζ₀_max z h2).not_gt h1⟩
     have hne : (Set.Iio ζ).Nonempty := ⟨ζ₀, hζ₀ζ⟩
     have hpred_eq : Classical.choose (exists_immPred hne hlim) = ζ₀ := by
       have hs := Classical.choose_spec (exists_immPred hne hlim)
@@ -1148,7 +1154,7 @@ theorem not_exists_hasUnboundedRegObstacle_of_ssh
          obtain ⟨x, hx⟩ := hs_cof k
          exact ((hη_strict σ hσ).monotone hx).trans (hu (Set.mem_range_self x)))⟩
     have hη_cont' : ∀ x, (Set.Iio x).Nonempty → Order.IsSuccLimit x →
-        IsLUB (Set.range fun y : Set.Iio x ↦ (seq (shift y.1)).η σ hσ)
+        IsLUB (Set.range fun y : Set.Iio x ↦ (seq (shift y.val)).η σ hσ)
           ((seq (shift x)).η σ hσ) := by
       intro x hne hl
       have hslub := hs_cont x hne hl
@@ -1157,16 +1163,16 @@ theorem not_exists_hasUnboundedRegObstacle_of_ssh
       have hslim : Order.IsSuccLimit (shift x) := by
         refine ⟨fun hm ↦ ?_, fun b hcov ↦ ?_⟩
         · obtain ⟨y, hy⟩ := hne; exact (hs_strict hy).not_ge (hm (hs_strict hy).le)
-        · have hex : ∃ y : Set.Iio x, b < shift y.1 := by
+        · have hex : ∃ y : Set.Iio x, b < shift y.val := by
             by_contra! hall
             exact hcov.1.not_ge (hslub.2 (by rintro _ ⟨y, rfl⟩; exact hall y))
           obtain ⟨⟨y, hyx⟩, hby⟩ := hex
           exact hcov.2 hby (hs_strict hyx)
       have hlim_seq := ((hseq_props (shift x)).2 hsne hslim).2 σ hσ
-      refine ⟨by rintro _ ⟨y, rfl⟩; exact (hη_strict σ hσ (hs_strict y.2)).le, fun u hu ↦ ?_⟩
+      refine ⟨by rintro _ ⟨y, rfl⟩; exact (hη_strict σ hσ (hs_strict y.property)).le, fun u hu ↦ ?_⟩
       refine hlim_seq.2 ?_
       rintro _ ⟨⟨r, hr⟩, rfl⟩
-      have hex : ∃ y : Set.Iio x, r < shift y.1 := by
+      have hex : ∃ y : Set.Iio x, r < shift y.val := by
         by_contra! hall
         exact hr.not_ge (hslub.2 (by rintro _ ⟨y, rfl⟩; exact hall y))
       obtain ⟨y, hry⟩ := hex
@@ -1221,7 +1227,7 @@ theorem not_exists_hasUnboundedRegObstacle_of_ssh
           fun _ h ↦ False.elim (by rw [hte] at h; exact h),
           fun _ h ↦ False.elim (List.not_mem_nil h)⟩
       · obtain ⟨τ, hτ_mem, hτ_max⟩ :=
-          exists_max_pcfSetOn_of_isProgressiveRegularFamily ha t (Set.nonempty_iff_ne_empty.mpr hte)
+          exists_max_pcfSetOn_of_isProgressiveRegularFamily ha t (Set.ne_empty_iff_nonempty.mp hte)
         have hτ_le : τ ≤ n := hmax_le τ hτ_mem
         have hτa : τ ∈ pcfSet a := pcfSetOn_univ a ▸ pcfSetOn_mono (Set.subset_univ t) hτ_mem
         obtain ⟨k₁, hk_t_k₁, hsp₁⟩ := hseq_succ k_t
@@ -1269,7 +1275,7 @@ theorem not_exists_hasUnboundedRegObstacle_of_ssh
             exact heval_G hdecq i hiq.2
         · obtain ⟨n', hn'_mem, hn'_max⟩ :=
             exists_max_pcfSetOn_of_isProgressiveRegularFamily ha t'
-              (Set.nonempty_iff_ne_empty.mpr ht'e)
+              (Set.ne_empty_iff_nonempty.mp ht'e)
           have hn'_lt : n' < n :=
             (mem_pcfLtIdeal_iff_pcfSetOn.mp ht'_lt_id n' hn'_mem).trans_le hτ_le
           obtain ⟨L', hL'_pcf, hL'_cov, hL'_eq⟩ := ih n' hn'_lt t' k₂ ht'_mem hn'_max
@@ -1332,13 +1338,13 @@ theorem not_exists_hasUnboundedRegObstacle_of_ssh
           ⟨(seq k_min).χ i, hχ_lt_δ k_min i⟩
         obtain ⟨p₀, hp₀, hp₀_max⟩ := exists_immPred hne_i hnlim
         have htop : IsCofinal ({(⟨p₀, hp₀⟩ : Set.Iio (χ_δ i))} : Set (Set.Iio (χ_δ i))) :=
-          fun y ↦ ⟨⟨p₀, hp₀⟩, Set.mem_singleton _, hp₀_max y.1 y.2⟩
+          fun y ↦ ⟨⟨p₀, hp₀⟩, Set.mem_singleton _, hp₀_max y.val y.property⟩
         have hle := (Order.cof_le htop).trans
           (by simp : #({(⟨p₀, hp₀⟩ : Set.Iio (χ_δ i))} : Set _) ≤ 1)
         rw [hχ_δ_cof i] at hle
         exact (Cardinal.one_lt_aleph0.trans Cardinal.aleph0_lt_aleph_one).not_ge hle
       have hlub_hi := hh_cont i (χ_δ i) ⟨(seq k_min).χ i, hχ_lt_δ k_min i⟩ hχ_lim
-      have hex_ξ : ∃ ξ : Set.Iio (χ_δ i), μ < h i ξ.1 := by
+      have hex_ξ : ∃ ξ : Set.Iio (χ_δ i), μ < h i ξ.val := by
         by_contra! hall
         exact hμ_lt_h.not_ge (hlub_hi.2 (by rintro _ ⟨ξ, rfl⟩; exact hall ξ))
       obtain ⟨⟨ξ, hξlt⟩, hμξ⟩ := hex_ξ

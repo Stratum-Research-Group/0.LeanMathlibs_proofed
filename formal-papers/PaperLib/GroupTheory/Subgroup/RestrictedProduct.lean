@@ -75,6 +75,11 @@ universal property and internal subgroup recognition theory:
   `PaperLib.RestrictedProduct.not_injective_coeRestrictedHom_zpowers_perm_fin_three`,
   `PaperLib.RestrictedProduct.not_pairwise_commute_perm_fin_three`,
   `PaperLib.RestrictedProduct.not_exists_finset_top_le_biSup_summand_nat_perm_fin_three`.
+
+## References
+
+* George M. Bergman, *An elementary result on infinite and finite direct sums of modules*,
+  arXiv:2208.06511 (2022) (source licensed under CC BY 4.0).
 -/
 
 public section
@@ -406,61 +411,50 @@ theorem noncommProd_mulSingle [DecidableEq ι] (x : Πʳ i, [G i, (⊥ : Subgrou
     (finite_ne_one x).toFinset.noncommProd
       (fun i ↦ mulSingle (fun j ↦ (⊥ : Subgroup (G j))) i (x i))
       (mulSingle_apply_commute x) = x := by
-  have hcomm :
-      Pairwise fun i j ↦
-        ∀ (a : G i) (b : G j),
-          Commute (mulSingleMonoidHom (fun k ↦ (⊥ : Subgroup (G k))) i a)
-            (mulSingleMonoidHom (fun k ↦ (⊥ : Subgroup (G k))) j b) :=
-    fun _ _ hij a b ↦ mulSingle_commute hij a b
-  have hid :
-      noncommCoprod (fun i ↦ mulSingleMonoidHom (fun k ↦ (⊥ : Subgroup (G k))) i) hcomm =
-        MonoidHom.id _ := by
-    ext z k
-    have hs : ∀ i, z i ≠ 1 → i ∈ insert k (finite_ne_one z).toFinset := fun i hi ↦
-      Finset.mem_insert_of_mem ((finite_ne_one z).mem_toFinset.mpr hi)
-    rw [noncommCoprod_eq_noncommProd
-      (fun i ↦ mulSingleMonoidHom (fun j ↦ (⊥ : Subgroup (G j))) i) hs]
-    let e : (Πʳ j, [G j, (⊥ : Subgroup (G j))]) →* G k := evalMonoidHom G k
-    change (insert k (finite_ne_one z).toFinset).noncommProd
-      (fun i ↦ mulSingleMonoidHom (fun j ↦ (⊥ : Subgroup (G j))) i (z i))
-      (fun _ _ _ _ hij ↦ hcomm hij _ _) k = z k
-    have hmap := Finset.map_noncommProd (insert k (finite_ne_one z).toFinset)
-      (fun i ↦ mulSingleMonoidHom (fun j ↦ (⊥ : Subgroup (G j))) i (z i))
-      (fun _ _ _ _ hij ↦ hcomm hij _ _) e
-    simp only [e, evalMonoidHom_apply] at hmap
-    rw [hmap]
-    by_cases hk : k ∈ (finite_ne_one z).toFinset
-    · have hins : insert k (finite_ne_one z).toFinset = (finite_ne_one z).toFinset :=
-        Finset.insert_eq_of_mem hk
-      have hcongr :
-          Finset.noncommProd (insert k (finite_ne_one z).toFinset)
-              (fun i ↦ (mulSingleMonoidHom (fun j ↦ (⊥ : Subgroup (G j))) i (z i)) k)
-              (fun i _ j _ hij ↦ (hcomm hij (z i) (z j)).map e) =
-            Finset.noncommProd (insert k ((finite_ne_one z).toFinset.erase k))
-              (fun i ↦ (mulSingleMonoidHom (fun j ↦ (⊥ : Subgroup (G j))) i (z i)) k)
-              (fun i _ j _ hij ↦ (hcomm hij (z i) (z j)).map e) :=
-        Finset.noncommProd_congr (by rw [hins, Finset.insert_erase hk]) (fun _ _ ↦ rfl) _
-      rw [hcongr]
-      refine (Finset.noncommProd_insert_of_notMem _ _ _ _ (Finset.notMem_erase k _)).trans ?_
-      have hrest :
-          ((finite_ne_one z).toFinset.erase k).noncommProd
-            (fun i ↦ (mulSingleMonoidHom (fun j ↦ (⊥ : Subgroup (G j))) i (z i)) k)
-            (fun i _ j _ hij ↦ (hcomm hij (z i) (z j)).map e) = 1 := by
-        refine (Finset.noncommProd_eq_pow_card _ _ _ 1 fun j hj ↦ ?_).trans (one_pow _)
-        simp only [Finset.mem_erase, mulSingleMonoidHom_apply] at hj ⊢
-        exact mulSingle_eq_of_ne' _ (z j) hj.1
-      rw [hrest, mul_one, mulSingleMonoidHom_apply, mulSingle_eq_same]
-    · refine (Finset.noncommProd_insert_of_notMem _ _ _ _ hk).trans ?_
-      have hrest :
-          (finite_ne_one z).toFinset.noncommProd
-            (fun i ↦ (mulSingleMonoidHom (fun j ↦ (⊥ : Subgroup (G j))) i (z i)) k)
-            (fun i _ j _ hij ↦ (hcomm hij (z i) (z j)).map e) = 1 := by
-        refine (Finset.noncommProd_eq_pow_card _ _ _ 1 fun j hj ↦ ?_).trans (one_pow _)
-        have hjk : j ≠ k := fun h ↦ hk (h ▸ hj)
-        rw [mulSingleMonoidHom_apply]
-        exact mulSingle_eq_of_ne' _ (z j) hjk
-      rw [hrest, mul_one, mulSingleMonoidHom_apply, mulSingle_eq_same]
-  simpa [noncommCoprod_def, mulSingleMonoidHom_apply] using DFunLike.congr_fun hid x
+  let A (i : ι) : Subgroup (G i) := ⊥
+  ext k
+  refine ((finite_ne_one x).toFinset.map_noncommProd
+    (fun i ↦ mulSingle A i (x i))
+    (mulSingle_apply_commute x) (evalMonoidHom G k)).trans ?_
+  by_cases hk : k ∈ (finite_ne_one x).toFinset
+  · refine (finset_noncommProd_eq_of_subset (Finset.singleton_subset_iff.mpr hk)
+      (fun i ↦ mulSingle A i (x i) k) (fun i _ hi ↦ ?_) _).trans ?_
+    · exact mulSingle_eq_of_ne' A (x i) (Finset.mem_singleton.not.mp hi)
+    · rw [Finset.noncommProd_singleton]
+      exact mulSingle_eq_same A k (x k)
+  · have hx : x k = 1 := by
+      by_contra hn
+      exact hk ((finite_ne_one x).mem_toFinset.mpr hn)
+    refine (Finset.noncommProd_eq_pow_card _ _ _ 1 (fun i hi ↦ ?_)).trans
+      ((one_pow _).trans hx.symm)
+    exact mulSingle_eq_of_ne' A (x i) (fun h ↦ hk (h ▸ hi))
+
+/-- Universal property of `PaperLib.RestrictedProduct.noncommCoprod`: monoid homomorphisms from
+`Πʳ i, [G i, (⊥ : Subgroup (G i))]` into `M` correspond bijectively to families of homomorphisms
+`G i →* M` with pairwise commuting images. -/
+noncomputable def noncommCoprodEquiv [DecidableEq ι] :
+    { φ : ∀ i, G i →* M // Pairwise fun i j ↦ ∀ x y, Commute (φ i x) (φ j y) } ≃
+      ((Πʳ i, [G i, (⊥ : Subgroup (G i))]) →* M) where
+  toFun φ := noncommCoprod φ.val φ.property
+  invFun f :=
+    ⟨fun i ↦ f.comp (mulSingleMonoidHom (fun j ↦ (⊥ : Subgroup (G j))) i),
+      fun _ _ hij x y ↦ (mulSingle_commute hij x y).map f⟩
+  left_inv φ := by
+    ext i x
+    simp
+  right_inv f := by
+    ext x
+    exact ((finite_ne_one x).toFinset.map_noncommProd
+      (fun i ↦ mulSingle (fun j ↦ (⊥ : Subgroup (G j))) i (x i))
+      (mulSingle_apply_commute x) f).symm.trans (congrArg f (noncommProd_mulSingle x))
+
+/-- At coordinate `i`, the inverse of `noncommCoprodEquiv` restricts a homomorphism to
+the single-coordinate inclusion. -/
+theorem noncommCoprodEquiv_symm_apply [DecidableEq ι]
+    (f : (Πʳ i, [G i, (⊥ : Subgroup (G i))]) →* M) (i : ι) (y : G i) :
+    ((noncommCoprodEquiv (G := G) (M := M)).symm f).val i y =
+      f (mulSingle (fun j ↦ (⊥ : Subgroup (G j))) i y) := by
+  rfl
 
 /-- Uniqueness half of the universal property: two monoid homomorphisms out of
 `Πʳ i, [G i, (⊥ : Subgroup (G i))]` that agree on all single-coordinate elements are equal. -/
@@ -470,33 +464,13 @@ theorem monoidHom_ext [DecidableEq ι]
       f (mulSingle (fun j ↦ (⊥ : Subgroup (G j))) i y) =
         g (mulSingle (fun j ↦ (⊥ : Subgroup (G j))) i y)) :
     f = g := by
-  ext x
-  have hx := noncommProd_mulSingle x
-  have hf := Finset.map_noncommProd (finite_ne_one x).toFinset
-    (fun i ↦ mulSingle (fun j ↦ (⊥ : Subgroup (G j))) i (x i))
-    (mulSingle_apply_commute x) f
-  have hg := Finset.map_noncommProd (finite_ne_one x).toFinset
-    (fun i ↦ mulSingle (fun j ↦ (⊥ : Subgroup (G j))) i (x i))
-    (mulSingle_apply_commute x) g
-  rw [← hx, hf, hg]
-  exact Finset.noncommProd_congr rfl (fun i _ ↦ h i (x i)) _
-
-/-- Universal property of `PaperLib.RestrictedProduct.noncommCoprod`: monoid homomorphisms from
-`Πʳ i, [G i, (⊥ : Subgroup (G i))]` into `M` correspond bijectively to families of homomorphisms
-`G i →* M` with pairwise commuting images. -/
-noncomputable def noncommCoprodEquiv [DecidableEq ι] :
-    { φ : ∀ i, G i →* M // Pairwise fun i j ↦ ∀ x y, Commute (φ i x) (φ j y) } ≃
-      ((Πʳ i, [G i, (⊥ : Subgroup (G i))]) →* M) where
-  toFun φ := noncommCoprod φ.1 φ.2
-  invFun f :=
-    ⟨fun i ↦ f.comp (mulSingleMonoidHom (fun j ↦ (⊥ : Subgroup (G j))) i),
-      fun _ _ hij x y ↦ (mulSingle_commute hij x y).map f⟩
-  left_inv φ := by
-    ext i x
-    simp
-  right_inv f := by
-    refine monoidHom_ext fun i y ↦ ?_
-    simp
+  apply (noncommCoprodEquiv (G := G) (M := M)).symm.injective
+  apply Subtype.ext
+  funext i
+  apply MonoidHom.ext
+  intro y
+  exact (noncommCoprodEquiv_symm_apply f i y).trans
+    ((h i y).trans (noncommCoprodEquiv_symm_apply g i y).symm)
 
 end MonoidTarget
 
@@ -715,13 +689,13 @@ theorem noncommCoprod_comp_equivPiOfFinite_symm [Fintype ι] {M : Type*} [Monoid
 of the restricted products over `{i // p i}` and `{i // ¬ p i}`. -/
 noncomputable def subprodMulEquiv (p : ι → Prop) :
     (Πʳ i, [G i, (⊥ : Subgroup (G i))]) ≃*
-      (Πʳ i : {i // p i}, [G i.1, (⊥ : Subgroup (G i.1))]) ×
-        (Πʳ i : {i // ¬ p i}, [G i.1, (⊥ : Subgroup (G i.1))]) where
+      (Πʳ i : {i // p i}, [G i.val, (⊥ : Subgroup (G i.val))]) ×
+        (Πʳ i : {i // ¬ p i}, [G i.val, (⊥ : Subgroup (G i.val))]) where
   toFun x :=
-    (mk (fun i ↦ x i.1) (by
+    (mk (fun i ↦ x i.val) (by
         rw [Filter.eventually_cofinite]
         exact ((finite_ne_one x).preimage Subtype.coe_injective.injOn)),
-      mk (fun i ↦ x i.1) (by
+      mk (fun i ↦ x i.val) (by
         rw [Filter.eventually_cofinite]
         exact ((finite_ne_one x).preimage Subtype.coe_injective.injOn)))
   invFun y :=
@@ -749,10 +723,10 @@ noncomputable def subprodMulEquiv (p : ι → Prop) :
     · simp only [mk_apply]
       split_ifs with h
       · rfl
-      · exact absurd i.2 h
+      · exact absurd i.property h
     · simp only [mk_apply]
       split_ifs with h
-      · exact absurd h i.2
+      · exact absurd h i.property
       · rfl
   map_mul' _ _ := by
     ext <;> rfl
@@ -761,21 +735,21 @@ noncomputable def subprodMulEquiv (p : ι → Prop) :
 @[simp, grind =]
 theorem subprodMulEquiv_apply_fst (p : ι → Prop)
     (x : Πʳ i, [G i, (⊥ : Subgroup (G i))]) (i : {i // p i}) :
-    (subprodMulEquiv G p x).1 i = x i.1 := by
+    (subprodMulEquiv G p x).1 i = x i.val := by
   rfl
 
 /-- The second component of `subprodMulEquiv` restricts coordinates to `{i // ¬ p i}`. -/
 @[simp, grind =]
 theorem subprodMulEquiv_apply_snd (p : ι → Prop)
     (x : Πʳ i, [G i, (⊥ : Subgroup (G i))]) (i : {i // ¬ p i}) :
-    (subprodMulEquiv G p x).2 i = x i.1 := by
+    (subprodMulEquiv G p x).2 i = x i.val := by
   rfl
 
 /-- The inverse of `subprodMulEquiv` at `i` with `p i` reads off the first factor. -/
 @[simp, grind =]
 theorem subprodMulEquiv_symm_apply_of_pos (p : ι → Prop)
-    (y : (Πʳ i : {i // p i}, [G i.1, (⊥ : Subgroup (G i.1))]) ×
-      (Πʳ i : {i // ¬ p i}, [G i.1, (⊥ : Subgroup (G i.1))]))
+    (y : (Πʳ i : {i // p i}, [G i.val, (⊥ : Subgroup (G i.val))]) ×
+      (Πʳ i : {i // ¬ p i}, [G i.val, (⊥ : Subgroup (G i.val))]))
     {i : ι} (hi : p i) :
     (subprodMulEquiv G p).symm y i = y.1 ⟨i, hi⟩ := by
   have h := subprodMulEquiv_apply_fst G p ((subprodMulEquiv G p).symm y) ⟨i, hi⟩
@@ -785,8 +759,8 @@ theorem subprodMulEquiv_symm_apply_of_pos (p : ι → Prop)
 /-- The inverse of `subprodMulEquiv` at `i` with `¬ p i` reads off the second factor. -/
 @[simp, grind =]
 theorem subprodMulEquiv_symm_apply_of_neg (p : ι → Prop)
-    (y : (Πʳ i : {i // p i}, [G i.1, (⊥ : Subgroup (G i.1))]) ×
-      (Πʳ i : {i // ¬ p i}, [G i.1, (⊥ : Subgroup (G i.1))]))
+    (y : (Πʳ i : {i // p i}, [G i.val, (⊥ : Subgroup (G i.val))]) ×
+      (Πʳ i : {i // ¬ p i}, [G i.val, (⊥ : Subgroup (G i.val))]))
     {i : ι} (hi : ¬ p i) :
     (subprodMulEquiv G p).symm y i = y.2 ⟨i, hi⟩ := by
   have h := subprodMulEquiv_apply_snd G p ((subprodMulEquiv G p).symm y) ⟨i, hi⟩
@@ -874,14 +848,14 @@ noncomputable def coeRestrictedHom
     (hcomm : Pairwise fun i j : ι ↦ ∀ x ∈ H i, ∀ y ∈ H j, Commute x y) :
     (Πʳ i, [H i, (⊥ : Subgroup (H i))]) →* G :=
   RestrictedProduct.noncommCoprod (fun i ↦ (H i).subtype) fun _ _ hij x y ↦
-    hcomm hij x.1 x.2 y.1 y.2
+    hcomm hij x.val x.property y.val y.property
 
 /-- Definitional equation for `PaperLib.Subgroup.coeRestrictedHom`. -/
 theorem coeRestrictedHom_def
     (hcomm : Pairwise fun i j : ι ↦ ∀ x ∈ H i, ∀ y ∈ H j, Commute x y) :
     coeRestrictedHom hcomm =
       RestrictedProduct.noncommCoprod (fun i ↦ (H i).subtype) fun _ _ hij x y ↦
-        hcomm hij x.1 x.2 y.1 y.2 := by
+        hcomm hij x.val x.property y.val y.property := by
   rfl
 
 /-- Evaluating `PaperLib.Subgroup.coeRestrictedHom` on a single-coordinate element recovers the
@@ -1026,7 +1000,7 @@ theorem not_isMulCommutative_perm_fin_three :
     ¬ IsMulCommutative (Equiv.Perm (Fin 3)) := by
   intro hcomm
   exact not_commute_swap01_swap12
-    (hcomm.1.comm (Equiv.swap (0 : Fin 3) 1) (Equiv.swap (1 : Fin 3) 2))
+    (hcomm.is_comm.comm (Equiv.swap (0 : Fin 3) 1) (Equiv.swap (1 : Fin 3) 2))
 
 /-- On the direct product `Equiv.Perm (Fin 3) × Equiv.Perm (Fin 3)`, the two coordinate factor
 subgroups are non-abelian, pairwise commuting, supremum-independent, and generate the whole group,
@@ -1043,7 +1017,7 @@ theorem restrictedMulEquiv_perm_fin_three_prod :
   intro G H
   have hnot_G : ¬ IsMulCommutative G := by
     intro hcomm
-    have hc := hcomm.1.comm (Equiv.swap (0 : Fin 3) 1, (1 : Equiv.Perm (Fin 3)))
+    have hc := hcomm.is_comm.comm (Equiv.swap (0 : Fin 3) 1, (1 : Equiv.Perm (Fin 3)))
       (Equiv.swap (1 : Fin 3) 2, (1 : Equiv.Perm (Fin 3)))
     exact not_commute_swap01_swap12 (congrArg Prod.fst hc)
   have hnot_H : ∀ b, ¬ IsMulCommutative (H b) := by
@@ -1051,11 +1025,11 @@ theorem restrictedMulEquiv_perm_fin_three_prod :
     cases b
     · let x : H false := ⟨(1, Equiv.swap 0 1), ⟨Equiv.swap 0 1, rfl⟩⟩
       let y : H false := ⟨(1, Equiv.swap 1 2), ⟨Equiv.swap 1 2, rfl⟩⟩
-      have hc := congrArg (fun p : H false ↦ p.1.2) (hcomm.1.comm x y)
+      have hc := congrArg (fun p : H false ↦ p.val.2) (hcomm.is_comm.comm x y)
       exact not_commute_swap01_swap12 hc
     · let x : H true := ⟨(Equiv.swap 0 1, 1), ⟨Equiv.swap 0 1, rfl⟩⟩
       let y : H true := ⟨(Equiv.swap 1 2, 1), ⟨Equiv.swap 1 2, rfl⟩⟩
-      have hc := congrArg (fun p : H true ↦ p.1.1) (hcomm.1.comm x y)
+      have hc := congrArg (fun p : H true ↦ p.val.1) (hcomm.is_comm.comm x y)
       exact not_commute_swap01_swap12 hc
   have hcomm : Pairwise fun i j ↦ ∀ x ∈ H i, ∀ y ∈ H j, Commute x y := by
     rintro (_ | _) (_ | _) hij x hx y hy
@@ -1101,13 +1075,13 @@ theorem injective_coeRestrictedHom_nat_perm_fin_three :
   have hnot_G : ¬ IsMulCommutative G := by
     intro hcomm
     have hc := congrFun
-      (hcomm.1.comm (fun _ ↦ Equiv.swap (0 : Fin 3) 1) (fun _ ↦ Equiv.swap (1 : Fin 3) 2)) 0
+      (hcomm.is_comm.comm (fun _ ↦ Equiv.swap (0 : Fin 3) 1) (fun _ ↦ Equiv.swap (1 : Fin 3) 2)) 0
     exact not_commute_swap01_swap12 hc
   have hnot_H : ∀ i, ¬ IsMulCommutative (H i) := by
     intro i hcomm
     let x : H i := ⟨Pi.mulSingle i (Equiv.swap 0 1), ⟨Equiv.swap 0 1, rfl⟩⟩
     let y : H i := ⟨Pi.mulSingle i (Equiv.swap 1 2), ⟨Equiv.swap 1 2, rfl⟩⟩
-    have hc := congrFun (congrArg Subtype.val (hcomm.1.comm x y)) i
+    have hc := congrFun (congrArg Subtype.val (hcomm.is_comm.comm x y)) i
     simp only [Subgroup.coe_mul, Pi.mul_apply, x, y, Pi.mulSingle_eq_same] at hc
     exact not_commute_swap01_swap12 hc
   have hcomm : Pairwise fun i j ↦ ∀ x ∈ H i, ∀ y ∈ H j, Commute x y := by
@@ -1286,7 +1260,7 @@ theorem not_exists_finset_top_le_biSup_summand_nat_perm_fin_three :
   have hnot_comm : ¬ IsMulCommutative G := by
     intro hcomm
     have hc := DFunLike.congr_fun
-      (hcomm.1.comm
+      (hcomm.is_comm.comm
         (mulSingle (fun _ : ℕ ↦ (⊥ : Subgroup (Equiv.Perm (Fin 3)))) 0 (Equiv.swap 0 1))
         (mulSingle (fun _ : ℕ ↦ (⊥ : Subgroup (Equiv.Perm (Fin 3)))) 0 (Equiv.swap 1 2))) 0
     rw [mul_apply, mul_apply,

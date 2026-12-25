@@ -72,6 +72,11 @@ cardinals and ideals on power sets (Shelah `[Sh:420, §2]` and `[Sh:1029]`):
   `Order.Ideal.coveringNumberPow_le_coveringNumber_fun`
 - `Cardinal.exists_clubGuessing_aleph_two_aleph0`, `Order.Ideal.coveringNumber_finiteIdeal_nat`,
   `Cardinal.cofSet_aleph0_aleph0_eq_empty`, `Order.acc_univ_nat_eq_empty`
+
+## References
+
+* Saharon Shelah, *No universal group in a cardinal*, arXiv:1311.4997 (2016) (source licensed
+  under CC BY 4.0).
 -/
 
 @[expose] public section
@@ -301,8 +306,8 @@ theorem IsClubInIio.isCofinal_preimage_nacc {C : Set α} {δ : α} (hC : IsClubI
 
 private def preimageIioOrderIso {δ : α} {A : Set α} (hA : A ⊆ Set.Iio δ) :
     (Subtype.val ⁻¹' A : Set (Set.Iio δ)) ≃o A where
-  toFun x := ⟨x.1.1, x.2⟩
-  invFun y := ⟨⟨y.1, hA y.2⟩, y.2⟩
+  toFun x := ⟨x.val.val, x.property⟩
+  invFun y := ⟨⟨y.val, hA y.property⟩, y.property⟩
   left_inv _ := Subtype.ext (Subtype.ext rfl)
   right_inv _ := Subtype.ext rfl
   map_rel_iff' := Iff.rfl
@@ -374,10 +379,11 @@ theorem not_mem_cofSet_of_isMin {κ : Cardinal.{u}} {a : α} (ha : IsMin a) :
     a ∉ cofSet α κ := fun h ↦ h.1.not_isMin ha
 
 private def orderIsoIio (e : α ≃o β) (a : α) : Set.Iio a ≃o Set.Iio (e a) where
-  toFun x := ⟨e x.1, Set.mem_Iio.mpr (e.lt_iff_lt.mpr x.2)⟩
-  invFun y := ⟨e.symm y.1, Set.mem_Iio.mpr (by rw [← e.lt_iff_lt, e.apply_symm_apply]; exact y.2)⟩
-  left_inv x := Subtype.ext (e.symm_apply_apply x.1)
-  right_inv y := Subtype.ext (e.apply_symm_apply y.1)
+  toFun x := ⟨e x.val, Set.mem_Iio.mpr (e.lt_iff_lt.mpr x.property)⟩
+  invFun y := ⟨e.symm y.val, Set.mem_Iio.mpr
+      (by rw [← e.lt_iff_lt, e.apply_symm_apply]; exact y.property)⟩
+  left_inv x := Subtype.ext (e.symm_apply_apply x.val)
+  right_inv y := Subtype.ext (e.apply_symm_apply y.val)
   map_rel_iff' := e.le_iff_le
 
 private lemma orderIso_mem_cofSet (e : α ≃o β) {κ : Cardinal.{u}} {a : α}
@@ -463,7 +469,7 @@ theorem isStationary_cofSet {κ lam : Cardinal.{u}} (hκ : κ.IsRegular) (hlam :
       · rwa [← Ordinal.typein_lt_typein (· < ·), hty, htypein]
   have ha_cof : Order.cof (Set.Iio a) = κ := by
     rw [Order.cof_Iio, htypein, hκ.cof_ord]
-  let g : Set.Iio a → Set.Iio (f a) := fun x ↦ ⟨f x.1, hf.strictMono x.2⟩
+  let g : Set.Iio a → Set.Iio (f a) := fun x ↦ ⟨f x.val, hf.strictMono x.property⟩
   have hg_mono : StrictMono g := fun _ _ hxy ↦ hf.strictMono hxy
   have hg_cof : IsCofinal (Set.range g) := by
     rintro ⟨b, hbfa⟩
@@ -471,7 +477,7 @@ theorem isStationary_cofSet {κ lam : Cardinal.{u}} (hκ : κ.IsRegular) (hlam :
     exact ⟨⟨f x, hf.strictMono hxa⟩, ⟨⟨x, hxa⟩, rfl⟩, hbx.le⟩
   have hfa_cof : Order.cof (Set.Iio (f a)) = κ := by
     rw [← Order.cof_congr_of_strictMono hg_mono hg_cof, ha_cof]
-  exact ⟨f a, ⟨hf.map_isSuccLimit ha_lim, hfa_cof⟩, (e a).2⟩
+  exact ⟨f a, ⟨hf.map_isSuccLimit ha_lim, hfa_cof⟩, (e a).property⟩
 
 /-- Every `δ ∈ Cardinal.cofSet lam κ` for a regular cardinal `κ` admits a strictly increasing,
 limit-continuous sequence `f : κ.ord.ToType → lam.ord.ToType` strictly below `δ` with least upper
@@ -494,10 +500,10 @@ theorem exists_strictMono_continuous_cofinal_of_mem_cofSet {κ lam : Cardinal.{u
       Ordinal.type ((· < ·) : s → s → Prop) := by
     rw [Ordinal.type_toType, hs_type]
   let e₀ : κ.ord.ToType ≃o s := OrderIso.ofRelIsoLT (Ordinal.type_eq.mp htype_eq).some
-  let g : κ.ord.ToType → lam.ord.ToType := fun i ↦ ((e₀ i).1 : lam.ord.ToType)
+  let g : κ.ord.ToType → lam.ord.ToType := fun i ↦ ((e₀ i).val : lam.ord.ToType)
   have hg_mono : StrictMono g :=
-    (Subtype.strictMono_coe _).comp ((Subtype.strictMono_coe _).comp e₀.strictMono)
-  have hg_lt : ∀ i, g i < δ := fun i ↦ (e₀ i).1.2
+    (Subtype.val_strictMono _).comp ((Subtype.val_strictMono _).comp e₀.strictMono)
+  have hg_lt : ∀ i, g i < δ := fun i ↦ (e₀ i).val.property
   have hg_cof : ∀ y < δ, ∃ i, y ≤ g i := fun y hy ↦ by
     obtain ⟨w, hws, hyw⟩ := hs_cof ⟨y, hy⟩
     have hyw' : y ≤ (w : lam.ord.ToType) := Subtype.coe_le_coe.mpr hyw
@@ -670,14 +676,14 @@ private lemma isClubInIio_projClubSet {κ lam : Cardinal.{u}} (hκ : κ.IsRegula
   · let φ : D → κ.ord.ToType := fun d ↦
       (wellFounded_lt.has_min
         {i : κ.ord.ToType |
-          (F ∩ Set.Iio (a i)).Nonempty ∧ IsLUB (F ∩ Set.Iio (a i)) d.1}
-        d.2).choose
+          (F ∩ Set.Iio (a i)).Nonempty ∧ IsLUB (F ∩ Set.Iio (a i)) d.val}
+        d.property).choose
     have hφ_spec : ∀ d : D,
-        (F ∩ Set.Iio (a (φ d))).Nonempty ∧ IsLUB (F ∩ Set.Iio (a (φ d))) d.1 := fun d ↦
+        (F ∩ Set.Iio (a (φ d))).Nonempty ∧ IsLUB (F ∩ Set.Iio (a (φ d))) d.val := fun d ↦
       (wellFounded_lt.has_min
         {i : κ.ord.ToType |
-          (F ∩ Set.Iio (a i)).Nonempty ∧ IsLUB (F ∩ Set.Iio (a i)) d.1}
-        d.2).choose_spec.1
+          (F ∩ Set.Iio (a i)).Nonempty ∧ IsLUB (F ∩ Set.Iio (a i)) d.val}
+        d.property).choose_spec.1
     have hφ_mono : StrictMono φ := fun d₁ d₂ hd ↦ by
       by_contra! hle
       have hsub : F ∩ Set.Iio (a (φ d₂)) ⊆ F ∩ Set.Iio (a (φ d₁)) :=
@@ -697,8 +703,8 @@ private lemma isClubInIio_projClubSet {κ lam : Cardinal.{u}} (hκ : κ.IsRegula
       calc
         Order.cof (Set.Iio δ) ≤ #(Subtype.val ⁻¹' D : Set (Set.Iio δ)) := Order.cof_le hcofD
         _ = #D := Cardinal.mk_congr
-          { toFun := fun x ↦ ⟨x.1.1, x.2⟩
-            invFun := fun y ↦ ⟨⟨y.1, hD_sub_Iio y.2⟩, y.2⟩
+          { toFun := fun x ↦ ⟨x.val.val, x.property⟩
+            invFun := fun y ↦ ⟨⟨y.val, hD_sub_Iio y.property⟩, y.property⟩
             left_inv := fun _ ↦ Subtype.ext (Subtype.ext rfl)
             right_inv := fun _ ↦ Subtype.ext rfl }
     rwa [← Ordinal.card_type ((· < ·) : D → D → Prop), ← Cardinal.ord_le] at hcard_le
@@ -738,9 +744,9 @@ theorem exists_clubGuessing_of_succ_lt {κ lam : Cardinal.{u}} (hκ : κ.IsRegul
   let := WellFoundedLT.toOrderBot lam.ord.ToType
   let := WellFoundedLT.conditionallyCompleteLinearOrderBot lam.ord.ToType
   have hex_seq : ∀ δ : S, ∃ f : κ.ord.ToType → lam.ord.ToType,
-      StrictMono f ∧ (∀ i, f i < δ.1) ∧ IsLUB (Set.range f) δ.1 ∧
+      StrictMono f ∧ (∀ i, f i < δ.val) ∧ IsLUB (Set.range f) δ.val ∧
         ∀ j, Order.IsSuccLimit j → IsLUB (f '' Set.Iio j) (f j) :=
-    fun δ ↦ exists_strictMono_continuous_cofinal_of_mem_cofSet hκ (hS_sub δ.2)
+    fun δ ↦ exists_strictMono_continuous_cofinal_of_mem_cofSet hκ (hS_sub δ.property)
   choose aSeq ha_mono ha_lt ha_lub ha_cont using hex_seq
   have ha_norm : ∀ δ : S, Order.IsNormal (aSeq δ) :=
     fun δ ↦ isNormal_of_strictMono_continuous (ha_mono δ) (ha_cont δ)
@@ -756,7 +762,7 @@ theorem exists_clubGuessing_of_succ_lt {κ lam : Cardinal.{u}} (hκ : κ.IsRegul
       hclub.cardinalMk_nacc_eq_of_type_eq_ord hκ htype⟩
   by_contra! hcontra
   let candOnS (F : Set lam.ord.ToType) (δ : S) : Set lam.ord.ToType :=
-    if δ.1 ∈ Order.acc F then projClubSet F (aSeq δ) else Set.range (aSeq δ)
+    if δ.val ∈ Order.acc F then projClubSet F (aSeq δ) else Set.range (aSeq δ)
   let cand (F : Set lam.ord.ToType) (δ : lam.ord.ToType) : Set lam.ord.ToType :=
     if hδ : δ ∈ S then candOnS F ⟨δ, hδ⟩ else ∅
   have hcand_eq : ∀ (F : Set lam.ord.ToType) {δ : lam.ord.ToType} (hδS : δ ∈ S),
@@ -785,15 +791,15 @@ theorem exists_clubGuessing_of_succ_lt {κ lam : Cardinal.{u}} (hκ : κ.IsRegul
       exact ⟨heq ▸ hres.1, hty _ heq⟩
   have hex_bad : ∀ F : {C : Set lam.ord.ToType // IsClub C},
       ∃ W : {C : Set lam.ord.ToType // IsClub C},
-        W.1 ⊆ F.1 ∧ ∀ δ ∈ S, δ ∈ W.1 → ¬ ∃ γ < δ, cand F.1 δ \ W.1 ⊆ Set.Iio γ := by
+        W.val ⊆ F.val ∧ ∀ δ ∈ S, δ ∈ W.val → ¬ ∃ γ < δ, cand F.val δ \ W.val ⊆ Set.Iio γ := by
     intro F
-    obtain ⟨G, hG_club, hG_not_stat⟩ := hcontra (cand F.1) (hcand_valid F.2)
+    obtain ⟨G, hG_club, hG_not_stat⟩ := hcontra (cand F.val) (hcand_valid F.property)
     obtain ⟨H, hH_club, hH_disj⟩ := not_isStationary_iff.mp hG_not_stat
-    let W : Set lam.ord.ToType := (F.1 ∩ G) ∩ H
-    have hW_club : IsClub W := (F.2.inter hcof_lam_ne hG_club).inter hcof_lam_ne hH_club
+    let W : Set lam.ord.ToType := (F.val ∩ G) ∩ H
+    have hW_club : IsClub W := (F.property.inter hcof_lam_ne hG_club).inter hcof_lam_ne hH_club
     refine ⟨⟨W, hW_club⟩, Set.inter_subset_left.trans Set.inter_subset_left,
       fun δ hδS hδW ⟨γ, hγδ, hsub⟩ ↦ ?_⟩
-    have hsubG : cand F.1 δ \ G ⊆ Set.Iio γ :=
+    have hsubG : cand F.val δ \ G ⊆ Set.Iio γ :=
       (Set.sdiff_subset_sdiff_right (Set.inter_subset_left.trans Set.inter_subset_right)).trans hsub
     exact Set.disjoint_left.mp hH_disj ⟨hδS, γ, hγδ, hsubG⟩ hδW.2
   choose nextClub hnext_sub hnext_unbdd using hex_bad
@@ -807,40 +813,41 @@ theorem exists_clubGuessing_of_succ_lt {κ lam : Cardinal.{u}} (hκ : κ.IsRegul
     exact (hIio_lt_succ ζ).trans hlt
   let E : (Order.succ κ).ord.ToType → {C : Set lam.ord.ToType // IsClub C} :=
     WellFoundedLT.fix fun ζ ih ↦
-      nextClub ⟨⋂ ξ : Set.Iio ζ, (ih ξ.1 ξ.2).1,
-        IsClub.iInter hcof_lam_ne (by simpa using hIio_lt_lam ζ) fun ξ ↦ (ih ξ.1 ξ.2).2⟩
+      nextClub ⟨⋂ ξ : Set.Iio ζ, (ih ξ.val ξ.property).val,
+        IsClub.iInter hcof_lam_ne (by simpa using hIio_lt_lam ζ) fun ξ ↦
+            (ih ξ.val ξ.property).property⟩
   let E₀ : (Order.succ κ).ord.ToType → {C : Set lam.ord.ToType // IsClub C} := fun ζ ↦
-    ⟨⋂ ξ : Set.Iio ζ, (E ξ.1).1,
-      IsClub.iInter hcof_lam_ne (by simpa using hIio_lt_lam ζ) fun ξ ↦ (E ξ.1).2⟩
+    ⟨⋂ ξ : Set.Iio ζ, (E ξ.val).val,
+      IsClub.iInter hcof_lam_ne (by simpa using hIio_lt_lam ζ) fun ξ ↦ (E ξ.val).property⟩
   have hE_eq : ∀ ζ, E ζ = nextClub (E₀ ζ) := fun ζ ↦ by
     dsimp only [E, E₀]
     rw [WellFoundedLT.fix_eq]
-  have hE_sub_E₀ : ∀ ζ, (E ζ).1 ⊆ (E₀ ζ).1 := fun ζ ↦ by
+  have hE_sub_E₀ : ∀ ζ, (E ζ).val ⊆ (E₀ ζ).val := fun ζ ↦ by
     rw [hE_eq ζ]
     exact hnext_sub (E₀ ζ)
-  have hE₀_sub_E : ∀ {ζ₁ ζ₂ : (Order.succ κ).ord.ToType}, ζ₁ < ζ₂ → (E₀ ζ₂).1 ⊆ (E ζ₁).1 :=
+  have hE₀_sub_E : ∀ {ζ₁ ζ₂ : (Order.succ κ).ord.ToType}, ζ₁ < ζ₂ → (E₀ ζ₂).val ⊆ (E ζ₁).val :=
     fun {ζ₁ _} hlt_ζ _ hx ↦ Set.mem_iInter.mp hx ⟨ζ₁, hlt_ζ⟩
   have hsucc_lt_cof : #((Order.succ κ).ord.ToType) < Order.cof lam.ord.ToType := by
     rwa [mk_ord_toType, hcof_lam]
-  have hE_all_club : IsClub (⋂ ζ : (Order.succ κ).ord.ToType, (E ζ).1) :=
-    IsClub.iInter hcof_lam_ne (by simpa using hsucc_lt_cof) fun ζ ↦ (E ζ).2
+  have hE_all_club : IsClub (⋂ ζ : (Order.succ κ).ord.ToType, (E ζ).val) :=
+    IsClub.iInter hcof_lam_ne (by simpa using hsucc_lt_cof) fun ζ ↦ (E ζ).property
   obtain ⟨δ, hδS, hδ_acc_all⟩ := hS_stat (hE_all_club.acc hω_lt_cof_lam)
   obtain ⟨e₀, he₀_all, he₀_lt_δ⟩ := hδ_acc_all.2.1
-  have he₀_mem_E : ∀ ζ, e₀ ∈ (E ζ).1 := fun ζ ↦ Set.mem_iInter.mp he₀_all ζ
-  have hδ_acc_E₀ : ∀ ζ, δ ∈ Order.acc (E₀ ζ).1 := fun ζ ↦
+  have he₀_mem_E : ∀ ζ, e₀ ∈ (E ζ).val := fun ζ ↦ Set.mem_iInter.mp he₀_all ζ
+  have hδ_acc_E₀ : ∀ ζ, δ ∈ Order.acc (E₀ ζ).val := fun ζ ↦
     Order.acc_mono ((Set.iInter_subset _ ζ).trans (hE_sub_E₀ ζ)) hδ_acc_all
-  have hδ_mem_E : ∀ ζ, δ ∈ (E ζ).1 := fun ζ ↦
+  have hδ_mem_E : ∀ ζ, δ ∈ (E ζ).val := fun ζ ↦
     Set.mem_iInter.mp (Order.acc_subset _ hδ_acc_all) ζ
   have hex_idx : ∀ ζ : (Order.succ κ).ord.ToType,
       ∃ i : κ.ord.ToType, ∃ x : lam.ord.ToType,
-        e₀ < x ∧ x ∉ (E ζ).1 ∧ ((E₀ ζ).1 ∩ Set.Iio (aSeq ⟨δ, hδS⟩ i)).Nonempty ∧
-          IsLUB ((E₀ ζ).1 ∩ Set.Iio (aSeq ⟨δ, hδS⟩ i)) x := by
+        e₀ < x ∧ x ∉ (E ζ).val ∧ ((E₀ ζ).val ∩ Set.Iio (aSeq ⟨δ, hδS⟩ i)).Nonempty ∧
+          IsLUB ((E₀ ζ).val ∩ Set.Iio (aSeq ⟨δ, hδS⟩ i)) x := by
     intro ζ
     have hunbdd := hnext_unbdd (E₀ ζ) δ hδS (hE_eq ζ ▸ hδ_mem_E ζ)
     rw [← hE_eq ζ] at hunbdd
     obtain ⟨e₁, he₀₁, he₁δ⟩ :=
       (Order.isLimitElement_iff_isSuccLimit.mpr (hS_sub hδS).1).2 e₀ he₀_lt_δ
-    have hnot_sub : ¬ cand (E₀ ζ).1 δ \ (E ζ).1 ⊆ Set.Iio e₁ :=
+    have hnot_sub : ¬ cand (E₀ ζ).val δ \ (E ζ).val ⊆ Set.Iio e₁ :=
       fun hsub ↦ hunbdd ⟨e₁, he₁δ, hsub⟩
     obtain ⟨x, ⟨hx_cand, hx_notE⟩, hx_not_lt⟩ := Set.not_subset.mp hnot_sub
     have he₀x : e₀ < x := he₀₁.trans_le (le_of_not_gt hx_not_lt)
@@ -854,17 +861,17 @@ theorem exists_clubGuessing_of_succ_lt {κ lam : Cardinal.{u}} (hκ : κ.IsRegul
     let a_i : lam.ord.ToType := aSeq ⟨δ, hδS⟩ (idx ζ₁)
     have he₀_lt_ai : e₀ < a_i :=
       (he₀_lt_x ζ₁).trans_le ((hlub_idx ζ₁).2 fun _ hz ↦ hz.2.le)
-    let S₁ : Set lam.ord.ToType := (E ζ₁).1 ∩ Set.Iio a_i
+    let S₁ : Set lam.ord.ToType := (E ζ₁).val ∩ Set.Iio a_i
     have hS₁_ne : S₁.Nonempty := ⟨e₀, he₀_mem_E ζ₁, he₀_lt_ai⟩
     have hS₁_bdd : BddAbove S₁ := ⟨a_i, fun _ hz ↦ hz.2.le⟩
-    have hS₁_mem : sSup S₁ ∈ (E ζ₁).1 :=
-      (E ζ₁).2.csSup_mem Set.inter_subset_left hS₁_ne hS₁_bdd
+    have hS₁_mem : sSup S₁ ∈ (E ζ₁).val :=
+      (E ζ₁).property.csSup_mem Set.inter_subset_left hS₁_ne hS₁_bdd
     have hS₁_le_x₁ : sSup S₁ ≤ xVal ζ₁ :=
       csSup_le hS₁_ne fun _ hz ↦ (hlub_idx ζ₁).1 ⟨hE_sub_E₀ ζ₁ hz.1, hz.2⟩
     have hS₁_lt_x₁ : sSup S₁ < xVal ζ₁ :=
       lt_of_le_of_ne hS₁_le_x₁ fun heq ↦ hx_notMem_E ζ₁ (heq ▸ hS₁_mem)
     have hx₂_le_S₁ : xVal ζ₂ ≤ sSup S₁ := by
-      have hlub₂ : IsLUB ((E₀ ζ₂).1 ∩ Set.Iio a_i) (xVal ζ₂) := by
+      have hlub₂ : IsLUB ((E₀ ζ₂).val ∩ Set.Iio a_i) (xVal ζ₂) := by
         simpa only [a_i, hidx_eq] using hlub_idx ζ₂
       exact hlub₂.2 fun _ hz ↦ le_csSup hS₁_bdd ⟨hE₀_sub_E hlt_ζ hz.1, hz.2⟩
     exact hx₂_le_S₁.trans_lt hS₁_lt_x₁
@@ -927,7 +934,7 @@ some club `E ⊆ α` witnesses that `Order.nacc (C δ) \ E` is not bounded stric
 def clubGuessingIdeal (hα : Order.cof α ≠ ℵ₀) (S : Set α) (C : α → Set α) :
     Order.Ideal (Set S) where
   carrier := {A : Set S | ∃ E : Set α, IsClub E ∧
-    ∀ δ : S, δ ∈ A → ¬ ∃ γ < δ.1, nacc (C δ.1) \ E ⊆ Set.Iio γ}
+    ∀ δ : S, δ ∈ A → ¬ ∃ γ < δ.val, nacc (C δ.val) \ E ⊆ Set.Iio γ}
   lower' := fun {_ _} hAB ⟨E, hE, hB⟩ ↦ ⟨E, hE, fun δ hδA ↦ hB δ (hAB hδA)⟩
   nonempty' := ⟨∅, Set.univ, IsClub.univ, fun _ h ↦ h.elim⟩
   directed' := fun A₁ ⟨E₁, hE₁, h₁⟩ A₂ ⟨E₂, hE₂, h₂⟩ ↦
@@ -942,13 +949,13 @@ def clubGuessingIdeal (hα : Order.cof α ≠ ℵ₀) (S : Set α) (C : α → S
 theorem clubGuessingIdeal_carrier (hα : Order.cof α ≠ ℵ₀) (S : Set α) (C : α → Set α) :
     (clubGuessingIdeal hα S C : Set (Set S)) =
       {A : Set S | ∃ E : Set α, IsClub E ∧
-        ∀ δ : S, δ ∈ A → ¬ ∃ γ < δ.1, nacc (C δ.1) \ E ⊆ Set.Iio γ} := rfl
+        ∀ δ : S, δ ∈ A → ¬ ∃ γ < δ.val, nacc (C δ.val) \ E ⊆ Set.Iio γ} := rfl
 
 @[simp, grind =]
 theorem mem_clubGuessingIdeal_iff {hα : Order.cof α ≠ ℵ₀} {S : Set α} {C : α → Set α}
     {A : Set S} :
     A ∈ clubGuessingIdeal hα S C ↔
-      ∃ E : Set α, IsClub E ∧ ∀ δ : S, δ ∈ A → ¬ ∃ γ < δ.1, nacc (C δ.1) \ E ⊆ Set.Iio γ :=
+      ∃ E : Set α, IsClub E ∧ ∀ δ : S, δ ∈ A → ¬ ∃ γ < δ.val, nacc (C δ.val) \ E ⊆ Set.Iio γ :=
   Iff.rfl
 
 /-- Whenever `C` guesses every club on `Order.nacc (C δ)` stationarily often in `S`,
@@ -974,10 +981,11 @@ theorem sUnion_mem_clubGuessingIdeal (hα : Order.cof α ≠ ℵ₀) {S : Set α
     (hmem : ∀ A ∈ 𝒜, A ∈ clubGuessingIdeal hα S C) :
     ⋃₀ 𝒜 ∈ clubGuessingIdeal hα S C := by
   choose E hE_club hE_spec using fun A (hA : A ∈ 𝒜) ↦ hmem A hA
-  refine ⟨⋂ p : 𝒜, E p.1 p.2, IsClub.iInter hα (by simpa using h𝒜) (fun p ↦ hE_club p.1 p.2),
+  refine ⟨⋂ p : 𝒜, E p.val p.property, IsClub.iInter hα (by simpa using h𝒜)
+      (fun p ↦ hE_club p.val p.property),
     fun δ hδ ⟨γ, hγδ, hsub⟩ ↦ ?_⟩
   obtain ⟨A, hA𝒜, hδA⟩ := Set.mem_sUnion.mp hδ
-  have hsubA : nacc (C δ.1) \ E A hA𝒜 ⊆ Set.Iio γ :=
+  have hsubA : nacc (C δ.val) \ E A hA𝒜 ⊆ Set.Iio γ :=
     (Set.sdiff_subset_sdiff_right (Set.iInter_subset _ ⟨A, hA𝒜⟩)).trans hsub
   exact hE_spec A hA𝒜 δ hδA ⟨γ, hγδ, hsubA⟩
 
@@ -1251,12 +1259,12 @@ private lemma isCoveringFamilyPow_image_biUnion {J : Order.Ideal (Set A)} (hA : 
     J.IsCoveringFamilyPow θ B ((fun v ↦ ⋃ g ∈ v, Set.range g) '' Q) := by
   refine ⟨?_, fun f ↦ ?_⟩
   · rintro _ ⟨v, hvQ, rfl⟩
-    have hrange : (⋃ g ∈ v, Set.range g) = Set.range (fun p : v × θ.ord.ToType ↦ p.1.1 p.2) := by
+    have hrange : (⋃ g ∈ v, Set.range g) = Set.range (fun p : v × θ.ord.ToType ↦ p.1.val p.2) := by
       ext b
       simp only [Set.mem_iUnion, Set.mem_range, Prod.exists, Subtype.exists]
     calc
       #(⋃ g ∈ v, Set.range g)
-        = #(Set.range (fun p : v × θ.ord.ToType ↦ p.1.1 p.2)) := by rw [hrange]
+        = #(Set.range (fun p : v × θ.ord.ToType ↦ p.1.val p.2)) := by rw [hrange]
       _ ≤ #(v × θ.ord.ToType) := Cardinal.mk_range_le
       _ = #v * θ := by rw [Cardinal.mk_prod, mk_ord_toType, Cardinal.lift_id, Cardinal.lift_id]
       _ ≤ #A * #A := mul_le_mul' (hQ.1 v hvQ) hθ

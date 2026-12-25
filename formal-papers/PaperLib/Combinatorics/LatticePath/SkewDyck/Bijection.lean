@@ -50,6 +50,11 @@ computable finite size slices, and low-order benchmarks.
   `Combinatorics.card_subtype_skewSemilength_eq`, and low-order benchmarks
   `Combinatorics.card_treesOfSize_one`..`four` and
   `Combinatorics.sum_deepestNodes_treesOfSize_four`.
+
+## References
+
+* Helmut Prodinger, *Deepest nodes in marked ordered trees*, arXiv:2202.05455 (2022) (source
+  licensed under CC BY 4.0).
 -/
 
 public section
@@ -470,13 +475,18 @@ theorem MarkedOrderedTree.toSkewDyckPath_injective :
 
 /-! ### First-return excursion decomposition and inverse bijection -/
 
-private def splitInside :
+-- Each scanned step is consed in constant time. Restore forward order only at a matching close.
+private def splitInsideRev :
     ℕ → List DecoratedDyckStep → List DecoratedDyckStep →
       Option (List DecoratedDyckStep × DecoratedDyckStep × List DecoratedDyckStep)
   | _, _, [] => none
-  | d, acc, .up :: rest => splitInside (d + 1) (acc ++ [.up]) rest
-  | 0, acc, s :: rest => some (acc, s, rest)
-  | d + 1, acc, s :: rest => splitInside d (acc ++ [s]) rest
+  | d, acc, .up :: rest => splitInsideRev (d + 1) (.up :: acc) rest
+  | 0, acc, s :: rest => some (acc.reverse, s, rest)
+  | d + 1, acc, s :: rest => splitInsideRev d (s :: acc) rest
+
+private def splitInside (d : ℕ) (acc rest : List DecoratedDyckStep) :
+    Option (List DecoratedDyckStep × DecoratedDyckStep × List DecoratedDyckStep) :=
+  splitInsideRev d acc.reverse rest
 
 private theorem prefix_nonneg_snoc {acc : List DecoratedDyckStep} {s : DecoratedDyckStep}
     (h_pre : ∀ p, p <+: acc → decDownCount p ≤ decUpCount p)
@@ -542,20 +552,22 @@ private theorem splitInside_spec (l : List DecoratedDyckStep)
       intro hs; have hups := decUpCount_down hs; have hdns := decDownCount_down hs
       rcases d with _ | d'
       · have hsp : splitInside 0 acc (s :: rest) = some (acc, s, rest) := by
-          rcases hs with rfl | rfl <;> rfl
+          rcases hs with rfl | rfl <;> simp [splitInside, splitInsideRev]
         obtain ⟨hv_bal, hv_pre⟩ :=
           splitInside_down_zero l acc rest s hs hl_bal hl_pre h_eq (by omega)
         exact ⟨acc, s, rest, hsp, by simpa [List.append_assoc] using h_eq,
           hs, by omega, h_pre, hv_bal, hv_pre⟩
       · have hsp : splitInside (d' + 1) acc (s :: rest) = splitInside d' (acc ++ [s]) rest := by
-          rcases hs with rfl | rfl <;> rfl
+          rcases hs with rfl | rfl <;> simp [splitInside, splitInsideRev]
         rw [hsp]; exact splitInside_spec l hl_bal hl_pre rest (acc ++ [s]) d'
           (by simpa [List.append_assoc] using h_eq)
           (by rw [decUpCount_append, decDownCount_append]; omega)
           (prefix_nonneg_snoc h_pre (by rw [decUpCount_append, decDownCount_append]; omega))
     cases s with
     | up =>
-      rw [splitInside]; have hup1 := decUpCount_up; have hdn1 := decDownCount_up
+      have hsp : splitInside d acc (.up :: rest) = splitInside (d + 1) (acc ++ [.up]) rest := by
+        simp [splitInside, splitInsideRev]
+      rw [hsp]; have hup1 := decUpCount_up; have hdn1 := decDownCount_up
       exact splitInside_spec l hl_bal hl_pre rest (acc ++ [.up]) (d + 1)
         (by simpa [List.append_assoc] using h_eq)
         (by rw [decUpCount_append, decDownCount_append]; omega)
@@ -640,18 +652,19 @@ private def ofDecoratedDyckPathAux :
     if h0 : p.toList = [] then .leaf
     else
       let d := decomposePath p h0
-      have hpu : d.1.1.toList.length ≤ n := by
-        have hlt := d.2.2.2.1; change d.1.1.toList.length < p.toList.length at hlt; omega
-      have hpv : d.1.2.2.toList.length ≤ n := by
-        have hlt := d.2.2.2.2.1; change d.1.2.2.toList.length < p.toList.length at hlt; omega
-      match d.1.2.1 with
+      have hpu : d.val.1.toList.length ≤ n := by
+        have hlt := d.property.2.2.1; change d.val.1.toList.length < p.toList.length at hlt; omega
+      have hpv : d.val.2.2.toList.length ≤ n := by
+        have hlt :=
+          d.property.2.2.2.1; change d.val.2.2.toList.length < p.toList.length at hlt; omega
+      match d.val.2.1 with
       | .up => .leaf
       | .downBlack =>
-        if d.1.2.2.toList = [] then .node (.unmarked (ofDecoratedDyckPathAux n d.1.1 hpu) [])
-        else match ofDecoratedDyckPathAux n d.1.2.2 hpv with
-          | .leaf => .node (.unmarked (ofDecoratedDyckPathAux n d.1.1 hpu) [])
-          | .node tv => .node (prependChild (ofDecoratedDyckPathAux n d.1.1 hpu) tv)
-      | .downRed => match ofDecoratedDyckPathAux n d.1.1 hpu with
+        if d.val.2.2.toList = [] then .node (.unmarked (ofDecoratedDyckPathAux n d.val.1 hpu) [])
+        else match ofDecoratedDyckPathAux n d.val.2.2 hpv with
+          | .leaf => .node (.unmarked (ofDecoratedDyckPathAux n d.val.1 hpu) [])
+          | .node tv => .node (prependChild (ofDecoratedDyckPathAux n d.val.1 hpu) tv)
+      | .downRed => match ofDecoratedDyckPathAux n d.val.1 hpu with
         | .leaf => .leaf
         | .node tr => .node (.marked [] tr)
 
@@ -664,14 +677,14 @@ private theorem toSteps_ofDecoratedDyckPathAux :
   | n + 1, p, hp => by
     rw [ofDecoratedDyckPathAux]; split_ifs with h0
     · simp [MarkedOrderedTree.toSteps, h0]
-    · dsimp only; have hp_eq := (decomposePath p h0).2.1
-      have hpu : (decomposePath p h0).1.1.toList.length ≤ n := by
-        have := (decomposePath p h0).2.2.2.1; omega
-      have hpv : (decomposePath p h0).1.2.2.toList.length ≤ n := by
-        have := (decomposePath p h0).2.2.2.2.1; omega
+    · dsimp only; have hp_eq := (decomposePath p h0).property.1
+      have hpu : (decomposePath p h0).val.1.toList.length ≤ n := by
+        have := (decomposePath p h0).property.2.2.1; omega
+      have hpv : (decomposePath p h0).val.2.2.toList.length ≤ n := by
+        have := (decomposePath p h0).property.2.2.2.1; omega
       have ihu := toSteps_ofDecoratedDyckPathAux n _ hpu
       have ihv := toSteps_ofDecoratedDyckPathAux n _ hpv
-      rcases (decomposePath p h0).2.2.1 with hdb | hdr
+      rcases (decomposePath p h0).property.2.1 with hdb | hdr
       · rw [hdb]; dsimp only; split_ifs with hv0
         · simp only [MarkedOrderedTree.toSteps, NonLeafMarkedTree.toSteps,
             MarkedOrderedTree.toStepsList, ihu, List.append_nil]; simpa [hdb, hv0] using hp_eq.symm
@@ -681,7 +694,7 @@ private theorem toSteps_ofDecoratedDyckPathAux :
             rw [htv, MarkedOrderedTree.toSteps] at ihv
             rw [MarkedOrderedTree.toSteps, toSteps_prependChild, ihu, ihv]
             simpa [hdb] using hp_eq.symm
-      · rw [hdr]; dsimp only; obtain ⟨hu0, hv0⟩ := (decomposePath p h0).2.2.2.2.2 hdr
+      · rw [hdr]; dsimp only; obtain ⟨hu0, hv0⟩ := (decomposePath p h0).property.2.2.2.2 hdr
         cases htr : ofDecoratedDyckPathAux n _ hpu with
         | leaf => rw [htr, MarkedOrderedTree.toSteps] at ihu; exact absurd ihu.symm hu0
         | node tr =>
@@ -1313,21 +1326,21 @@ instance instFintypeSubtypeSize (n : ℕ) : Fintype {T : MarkedOrderedTree // T.
 `n`. -/
 def subtypeSizeSuccEquivSkewSemilength (n : ℕ) :
     {T : MarkedOrderedTree // T.size = n + 1} ≃ {p : SkewDyckPath // p.semilength = n} where
-  toFun T := ⟨markedOrderedTreeEquivSkewDyckPath T.1, by
-    have h := T.1.size_eq_skewPath_semilength_add_one
-    rw [T.2] at h; change T.1.toSkewPath.semilength = n; omega⟩
-  invFun p := ⟨markedOrderedTreeEquivSkewDyckPath.symm p.1, by
-    have h := (markedOrderedTreeEquivSkewDyckPath.symm p.1).size_eq_skewPath_semilength_add_one
-    have hp : (markedOrderedTreeEquivSkewDyckPath.symm p.1).toSkewPath = p.1 :=
-      markedOrderedTreeEquivSkewDyckPath.apply_symm_apply p.1
-    rw [hp, p.2] at h; exact h⟩
-  left_inv T := by ext1; exact markedOrderedTreeEquivSkewDyckPath.symm_apply_apply T.1
-  right_inv p := by ext1; exact markedOrderedTreeEquivSkewDyckPath.apply_symm_apply p.1
+  toFun T := ⟨markedOrderedTreeEquivSkewDyckPath T.val, by
+    have h := T.val.size_eq_skewPath_semilength_add_one
+    rw [T.property] at h; change T.val.toSkewPath.semilength = n; omega⟩
+  invFun p := ⟨markedOrderedTreeEquivSkewDyckPath.symm p.val, by
+    have h := (markedOrderedTreeEquivSkewDyckPath.symm p.val).size_eq_skewPath_semilength_add_one
+    have hp : (markedOrderedTreeEquivSkewDyckPath.symm p.val).toSkewPath = p.val :=
+      markedOrderedTreeEquivSkewDyckPath.apply_symm_apply p.val
+    rw [hp, p.property] at h; exact h⟩
+  left_inv T := by ext1; exact markedOrderedTreeEquivSkewDyckPath.symm_apply_apply T.val
+  right_inv p := by ext1; exact markedOrderedTreeEquivSkewDyckPath.apply_symm_apply p.val
 
 /-- Underlying skew Dyck path of `subtypeSizeSuccEquivSkewSemilength n T`. -/
 @[simp, grind =] theorem subtypeSizeSuccEquivSkewSemilength_apply (n : ℕ)
     (T : {T : MarkedOrderedTree // T.size = n + 1}) :
-    (subtypeSizeSuccEquivSkewSemilength n T).1 = T.1.toSkewPath := by rfl
+    (subtypeSizeSuccEquivSkewSemilength n T).val = T.val.toSkewPath := by rfl
 
 /-- Computable `Fintype` instance on skew Dyck paths of semilength `n`. -/
 instance instFintypeSubtypeSkewSemilength (n : ℕ) :

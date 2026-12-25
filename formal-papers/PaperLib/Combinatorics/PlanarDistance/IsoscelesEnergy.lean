@@ -69,6 +69,11 @@ and sharpness counterexamples.
     `|F| ^ 3 * (|F| - 1) ^ 2 ≤ isoscelesTriples Finset.univ Finset.univ` for odd-characteristic
     finite fields and sharpness counterexamples refuting any uniform `K * |E| ^ (7 / 3)` bound
     when the positive-characteristic cutoff `|E| ≤ (ringChar F) ^ (4 / 3)` is omitted.
+
+## References
+
+* Thang Pham, Steven Senger, Dung The Tran, *The Erdos-Falconer distance problem in the tree
+  setting*, arXiv:2203.10423 (2022) (source licensed under CC BY 4.0).
 -/
 
 public section

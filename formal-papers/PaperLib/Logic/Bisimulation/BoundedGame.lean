@@ -3,10 +3,9 @@ module
 public import PaperLib.Logic.Bisimulation.ReachabilityGame
 public import Mathlib.SetTheory.Cardinal.Finite
 
-import Mathlib.Basic.Finite.Sigma
 import Mathlib.Basic.Finite.Sum
 import Mathlib.Data.Fintype.Card
-import TauCeti.Topology.Compactness.InverseSystem
+import Mathlib.Data.Set.Finite.Lattice
 
 /-!
 # Finite-Branching and Finite-State Bounds in Reachability Games
@@ -21,7 +20,7 @@ and finite state spaces:
   (`ReachabilityGame.isDuplicatorImageFinite_altGameStep_iff`) and two-step games
   (`ReachabilityGame.isDuplicatorImageFinite_twoStepGameStep_iff`).
 - **König bounded-depth theorem (`ReachabilityGame.winningConfigsS_eq_iUnion_boundedLength`)**:
-  using `TauCeti.exists_forall_map_succ_eq_of_finite`, every Spoiler winning position in a
+  every Spoiler winning position in a
   Duplicator-image-finite game admits a uniform bound on the length of all legal plays consistent
   with a winning strategy, yielding a purely `ℕ`-inductive proof of the least-pre-fixed-point
   property for `spoilerStepOp`.
@@ -52,6 +51,15 @@ and finite state spaces:
 - `ReachabilityGame.boundedAltWinningRegionS_of_finite`: constructive finite-state Spoiler bound.
 - `ReachabilityGame.exists_winningRegionS_not_bounded`: sharpness counterexample without
   finite Duplicator branching.
+
+## References
+
+* Rot, Junges, Beohar (2024), Relating Apartness and Branching Bisimulation Games, LNCS 14560 /
+  arXiv:2411.02977 (CC-BY-4.0) — originating paper introducing the Spoiler-winning-region to
+  apartness correspondence, reachability-game modal fixed-point formulation, and bounded-depth
+  stratifications; unattributed in all modules and JSONL files.
+* Geuvers & Jacobs (2021), LMCS 2021 — cited only informally in prose/JSONL notes without full
+  bibliographic metadata (title, year, DOI/URL).
 -/
 
 @[expose] public section
@@ -277,7 +285,7 @@ private lemma exists_maximal_play_consistentWithS (step : SetRel (S ⊕ D) (S �
       rw [hval_eq i (Nat.lt_of_succ_lt hi), hval_eq (i + 1) hi] at h1
       exact hnext_some _ _ h1.symm
     let t : List (S ⊕ D) := List.ofFn fun i : Fin (k₀ - 1) ↦
-      val (i.1 + 1) (by omega)
+      val (i.val + 1) (by omega)
     have hlen : (c₀ :: t).length = k₀ := by simp [t]; omega
     have hidx : ∀ (i : ℕ) (hi : i < k₀), (c₀ :: t)[i]'(by omega) = val i hi := by
       intro i hi
@@ -334,107 +342,6 @@ private lemma exists_maximal_play_consistentWithS (step : SetRel (S ⊕ D) (S �
     exact ⟨Play.inf f, hf0, Play.isLegal_inf_iff.mpr fun i ↦ (hf_step i).1,
       Play.isMaximal_inf step f, Play.consistentWithS_inf_iff.mpr fun i ↦ (hf_step i).2⟩
 
-private def PrefixPath (step : SetRel (S ⊕ D) (S ⊕ D)) (π : S → S ⊕ D) (c₀ : S ⊕ D) :
-    ℕ → Type (max u v)
-  | 0 => {c : S ⊕ D // c = c₀}
-  | k + 1 => PrefixPath step π c₀ k × (S ⊕ D)
-
-private def prefixLast {step : SetRel (S ⊕ D) (S ⊕ D)} {π : S → S ⊕ D} {c₀ : S ⊕ D} :
-    ∀ {k : ℕ}, PrefixPath step π c₀ k → S ⊕ D
-  | 0, q => q.1
-  | _ + 1, q => q.2
-
-private def IsLegalPrefixPath (step : SetRel (S ⊕ D) (S ⊕ D)) (π : S → S ⊕ D) (c₀ : S ⊕ D) :
-    ∀ {k : ℕ}, PrefixPath step π c₀ k → Prop
-  | 0, _ => True
-  | _ + 1, q => IsLegalPrefixPath step π c₀ q.1 ∧
-      (prefixLast q.1, q.2) ∈ step ∧
-      (∀ s : S, prefixLast q.1 = Sum.inl s → q.2 = π s)
-
-private abbrev LegalPrefix (step : SetRel (S ⊕ D) (S ⊕ D)) (π : S → S ⊕ D) (c₀ : S ⊕ D)
-    (k : ℕ) : Type (max u v) :=
-  {q : PrefixPath step π c₀ k // IsLegalPrefixPath step π c₀ q}
-
-private lemma finite_legalPrefix (step : SetRel (S ⊕ D) (S ⊕ D))
-    (hfin : IsDuplicatorImageFinite step) (π : S → S ⊕ D) (c₀ : S ⊕ D) (k : ℕ) :
-    Finite (LegalPrefix step π c₀ k) := by
-  induction k with
-  | zero =>
-    have hsub : Subsingleton (LegalPrefix step π c₀ 0) :=
-      ⟨fun a b ↦ Subtype.ext (Subtype.ext (a.1.2.trans b.1.2.symm))⟩
-    exact Finite.of_subsingleton
-  | succ k ih =>
-    let StepFiber (q : LegalPrefix step π c₀ k) : Type (max u v) :=
-      {c' : S ⊕ D // (prefixLast q.1, c') ∈ step ∧ ∀ s : S, prefixLast q.1 = Sum.inl s → c' = π s}
-    have hfib_fin : ∀ q : LegalPrefix step π c₀ k, Finite (StepFiber q) := by
-      intro q
-      cases hq : prefixLast q.1 with
-      | inl s =>
-        have hsub : Subsingleton (StepFiber q) :=
-          ⟨fun a b ↦ Subtype.ext ((a.2.2 s hq).trans (b.2.2 s hq).symm)⟩
-        exact Finite.of_subsingleton
-      | inr d =>
-        have : Finite (step.succ (Sum.inr d)) := (hfin d).to_subtype
-        refine Finite.of_injective
-          (fun a : StepFiber q ↦ (⟨a.1, hq ▸ a.2.1⟩ : step.succ (Sum.inr d))) ?_
-        intro a b hab
-        exact Subtype.ext (congrArg (fun x : step.succ (Sum.inr d) ↦ x.1) hab)
-    let fwd : LegalPrefix step π c₀ (k + 1) → Σ q : LegalPrefix step π c₀ k, StepFiber q :=
-      fun p ↦ ⟨⟨p.1.1, p.2.1⟩, ⟨p.1.2, p.2.2.1, p.2.2.2⟩⟩
-    refine Finite.of_injective fwd ?_
-    intro a b hab
-    rcases a with ⟨⟨a1, a2⟩, ha⟩
-    rcases b with ⟨⟨b1, b2⟩, hb⟩
-    have h1 : a1 = b1 := congrArg (fun x ↦ x.1.1) hab
-    have h2 : a2 = b2 :=
-      congrArg (fun x : Σ q : LegalPrefix step π c₀ k, StepFiber q ↦ (x.2.1 : S ⊕ D)) hab
-    subst h1; subst h2; rfl
-
-private lemma legalPrefix_of_fin_play (step : SetRel (S ⊕ D) (S ⊕ D)) (π : S → S ⊕ D)
-    {c₀ : S ⊕ D} (h : S ⊕ D) (t : List (S ⊕ D)) (hh : h = c₀)
-    (hleg : (Play.fin h t).IsLegal step) (hcons : (Play.fin h t).ConsistentWithS π) :
-    ∃ q : LegalPrefix step π c₀ t.length, prefixLast q.1 = Play.finLast h t := by
-  induction t using List.reverseRecOn with
-  | nil =>
-    exact ⟨⟨⟨c₀, rfl⟩, trivial⟩, hh.symm⟩
-  | append_singleton xs x ih =>
-    have hleg' : ((h :: xs) ++ [x]).IsChain fun a b ↦ (a, b) ∈ step := hleg
-    have hchain_xs : (h :: xs).IsChain fun a b ↦ (a, b) ∈ step :=
-      (List.isChain_append.mp hleg').1
-    have hcons_xs : (Play.fin h xs).ConsistentWithS π := by
-      intro i hi s hs
-      have hi' : i + 1 < (h :: (xs ++ [x])).length := by
-        simpa using Nat.lt_succ_of_lt hi
-      have hidx : (h :: (xs ++ [x]))[i]'(Nat.lt_of_succ_lt hi') =
-          (h :: xs)[i]'(Nat.lt_of_succ_lt hi) :=
-        List.getElem_append_left (Nat.lt_of_succ_lt hi)
-      have hidx1 : (h :: (xs ++ [x]))[i + 1]'hi' = (h :: xs)[i + 1]'hi :=
-        List.getElem_append_left hi
-      exact hidx1.symm.trans (hcons i hi' s (hidx.trans hs))
-    obtain ⟨⟨q, hq⟩, hqlast⟩ := ih hchain_xs hcons_xs
-    have hlast_idx : (h :: (xs ++ [x]))[xs.length]'(by simp) = Play.finLast h xs := by
-      rw [Play.finLast_def, List.getLast_eq_getElem]
-      have hlen_xs : xs.length < (h :: xs).length := by simp
-      calc (h :: (xs ++ [x]))[xs.length]'(by simp)
-          = (h :: xs)[xs.length]'hlen_xs := List.getElem_append_left hlen_xs
-        _ = (h :: xs)[(h :: xs).length - 1]'(by simp) := rfl
-    have hnext_idx : (h :: (xs ++ [x]))[xs.length + 1]'(by simp) = x := by
-      have hge : (h :: xs).length ≤ xs.length + 1 := by simp
-      calc (h :: (xs ++ [x]))[xs.length + 1]'(by simp)
-          = ((h :: xs) ++ [x])[xs.length + 1]'(by simp) := rfl
-        _ = [x][xs.length + 1 - (h :: xs).length]'(by simp) := List.getElem_append_right hge
-        _ = x := by simp
-    have hstep_last : (Play.finLast h xs, x) ∈ step := by
-      have hch := List.isChain_iff_getElem.mp hleg xs.length (by simp)
-      simpa [hlast_idx, hnext_idx] using hch
-    have hcons_last : ∀ s : S, Play.finLast h xs = Sum.inl s → x = π s := by
-      intro s hs
-      have hcs := hcons xs.length (by simp) s (hlast_idx.trans hs)
-      simpa [hnext_idx] using hcs
-    rw [List.length_append, List.length_singleton]
-    refine ⟨⟨⟨q, x⟩, hq, hqlast ▸ hstep_last, fun s hs ↦ hcons_last s (hqlast ▸ hs)⟩, ?_⟩
-    rw [prefixLast, Play.finLast_append_singleton]
-
 /-- **König Bounded-Depth Lemma**: in a reachability game with finitely branching Duplicator
 moves, any positional winning strategy `π` for Spoiler from `c₀` admits a uniform finite upper
 bound `n` on the length of all legal plays from `c₀` consistent with `π`. -/
@@ -443,72 +350,55 @@ theorem exists_finLength_bound_of_isDuplicatorImageFinite
     {π : S → S ⊕ D} {c₀ : S ⊕ D} (hwin : IsWinningSpoilerStrategyFrom step π c₀) :
     ∃ n : ℕ, ∀ σ : Play S D, σ.head = c₀ → σ.IsLegal step → σ.ConsistentWithS π →
       ∃ h t, σ = .fin h t ∧ σ.finLength ≤ n := by
-  by_contra hnone
-  push Not at hnone
-  have hnonempty : ∀ k : ℕ, Nonempty (LegalPrefix step π c₀ k) := by
-    intro k
-    obtain ⟨σ, hhead, hleg, hcons, hbad⟩ := hnone (k + 1)
-    cases σ with
-    | fin h t =>
-      have hk : k ≤ t.length := by
-        by_contra hlt
-        push Not at hlt
-        have hlt_len := hbad h t rfl
-        simp only [Play.finLength_fin] at hlt_len
-        omega
-      let L := (h :: t).take (k + 1)
-      have hL_len : L.length = k + 1 := by simp [L]; omega
-      cases hL_eq : L with
-      | nil => simp [hL_eq] at hL_len
-      | cons hL tL =>
-        have htL_len : tL.length = k := by
-          have := congrArg List.length hL_eq
-          simp [hL_len] at this
-          omega
-        have hlen_ht : (h :: t).length = t.length + 1 := rfl
-        have hlen_hL : (hL :: tL).length = tL.length + 1 := rfl
-        have hgetL : ∀ (j : ℕ) (hj : j < k + 1),
-            (hL :: tL)[j]'(by rw [hlen_hL, htL_len]; exact hj) =
-              (h :: t)[j]'(by rw [hlen_ht]; omega) := by
-          intro j hj
-          have hj2 : j < L.length := by rw [hL_len]; exact hj
-          calc (hL :: tL)[j]'(by rw [hlen_hL, htL_len]; exact hj)
-              = L[j]'hj2 := by simp [hL_eq]
-            _ = (h :: t)[j]'(by rw [hlen_ht]; omega) := List.getElem_take
-        have hhL : hL = c₀ := by
-          have h0 := hgetL 0 (Nat.zero_lt_succ k)
-          have hh0 : h = c₀ := hhead
-          simpa [hh0] using h0
-        have hL_leg : (Play.fin hL tL).IsLegal step := by
-          rw [Play.isLegal_fin_iff, ← hL_eq]
-          exact List.IsChain.take hleg (k + 1)
-        have hL_cons : (Play.fin hL tL).ConsistentWithS π := by
-          intro i hi s hs
-          have hi_lt : i + 1 < tL.length + 1 := hi
-          have hi1 : i < k + 1 := by omega
-          have hi2 : i + 1 < k + 1 := by omega
-          have hi' : i + 1 < (h :: t).length := by rw [hlen_ht]; omega
-          exact (hgetL (i + 1) hi2).trans (hcons i hi' s ((hgetL i hi1).symm.trans hs))
-        obtain ⟨q, _⟩ := legalPrefix_of_fin_play step π hL tL hhL hL_leg hL_cons
-        exact ⟨htL_len ▸ q⟩
-    | inf f =>
-      exact False.elim (hwin (.inf f) hhead hleg (Play.isMaximal_inf step f) hcons)
-  let _ : ∀ k, Finite (LegalPrefix step π c₀ k) := finite_legalPrefix step hfin π c₀
-  let β : ∀ k, LegalPrefix step π c₀ (k + 1) → LegalPrefix step π c₀ k :=
-    fun _ q ↦ ⟨q.1.1, q.2.1⟩
-  obtain ⟨s, hs⟩ := TauCeti.exists_forall_map_succ_eq_of_finite β
-  let f : ℕ → S ⊕ D := fun k ↦ prefixLast (s k).1
-  have hf0 : f 0 = c₀ := (s 0).1.2
-  have hf_step : ∀ k : ℕ,
-      (f k, f (k + 1)) ∈ step ∧ ∀ s₀ : S, f k = Sum.inl s₀ → f (k + 1) = π s₀ := by
-    intro k
-    have hsucc : (s (k + 1)).1.1 = (s k).1 := congrArg Subtype.val (hs k)
-    have hp := (s (k + 1)).2
-    dsimp [IsLegalPrefixPath] at hp
-    rw [hsucc] at hp
-    exact ⟨hp.2.1, hp.2.2⟩
-  exact hwin (.inf f) hf0 (Play.isLegal_inf_iff.mpr fun k ↦ (hf_step k).1)
-    (Play.isMaximal_inf step f) (Play.consistentWithS_inf_iff.mpr fun k ↦ (hf_step k).2)
+  classical
+  -- A finite play is bounded by counting its tail (the number of moves).
+  let bound (c : S ⊕ D) (n : ℕ) : Prop := ∀ t : List (S ⊕ D),
+    (Play.fin c t).IsLegal step → (Play.fin c t).ConsistentWithS π → t.length ≤ n
+  let succs (c : S ⊕ D) : Set (S ⊕ D) :=
+    {d | (c, d) ∈ step ∧ ∀ s : S, c = Sum.inl s → d = π s}
+  have succs_finite (c : S ⊕ D) : (succs c).Finite := by
+    cases c with
+    | inl s =>
+      exact (Set.finite_singleton (π s)).subset fun d hd ↦ hd.2 s rfl
+    | inr d => exact (hfin d).subset fun _ h ↦ h.1
+  -- If every possible successor is bounded, their finitely many bounds have a common upper bound.
+  have extend (c : S ⊕ D) (h : ∀ d ∈ succs c, ∃ n, bound d n) : ∃ n, bound c n := by
+    let b (d : succs c) : ℕ := (h d d.property).choose
+    let : Finite (succs c) := (succs_finite c).to_subtype
+    obtain ⟨m, hm⟩ := (Set.finite_range b).bddAbove
+    refine ⟨m + 1, ?_⟩
+    intro t hl hc
+    cases t with
+    | nil => exact Nat.zero_le _
+    | cons d t =>
+      obtain ⟨hmove, ht⟩ := (Play.isLegal_cons_iff (c := c) (σ := .fin d t)).mp hl
+      obtain ⟨hchoice, htail⟩ := (Play.consistentWithS_cons_iff (c := c) (σ := .fin d t)).mp hc
+      have hd : d ∈ succs c := ⟨hmove, hchoice⟩
+      exact Nat.succ_le_succ (((h d hd).choose_spec t ht htail).trans (hm ⟨⟨d, hd⟩, rfl⟩))
+  have bounded : ∃ n, bound c₀ n := by
+    by_contra h₀
+    -- From an unbounded state choose an unbounded successor, producing a legal infinite play.
+    let U := {c : S ⊕ D // ¬ ∃ n, bound c n}
+    have advance (c : U) : ∃ d : U, d.val ∈ succs c.val := by
+      by_contra hn
+      apply c.property (extend c ?_)
+      intro d hd
+      by_contra h
+      exact hn ⟨⟨d, h⟩, hd⟩
+    let path : ℕ → U := Nat.rec ⟨c₀, h₀⟩ fun _ c ↦ (advance c).choose
+    have hpath (i : ℕ) : (path (i + 1)).val ∈ succs (path i).val := (advance (path i)).choose_spec
+    let f (i : ℕ) := (path i).val
+    exact hwin (.inf f) rfl (fun i ↦ (hpath i).1) (Play.isMaximal_inf step f)
+      (fun i ↦ (hpath i).2)
+  obtain ⟨n, hn⟩ := bounded
+  refine ⟨n + 1, ?_⟩
+  intro σ he hleg hcons
+  cases σ with
+  | fin c t =>
+    change c = c₀ at he
+    subst c
+    exact ⟨c₀, t, rfl, Nat.succ_le_succ (hn t hleg hcons)⟩
+  | inf f => exact (hwin (.inf f) he hleg (Play.isMaximal_inf step f) hcons).elim
 
 /-- Under `IsDuplicatorImageFinite step`, Spoiler's winning configuration set equals the union
 of bounded-length winning sets: `winningConfigsS step = ⋃ n, boundedLengthWinningConfigsS step n`.

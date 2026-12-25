@@ -17,7 +17,7 @@ limitations under the License.
 import Init.System.IO
 
 /-!
-# `cache`: unified FormalPapers cache fetcher (`lake exe cache get`)
+# `cache`: unified PaperLib cache fetcher (`lake exe cache get`)
 
 Fetches prebuilt Lake caches for `Mathlib`, `TauCeti` (R2), public `Cslib`,
 public `CslibFrontier`, and `PaperLib` (GCS) via `scripts/lake_cache.py`.

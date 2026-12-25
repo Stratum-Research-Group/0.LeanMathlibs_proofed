@@ -111,18 +111,18 @@ theorem exists_isClub_card_le {α : Type u} [LinearOrder α] [WellFoundedLT α]
   have hstep_ex : ∀ (x : δ.ord.ToType) (prev : ∀ y < x, α),
       ∃ u : α,
         ((Set.Iio x).Nonempty → Order.IsSuccLimit x →
-          IsLUB (Set.range fun y : Set.Iio x ↦ prev y.1 y.2) u) ∧
+          IsLUB (Set.range fun y : Set.Iio x ↦ prev y.val y.property) u) ∧
         (¬ ((Set.Iio x).Nonempty ∧ Order.IsSuccLimit x) →
-          (∀ y : Set.Iic x, (eD y.1).1 < u) ∧ ∀ y (hyx : y < x), prev y hyx < u) := by
+          (∀ y : Set.Iic x, (eD y.val).val < u) ∧ ∀ y (hyx : y < x), prev y hyx < u) := by
     intro x prev
-    have hbdd_prev : BddAbove (Set.range fun y : Set.Iio x ↦ prev y.1 y.2) := by
-      have hnc : ¬ IsCofinal (Set.range fun y : Set.Iio x ↦ prev y.1 y.2) := fun hc ↦
+    have hbdd_prev : BddAbove (Set.range fun y : Set.Iio x ↦ prev y.val y.property) := by
+      have hnc : ¬ IsCofinal (Set.range fun y : Set.Iio x ↦ prev y.val y.property) := fun hc ↦
         (hcof ▸ Order.cof_le hc).not_gt (Cardinal.mk_range_le.trans_lt (mk_Iio_toType_lt x))
       rw [IsCofinal, not_forall] at hnc
       obtain ⟨v, hv⟩ := hnc
       exact ⟨v, by
         rintro _ ⟨y, rfl⟩
-        exact le_of_not_ge fun hle ↦ hv ⟨prev y.1 y.2, Set.mem_range_self y, hle⟩⟩
+        exact le_of_not_ge fun hle ↦ hv ⟨prev y.val y.property, Set.mem_range_self y, hle⟩⟩
     by_cases hlim : (Set.Iio x).Nonempty ∧ Order.IsSuccLimit x
     · obtain ⟨u, hu⟩ := exists_isLUB_of_bddAbove hbdd_prev
       exact ⟨u, fun _ _ ↦ hu, fun h ↦ False.elim (h hlim)⟩
@@ -134,14 +134,14 @@ theorem exists_isClub_card_le {α : Type u} [LinearOrder α] [WellFoundedLT α]
               Cardinal.mk_insert_le
           _ < δ := Cardinal.add_lt_of_lt hδ.aleph0_le (mk_Iio_toType_lt x)
               (Cardinal.one_lt_aleph0.trans_le hδ.aleph0_le)
-      have hbdd_D : BddAbove (Set.range fun y : Set.Iic x ↦ (eD y.1).1) := by
-        have hnc : ¬ IsCofinal (Set.range fun y : Set.Iic x ↦ (eD y.1).1) := fun hc ↦
+      have hbdd_D : BddAbove (Set.range fun y : Set.Iic x ↦ (eD y.val).val) := by
+        have hnc : ¬ IsCofinal (Set.range fun y : Set.Iic x ↦ (eD y.val).val) := fun hc ↦
           (hcof ▸ Order.cof_le hc).not_gt (Cardinal.mk_range_le.trans_lt hIic_lt)
         rw [IsCofinal, not_forall] at hnc
         obtain ⟨v, hv⟩ := hnc
         exact ⟨v, by
           rintro _ ⟨y, rfl⟩
-          exact le_of_not_ge fun hle ↦ hv ⟨(eD y.1).1, Set.mem_range_self y, hle⟩⟩
+          exact le_of_not_ge fun hle ↦ hv ⟨(eD y.val).val, Set.mem_range_self y, hle⟩⟩
       obtain ⟨v₁, hv₁⟩ := hbdd_prev
       obtain ⟨v₂, hv₂⟩ := hbdd_D
       obtain ⟨u, hu⟩ := exists_gt (max v₁ v₂)
@@ -153,9 +153,9 @@ theorem exists_isClub_card_le {α : Type u} [LinearOrder α] [WellFoundedLT α]
   let e : δ.ord.ToType → α := WellFounded.fix wellFounded_lt stepE
   have he_spec : ∀ x : δ.ord.ToType,
       ((Set.Iio x).Nonempty → Order.IsSuccLimit x →
-        IsLUB (Set.range fun y : Set.Iio x ↦ e y.1) (e x)) ∧
+        IsLUB (Set.range fun y : Set.Iio x ↦ e y.val) (e x)) ∧
       (¬ ((Set.Iio x).Nonempty ∧ Order.IsSuccLimit x) →
-        (∀ y : Set.Iic x, (eD y.1).1 < e x) ∧ ∀ y < x, e y < e x) := fun x ↦ by
+        (∀ y : Set.Iic x, (eD y.val).val < e x) ∧ ∀ y < x, e y < e x) := fun x ↦ by
     have hfix : e x = stepE x (fun y _ ↦ e y) := WellFounded.fix_eq wellFounded_lt stepE x
     rw [hfix]
     exact Classical.choose_spec (hstep_ex x (fun y _ ↦ e y))
@@ -177,7 +177,7 @@ theorem exists_isClub_card_le {α : Type u} [LinearOrder α] [WellFoundedLT α]
   have he_cof : IsCofinal (Set.range e) := fun a ↦ by
     obtain ⟨d, hdD, had⟩ := hDcof a
     let x := eD.symm ⟨d, hdD⟩
-    have hx_eq : (eD x).1 = d := by simp [x]
+    have hx_eq : (eD x).val = d := by simp [x]
     obtain ⟨y, hxy, hy_min⟩ := exists_succ_in_toType hδ x
     have hynlim : ¬ ((Set.Iio y).Nonempty ∧ Order.IsSuccLimit y) := fun ⟨_, hylim⟩ ↦ by
       obtain ⟨z, hxz, hzy⟩ := (Order.isLimitElement_iff_isSuccLimit.mpr hylim).2 x hxy
@@ -233,9 +233,9 @@ noncomputable def clubMinSup {a : ι → Cardinal.{u}} {lam : Cardinal.{u}}
     (a i).ord.ToType := by
   classical
   exact if h : {u : (a i).ord.ToType |
-      ∃ C : Set (Set.Iio η), IsClub C ∧ ∀ α ∈ C, f α.1 i ≤ u}.Nonempty then
+      ∃ C : Set (Set.Iio η), IsClub C ∧ ∀ α ∈ C, f α.val i ≤ u}.Nonempty then
     wellFounded_lt.min {u : (a i).ord.ToType |
-      ∃ C : Set (Set.Iio η), IsClub C ∧ ∀ α ∈ C, f α.1 i ≤ u} h
+      ∃ C : Set (Set.Iio η), IsClub C ∧ ∀ α ∈ C, f α.val i ≤ u} h
   else f η i
 
 private lemma clubMinSup_set_nonempty {a : ι → Cardinal.{u}} {δ lam : Cardinal.{u}}
@@ -243,9 +243,9 @@ private lemma clubMinSup_set_nonempty {a : ι → Cardinal.{u}} {δ lam : Cardin
     (f : lam.ord.ToType → ∀ i, (a i).ord.ToType) {η : lam.ord.ToType}
     (hcof : Order.cof (Set.Iio η) = δ) (i : ι) :
     {u : (a i).ord.ToType |
-      ∃ C : Set (Set.Iio η), IsClub C ∧ ∀ α ∈ C, f α.1 i ≤ u}.Nonempty := by
+      ∃ C : Set (Set.Iio η), IsClub C ∧ ∀ α ∈ C, f α.val i ≤ u}.Nonempty := by
   obtain ⟨C, hC_club, hC_card⟩ := exists_isClub_card_le hδ hcof
-  obtain ⟨u, hu⟩ := exists_ge_of_card_lt (ha_reg i) (fun α : C ↦ f α.1.1 i)
+  obtain ⟨u, hu⟩ := exists_ge_of_card_lt (ha_reg i) (fun α : C ↦ f α.val.val i)
     (hC_card.trans_lt (hδ_lt i))
   exact ⟨u, C, hC_club, fun α hα ↦ hu ⟨α, hα⟩⟩
 
@@ -256,13 +256,13 @@ theorem clubMinSup_le_of_isClub {a : ι → Cardinal.{u}} {δ lam : Cardinal.{u}
     (f : lam.ord.ToType → ∀ i, (a i).ord.ToType) {η : lam.ord.ToType}
     (hcof : Order.cof (Set.Iio η) = δ) (i : ι)
     {C : Set (Set.Iio η)} (hC : IsClub C) {u : (a i).ord.ToType}
-    (hu : ∀ α ∈ C, f α.1 i ≤ u) :
+    (hu : ∀ α ∈ C, f α.val i ≤ u) :
     clubMinSup f η i ≤ u := by
   classical
   have hne := clubMinSup_set_nonempty hδ ha_reg hδ_lt f hcof i
   simp only [clubMinSup, hne, ↓reduceDIte]
   exact le_of_not_gt (wellFounded_lt.not_lt_min
-    {v : (a i).ord.ToType | ∃ C' : Set (Set.Iio η), IsClub C' ∧ ∀ α ∈ C', f α.1 i ≤ v}
+    {v : (a i).ord.ToType | ∃ C' : Set (Set.Iio η), IsClub C' ∧ ∀ α ∈ C', f α.val i ≤ v}
     ⟨C, hC, hu⟩)
 
 /-- Simultaneous club witness for `clubMinSup` when `#ι < δ` and `ℵ₀ < δ`. -/
@@ -271,13 +271,13 @@ theorem exists_isClub_forall_le_clubMinSup {a : ι → Cardinal.{u}} {δ lam : C
     (ha_reg : ∀ i, (a i).IsRegular) (hδ_lt : ∀ i, δ < a i)
     (f : lam.ord.ToType → ∀ i, (a i).ord.ToType) {η : lam.ord.ToType}
     (hcof : Order.cof (Set.Iio η) = δ) :
-    ∃ C : Set (Set.Iio η), IsClub C ∧ ∀ α ∈ C, ∀ i : ι, f α.1 i ≤ clubMinSup f η i := by
+    ∃ C : Set (Set.Iio η), IsClub C ∧ ∀ α ∈ C, ∀ i : ι, f α.val i ≤ clubMinSup f η i := by
   classical
-  have hmem_i : ∀ i : ι, ∃ C : Set (Set.Iio η), IsClub C ∧ ∀ α ∈ C, f α.1 i ≤ clubMinSup f η i :=
+  have hmem_i : ∀ i : ι, ∃ C : Set (Set.Iio η), IsClub C ∧ ∀ α ∈ C, f α.val i ≤ clubMinSup f η i :=
     fun i ↦ by
       have hne := clubMinSup_set_nonempty hδ ha_reg hδ_lt f hcof i
       have hmin := wellFounded_lt.min_mem
-        {u : (a i).ord.ToType | ∃ C : Set (Set.Iio η), IsClub C ∧ ∀ α ∈ C, f α.1 i ≤ u} hne
+        {u : (a i).ord.ToType | ∃ C : Set (Set.Iio η), IsClub C ∧ ∀ α ∈ C, f α.val i ≤ u} hne
       simp only [clubMinSup, hne, ↓reduceDIte]
       exact hmin
   choose C_i hC_club hC_le using hmem_i
@@ -310,7 +310,7 @@ theorem isClub_range_of_strictMono_continuous {α : Type u} [LinearOrder α]
     {δ : Cardinal.{u}} (hδ : δ.IsRegular) {η : δ.ord.ToType → α}
     (hη_strict : StrictMono η)
     (hη_cont : ∀ k : δ.ord.ToType, (Set.Iio k).Nonempty → Order.IsSuccLimit k →
-      IsLUB (Set.range fun j : Set.Iio k ↦ η j.1) (η k))
+      IsLUB (Set.range fun j : Set.Iio k ↦ η j.val) (η k))
     {η_δ : α} (hη_lub : IsLUB (Set.range η) η_δ) :
     ∃ hlt : ∀ k : δ.ord.ToType, η k < η_δ,
       Order.cof (Set.Iio η_δ) = δ ∧
@@ -332,8 +332,8 @@ theorem isClub_range_of_strictMono_continuous {α : Type u} [LinearOrder α]
     · rw [Order.le_cof_iff]
       intro S hScof
       by_contra! hSlt
-      have hex_k : ∀ s : S, ∃ k : δ.ord.ToType, s.1 ≤ e k := fun s ↦ by
-        obtain ⟨_, ⟨k, rfl⟩, hle⟩ := he_cof s.1
+      have hex_k : ∀ s : S, ∃ k : δ.ord.ToType, s.val ≤ e k := fun s ↦ by
+        obtain ⟨_, ⟨k, rfl⟩, hle⟩ := he_cof s.val
         exact ⟨k, hle⟩
       choose k hk using hex_k
       obtain ⟨k_top, hk_top⟩ := exists_gt_of_card_lt hδ k hSlt
@@ -422,7 +422,7 @@ theorem isPcfGenerator_clubMinSup_eq {a : ι → Cardinal.{u}} (ha : IsProgressi
     {η_δ : lam.ord.ToType}
     (hη_strict : StrictMono η)
     (hη_cont : ∀ k : δ.ord.ToType, (Set.Iio k).Nonempty → Order.IsSuccLimit k →
-      IsLUB (Set.range fun j : Set.Iio k ↦ η j.1) (η k))
+      IsLUB (Set.range fun j : Set.Iio k ↦ η j.val) (η k))
     (hη_lub : IsLUB (Set.range η) η_δ)
     (h_above_g : ∀ i, g_bd i < χ_δ i)
     (h_step_f : ∀ k : δ.ord.ToType, ∃ k' : δ.ord.ToType, k < k' ∧ ∀ i, f (η k) i < χ k' i)
@@ -474,11 +474,11 @@ theorem isPcfGenerator_clubMinSup_eq {a : ι → Cardinal.{u}} (ha : IsProgressi
   -- 5. `B \ B' ∈ pcfLtIdeal a lam`.
   have hB_diff_B' : B \ B' ∈ pcfLtIdeal a lam := by
     obtain ⟨k', β, _, hβη, hβ_dom⟩ := h_step_dom k₀
-    obtain ⟨α, hαC, hβα⟩ := hC_club.2 ⟨η k', hη_lt k'⟩
-    have hβα_lt : β < α.1 := hβη.trans_le hβα
+    obtain ⟨α, hαC, hβα⟩ := hC_club.isCofinal ⟨η k', hη_lt k'⟩
+    have hβα_lt : β < α.val := hβη.trans_le hβα
     have hinc := (isScaleOn_iff.mp hf).1 hβα_lt
     have hsub : B \ B' ⊆
-        {i : ι | i ∈ B ∧ ¬ χ k₀ i < f β i} ∪ {i : ι | i ∈ B ∧ ¬ f β i < f α.1 i} := by
+        {i : ι | i ∈ B ∧ ¬ χ k₀ i < f β i} ∪ {i : ι | i ∈ B ∧ ¬ f β i < f α.val i} := by
       rintro i ⟨hiB, hniB'⟩
       by_cases h1 : χ k₀ i < f β i
       · refine Or.inr ⟨hiB, fun h2 ↦ ?_⟩
@@ -512,7 +512,7 @@ theorem isPcfGenerator_clubMinSup_eq {a : ι → Cardinal.{u}} (ha : IsProgressi
   have hcof_ne : Order.cof (Set.Iio η_δ) ≠ ℵ₀ := hcof_η ▸ hδ_unc.ne'
   have hC_inter : IsClub (C ∩ Set.range fun k : δ.ord.ToType ↦ (⟨η k, hη_lt k⟩ : Set.Iio η_δ)) :=
     hC_club.inter hcof_ne hclub_η
-  obtain ⟨α, ⟨hαC, ⟨j, hj_eq⟩⟩, hle_α⟩ := hC_inter.2 ⟨η k', hη_lt k'⟩
+  obtain ⟨α, ⟨hαC, ⟨j, hj_eq⟩⟩, hle_α⟩ := hC_inter.isCofinal ⟨η k', hη_lt k'⟩
   have hkj : k' ≤ j := hη_strict.le_iff_le.mp (show η k' ≤ η j from by
     have : (⟨η k', hη_lt k'⟩ : Set.Iio η_δ) ≤ α := hle_α
     rw [← hj_eq] at this; exact this)
@@ -524,7 +524,7 @@ theorem isPcfGenerator_clubMinSup_eq {a : ι → Cardinal.{u}} (ha : IsProgressi
     have h1 : clubMinSup f η_δ i < χ m i := (hlt_k₀ i hniB').trans_le (hχ_mono hm i)
     have h2 : f (η j) i ≤ clubMinSup f η_δ i := by
       have := hC_le α hαC i
-      have heq1 : α.1 = η j := congrArg Subtype.val hj_eq.symm
+      have heq1 : α.val = η j := congrArg Subtype.val hj_eq.symm
       rwa [heq1] at this
     exact (h1.trans hiG).not_ge h2
   have hB_diff_G : B \ G ∈ pcfLtIdeal a lam := by

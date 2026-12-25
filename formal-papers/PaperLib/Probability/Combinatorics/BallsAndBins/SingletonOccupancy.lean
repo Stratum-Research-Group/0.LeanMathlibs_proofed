@@ -190,22 +190,6 @@ theorem miniSlotRankOf_lt_singletonCount {r V : ℕ} {f : Fin r → Fin V} {v : 
 
 /-! ### 2. Subset counting for singleton bins -/
 
-private lemma succ_mul_descFactorial (n k : ℕ) :
-    (n + 1) * Nat.descFactorial n k = Nat.descFactorial (n + 1) (k + 1) := by
-  induction k with
-  | zero => simp
-  | succ k ih =>
-    rw [Nat.descFactorial_succ, Nat.descFactorial_succ, Nat.succ_sub_succ, ← ih]; ring
-
-private lemma descFactorial_mul_factorial_sub {r m : ℕ} (h : m ≤ r) :
-    Nat.descFactorial r m * (r - m).factorial = r.factorial := by
-  induction m with
-  | zero => simp
-  | succ m ih =>
-    have h1 : r - m = (r - (m + 1)) + 1 := by omega
-    rw [Nat.descFactorial_succ, mul_comm (r - m), mul_assoc, h1, ← Nat.factorial_succ, ← h1]
-    exact ih (by omega)
-
 private def singletonBinsGen {α β : Type*} [Fintype α] [Fintype β] [DecidableEq β]
     (f : α → β) : Finset β :=
   Finset.univ.filter fun b ↦ (Finset.univ.filter fun a : α ↦ f a = b).card = 1
@@ -264,10 +248,10 @@ private lemma card_filter_subset_singletonBinsGen :
           Nat.descFactorial (Fintype.card α - 1) k *
             ((Fintype.card β - 1) - k) ^ ((Fintype.card α - 1) - k) := by
       intro a₀
-      let T' : Finset {b : β // b ≠ b₀} := Finset.univ.filter fun b ↦ b.1 ∈ T
+      let T' : Finset {b : β // b ≠ b₀} := Finset.univ.filter fun b ↦ b.val ∈ T
       have hT'_card : T'.card = k := by
         rw [← hTcard]
-        exact Finset.card_bij (fun b _ ↦ b.1) (fun _ hb ↦ (Finset.mem_filter.mp hb).2)
+        exact Finset.card_bij (fun b _ ↦ b.val) (fun _ hb ↦ (Finset.mem_filter.mp hb).2)
           (fun _ _ _ _ h ↦ Subtype.ext h)
           (fun b hb ↦ ⟨⟨b, Finset.ne_of_mem_erase hb⟩,
             Finset.mem_filter.mpr ⟨Finset.mem_univ _, hb⟩, rfl⟩)
@@ -276,15 +260,15 @@ private lemma card_filter_subset_singletonBinsGen :
             (Finset.univ.filter fun g : {a : α // a ≠ a₀} → {b : β // b ≠ b₀} ↦
               T' ⊆ singletonBinsGen g).card := by
         refine Finset.card_bij
-          (fun f hf a ↦ ⟨f a.1, (Finset.mem_filter.mp hf).2.2.1 a.1 a.2⟩) ?_ ?_ ?_
+          (fun f hf a ↦ ⟨f a.val, (Finset.mem_filter.mp hf).2.2.1 a.val a.property⟩) ?_ ?_ ?_
         · intro f hf
           simp only [piece, Finset.mem_filter, Finset.mem_univ, true_and] at hf
           refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun b hb ↦ ?_⟩
           rw [mem_singletonBinsGen_iff]
-          rcases (mem_singletonBinsGen_iff f b.1).mp (hf.2.2 (Finset.mem_filter.mp hb).2) with
+          rcases (mem_singletonBinsGen_iff f b.val).mp (hf.2.2 (Finset.mem_filter.mp hb).2) with
             ⟨a, hfa, huniq⟩
-          exact ⟨⟨a, fun h ↦ b.2 (hfa.symm.trans (h ▸ hf.1))⟩, Subtype.ext hfa,
-            fun x hx ↦ Subtype.ext (huniq x.1 (congrArg Subtype.val hx))⟩
+          exact ⟨⟨a, fun h ↦ b.property (hfa.symm.trans (h ▸ hf.1))⟩, Subtype.ext hfa,
+            fun x hx ↦ Subtype.ext (huniq x.val (congrArg Subtype.val hx))⟩
         · intro f₁ hf₁ f₂ hf₂ heq
           simp only [piece, Finset.mem_filter, Finset.mem_univ, true_and] at hf₁ hf₂
           funext a
@@ -293,16 +277,17 @@ private lemma card_filter_subset_singletonBinsGen :
           · exact congrArg Subtype.val (congrFun heq ⟨a, ha⟩)
         · intro g hg
           rw [Finset.mem_filter] at hg
-          let f : α → β := fun a ↦ if h : a = a₀ then b₀ else (g ⟨a, h⟩).1
-          refine ⟨f, ?_, funext fun a ↦ Subtype.ext (by simp [f, a.2])⟩
+          let f : α → β := fun a ↦ if h : a = a₀ then b₀ else (g ⟨a, h⟩).val
+          refine ⟨f, ?_, funext fun a ↦ Subtype.ext (by simp [f, a.property])⟩
           simp only [piece, Finset.mem_filter, Finset.mem_univ, true_and]
-          refine ⟨by simp [f], fun a ha ↦ by simpa [f, ha] using (g ⟨a, ha⟩).2, fun b hb ↦ ?_⟩
+          refine ⟨by simp [f], fun a ha ↦ by simpa [f, ha] using (g ⟨a, ha⟩).property,
+            fun b hb ↦ ?_⟩
           rw [mem_singletonBinsGen_iff]
           have hbne : b ≠ b₀ := Finset.ne_of_mem_erase hb
           have hbT' : (⟨b, hbne⟩ : {x : β // x ≠ b₀}) ∈ T' :=
             Finset.mem_filter.mpr ⟨Finset.mem_univ _, hb⟩
           rcases (mem_singletonBinsGen_iff g ⟨b, hbne⟩).mp (hg.2 hbT') with ⟨a, hga, huniq⟩
-          refine ⟨a.1, by simpa [f, a.2] using congrArg Subtype.val hga, fun x hx ↦ ?_⟩
+          refine ⟨a.val, by simpa [f, a.property] using congrArg Subtype.val hga, fun x hx ↦ ?_⟩
           have hxne : x ≠ a₀ := fun h ↦ hbne (by simp [f, h] at hx; exact hx.symm)
           simp only [f, hxne, ↓reduceDIte] at hx
           exact congrArg Subtype.val (huniq ⟨x, hxne⟩ (Subtype.ext hx))
@@ -313,7 +298,7 @@ private lemma card_filter_subset_singletonBinsGen :
     rcases Nat.eq_zero_or_pos (Fintype.card α) with h0 | hpos
     · simp [h0]
     · obtain ⟨n, hn⟩ := Nat.exists_eq_succ_of_ne_zero hpos.ne'
-      rw [hn, Nat.succ_sub_one, succ_mul_descFactorial]
+      rw [hn, Nat.succ_sub_one, ← Nat.succ_descFactorial_succ]
 
 private lemma card_filter_subset_singletonBins (r V : ℕ) (S : Finset (Fin V)) :
     (Finset.univ.filter fun f : Fin r → Fin V ↦ S ⊆ singletonBins f).card =
@@ -325,76 +310,43 @@ private lemma card_filter_subset_singletonBins (r V : ℕ) (S : Finset (Fin V)) 
 
 /-! ### 3. Binomial inversion and Szpankowski's formula -/
 
-private lemma sum_powerset_card_fn {α : Type*} (T : Finset α) (g : ℕ → ℝ) :
-    ∑ S ∈ T.powerset, g S.card =
-      ∑ m ∈ Finset.range (T.card + 1), (T.card.choose m : ℝ) * g m := by
-  classical
-  have hpart : T.powerset = (Finset.range (T.card + 1)).biUnion (fun m ↦ T.powersetCard m) := by
-    ext S
-    simp only [Finset.mem_powerset, Finset.mem_biUnion, Finset.mem_range, Finset.mem_powersetCard]
-    exact ⟨fun h ↦ ⟨S.card, Nat.lt_succ_of_le (Finset.card_le_card h), h, rfl⟩,
-      fun ⟨_, _, h, _⟩ ↦ h⟩
-  have hdisj : Set.PairwiseDisjoint (Finset.range (T.card + 1) : Set ℕ) (T.powersetCard ·) := by
-    intro m₁ _ m₂ _ hne
-    simp only [Function.onFun, Finset.disjoint_left, Finset.mem_powersetCard]
-    exact fun S h₁ h₂ ↦ hne (h₁.2.symm.trans h₂.2)
-  rw [hpart, Finset.sum_biUnion hdisj]
-  refine Finset.sum_congr rfl fun m _ ↦ ?_
-  rw [Finset.sum_congr rfl fun S hS ↦ by rw [(Finset.mem_powersetCard.mp hS).2],
-    Finset.sum_const, Finset.card_powersetCard, nsmul_eq_mul]
-
 private lemma binomial_inversion_powerset {α : Type*} (T : Finset α) (s : ℕ) :
     ∑ S ∈ T.powerset,
       (if s ≤ S.card then ((-1 : ℝ) ^ (S.card - s)) * (S.card.choose s : ℝ) else 0) =
       if T.card = s then (1 : ℝ) else 0 := by
-  rw [sum_powerset_card_fn T
+  rw [Finset.sum_powerset_apply_card
     (fun m ↦ if s ≤ m then ((-1 : ℝ) ^ (m - s)) * (m.choose s : ℝ) else 0)]
+  simp only [nsmul_eq_mul]
   by_cases hle : s ≤ T.card
   · let d := T.card - s
-    have hsplit :
-        ∑ m ∈ Finset.range (T.card + 1),
-          (T.card.choose m : ℝ) *
-            (if s ≤ m then ((-1 : ℝ) ^ (m - s)) * (m.choose s : ℝ) else 0) =
-        ∑ j ∈ Finset.range (d + 1),
-          (T.card.choose s : ℝ) * ((d.choose j : ℝ) * (-1 : ℝ) ^ j) := by
-      have hite : ∀ m ∈ Finset.range (T.card + 1),
-          (T.card.choose m : ℝ) *
-            (if s ≤ m then ((-1 : ℝ) ^ (m - s)) * (m.choose s : ℝ) else 0) =
-          if s ≤ m then
-            (T.card.choose m : ℝ) * ((-1 : ℝ) ^ (m - s)) * (m.choose s : ℝ) else 0 :=
-        fun m _ ↦ by split_ifs <;> ring
-      rw [Finset.sum_congr rfl hite, ← Finset.sum_filter]
-      refine Finset.sum_bij (fun m _ ↦ m - s) ?_ ?_ ?_ ?_
-      · intro m hm
-        rw [Finset.mem_filter, Finset.mem_range] at hm
-        rw [Finset.mem_range]
-        omega
-      · intro m₁ hm₁ m₂ hm₂ h
-        rw [Finset.mem_filter] at hm₁ hm₂
-        omega
-      · intro j hj
-        rw [Finset.mem_range] at hj
-        exact ⟨s + j, Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega), by omega⟩, by omega⟩
-      · intro m hm
-        rw [Finset.mem_filter, Finset.mem_range] at hm
-        have hcm : (T.card.choose m : ℝ) * (m.choose s : ℝ) =
-            (T.card.choose s : ℝ) * (d.choose (m - s) : ℝ) := by
-          exact_mod_cast Nat.choose_mul (n := T.card) (k := m) (s := s) hm.2
-        calc (T.card.choose m : ℝ) * (-1 : ℝ) ^ (m - s) * (m.choose s : ℝ)
-            = ((T.card.choose m : ℝ) * (m.choose s : ℝ)) * (-1 : ℝ) ^ (m - s) := by ring
-          _ = (T.card.choose s : ℝ) * ((d.choose (m - s) : ℝ) * (-1 : ℝ) ^ (m - s)) := by
-                rw [hcm]; ring
-    rw [hsplit, ← Finset.mul_sum]
-    have hbin : ∑ j ∈ Finset.range (d + 1), (d.choose j : ℝ) * (-1 : ℝ) ^ j =
-        ((-1 : ℝ) + 1) ^ d := by
-      rw [add_pow]; exact Finset.sum_congr rfl fun j _ ↦ by ring
-    rw [hbin]
+    have hterm (m : ℕ) :
+        (T.card.choose m : ℝ) *
+          (if s ≤ m then ((-1 : ℝ) ^ (m - s)) * (m.choose s : ℝ) else 0) =
+        if s ≤ m then (T.card.choose m : ℝ) * ((-1 : ℝ) ^ (m - s)) * (m.choose s : ℝ) else 0 := by
+      split_ifs <;> ring
+    have hfilter : (Finset.range (T.card + 1)).filter (s ≤ ·) = Finset.Ico s (T.card + 1) := by
+      ext m
+      simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_Ico]
+      exact and_comm
+    rw [Finset.sum_congr rfl (fun m _ ↦ hterm m), ← Finset.sum_filter, hfilter,
+      Finset.sum_Ico_eq_sum_range, show T.card + 1 - s = d + 1 by dsimp [d]; omega]
+    have hchoose (j : ℕ) :
+        (T.card.choose (s + j) : ℝ) * ((-1 : ℝ) ^ (s + j - s)) * ((s + j).choose s : ℝ) =
+          (T.card.choose s : ℝ) * ((-1 : ℝ) ^ j * (d.choose j : ℝ)) := by
+      have hcm : (T.card.choose (s + j) : ℝ) * ((s + j).choose s : ℝ) =
+          (T.card.choose s : ℝ) * (d.choose j : ℝ) := by
+        have hc := Nat.choose_mul (n := T.card) (k := s + j) (s := s) (by omega)
+        rw [Nat.add_sub_cancel_left] at hc
+        exact_mod_cast hc
+      rw [Nat.add_sub_cancel_left, mul_right_comm, hcm]; ring
+    rw [Finset.sum_congr rfl (fun j _ ↦ hchoose j), ← Finset.mul_sum]
     by_cases heq : T.card = s
-    · have hd0 : d = 0 := by omega
+    · have hd0 : d = 0 := by dsimp [d]; omega
       simp [heq, hd0]
-    · have h0 : ((-1 : ℝ) + 1) ^ d = 0 := by rw [neg_add_cancel, zero_pow (by omega : d ≠ 0)]
-      rw [h0, mul_zero]
-      exact (ite_eq_right_iff.mpr fun h ↦ absurd h heq).symm
+    · have hd : d ≠ 0 := by dsimp [d]; omega
+      have hzero : ∑ j ∈ Finset.range (d + 1), ((-1 : ℝ) ^ j) * (d.choose j : ℝ) = 0 := by
+        exact_mod_cast Int.alternating_sum_range_choose_of_ne hd
+      simp [heq, hzero]
   · rw [Finset.sum_eq_zero fun m hm ↦ by
       have : ¬ s ≤ m := by rw [Finset.mem_range] at hm; omega
       simp [this]]
@@ -452,10 +404,10 @@ theorem card_singletonCount_eq (r V n₃ : ℕ) (hV : 1 ≤ V) :
           card_filter_subset_singletonBins]
         push_cast; ring
       · simp [hn]
-    rw [hstep2, sum_powerset_card_fn (Finset.univ : Finset (Fin V))
+    rw [hstep2, Finset.sum_powerset_apply_card
       (fun m ↦ if n₃ ≤ m then ((-1 : ℝ) ^ (m - n₃)) * (m.choose n₃ : ℝ) *
         (Nat.descFactorial r m : ℝ) * ((V - m : ℕ) : ℝ) ^ (r - m) else 0)]
-    simp only [Finset.card_univ, Fintype.card_fin]
+    simp only [nsmul_eq_mul, Finset.card_univ, Fintype.card_fin]
     have hrew :
         ∑ m ∈ Finset.Icc n₃ (min V r),
           (V.choose m : ℝ) * ((-1 : ℝ) ^ (m - n₃)) * (m.choose n₃ : ℝ) *
@@ -486,7 +438,9 @@ theorem card_singletonCount_eq (r V n₃ : ℕ) (hV : 1 ≤ V) :
   have hfm : (m.choose n₃ : ℝ) * (n₃.factorial : ℝ) * ((m - n₃).factorial : ℝ) =
       (m.factorial : ℝ) := by exact_mod_cast Nat.choose_mul_factorial_mul_factorial hm.1
   have hfr : (Nat.descFactorial r m : ℝ) * ((r - m).factorial : ℝ) = (r.factorial : ℝ) := by
-    exact_mod_cast descFactorial_mul_factorial_sub hmr
+    have hcomp := Nat.factorial_mul_descFactorial hmr
+    rw [Nat.mul_comm] at hcomp
+    exact_mod_cast hcomp
   have hchooseV : (V.choose m : ℝ) =
       (V.factorial : ℝ) / ((m.factorial : ℝ) * ((V - m).factorial : ℝ)) := by
     field_simp; linarith
@@ -596,10 +550,10 @@ private lemma existsUnique_winsRank {r V n₃ k : ℕ} {f : Fin r → Fin V}
       rw [Finset.mem_filter] at hw
       let j := (s.orderIsoOfFin hsc).symm ⟨w, hw.1⟩
       have hej : e j = w := by
-        change ((s.orderIsoOfFin hsc) ((s.orderIsoOfFin hsc).symm ⟨w, hw.1⟩)).1 = w
+        change ((s.orderIsoOfFin hsc) ((s.orderIsoOfFin hsc).symm ⟨w, hw.1⟩)).val = w
         simp
-      have hjlt : j.1 < k := e.lt_iff_lt.mp (hej.symm ▸ hw.2)
-      exact ⟨j.1, Finset.mem_range.mpr hjlt, by simpa [Fin.eta] using hej⟩
+      have hjlt : j.val < k := e.lt_iff_lt.mp (hej.symm ▸ hw.2)
+      exact ⟨j.val, Finset.mem_range.mpr hjlt, by simpa [Fin.eta] using hej⟩
   have huniq_v : ∀ w ∈ s, miniSlotRankOf f w = k → w = v := by
     intro w hw hwk
     by_contra hne
@@ -624,7 +578,7 @@ theorem card_winsRank_and_singletonCount (r V n₃ k : ℕ) (u : Fin r) (hV : 1 
       (if k < n₃ then (1 : ℝ) / (r : ℝ) else 0) * szpankowskiProb r V n₃ := by
   by_cases hk : k < n₃
   · simp only [hk, ↓reduceIte]
-    have hrpos : 0 < r := Nat.lt_of_le_of_lt (Nat.zero_le u.1) u.2
+    have hrpos : 0 < r := Nat.lt_of_le_of_lt (Nat.zero_le u.val) u.isLt
     have hr_ne : (r : ℝ) ≠ 0 := by exact_mod_cast hrpos.ne'
     let piece : Fin r → Finset (Fin r → Fin V) := fun u' ↦
       Finset.univ.filter fun f : Fin r → Fin V ↦ winsRank f u' k ∧ singletonCount f = n₃
@@ -768,14 +722,14 @@ theorem exists_winsRank_zero {r V : ℕ} (u : Fin r) (hV : 1 ≤ V) (h : 2 ≤ V
       omega
     · have hfu : f u = ⟨0, by omega⟩ := by simp [f]
       rw [miniSlotRankOf_def, hfu, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
-      intro v _; change ¬ v.1 < 0; omega
+      intro v _; change ¬ v.val < 0; omega
   · let f : Fin r → Fin V := fun _ ↦ ⟨0, by omega⟩
     refine ⟨f, (winsRank_iff f u 0).mpr ⟨?_, ?_⟩⟩
     · rw [image_mem_singletonBins_iff f u]
-      intro i _; exact Fin.ext (by omega : i.1 = u.1)
+      intro i _; exact Fin.ext (by omega : i.val = u.val)
     · have hfu : f u = ⟨0, by omega⟩ := rfl
       rw [miniSlotRankOf_def, hfu, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
-      intro v _; change ¬ v.1 < 0; omega
+      intro v _; change ¬ v.val < 0; omega
 
 /-! ### 5. Non-vacuity witnesses -/
 
