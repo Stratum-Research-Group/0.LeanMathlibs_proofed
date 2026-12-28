@@ -1,6 +1,6 @@
 # Verification Log: 382_Arithmetic_tensor_geometry_periods_and_transcenden
 Date: 2026-12-25T14:13:47+02:00
-Upstream repo: openai/math @ 25d68c071b4859f800ddbe07a3d51f37830104d2
+Upstream repo: openai/math @ 0364b3e06d1c3b91010358658966a9ae79491f15
 Toolchain: leanprover/lean4:v4.34.1
 
 ## Step 1: lake build (9 solution modules)
