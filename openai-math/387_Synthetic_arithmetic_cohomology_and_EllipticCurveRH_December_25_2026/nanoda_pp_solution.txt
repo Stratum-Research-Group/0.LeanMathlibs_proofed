@@ -1,0 +1,146 @@
+theorem OAI.NumberTheory.EllipticCurve.LSeries.riemann_hypothesis (E : @WeierstrassCurve.{0} @Rat) :
+  forall [inst._@.OAI.NumberTheory.EllipticCurve.LSeries.CriticalLine.3170011694._hygCtx._hyg.6 :
+      @WeierstrassCurve.IsElliptic.{0} @Rat @Rat.commRing E],
+  @Exists.{1} @Nat
+    (fun (N : @Nat) =>
+    @Exists.{1} (@Complex → @Complex)
+      (fun (L : @Complex → @Complex) =>
+      @Exists.{1} (@Complex → @Complex)
+        (fun (Λ : @Complex → @Complex) =>
+        @And (@LT.lt.{0} @Nat @instLTNat (@OfNat.ofNat.{0} @Nat 0 (@instOfNatNat 0)) N)
+          (@And
+            (@Differentiable.{0 0 0} @Complex
+              (@DenselyNormedField.toNontriviallyNormedField.{0} @Complex
+                @Complex.instDenselyNormedField) @Complex @Complex.addCommGroup
+              (@Semiring.toModule.{0} @Complex
+                (@CommSemiring.toSemiring.{0} @Complex
+                  (@Semifield.toCommSemiring.{0} @Complex
+                    (@Field.toSemifield.{0} @Complex
+                      (@NormedField.toField.{0} @Complex
+                        (@NontriviallyNormedField.toNormedField.{0} @Complex
+                          (@DenselyNormedField.toNontriviallyNormedField.{0} @Complex
+                            @Complex.instDenselyNormedField)))))))
+              (@UniformSpace.toTopologicalSpace.{0} @Complex
+                (@PseudoMetricSpace.toUniformSpace.{0} @Complex
+                  (@SeminormedRing.toPseudoMetricSpace.{0} @Complex
+                    (@SeminormedCommRing.toSeminormedRing.{0} @Complex
+                      (@NormedCommRing.toSeminormedCommRing.{0} @Complex
+                        (@CommCStarAlgebra.toNormedCommRing.{0} @Complex
+                          @instCommCStarAlgebraComplex)))))) @Complex @Complex.addCommGroup
+              (@Semiring.toModule.{0} @Complex
+                (@CommSemiring.toSemiring.{0} @Complex
+                  (@Semifield.toCommSemiring.{0} @Complex
+                    (@Field.toSemifield.{0} @Complex
+                      (@NormedField.toField.{0} @Complex
+                        (@NontriviallyNormedField.toNormedField.{0} @Complex
+                          (@DenselyNormedField.toNontriviallyNormedField.{0} @Complex
+                            @Complex.instDenselyNormedField)))))))
+              (@UniformSpace.toTopologicalSpace.{0} @Complex
+                (@PseudoMetricSpace.toUniformSpace.{0} @Complex
+                  (@SeminormedRing.toPseudoMetricSpace.{0} @Complex
+                    (@SeminormedCommRing.toSeminormedRing.{0} @Complex
+                      (@NormedCommRing.toSeminormedCommRing.{0} @Complex
+                        (@CommCStarAlgebra.toNormedCommRing.{0} @Complex
+                          @instCommCStarAlgebraComplex)))))) L)
+            (@And
+              (forall (s : @Complex),
+              @LT.lt.{0} @Real @Real.instLT
+                  (@HDiv.hDiv.{0 0 0} @Real @Real @Real
+                    (@instHDiv.{0} @Real (@DivInvMonoid.toDiv.{0} @Real @Real.instDivInvMonoid))
+                    (@OfNat.ofNat.{0} @Real 3
+                      (@instOfNatAtLeastTwo.{0} @Real 3 @Real.instNatCast _))
+                    (@OfNat.ofNat.{0} @Real 2
+                      (@instOfNatAtLeastTwo.{0} @Real 2 @Real.instNatCast _))) (@Complex.re s) →
+              @Eq.{1} @Complex (L s) (@WeierstrassCurve.LSeries.{0} @Rat @Rat.instField _ E s))
+              (@And
+                (@Differentiable.{0 0 0} @Complex
+                  (@DenselyNormedField.toNontriviallyNormedField.{0} @Complex
+                    @Complex.instDenselyNormedField) @Complex @Complex.addCommGroup
+                  (@Semiring.toModule.{0} @Complex
+                    (@CommSemiring.toSemiring.{0} @Complex
+                      (@Semifield.toCommSemiring.{0} @Complex
+                        (@Field.toSemifield.{0} @Complex
+                          (@NormedField.toField.{0} @Complex
+                            (@NontriviallyNormedField.toNormedField.{0} @Complex
+                              (@DenselyNormedField.toNontriviallyNormedField.{0} @Complex
+                                @Complex.instDenselyNormedField)))))))
+                  (@UniformSpace.toTopologicalSpace.{0} @Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} @Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} @Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} @Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} @Complex
+                            (@CommCStarAlgebra.toNormedCommRing.{0} @Complex
+                              @instCommCStarAlgebraComplex)))))) @Complex @Complex.addCommGroup
+                  (@Semiring.toModule.{0} @Complex
+                    (@CommSemiring.toSemiring.{0} @Complex
+                      (@Semifield.toCommSemiring.{0} @Complex
+                        (@Field.toSemifield.{0} @Complex
+                          (@NormedField.toField.{0} @Complex
+                            (@NontriviallyNormedField.toNormedField.{0} @Complex
+                              (@DenselyNormedField.toNontriviallyNormedField.{0} @Complex
+                                @Complex.instDenselyNormedField)))))))
+                  (@UniformSpace.toTopologicalSpace.{0} @Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} @Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} @Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} @Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} @Complex
+                            (@CommCStarAlgebra.toNormedCommRing.{0} @Complex
+                              @instCommCStarAlgebraComplex)))))) Λ)
+                (@And
+                  (forall (s : @Complex),
+                  @LT.lt.{0} @Real @Real.instLT
+                      (@OfNat.ofNat.{0} @Real 0 (@Zero.toOfNat0.{0} @Real @Real.instZero))
+                      (@Complex.re s) →
+                  @Eq.{1} @Complex (Λ s)
+                    (@HMul.hMul.{0 0 0} @Complex @Complex @Complex
+                      (@instHMul.{0} @Complex @Complex.instMul)
+                      (@HMul.hMul.{0 0 0} @Complex @Complex @Complex
+                        (@instHMul.{0} @Complex @Complex.instMul)
+                        (@HPow.hPow.{0 0 0} @Complex @Complex @Complex
+                          (@instHPow.{0 0} @Complex @Complex @Complex.instPow)
+                          (@Complex.ofReal
+                            (@HDiv.hDiv.{0 0 0} @Real @Real @Real
+                              (@instHDiv.{0} @Real
+                                (@DivInvMonoid.toDiv.{0} @Real @Real.instDivInvMonoid))
+                              (@Real.sqrt (@Nat.cast.{0} @Real @Real.instNatCast N))
+                              (@HMul.hMul.{0 0 0} @Real @Real @Real
+                                (@instHMul.{0} @Real @Real.instMul)
+                                (@OfNat.ofNat.{0} @Real 2
+                                  (@instOfNatAtLeastTwo.{0} @Real 2 @Real.instNatCast _))
+                                @Real.pi))) s) (@Complex.Gamma s)) (L s)))
+                  (@And
+                    (@Exists.{1} @Complex
+                      (fun (w : @Complex) =>
+                      @And
+                        (@Or
+                          (@Eq.{1} @Complex w
+                            (@OfNat.ofNat.{0} @Complex 1
+                              (@One.toOfNat1.{0} @Complex @Complex.instOne)))
+                          (@Eq.{1} @Complex w
+                            (@Neg.neg.{0} @Complex @Complex.instNeg
+                              (@OfNat.ofNat.{0} @Complex 1
+                                (@One.toOfNat1.{0} @Complex @Complex.instOne)))))
+                        (forall (s : @Complex),
+                        @Eq.{1} @Complex
+                          (Λ
+                            (@HSub.hSub.{0 0 0} @Complex @Complex @Complex
+                              (@instHSub.{0} @Complex @Complex.instSub)
+                              (@OfNat.ofNat.{0} @Complex 2
+                                (@instOfNatAtLeastTwo.{0} @Complex 2 @Complex.instNatCast _)) s))
+                          (@HMul.hMul.{0 0 0} @Complex @Complex @Complex
+                            (@instHMul.{0} @Complex @Complex.instMul) w (Λ s)))))
+                    (forall (s : @Complex),
+                    @Eq.{1} @Complex (Λ s)
+                        (@OfNat.ofNat.{0} @Complex 0
+                          (@Zero.toOfNat0.{0} @Complex @Complex.instZero)) →
+                    @Eq.{1} @Real (@Complex.re s)
+                      (@OfNat.ofNat.{0} @Real 1 (@One.toOfNat1.{0} @Real @Real.instOne))))))))))) :=
+  _
+
+axiom propext {a b : Sort 0} : @Iff a b → @Eq.{1} Sort 0 a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → @Eq.{u} (@Quot.{u} α r) (@Quot.mk.{u} α r a) (@Quot.mk.{u} α r b)
+
+axiom Classical.choice.{u} {α : Sort u} : @Nonempty.{u} α → α
+

@@ -1,16 +1,35 @@
-# Verification Log: openai/math Dec 25 (0364b3e06d) — Narrow Build & Axiom Check
-Date: 2026-12-28T12:07:00+02:00
+# Independent Kernel Verification Dossier: openai/math Dec 25 (0364b3e06d)
+Date: 2026-12-28T15:09:25+02:00
+Verified by: Nicholas Charles Mynhardt (Stratum Research Group)
 Upstream repo: openai/math @ 0364b3e06d1c3b91010358658966a9ae79491f15
+Pinned Mathlib: leanprover-community/mathlib4 @ d13f23b723 (tag v4.34.1, clean git status)
 Toolchain: leanprover/lean4:v4.34.1
 
-## Commands Run
-1. `lake exe cache get` — Completed successfully in 10465 ms (59 cached files decompressed, 8849 already decompressed)
-2. `lake build --no-ansi OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.SAC.Solution` — Build completed successfully (8617 jobs), exit 0
-3. `lake build --no-ansi OAI.NumberTheory.EllipticCurve.LSeries.CriticalLine` — Build completed successfully (12372 jobs), exit 0
+## 1. Lake Builds (Official Lean 4.34.1 Kernel)
+- `lake exe cache get` — Completed (10.5s)
+- `lake build --no-ansi OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.SAC.Solution` — 8,617 jobs, exit 0
+- `lake build --no-ansi OAI.NumberTheory.EllipticCurve.LSeries.CriticalLine` — 12,372 jobs, exit 0
+- `lake build --no-ansi ComparatorChallenges.EllipticCurveRiemannHypothesis` — 8,924 jobs, exit 0
 
-## #print axioms
-'OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.SAC.result' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OAI.NumberTheory.EllipticCurve.LSeries.riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+## 2. Lean Kernel #print axioms
+- `'OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.SAC.result' depends on axioms: [propext, Classical.choice, Quot.sound]`
+- `'OAI.NumberTheory.EllipticCurve.LSeries.riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]`
 
-## Source Task Log
-Full build output preserved in task-2863.log (exit code 0, duration 2h8m11s).
+## 3. Exported Statement Symbol & AST Audit (69 / 69 Constants)
+- Raw 845-line `Lean.Expr` AST of `riemann_hypothesis` in `CriticalLine` vs `ComparatorChallenges.EllipticCurveRiemannHypothesis`: alpha-identical (zero constant, universe, or typeclass differences; only the anonymous `[E.IsElliptic]` hygiene binder name differs).
+- All 69 constants in the statement resolve to `Init.*` or unmodified `Mathlib.*` (v4.34.1); zero `OAI.*` constants appear in the statement.
+- Key curve/analytic symbols:
+  - `WeierstrassCurve` -> `Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass`
+  - `WeierstrassCurve.IsElliptic` -> `Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass`
+  - `WeierstrassCurve.LSeries` -> `Mathlib.AlgebraicGeometry.EllipticCurve.LFunction`
+  - `Differentiable` -> `Mathlib.Analysis.Calculus.FDeriv.Defs`
+  - `Complex.Gamma` -> `Mathlib.Analysis.SpecialFunctions.Gamma.Basic`
+
+## 4. Independent Rust Kernel Replay (`lean4export` v4.34.0 + `ammkrn/nanoda_lib` @ 41832029)
+- `challenge.export`: 281,426,955 bytes (SHA-256: `1bfaaf1f99a85103267f6bd7584c1b22a68621a1e6090c7ecb56156654d3a343`)
+  - `nanoda_bin` exit 0: `Checked 46230 declarations with no errors`
+- `solution.export`: 3,587,632,129 bytes (SHA-256: `a0c683abadb362483555ebc0e6c6eff0b39bd4acef3e2f919c38650a9b59ec66`)
+  - `nanoda_bin` exit 0 (`unpermitted_axiom_hard_error: true`, permitted: `["propext", "Classical.choice", "Quot.sound"]`):
+    `Checked 276460 declarations with no errors`
+- `diff -u nanoda_pp_challenge.txt nanoda_pp_solution.txt`:
+  Exact match across the entire 140-line explicit statement; `sorryAx` is eliminated and only `propext`, `Quot.sound`, and `Classical.choice` remain.
