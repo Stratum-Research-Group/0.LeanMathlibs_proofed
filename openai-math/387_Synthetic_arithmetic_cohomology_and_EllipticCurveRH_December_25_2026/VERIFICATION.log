@@ -1,0 +1,16 @@
+# Verification Log: openai/math Dec 25 (0364b3e06d) — Narrow Build & Axiom Check
+Date: 2026-12-28T12:07:00+02:00
+Upstream repo: openai/math @ 0364b3e06d1c3b91010358658966a9ae79491f15
+Toolchain: leanprover/lean4:v4.34.1
+
+## Commands Run
+1. `lake exe cache get` — Completed successfully in 10465 ms (59 cached files decompressed, 8849 already decompressed)
+2. `lake build --no-ansi OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.SAC.Solution` — Build completed successfully (8617 jobs), exit 0
+3. `lake build --no-ansi OAI.NumberTheory.EllipticCurve.LSeries.CriticalLine` — Build completed successfully (12372 jobs), exit 0
+
+## #print axioms
+'OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.SAC.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.EllipticCurve.LSeries.riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## Source Task Log
+Full build output preserved in task-2863.log (exit code 0, duration 2h8m11s).
