@@ -1,0 +1,101 @@
+# A simple third order compact finite element method for 1D BVP (`arXiv:2108.06627v1`)
+
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Baiying Dong and Zhilin Li, *A simple third order compact finite element method for 1D BVP* (`arXiv:2108.06627v1`).
+
+## Formalization Notes
+
+The notes below record four mathematical statement clarifications and discrepancies identified in the compiled LaTeX source `Third_order_1D_FEM_v1.tex` (`arXiv:2108.06627v1`, Baiying Dong and Zhilin Li, *A simple third order compact finite element method for 1D BVP*), together with compiling counterexamples in [`PosteriorAndExamples.lean`](Papers/arxiv_2108_06627/PosteriorAndExamples.lean) and the sharp formulations proved in this formalization.
+
+---
+
+### 1. Global Mesh Parameter $h$ in the Hat Basis Formula on Non-Uniform Meshes (Section 2, lines 180–185)
+
+- **Source location**: `Third_order_1D_FEM_v1.tex`, Section 2, lines 180–185 (following the general non-uniform mesh $x_l = x_0 < x_1 < \dots < x_n = x_r$ with $h = \max_{1 \le i \le n} |x_{i+1} - x_i|$ on lines 158–161):
+  $$\phi_i(x) = \begin{cases} \dfrac{x - x_{i-1}}{h} & \text{if } x_{i-1} \le x < x_i, \\ \dfrac{x_{i+1} - x}{h} & \text{if } x_i \le x < x_{i+1}, \\ 0 & \text{otherwise.} \end{cases}$$
+- **Note**: On a general non-uniform mesh where $x_i - x_{i-1} < h$ or $x_{i+1} - x_i < h$, dividing by the global maximum mesh size $h$ rather than the local cell widths $x_i - x_{i-1}$ and $x_{i+1} - x_i$ leaves $\lim_{x \to x_i^-} \phi_i(x) = (x_i - x_{i-1})/h < 1$ and $\lim_{x \to x_i^+} \phi_i(x) = (x_{i+1} - x_i)/h < 1$, breaking continuity across $x_i$, the Kronecker delta property $\phi_i(x_i) = 1$, and the partition-of-unity identity $\sum_i \phi_i(x) = 1$.
+- **Compiling counterexample**: [`erratum_section2_global_h_hat_not_continuous`](Papers/arxiv_2108_06627/PosteriorAndExamples.lean) verifies on the non-uniform two-cell mesh $0 = x_0 < x_1 = 1/4 < x_2 = 1$ ($h = 3/4$) that $\lim_{x \to (1/4)^-} \phi_1^{\mathrm{raw}}(x) = 1/3 \neq 1 = \phi_1^{\mathrm{raw}}(1/4)$.
+- **Formalization**: [`Interpolation.lean`](Papers/arxiv_2108_06627/Interpolation.lean) and [`ClassicalFEM.lean`](Papers/arxiv_2108_06627/ClassicalFEM.lean) use the standard piecewise linear hat functions `globalHatBasis mesh i.succ.castSucc` (`FreeKnotSpline.hatBasis`) with local cell denominators $x_i - x_{i-1}$ on $[x_{i-1}, x_i]$ and $x_{i+1} - x_i$ on $[x_i, x_{i+1}]$, valid on arbitrary strict interval subdivisions.
+
+---
+
+### 2. Regularity Hypothesis $f \in L^2(x_l, x_r)$ vs. $f \in H^1(x_l, x_r)$ in Theorem 1 (Section 3, line 238)
+
+- **Source location**: `Third_order_1D_FEM_v1.tex`, Section 3, Theorem 1, lines 237–245:
+  > Let $u(x) \in H^2(x_l, x_r)$, $f(x) \in L^2(x_l, x_r)$, and $u_h(x)$ be the finite element solution obtained using the $P_1$ finite element space, then $u_h^{\mathrm{new}}(x) = u_h(x) - \frac{1}{2\beta}(x - x_k)(x - x_{k+1}) f(x)$, $x_k < x < x_{k+1}$, is a third order approximation to the true solution $u(x)$ and we have the following error estimates $\|u - u_h^{\mathrm{new}}\|_{L^2} \le C h^3$, $\|u - u_h^{\mathrm{new}}\|_{H^1} \le C h^2$, $\|u - u_h^{\mathrm{new}}\|_e \le C h^2$.
+- **Note**: Under $u \in H^2(x_l, x_r)$ and $f \in L^2(x_l, x_r)$ alone:
+  1. Because $f \in L^2(x_l, x_r)$ need not admit a continuous or weakly differentiable representative, the pointwise bubble correction $-\frac{1}{2\beta}(x - x_k)(x - x_{k+1}) f(x)$ need not lie in $H^1_0(x_l, x_r)$, leaving $\|u - u_h^{\mathrm{new}}\|_{H^1}$ and $\|u - u_h^{\mathrm{new}}\|_e$ undefined.
+  2. Achieving $O(h^3)$ $L^2$ and $O(h^2)$ $H^1$/energy convergence requires $u \in H^3(x_l, x_r)$ and $f = -\beta u'' \in H^1(x_l, x_r)$, matching the exact regularity hypotheses stated in Section 4 Theorem 2 (line 276).
+- **Compiling counterexample**: [`erratum_section3_raw_l2_source_not_continuous`](Papers/arxiv_2108_06627/PosteriorAndExamples.lean) shows that on $(0, 1)$ with $\beta = 1$, $q = 0$, the single-cell mesh $0 < 1$ ($u_h \equiv 0$), and the step source $f = \mathbf{1}_{(0, 1/2)} \in L^2(0, 1)$, the raw formula $u_h^{\mathrm{raw}}(x) = -\frac{1}{2}x(x-1)f(x)$ has left limit $1/8$ and right limit $0$ at $x = 1/2$ ($1/8 \neq 0$), so $u_h^{\mathrm{raw}} \notin H^1(0, 1)$.
+- **Formalization**: [`const_coeff_posterior_third_order_convergence`](Papers/arxiv_2108_06627/PosteriorAndExamples.lean) assumes $f \in H^1(x_l, x_r)$ (`F : W1p volume ⟨Ioo xl xr, isOpen_Ioo⟩ 2` with `W1p.value F =ᵐ[...] f`) and $u \in H^3(x_l, x_r)$ (`u : Wkp volume ⟨Ioo xl xr, isOpen_Ioo⟩ 2 3`), recovering the exact $O(h^3)$ $L^2$, $O(h^2)$ $H^1$/energy, and nodal exactness conclusions.
+
+---
+
+### 3. Inhomogeneous Source Term Inside the Basis Functions $\phi_i^{\mathrm{new}}$ (Section 4, lines 284–291)
+
+- **Source location**: `Third_order_1D_FEM_v1.tex`, Section 4, lines 284–292:
+  $$\phi_i^{\mathrm{new}}(x) = \phi_i(x) - \frac{1}{2}\frac{\beta'(x)}{\beta(x)}(x - x_k)(x - x_{k+1})\phi_i'(x) + \frac{1}{2}\frac{q(x)}{\beta(x)}(x - x_k)(x - x_{k+1})\phi_i(x) - \frac{1}{2}\frac{f(x)}{\beta(x)}(x - x_k)(x - x_{k+1}),$$
+  followed by $V_h^{\mathrm{new}} = \left\{ v_h^{\mathrm{new}}(x) = \sum_{j=1}^M c_j \phi_j^{\mathrm{new}}(x),\; c_j \in \mathcal{R} \right\}$.
+- **Note**: Because the final term $\psi_f(x) = -\frac{1}{2}\frac{f(x)}{\beta(x)}(x - x_k)(x - x_{k+1})$ is independent of $\phi_i$, any linear combination $\sum_{j=1}^M c_j \phi_j^{\mathrm{new}} = \sum_{j=1}^M c_j \tilde{\phi}_j + \left(\sum_{j=1}^M c_j\right) \psi_f$ scales the source bubble $\psi_f$ by $\sum_{j=1}^M c_j$ rather than $1$. Consequently, whenever $f \not\equiv 0$, $V_h^{\mathrm{new}} = \mathrm{span}\{\phi_j^{\mathrm{new}}\}$ fails to represent the affine solution ansatz $\psi_f + \sum_{j=1}^M c_j \tilde{\phi}_j$ from Section 4 (lines 269–272) for general coefficients—in particular, $\psi_f$ itself has zero nodal values ($c_j = 0$ for all $j$) yet $\psi_f \notin V_h^{\mathrm{new}}$.
+- **Compiling counterexample**: [`erratum_section4_inhomogeneous_basis_not_linear`](Papers/arxiv_2108_06627/PosteriorAndExamples.lean) verifies on $(0, 1)$ with $\beta = 1$, $q = 0$, $f = 1$, and uniform two-cell mesh $0 < 1/2 < 1$ that $c \cdot \phi_1^{\mathrm{new}} = c \cdot \tilde{\phi}_1 + c \cdot \psi_f$, $\psi_f(1/4) = 1/32 \neq 0$, and $c \cdot \phi_1^{\mathrm{new}} \neq \psi_f$ for every $c \in \mathbb{R}$.
+- **Formalization**: [`CompactMethod.lean`](Papers/arxiv_2108_06627/CompactMethod.lean) separates the homogeneous modified basis functions `modifiedHatBasisFun` (spanning the $N$-dimensional linear subspace `modifiedDirichletSubmodule` $V_h^{\mathrm{new}} \subset H^1_0(x_l, x_r)$) from the fixed source bubble `sourceBubbleH10` $\psi_f \in H^1_0(x_l, x_r)$, and defines `compactFemSol` $u_h^{\mathrm{new}} = \psi_f + \tilde{u}_h \in \psi_f + V_h^{\mathrm{new}}$ in exact agreement with the Section 4 ansatz (lines 269–272) and Theorem 2 (`compact_fem_third_order_convergence` in [`CompactConvergence.lean`](Papers/arxiv_2108_06627/CompactConvergence.lean)). The general-BC formulation in [`GeneralCompactMethod.lean`](Papers/arxiv_2108_06627/GeneralCompactMethod.lean) and [`GeneralCompactConvergence.lean`](Papers/arxiv_2108_06627/GeneralCompactConvergence.lean) adopts the same separation (`u_h^{\mathrm{new}} = \psi_f + u_{D,h}^{\mathrm{new}} + \tilde{u}_h`).
+
+---
+
+### 4. Coefficient Regularity in $H^2$ Elliptic Regularity and Classical $P^1$ Convergence (Section 1, lines 140–142)
+
+- **Source location**: `Third_order_1D_FEM_v1.tex`, Section 1, lines 139–142:
+  $$\beta(x) \in L^\infty(x_l, x_r),\quad \beta(x) \ge \beta_0 > 0,\quad q(x) \in L^\infty(x_l, x_r),\quad q(x) \ge 0,\quad f(x) \in L^2(x_l, x_r),$$
+  followed by "$u(x) \in H^2(x_l, x_r)$ from the Lax–Milgram lemma" (and the typographical slip writing "$x = x_r$ or $x = x_r$" for the two endpoints $x_l$ and $x_r$, and "$x = a$ and $x = b$" on line 137).
+- **Note**: While $\beta \in L^\infty(x_l, x_r)$ suffices for $H^1$ Lax–Milgram existence and uniqueness, global $H^2(x_l, x_r)$ regularity of the weak solution (`-(\beta u')' + q u = f`) requires weak differentiability of $\beta$ (so that $u'' = (q u - f - \beta' u')/\beta \in L^2$). In addition, Section 2 (line 165) writes $\forall v(x) \in H^1_0(x_l, x_r)$ alongside $R_1(u, v)$ and $R_2(v)$ (lines 166–169); for Neumann or Robin endpoints where $R_1, R_2$ are nonzero, test functions vanish only at Dirichlet endpoints (`bvpTestSubmodule`, reducing to $H^1_0(x_l, x_r)$ when both endpoints are Dirichlet).
+- **Formalization**: Both [`SturmLiouville.lean`](Papers/arxiv_2108_06627/SturmLiouville.lean) and [`GeneralBVP.lean`](Papers/arxiv_2108_06627/GeneralBVP.lean) prove Lax–Milgram well-posedness under bare $\beta, q \in L^\infty(x_l, x_r)$ (`existsUnique_isSturmLiouvilleWeakSol`, `existsUnique_isSturmLiouvilleBVPWeakSol` under `IsWellPosedSLBC`, covering at least one Dirichlet endpoint as well as coercive Robin/positive-$q$ Neumann conditions), and prove uniform $H^2(x_l, x_r)$ elliptic regularity and classical $P^1$ convergence under the Section 4 coefficient regularity $\beta \in C^1(x_l, x_r) \cap H^2(x_l, x_r)$ (`exists_wkp_two_of_isSturmLiouvilleWeakSol`, `exists_wkp_two_of_isSturmLiouvilleBVPWeakSol`, `p1GalerkinSol_convergence`, `p1BVPGalerkinSol_convergence`).
+
+## Source & Attribution
+
+- **Title**: *A simple third order compact finite element method for 1D BVP*
+- **Author(s)**: Baiying Dong, Zhilin Li
+- **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
+- **Source**: https://arxiv.org/abs/2108.06627 (`arXiv:2108.06627v1`); arXiv math.NA (2021)
+- **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
+- **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
+- **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
+
+## Mathematical Scope & Verification Status
+
+All compiled mathematical results, constructions, convergence theorems, and analytical test problems in `Third_order_1D_FEM_v1.tex` (`arXiv:2108.06627v1`, Sections 1–5) are formalized and proved unconditionally **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) inside `namespace Papers.arxiv_2108_06627`, covering both the homogeneous Dirichlet specialization and arbitrary well-posed linear boundary conditions (`EndpointBC`, `IsWellPosedSLBC`: Dirichlet, Neumann, Robin, mixed, and inhomogeneous):
+
+- **Section 1 (Sturm–Liouville BVP & Well-Posedness)**:
+  - *General linear BCs* ([`GeneralBVP.lean`](Papers/arxiv_2108_06627/GeneralBVP.lean)): Weak formulation $a(u, v) = \int_{x_l}^{x_r} (\beta u' v' + q u v)\,dx + R_1(u, v) = \int_{x_l}^{x_r} f v\,dx + R_2(v)$ for arbitrary `EndpointBC` at $x_l, x_r$ (Dirichlet, Neumann, Robin, mixed, inhomogeneous) under $\beta, q \in L^\infty(x_l, x_r)$, $\beta \ge \beta_0 > 0$, $q \ge 0$, $f \in L^2(x_l, x_r)$, and `IsWellPosedSLBC`; Lax–Milgram well-posedness (`existsUnique_isSturmLiouvilleBVPWeakSol`), $H^2(x_l, x_r)$ elliptic regularity for homogeneous linear BCs (`exists_wkp_two_of_isSturmLiouvilleBVPWeakSol`), and classical-to-weak bridge (`isSturmLiouvilleBVPWeakSol_of_contDiffOn`).
+  - *Homogeneous Dirichlet specialization* ([`SturmLiouville.lean`](Papers/arxiv_2108_06627/SturmLiouville.lean)): Weak formulation on $H^1_0(x_l, x_r)$ (`R_1 = R_2 = 0`), Lax–Milgram well-posedness (`existsUnique_isSturmLiouvilleWeakSol`), and $H^2(x_l, x_r)$ regularity (`exists_wkp_two_of_isSturmLiouvilleWeakSol`).
+- **Section 2 (Classical $P^1$ Finite Element Method)**:
+  - *General linear BCs* ([`GeneralClassicalFEM.lean`](Papers/arxiv_2108_06627/GeneralClassicalFEM.lean)): All-node $P^1$ hat basis in $H^1(x_l, x_r)$ on arbitrary strict interval subdivisions, free-node space `p1BVPTestSubmodule` of dimension $M \in \{N, N+1, N+2\}$ (`freeNodeCount`), SPD tridiagonal stiffness matrix `p1BVPStiffnessMatrixSL`, discrete Dirichlet lift `p1BVPDirichletLift`, Galerkin solution `p1BVPGalerkinSol`, Aubin–Nitsche duality, and $O(h)$ $H^1$/energy / $O(h^2)$ $L^2$ convergence (`p1BVPGalerkinSol_convergence`).
+  - *Homogeneous Dirichlet specialization* ([`ClassicalFEM.lean`](Papers/arxiv_2108_06627/ClassicalFEM.lean)): $N$-dimensional subspace `p1DirichletSubmodule` $\subset H^1_0(x_l, x_r)$, SPD tridiagonal system $A U = F$, and $O(h)$ $H^1$/energy / $O(h^2)$ $L^2$ convergence (`p1GalerkinSol_convergence`).
+- **Section 3 (Constant-Coefficient A Posteriori Method — Theorem 1)**:
+  - When $\beta(x) = \beta_0 > 0$ is constant and $q(x) = 0$, nodal exactness $u_h(x_m) = u(x_m)$ of the classical $P^1$ Galerkin solution, the bubble-corrected solution $u_h^{\mathrm{new}} = u_h + \psi_f$, preservation of exact nodal values, and optimal $O(h^3)$ $L^2$ and $O(h^2)$ $H^1$/energy convergence are proved both for arbitrary well-posed linear BCs (`const_coeff_bvp_posterior_third_order_convergence` in [`GeneralPosteriorAndExamples.lean`](Papers/arxiv_2108_06627/GeneralPosteriorAndExamples.lean)) and for homogeneous Dirichlet BCs (`const_coeff_posterior_third_order_convergence` in [`PosteriorAndExamples.lean`](Papers/arxiv_2108_06627/PosteriorAndExamples.lean)).
+- **Section 4 (Variable-Coefficient Compact FEM — Theorem 2 & Remark 1)**:
+  - *General linear BCs* ([`GeneralCompactMethod.lean`](Papers/arxiv_2108_06627/GeneralCompactMethod.lean), [`GeneralCompactInterpolation.lean`](Papers/arxiv_2108_06627/GeneralCompactInterpolation.lean), [`GeneralCompactConvergence.lean`](Papers/arxiv_2108_06627/GeneralCompactConvergence.lean), [`GeneralPosteriorAndExamples.lean`](Papers/arxiv_2108_06627/GeneralPosteriorAndExamples.lean)): All-node modified basis functions `modifiedBasisW1p`, free-node test space `modifiedBVPTestSubmodule` of dimension $M \in \{N, N+1, N+2\}$ with SPD tridiagonal stiffness matrix (`modifiedBVPStiffnessMatrixSL_eq_zero_of_far`), discrete Dirichlet lift `compactBVPDirichletLift`, source bubble `sourceBubbleH10`, compact FEM solution `compactBVPFemSol`, Remark 1 equivalence (`constCoeffBVPPosteriorSol_eq_compactBVPFemSol`), and Theorem 2 $O(h^3)$ $L^2$ / $O(h^2)$ $H^1$/energy convergence (`compact_bvp_fem_third_order_convergence`).
+  - *Homogeneous Dirichlet specialization* ([`CompactMethod.lean`](Papers/arxiv_2108_06627/CompactMethod.lean), [`CompactInterpolation.lean`](Papers/arxiv_2108_06627/CompactInterpolation.lean), [`CompactConvergence.lean`](Papers/arxiv_2108_06627/CompactConvergence.lean), [`PosteriorAndExamples.lean`](Papers/arxiv_2108_06627/PosteriorAndExamples.lean)): $N$-dimensional homogeneous trial space `modifiedDirichletSubmodule`, Remark 1 coincidence (`constCoeffPosteriorSol_eq_compactFemSol`), and Theorem 2 convergence (`compact_fem_third_order_convergence`).
+- **Section 5 (Numerical Test Problems — Examples 5.1 & 5.2 & General-BC Witnesses)**:
+  - Joint intended-domain witnesses verifying all standing and theorem hypotheses simultaneously for Example 5.1 ($u(x) = \sin(kx)$, $\beta = 1$, $q = 0$, $k = m\pi$, $m \in \mathbb{Z} \setminus \{0\}$, covering $k = 5\pi$ and $k = 50\pi$ in Tables 1–2) and Example 5.2 ($u(x) = \sin(k_1 x)\cos(k_2 x)$, $\beta(x) = e^x$, $q(x) = x^2$, $k_1 = m_1 \pi$, $m_1 \neq 0$, covering $(5\pi, 0)$, $(50\pi, 0)$, $(5\pi, 5\pi)$, and $(50\pi, 50\pi)$ in Tables 3–6) in [`PosteriorAndExamples.lean`](Papers/arxiv_2108_06627/PosteriorAndExamples.lean) (`example_5_1_poisson_sine`, `example_5_2_variable_coeff_sincos`), plus unconditional non-vacuity witnesses for mixed Dirichlet–Neumann Theorem 1 (`example_general_bc_mixed_dirichlet_neumann_posterior`) and variable-coefficient inhomogeneous Robin–Robin Theorem 2 (`example_general_bc_inhomogeneous_robin_compact`) in [`GeneralPosteriorAndExamples.lean`](Papers/arxiv_2108_06627/GeneralPosteriorAndExamples.lean). Floating-point table outputs in Tables 1–6 are empirical numerical experiment logs and are not duplicated as hardcoded float literals.
+
+Four minor formalization discrepancies in the compiled source TeX (affecting non-uniform mesh denominators in Section 2, the regularity hypothesis $f \in H^1(x_l, x_r)$ in Theorem 1, separating the inhomogeneous source bubble from the homogeneous basis functions in Section 4, and coefficient regularity $\beta \in C^1 \cap H^2$ for $H^2$ elliptic regularity) are documented in `## Formalization Notes`.
+
+## Module Map
+
+| Module | Contents |
+|:--- |:--- |
+| [`IntervalBridges.lean`](Papers/arxiv_2108_06627/IntervalBridges.lean) | Bridges between $C^k([x_l, x_r])$ and Sobolev spaces $H^1, H^1_0, H^2, H^3$, product/quotient rules, and $H^3$ trace bounds |
+| [`SturmLiouville.lean`](Papers/arxiv_2108_06627/SturmLiouville.lean) | Homogeneous Dirichlet Sturm–Liouville bilinear form, energy norm, coercivity, Lax–Milgram well-posedness, and $H^2$ regularity |
+| [`Interpolation.lean`](Papers/arxiv_2108_06627/Interpolation.lean) | Strict interval subdivisions, cellwise $P^1$ hat basis identities, quadratic cell bubbles, and $P^1$/bubble interpolation estimates |
+| [`ClassicalFEM.lean`](Papers/arxiv_2108_06627/ClassicalFEM.lean) | Homogeneous Dirichlet $P^1$ Galerkin FEM, tridiagonal SPD linear system $A U = F$, Céa's lemma, and Aubin–Nitsche $L^2$/$H^1$ bounds |
+| [`CompactMethod.lean`](Papers/arxiv_2108_06627/CompactMethod.lean) | Homogeneous Dirichlet modified compact basis functions, subspace $V_h^{\mathrm{new}}$, tridiagonal sparsity, source bubble $\psi_f$, and compact Galerkin solution |
+| [`CompactInterpolation.lean`](Papers/arxiv_2108_06627/CompactInterpolation.lean) | Homogeneous Dirichlet compact comparison interpolant $v_h^{\mathrm{new}} \in \psi_f + V_h^{\mathrm{new}}$ and $O(h^3)$ $L^2$ / $O(h^2)$ $H^1$ approximation bounds |
+| [`CompactConvergence.lean`](Papers/arxiv_2108_06627/CompactConvergence.lean) | Homogeneous Dirichlet affine Galerkin Céa bound and Theorem 2 variable-coefficient convergence |
+| [`PosteriorAndExamples.lean`](Papers/arxiv_2108_06627/PosteriorAndExamples.lean) | Homogeneous Dirichlet nodal exactness, Theorem 1 a posteriori convergence, Remark 1 equivalence, Examples 5.1–5.2, and formalization notes counterexamples |
+| [`GeneralBVP.lean`](Papers/arxiv_2108_06627/GeneralBVP.lean) | General linear BCs (`EndpointBC`: Dirichlet, Neumann, Robin, mixed, inhomogeneous), boundary forms $R_1, R_2$, `IsWellPosedSLBC`, Lax–Milgram, $H^2$ regularity, and classical-to-weak bridge |
+| [`GeneralClassicalFEM.lean`](Papers/arxiv_2108_06627/GeneralClassicalFEM.lean) | General-BC $P^1$ Galerkin FEM with $M \in \{N, N+1, N+2\}$ free nodes, discrete Dirichlet lift, SPD tridiagonal stiffness matrix, Aubin–Nitsche duality, and $L^2$/$H^1$ convergence |
+| [`GeneralCompactMethod.lean`](Papers/arxiv_2108_06627/GeneralCompactMethod.lean) | General-BC modified compact basis functions, free-node space $V_h^{\mathrm{new}}$, tridiagonal stiffness matrix, discrete lift, source bubble $\psi_f$, and `compactBVPFemSol` |
+| [`GeneralCompactInterpolation.lean`](Papers/arxiv_2108_06627/GeneralCompactInterpolation.lean) | General-BC comparison interpolant $v_h^{\mathrm{new}}$ and $O(h^2)$ $H^1$ approximation estimate on $H^3(x_l, x_r)$ weak solutions |
+| [`GeneralCompactConvergence.lean`](Papers/arxiv_2108_06627/GeneralCompactConvergence.lean) | General-BC adjoint $O(h)$ approximation, Céa bound, and Theorem 2 variable-coefficient convergence (`compact_bvp_fem_third_order_convergence`) |
+| [`GeneralPosteriorAndExamples.lean`](Papers/arxiv_2108_06627/GeneralPosteriorAndExamples.lean) | General-BC nodal exactness, Theorem 1 a posteriori convergence (`const_coeff_bvp_posterior_third_order_convergence`), Remark 1 equivalence, and mixed/Robin witnesses |

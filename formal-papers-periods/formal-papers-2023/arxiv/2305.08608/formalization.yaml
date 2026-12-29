@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Papers.arxiv_2305_08608"
+  description: "Lean 4 formalization of \"Schur rings over infinite dihedral group\" (arxiv:2305.08608)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Schur rings over infinite dihedral group"
+    authors:
+      - "Gang Chen"
+      - "Jiawei He"
+      - "Zhiman Wu"
+    id: "arxiv:2305.08608"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "not-contacted"
+    year: 2023
+    url: "https://arxiv.org/abs/2305.08608"
+    source_category: "arxiv"
+    arxiv: "2305.08608"
+    arxiv_version: "v1"
+    submitted_date: "2023-05-15"
+    doi: "10.1080/00927872.2024.2302085"
+    venue: "Communications in Algebra"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "In Proposition 1.1(iii) (`main.tex:260-272`, `470-504`), `main.tex` omits `i ≠ j` in `t` (without which `t = 0`, proved in `global_min_refl_diff_without_ne_eq_zero`) and has uninhabited characteristic-zero hypotheses under both readings: `prop_1_1_iii` matches the global `(l, t)` statement with `i ≠ j` and `2 < t` (discharged via `false_of_odd_global_max_refl_diff`), while `prop_1_1_iii_basicSetOf` matches the Section 3 `C`-local proof with `i ≠ j` (whose hypotheses are likewise uninhabited, proved in `false_of_prop_1_1_iii_basicSetOf_hyps`)."
+
+review:
+  status: "agent-reviewed"

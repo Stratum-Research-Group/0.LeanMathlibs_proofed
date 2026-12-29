@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-2407.06956"
+  description: "Lean 4 formalization of \"Continuous and algebraic domains in univalent foundations\" (arXiv:2407.06956)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Continuous and algebraic domains in univalent foundations"
+    authors:
+      - "Tom de Jong"
+      - "Martín Hötzel Escardó"
+    id: "https://arxiv.org/abs/2407.06956"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "not-contacted"
+    year: 2024
+    url: "https://arxiv.org/abs/2407.06956"
+    source_category: "arxiv"
+    arxiv: "2407.06956"
+    arxiv_version: "v5"
+    updated_date: "2025-09-03"
+    doi: "10.1016/j.jpaa.2025.108072"
+
+classification:
+  arxiv:
+    - "cs.LO"
+    - "math.LO"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/martinescardo/TypeTopology/blob/master/source/DomainTheory/Continuous-and-algebraic-domains.lagda"
+    name: "TypeTopology DomainTheory.Continuous-and-algebraic-domains (Agda formalization by Tom de Jong and Martin Hoetzel Escardo)"
+    relationship: "independent"
+    url: "https://github.com/martinescardo/TypeTopology/blob/master/source/DomainTheory/Continuous-and-algebraic-domains.lagda"
+    note: "Authors' original Agda formalization in TypeTopology accompanying arXiv:2407.06956 (Journal of Pure and Applied Algebra 229(10), 2025, 108072); this Lean 4 package is an independent AI-generated formalization from the paper."
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"
