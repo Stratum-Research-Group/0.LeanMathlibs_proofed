@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Papers.arxiv_2602_11035"
+  description: "Lean 4 formalization of \"Towards Term-based Verification of Diagrammatic Equivalence\" (arxiv:2602.11035)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Towards Term-based Verification of Diagrammatic Equivalence"
+    authors:
+      - "Julie Cailler"
+      - "Noé Delorme"
+      - "Simon Perdrix"
+      - "Sophie Tourret"
+    id: "arxiv:2602.11035"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "not-contacted"
+    year: 2026
+    url: "https://arxiv.org/abs/2602.11035"
+    source_category: "arxiv"
+    arxiv: "2602.11035"
+    arxiv_version: "v1"
+    language: "en"
+    note: "arXiv open-access under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)."
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover/cslib"
+    relationship: "builds-on"
+  - id: "https://zenodo.org/records/20294284"
+    name: "Zenodo 20294284 — PRO_SaEF and PRO_Perm (Isabelle/HOL formalization by Noé Delorme and Sophie Tourret)"
+    relationship: "independent"
+    url: "https://zenodo.org/records/20294284"
+    note: "Authors' original Isabelle/HOL companion theories (DOI 10.5281/zenodo.20294284) accompanying arXiv:2602.11035 (IJCAR 2026); this Lean 4 package is an independent AI-generated formalization from the paper."
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+review:
+  status: "agent-reviewed"
