@@ -121,6 +121,19 @@ int main(void) {
             tot1++;
         }
     }
+    /* positive control: A must be a fixed point of both maps */
+    {
+        int in0 = 0, in1 = 0;
+        for (int i = 0; i < NTHREADS; i++) {
+            for (int j = 0; j < res[i].n0; j++) if (res[i].fp0[j] == 0x123b175u) in0 = 1;
+            for (int j = 0; j < res[i].n1; j++) if (res[i].fp1[j] == 0x123b175u) in1 = 1;
+        }
+        printf("control A=0x123b175: in kind0=%d in kind1=%d\n", in0, in1);
+        if (!in0 || !in1) {
+            fprintf(stderr, "POSITIVE CONTROL FAILED: A is not a fixed point of both maps\n");
+            return 1;
+        }
+    }
     printf("Summary: |FP(kind0)|=%d, |FP(kind1)|=%d, |FP(kind0) cap FP(kind1)|=%d\n", tot0, tot1, tot_both);
     return 0;
 }

@@ -12,6 +12,8 @@
 
 ## Exhaustive Result (`45.18s` over all $2^{29} = 536,870,912$ states)
 
+Bit convention. The 29-bit index is a plain integer with bit `k` = cell `k`, LSB = cell `0`, with no interleaving and no reversal: cells `0..5` are the lane bits and cells `6..28` the chunk bits, `index = (c << 6) | b` (`fp_sweep.c` lines 49–72). Cell `0` is the `zs`-driven boundary and cell `28` the `fs`-driven boundary (`fp_sweep.c` lines 22 and 26). Window orientation: cell `k = k - 14`, so bit `0` is `-14` and bit `28` is `+14`, fixed by `Rule30TailRigidityLimits.lean` at line 62 (`bit i is cell i - 14`).
+
 - **Kind-0 fixed points (`|FP(kind 0)| = 5`):**
   - `0x123b175` (`A`, control)
   - `0xd527b81`
